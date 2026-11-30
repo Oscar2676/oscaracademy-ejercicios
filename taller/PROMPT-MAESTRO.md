@@ -4,7 +4,7 @@ Versión 2 · 30-nov-2026 · Redactado por Claude sobre el prompt maestro v1 de 
 
 **Estado: EN VIGOR. Aprobado por Óscar con APR el 30-nov-2026, 18:52 de Chile.** Reemplaza a la versión 1 (APR del 25-nov-2026), que se conserva como historial en `taller/PROMPT-MAESTRO-v1.md`. Gobierna toda la producción, la revisión cruzada y la tarea programada.
 
-**Qué cambia respecto de la v1.** Ninguna regla de Óscar se quita ni se reescribe: las 138 reglas van completas en la Parte 6. Lo nuevo es la estructura: quién hace qué, qué recibe y qué devuelve cada agente, cuándo una entrega se rechaza, y ejemplos de entrega buena y mala.
+**Qué cambia respecto de la v1.** Ninguna regla de Óscar se quita ni se reescribe: las 139 reglas van completas en la Parte 6. Lo nuevo es la estructura: quién hace qué, qué recibe y qué devuelve cada agente, cuándo una entrega se rechaza, y ejemplos de entrega buena y mala.
 
 ---
 
@@ -122,6 +122,7 @@ Dudas para Óscar: (solo si una regla no alcanza para decidir)
 ### Exigencias para toda presentación
 
 - Archivo `.pptx` editable por Óscar: textos como texto, fórmulas como ecuaciones editables, nunca como imagen.
+- **Además, versión HTML para el sitio** (regla O8): una página por presentación o por clase, hecha desde la misma fuente que el `.pptx`, no convirtiendo el `.pptx`. Conserva los pasos que aparecen con cada clic, dibuja las fórmulas como fórmulas (no como imagen), tiene texto real que se puede buscar, se adapta al teléfono y funciona con teclado. Lo que se publica en el sitio es el HTML; el `.pptx` queda como original editable.
 - Se entrega además la fuente de las fórmulas (LaTeX o equivalente).
 - Colores institucionales, ejes y coordenadas marcados, última diapositiva «Fin» y «Muchas gracias».
 - Logotipo oficial de Oscar Academy y crédito «Creado por Oscar Morales León asistido por IA.»
@@ -184,13 +185,13 @@ Una pieza pasa solo si las 24 respuestas son «sí», o «no aplica» con su mot
 23. ¿Está la lista de fuentes consultadas, con enlace exacto y qué se comparó?
 24. ¿Está dicho qué no se pudo contrastar o comprobar?
 
-**Para presentaciones** se agregan tres preguntas: ¿es editable y trae las fórmulas como ecuaciones?, ¿trae la fuente de las fórmulas?, ¿termina con «Fin» y «Muchas gracias»?
+**Para presentaciones** se agregan cuatro preguntas: ¿es editable y trae las fórmulas como ecuaciones?, ¿trae la fuente de las fórmulas?, ¿termina con «Fin» y «Muchas gracias»?, ¿la versión HTML muestra lo mismo que el `.pptx`, lámina por lámina y paso por paso, sin perder nada?
 
 ---
 
 ## PARTE 6 · Las reglas de Óscar, una por una
 
-Estas son las 138 reglas dictadas por Óscar desde el 9-nov-2026, con la fecha en que las dio. Se copian de la versión 1 sin cambios.
+Estas son las 139 reglas dictadas por Óscar desde el 9-nov-2026, con la fecha en que las dio. Se copian de la versión 1 sin cambios.
 
 ### A. A quién se le enseña
 
@@ -489,6 +490,8 @@ O5. Dos versiones de un mismo archivo llevan nombres distintos. En las carpetas 
 O6. Al mostrar material, se dice siempre qué formato es (en línea, PDF o PPTX); el PDF y el PPTX calzan con la versión en línea. (11-nov)
 
 O7. Presentaciones: colores institucionales, didácticas, con ejes y coordenadas marcados; la última diapositiva dice «Fin» y «Muchas gracias». (23-nov)
+
+O8. Las presentaciones de materia se publican en el sitio como HTML, para que no pierdan nada: pasos por clic, fórmulas dibujadas y texto real. El `.pptx` se conserva como original editable de Óscar. Toda presentación se entrega en tres piezas: `.pptx` editable, HTML y fuente de las fórmulas. (30-nov)
 
 ### P. Forma de trabajar con Óscar
 
