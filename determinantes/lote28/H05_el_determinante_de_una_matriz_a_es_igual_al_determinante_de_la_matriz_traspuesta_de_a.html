@@ -356,7 +356,7 @@ table.tbl th{font-weight:600;color:var(--muted);font-size:.9rem}
 </section>
 
 <footer>
-  <span class="status">AL-L28-H05 · v005 · Pendiente de APR</span>
+  <span class="status">AL-L28-H05 · v006 · Pendiente de APR</span>
   <span class="oa-credito" style="display:block;text-align:right;font-size:.82em;color:#6b6b6b;margin:.35em 0 0">Creado por Oscar Morales León asistido por IA.</span>
 </footer>
 </article>
@@ -665,7 +665,7 @@ OA.scene('trasp-vivo', (function(){
     anim:{run:20000, hold:4000, still:1, apply:function(p, v){ v.q = p; v.b = 5*dtSuave(p); }},
     onInput:function(v){ v.q = null; },
     draw:function(S, v){
-      var b = v.b == null ? 1 : +v.b, C = S.C, c = S.ctx, X = S.X, Y = S.Y, T = dtEtq(S, PZ), F = '"Source Sans 3", system-ui, sans-serif', D = 4 - b, i, m;
+      var b = (Math.round((v.b == null ? 1 : +v.b)*100)/100), C = S.C, c = S.ctx, X = S.X, Y = S.Y, T = dtEtq(S, PZ), F = '"Source Sans 3", system-ui, sans-serif', D = Math.round((4 - b)*100)/100, i, m;
       function num(tx, px, py, al){ c.font = '500 10.5px ' + F; c.fillStyle = C.muted || '#6b6b6b'; c.textAlign = al; c.textBaseline = 'middle'; c.fillText(tx, px, py); }
       function par(P, Q, col){ if (Math.abs(D) > 1e-9){ S.poly([[0, 0], P, [P[0] + Q[0], P[1] + Q[1]], Q], {fill:col, alpha:0.26});
           c.strokeStyle = col; c.lineWidth = 1.2; c.setLineDash([4, 3]); c.beginPath(); c.moveTo(X(P[0]), Y(P[1])); c.lineTo(X(P[0] + Q[0]), Y(P[1] + Q[1])); c.lineTo(X(Q[0]), Y(Q[1])); c.stroke(); c.setLineDash([]); }
@@ -676,7 +676,7 @@ OA.scene('trasp-vivo', (function(){
       par([2, 1], [b, 2], C.sec); par([2, b], [1, 2], C.rise);
       c.fillStyle = C.ink; c.beginPath(); c.arc(X(0), Y(0), 2.4, 0, 6.2832); c.fill();
       T.L('PA', 2 + b, 3, -100, 0, -11); T.L('PT', 3, b + 2, 0, 7, 0);
-      m = Math.abs(D) < 0.05 ? 'Determinante cero: los dos se aplastan a la vez' : 'Formas distintas, la misma área';
+      m = Math.abs(D) < 1e-9 ? 'Determinante cero: los dos se aplastan a la vez' : 'Formas distintas, la misma área';
       c.font = '600 12.5px ' + F; c.fillStyle = C.ink; c.textAlign = 'left'; c.textBaseline = 'middle'; c.fillText(m, X(-0.9), Y(-1.7));
       dtQue(S, 'A y su traspuesta dan figuras', 'distintas, pero siempre con la misma área.');
       T.fin();

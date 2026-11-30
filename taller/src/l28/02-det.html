@@ -186,7 +186,7 @@
 </section>
 
 <footer>
-  <span class="status">AL-L28-H02 · v005 · Pendiente de APR</span>
+  <span class="status">AL-L28-H02 · v006 · Pendiente de APR</span>
 </footer>
 </article>
 <!--SCENE-->
@@ -286,7 +286,7 @@ OA.scene('det3-vol', (function(){
     anim:{run:18000, hold:4000, still:1, apply:function(p, v){ v.q = p; v.h = 2.5 - 4.5*dtSuave(p); }},
     onInput:function(v){ v.q = null; },
     draw:function(S, v){
-      var h = v.h == null ? 2 : +v.h, C = S.C, c = S.ctx, X = S.X, Y = S.Y, T = dtEtq(S, PZ), W = [0.5, 0.5, h], F = '"Source Sans 3", system-ui, sans-serif', col = h >= 0 ? C.tan : C.alt, t;
+      var h = (Math.round((v.h == null ? 2 : +v.h)*100)/100), C = S.C, c = S.ctx, X = S.X, Y = S.Y, T = dtEtq(S, PZ), W = [0.5, 0.5, h], F = '"Source Sans 3", system-ui, sans-serif', col = h >= 0 ? C.tan : C.alt, t;
       function ad(p, q){ return [p[0] + q[0], p[1] + q[1], p[2] + q[2]]; }
       function Q(p){ var m = pr(p); return [m[0], m[1]]; }
       function cara(ps, a){ S.poly(ps.map(Q), {fill:col, alpha:a}); c.strokeStyle = col; c.lineWidth = 1.1; c.beginPath(); ps.forEach(function(p, i){ var m = Q(p); if (i) c.lineTo(X(m[0]), Y(m[1])); else c.moveTo(X(m[0]), Y(m[1])); }); c.closePath(); c.stroke(); }
@@ -301,8 +301,8 @@ OA.scene('det3-vol', (function(){
       /* altura h: del extremo de w hasta el suelo */
       var w0 = Q([0.5, 0.5, 0]), w1 = Q(W); c.strokeStyle = C.tan; c.lineWidth = 1; c.setLineDash([3, 3]); c.beginPath(); c.moveTo(X(w0[0]), Y(w0[1])); c.lineTo(X(w1[0]), Y(w1[1])); c.stroke(); c.setLineDash([]);
       c.fillStyle = C.ink; c.beginPath(); c.arc(X(0), Y(0), 2.4, 0, 6.2832); c.fill();
-      T.L('PU', Q(U)[0], Q(U)[1], -50, 0, 13); T.L('PV', Q(V)[0], Q(V)[1], 0, 8, -4); T.L('PW', w1[0], w1[1], -100, -8, h >= 0 ? -8 : 10); if (Math.abs(h) > 0.35) T.L('PH', w0[0], (w0[1] + w1[1])/2, 0, 6, 0);
-      t = Math.abs(h) < 0.05 ? ['Determinante cero: el cuerpo se aplasta, sin volumen', C.ink] : (h > 0 ? ['Determinante positivo: el cuerpo sobre el suelo', C.tan] : ['Determinante negativo: el cuerpo bajo el suelo', C.alt]);
+      T.L('PU', Q(U)[0], Q(U)[1], -50, 0, 13); T.L('PV', Q(V)[0], Q(V)[1], 0, 8, -4); T.L('PW', w1[0], w1[1], -100, -8, h >= 0 ? -8 : 10); if (Math.abs(h) > 1e-9) T.L('PH', w0[0], (w0[1] + w1[1])/2, 0, 6, 0);
+      t = Math.abs(h) < 1e-9 ? ['Determinante cero: el cuerpo se aplasta, sin volumen', C.ink] : (h > 0 ? ['Determinante positivo: el cuerpo sobre el suelo', C.tan] : ['Determinante negativo: el cuerpo bajo el suelo', C.alt]);
       c.font = '600 12.5px ' + F; c.fillStyle = t[1]; c.textAlign = 'left'; c.textBaseline = 'middle'; c.fillText(t[0], X(-0.8), Y(-3.2));
       dtQue(S, 'el determinante es el volumen del cuerpo,', 'con signo: base (4) por altura (h). Sube y baja h.');
       T.fin();

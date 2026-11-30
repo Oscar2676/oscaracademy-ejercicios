@@ -79,7 +79,7 @@ OA.scene('esc-vivo', (function(){
     anim:{run:20000, hold:4000, still:1, apply:function(p, v){ v.q = p; v.k = 1.5 - 2.5*dtSuave(p); }},
     onInput:function(v){ v.q = null; },
     draw:function(S, v){
-      var k = v.k == null ? 1.5 : +v.k, C = S.C, c = S.ctx, X = S.X, Y = S.Y, T = dtEtq(S, PZ), F = '"Source Sans 3", system-ui, sans-serif', i, a, pe = [], cero = Math.abs(k) < 0.02, m;
+      var k = (Math.round((v.k == null ? 1.5 : +v.k)*100)/100), C = S.C, c = S.ctx, X = S.X, Y = S.Y, T = dtEtq(S, PZ), F = '"Source Sans 3", system-ui, sans-serif', i, a, pe = [], cero = Math.abs(k) < 1e-9, m;
       function num(tx, px, py, al){ c.font = '500 10.5px ' + F; c.fillStyle = C.muted || '#6b6b6b'; c.textAlign = al; c.textBaseline = 'middle'; c.fillText(tx, px, py); }
       S.line(-2.7, 0, 2.7, 0, {color:C.ink, width:1}); S.line(0, -2.2, 0, 2.15, {color:C.ink, width:1});
       c.strokeStyle = C.ink; c.lineWidth = 1;

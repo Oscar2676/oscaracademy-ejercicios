@@ -205,7 +205,7 @@
 </section>
 
 <footer>
-  <span class="status">AL-L28-H04 · v006 · Pendiente de APR</span>
+  <span class="status">AL-L28-H04 · v007 · Pendiente de APR</span>
 </footer>
 </article>
 <!--SCENE-->
@@ -332,7 +332,7 @@ OA.scene('prop-vivo', (function(){
     anim:{run:22000, hold:4000, still:1, apply:function(p, v){ v.q = p; if (p < 0.5){ v.k = 1; v.t = -1 + 2*dtSuave(2*p); } else { v.t = 1; v.k = 1.5 - 2.5*dtSuave(2*p - 1); } }},
     onInput:function(v){ v.q = null; },
     draw:function(S, v){
-      var k = v.k == null ? 1 : +v.k, t = v.t == null ? 0 : +v.t, C = S.C, c = S.ctx, X = S.X, Y = S.Y, T = dtEtq(S, PZ), F = '"Source Sans 3", system-ui, sans-serif', U = [2*k, k], V = [1 + 2*t, 2 + t], D = 3*k, col = D > 0 ? C.tan : C.alt, i, m;
+      var k = (Math.round((v.k == null ? 1 : +v.k)*100)/100), t = (Math.round((v.t == null ? 0 : +v.t)*100)/100), C = S.C, c = S.ctx, X = S.X, Y = S.Y, T = dtEtq(S, PZ), F = '"Source Sans 3", system-ui, sans-serif', U = [2*k, k], V = [1 + 2*t, 2 + t], D = Math.round(3*k*100)/100, col = D > 0 ? C.tan : C.alt, i, m;
       function num(tx, px, py, al){ c.font = '500 10.5px ' + F; c.fillStyle = C.muted || '#6b6b6b'; c.textAlign = al; c.textBaseline = 'middle'; c.fillText(tx, px, py); }
       S.line(-3.2, 0, 6.0, 0, {color:C.ink, width:1}); S.line(0, -1.9, 0, 5.1, {color:C.ink, width:1});
       c.strokeStyle = C.ink; c.lineWidth = 1;
@@ -345,7 +345,7 @@ OA.scene('prop-vivo', (function(){
       dtFlecha(S, 0, 0, U[0], U[1], C.sec, 2); dtFlecha(S, 0, 0, V[0], V[1], C.rise, 2);
       c.fillStyle = C.ink; c.beginPath(); c.arc(X(0), Y(0), 2.4, 0, 6.2832); c.fill();
       if (Math.abs(k) > 0.15) T.L('PU', U[0], U[1], k > 0 ? 0 : -100, k > 0 ? 8 : -8, 12); T.L('PV', V[0], V[1], -50, 0, -13);
-      m = Math.abs(D) < 0.05 ? ['Determinante cero: el paralelogramo se aplasta', C.ink] : (D > 0 ? ['Determinante positivo: giro antihorario', C.tan] : ['Determinante negativo: giro horario', C.alt]);
+      m = Math.abs(D) < 1e-9 ? ['Determinante cero: el paralelogramo se aplasta', C.ink] : (D > 0 ? ['Determinante positivo: giro antihorario', C.tan] : ['Determinante negativo: giro horario', C.alt]);
       c.font = '600 12.5px ' + F; c.fillStyle = m[1]; c.textAlign = 'left'; c.textBaseline = 'middle'; c.fillText(m[0], X(-3.3), Y(-2.5));
       c.font = '600 11px ' + F; c.fillStyle = C.rise; c.textAlign = 'right'; c.fillText('por esta recta se mueve la punta naranja', X(6.1), Y(4.75));
       dtQue(S, 'el área solo responde a k.', 'Mover t inclina la figura, pero no cambia su área.');

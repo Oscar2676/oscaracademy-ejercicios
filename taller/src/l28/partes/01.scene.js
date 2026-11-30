@@ -82,7 +82,7 @@ OA.scene('det2-vivo', (function(){
     anim:{run:22000, hold:4000, still:1, apply:function(p, v){ var th = 1.1 + 6.2832*p; v.q = p; v.b = 2.3*Math.cos(th); v.d = 2.3*Math.sin(th); }},
     onInput:function(v){ v.q = null; },
     draw:function(S, v){
-      var b = v.b == null ? 1 : +v.b, d = v.d == null ? 2 : +v.d, C = S.C, c = S.ctx, X = S.X, Y = S.Y, T = dtEtq(S, PZ), D = A0*d - b*C0, i, F = '"Source Sans 3", system-ui, sans-serif', col = D > 0 ? C.tan : C.alt, t;
+      var b = (Math.round((v.b == null ? 1 : +v.b)*100)/100), d = (Math.round((v.d == null ? 2 : +v.d)*100)/100), C = S.C, c = S.ctx, X = S.X, Y = S.Y, T = dtEtq(S, PZ), D = Math.round((A0*d - b*C0)*100)/100, i, F = '"Source Sans 3", system-ui, sans-serif', col = D > 0 ? C.tan : C.alt, t;
       function num(tx, px, py, al){ c.font = '500 10.5px ' + F; c.fillStyle = C.muted || '#6b6b6b'; c.textAlign = al; c.textBaseline = 'middle'; c.fillText(tx, px, py); }
       S.line(-3.1, 0, 5.3, 0, {color:C.ink, width:1}); S.line(0, -2.9, 0, 4.1, {color:C.ink, width:1});
       for (i = -3; i <= 5; i++) if (i){ c.strokeStyle = C.ink; c.lineWidth = 1; c.beginPath(); c.moveTo(X(i), Y(0) - 3); c.lineTo(X(i), Y(0) + 3); c.stroke(); num('' + i, X(i), Y(0) + 11, 'center'); }
@@ -94,7 +94,7 @@ OA.scene('det2-vivo', (function(){
       dtFlecha(S, 0, 0, A0, C0, C.sec, 2); dtFlecha(S, 0, 0, b, d, C.rise, 2);
       c.fillStyle = C.ink; c.beginPath(); c.arc(X(0), Y(0), 2.4, 0, 6.2832); c.fill();
       T.L('PU', A0, C0, 0, 8, 10); T.L('PV', b, d, 0, 8, d >= 0 ? -10 : 12);
-      t = Math.abs(D) < 0.05 ? ['Determinante cero: flechas alineadas, sin área', C.ink] : (D > 0 ? ['Determinante positivo: giro antihorario', C.tan] : ['Determinante negativo: giro horario', C.alt]);
+      t = Math.abs(D) < 1e-9 ? ['Determinante cero: flechas alineadas, sin área', C.ink] : (D > 0 ? ['Determinante positivo: giro antihorario', C.tan] : ['Determinante negativo: giro horario', C.alt]);
       c.font = '600 12.5px ' + F; c.fillStyle = t[1]; c.textAlign = 'left'; c.textBaseline = 'middle'; c.fillText(t[0], X(-3.2), Y(-3.6));
       dtQue(S, 'el determinante es el área pintada,', 'con signo. Gira la flecha naranja y míralo cambiar.');
       T.fin();
