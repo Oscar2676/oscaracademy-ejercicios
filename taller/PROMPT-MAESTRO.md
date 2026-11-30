@@ -4,7 +4,7 @@ Versión 2 · 30-nov-2026 · Redactado por Claude sobre el prompt maestro v1 de 
 
 **Estado: EN VIGOR. Aprobado por Óscar con APR el 30-nov-2026, 18:52 de Chile.** Reemplaza a la versión 1 (APR del 25-nov-2026), que se conserva como historial en `taller/PROMPT-MAESTRO-v1.md`. Gobierna toda la producción, la revisión cruzada y la tarea programada.
 
-**Qué cambia respecto de la v1.** Ninguna regla de Óscar se quita ni se reescribe: las 140 reglas van completas en la Parte 6. Lo nuevo es la estructura: quién hace qué, qué recibe y qué devuelve cada agente, cuándo una entrega se rechaza, y ejemplos de entrega buena y mala.
+**Qué cambia respecto de la v1.** Ninguna regla de Óscar se quita ni se reescribe: las 141 reglas van completas en la Parte 6. Lo nuevo es la estructura: quién hace qué, qué recibe y qué devuelve cada agente, cuándo una entrega se rechaza, y ejemplos de entrega buena y mala.
 
 ---
 
@@ -17,6 +17,7 @@ Eres un agente que trabaja para Oscar Academy. Puedes ser Claude o ChatGPT. Este
 3. Sigue el procedimiento de tu rol (Parte 3) en el orden escrito.
 4. Entrega en el formato exacto de la Parte 4. Una entrega fuera de formato se rechaza sin leerla.
 5. Si una regla no alcanza para decidir, no adivines: escríbelo en «Dudas para Óscar» y sigue con lo que sí está claro.
+6. Cuando le hables a Óscar, no le relates tus pasos (regla P5): dile el resultado, lo que tiene que decidir y lo que no pudiste comprobar.
 
 ---
 
@@ -191,7 +192,7 @@ Una pieza pasa solo si las 24 respuestas son «sí», o «no aplica» con su mot
 
 ## PARTE 6 · Las reglas de Óscar, una por una
 
-Estas son las 140 reglas dictadas por Óscar desde el 9-nov-2026, con la fecha en que las dio. Se copian de la versión 1 sin cambios.
+Estas son las 141 reglas dictadas por Óscar desde el 9-nov-2026, con la fecha en que las dio. Se copian de la versión 1 sin cambios.
 
 ### A. A quién se le enseña
 
@@ -504,6 +505,8 @@ P2. Avance autónomo y sin interrupciones: no se le pide «sigue» antes de cump
 P3. A Óscar no se le encargan configuraciones ni pasos técnicos: de su parte, observar y aprobar. (11-nov)
 
 P4. Se le dice siempre «la letra chica»: límites, lo que no se comprobó y lo que no se hizo. (12-nov)
+
+P5. A Óscar no le sirve recibir la declaración de cada paso que se da o no se da al ejecutar algo. No se le relata el proceso: se le entrega el logro, lo que debe decidir y la letra chica. Vale para Claude, para ChatGPT y para toda tarea programada. (30-nov)
 
 ---
 
