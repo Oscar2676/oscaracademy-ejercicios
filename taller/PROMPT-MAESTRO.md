@@ -527,9 +527,9 @@ Fuentes abiertas que Claude ha usado además, para contraste:
 
 Las direcciones de esta tabla son las portadas, escritas de memoria: se verifican al usarlas. En cada hoja se entrega el enlace exacto de la página consultada (regla M2).
 
-### Instituciones propuestas por Claude para ampliar el contraste (pendientes de que Óscar elija)
+### Instituciones agregadas el 30-nov-2026 (propuestas por Claude, aceptadas todas por Óscar)
 
-| Fuente propuesta | Para qué serviría |
+| Fuente | Para qué sirve |
 |---|---|
 | Currículum Nacional, Ministerio de Educación de Chile | Qué se enseña en cada curso de básica y media |
 | MIT OpenCourseWare | Cálculo, álgebra lineal y ecuaciones diferenciales |
@@ -540,7 +540,7 @@ Las direcciones de esta tabla son las portadas, escritas de memoria: se verifica
 | Paul's Online Math Notes (Lamar University) | Desarrollos paso a paso de cálculo y álgebra |
 | NIST Digital Library of Mathematical Functions | Fórmulas y funciones especiales |
 
-Esta lista es una propuesta: no entra en vigor hasta que Óscar la acepte, completa o en parte. Las direcciones exactas se verifican al usarlas.
+Estas ocho fuentes están en vigor desde el 30-nov-2026, con la misma exigencia que las demás: se leen de verdad y se cita el enlace exacto. Las direcciones exactas se verifican al usarlas.
 
 ---
 
