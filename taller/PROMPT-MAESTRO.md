@@ -373,12 +373,14 @@ Para cada título del pedido, en este orden:
 Una hoja pasa solo si las 24 respuestas son «sí». Cada «no» se corrige antes de mostrarla. La ficha con las 24 respuestas y las fuentes acompaña a la hoja.
 
 **Rigor**
+
 1. ¿Cada cuenta está comprobada por código y a mano, sin diferencias?
 2. ¿Cada restricción es exacta y está justificada?
 3. ¿Cada recurrencia tiene caso inicial, regla, dominio, primeros términos desarrollados y comprobación?
 4. ¿Todo lo usado sin demostrar está avisado en la hoja?
 
 **Paso a paso**
+
 5. ¿Cada número, signo y letra tiene a la vista de dónde sale?
 6. ¿Cada paso es una sola operación, nombrada?
 7. ¿Cada «se despeja / se reemplaza» está hecho línea por línea?
@@ -387,6 +389,7 @@ Una hoja pasa solo si las 24 respuestas son «sí». Cada «no» se corrige ante
 10. ¿Cada símbolo dice cómo se lee, y cada término nuevo está explicado?
 
 **Animaciones**
+
 11. ¿Se entiende, sin adivinar, qué muestra cada animación (franja, cómo leerla, lectura)?
 12. ¿Cada concepto nombrado se puede apuntar con el dedo en la figura, con su rótulo?
 13. ¿Cada expresión algebraica se ve en la gráfica?
@@ -398,11 +401,13 @@ Una hoja pasa solo si las 24 respuestas son «sí». Cada «no» se corrige ante
 19. ¿Todas las expresiones del lienzo son fórmulas dibujadas, no texto plano?
 
 **Hoja**
+
 20. ¿La diagramación usa recuadros de color y no hay bloques largos de texto plano?
 21. ¿Los ejercicios A, B y C tienen pista y solución completa, y el C es de la vida cotidiana?
 22. ¿Están el logotipo de Oscar Academy, el crédito al pie y bajo cada animación, el código, la versión y el estado?
 
 **Fuentes**
+
 23. ¿Está la lista de fuentes consultadas, con enlace exacto y qué se comparó?
 24. ¿Está dicho qué no se pudo contrastar o comprobar?
 
