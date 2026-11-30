@@ -71,7 +71,9 @@ OA.scene('sis-idea', (function(){
 /* número ↔ figura: x + 2y = 4, 2x + my = f; un punto, paralelas o la misma recta */
 OA.scene('sis-vivo', (function(){
   var PZ = [['LA', 'x+2y=4', 'x + 2y = 4', 'c-sec'], ['LB', '2x+my=f', '2x + my = f', 'c-alt'], ['P', '\\left(\\tfrac{\\Delta_x}{\\Delta},\\tfrac{\\Delta_y}{\\Delta}\\right)', '(Δx/Δ, Δy/Δ)', 'diff']];
-  function caso(m, f){ return Math.abs(m - 4) >= 0.02 ? 1 : (Math.abs(f - 8) >= 0.02 ? 2 : 3); }
+  function r2(z){ return Math.round(z*100)/100; }
+  /* Un solo estado matemático para dibujo, clasificación y lectura: m y f redondeados a 2 decimales (revisión E-0001 de ChatGPT). */
+  function caso(m, f){ m = r2(m); f = r2(f); return Math.abs(m - 4) > 1e-9 ? 1 : (Math.abs(f - 8) > 1e-9 ? 2 : 3); }
   return {
     world:{x0:-3.4, x1:7.2, y0:-2.4, y1:9.0}, aspect:11.4/10.6,
     aria:'Un plano con dos rectas. La azul, fija, es x más 2y igual a 4. La verde es 2x más m por y igual a f: m cambia su inclinación y f la desplaza. Con m igual a 6 y f igual a 10 se cortan en el punto (2, 1), marcado en naranja. Al acercarse m a 4, el determinante m menos 4 se acerca a cero y el punto de corte se aleja hasta salir del dibujo. Con m igual a 4 las rectas son paralelas y el sistema no tiene solución, salvo cuando f es 8: entonces la verde queda sobre la azul y hay infinitas soluciones.',
@@ -81,7 +83,7 @@ OA.scene('sis-vivo', (function(){
     anim:{run:24000, hold:5000, still:1, apply:function(p, v){ v.q = p; if (p < 0.5){ v.m = 6 - 2*dtSuave(2*p); v.f = 10; } else { v.m = 4; v.f = 10 - 2*dtSuave(2*p - 1); } }},
     onInput:function(v){ v.q = null; },
     draw:function(S, v){
-      var m = v.m == null ? 6 : +v.m, f = v.f == null ? 10 : +v.f, D = m - 4, C = S.C, c = S.ctx, X = S.X, Y = S.Y, T = dtEtq(S, PZ), F = '"Source Sans 3", system-ui, sans-serif', i, px, py, cs = caso(m, f), dentro = false, msg;
+      var m = r2(v.m == null ? 6 : +v.m), f = r2(v.f == null ? 10 : +v.f), D = m - 4, C = S.C, c = S.ctx, X = S.X, Y = S.Y, T = dtEtq(S, PZ), F = '"Source Sans 3", system-ui, sans-serif', i, px, py, cs = caso(m, f), dentro = false, msg;
       function num(tx, px_, py_, al){ c.font = '500 10.5px ' + F; c.fillStyle = C.muted || '#6b6b6b'; c.textAlign = al; c.textBaseline = 'middle'; c.fillText(tx, px_, py_); }
       S.line(-3.2, 0, 7, 0, {color:C.ink, width:1}); S.line(0, -1, 0, 7.2, {color:C.ink, width:1});
       c.strokeStyle = C.ink; c.lineWidth = 1;

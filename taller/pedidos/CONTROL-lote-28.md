@@ -59,3 +59,10 @@ El puntaje «ahora» **no está medido**: falta el segundo control independiente
 - OpenStax Intermediate Algebra 4.6: https://openstax.org/books/intermediate-algebra/pages/4-6-solve-systems-of-equations-using-determinants
 - LibreTexts Hartman 3.3: https://math.libretexts.org/Bookshelves/Linear_Algebra/Fundamentals_of_Matrix_Algebra_(Hartman)/03%3A_Operations_on_Matrices/3.03%3A_The_Determinant
 - LibreTexts Margalit–Rabinoff 4.3: https://math.libretexts.org/Bookshelves/Linear_Algebra/Interactive_Linear_Algebra_(Margalit_and_Rabinoff)/04%3A_Determinants/4.03%3A_Determinants_and_Volumes
+
+## Revisión cruzada de ChatGPT (30-nov-2026)
+
+- **H09 · entrega E-0001** (`intercambio/entregas/E-0001-de-chatgpt.md`): 15 de 15 cuentas y 2 de 2 familias paramétricas coinciden; 24 preguntas: 2 sí, 3 no aplica, 19 no. Dictamen: devolver a producción.
+- Corregido en **H09 v005**: clasificación contradictoria cerca de determinante cero en la segunda animación (bloqueante); dominio de precios en el ejercicio C.
+- Pendiente en H09: caso a = 0 de la demostración; dominios declarados; rótulos x e y en los ejes; pasos de una sola operación; números del lienzo como fórmula; lista de fuentes; logotipo.
+- H01–H08, H10 y H11: pedidas a ChatGPT en P-0002, sin entrega todavía.
