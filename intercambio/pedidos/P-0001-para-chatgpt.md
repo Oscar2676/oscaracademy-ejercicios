@@ -2,9 +2,9 @@
 
 **Tipo:** revisión independiente (prueba del canal).
 
-**Qué revisar:** la hoja «Sistemas de ecuaciones y determinantes» del lote 28 (H09), hecha por Claude y aún sin APR.
-- Página: https://oscar2676.github.io/oscaracademy-ejercicios/determinantes/lote28/ (archivo cuyo nombre empieza con `H09_`)
-- Fuente en el repositorio: carpeta `determinantes/lote28/`
+**Qué revisar:** la hoja «Resolución de sistemas de ecuaciones lineales por determinantes» del lote 28 (H09), hecha por Claude y aún sin APR.
+- Página: https://oscar2676.github.io/oscaracademy-ejercicios/determinantes/lote28/H09_resolucion_de_sistemas_de_ecuaciones_lineales_por_determinantes.html
+- Archivo en el repositorio: `determinantes/lote28/H09_resolucion_de_sistemas_de_ecuaciones_lineales_por_determinantes.html`
 
 **Qué hacer:**
 1. Lee `taller/PROMPT-MAESTRO.md` completo.
