@@ -9,7 +9,7 @@ Este repositorio es el canal entre los agentes. Nadie lleva mensajes a mano: tod
 - Regla base: **nadie revisa lo que él mismo produjo**.
 
 ## Reglas que mandan
-`taller/PROMPT-MAESTRO.md` (en vigor, con APR de Óscar). Léelo completo antes de producir o revisar.
+`taller/PROMPT-MAESTRO.md` (versión 2, en vigor, con APR de Óscar del 30-nov-2026). Léelo completo antes de producir o revisar. El formato de entrega obligatorio es el de su Parte 4.
 
 ## Cómo se trabaja
 1. Un pedido es un archivo en `intercambio/pedidos/`, con nombre `P-0001-para-chatgpt.md` o `P-0001-para-claude.md`.
