@@ -1,0 +1,11 @@
+// Test lógico del controlador con DOM mínimo. No certifica navegador ni CSS.
+const fs=require('fs'),vm=require('vm'),path=require('path');const D=__dirname;
+const source=JSON.parse(fs.readFileSync(path.join(D,'modelo_v7.json')));const handlers={};
+const articles=source.slides.map(s=>{const next={disabled:false,addEventListener:(e,fn)=>next.fn=fn};const progress={textContent:''};const nodes=[...s.blocks.map((b,i)=>({step:i+1})),...s.primitives.map(p=>({step:p.step||1}))].map(p=>({dataset:{step:String(p.step)},classes:new Set(p.step===1?['revealed']:['unrevealed']),classList:{remove(x){this.owner.classes.delete(x)},add(x){this.owner.classes.add(x)}},removeAttribute(){}}));for(const n of nodes)n.classList.owner=n;
+return {dataset:{total:String(s.blocks.length),shown:'1'},nodes,next,progress,querySelector:q=>q==='.next'?next:progress,querySelectorAll:()=>nodes,getBoundingClientRect:()=>({bottom:500})};});
+const all={addEventListener:(e,fn)=>all.fn=fn};const document={querySelectorAll:()=>articles,getElementById:()=>all,addEventListener:(e,fn)=>handlers[e]=fn};const ctx={document};vm.createContext(ctx);vm.runInContext(fs.readFileSync(path.join(D,'pasos_v7.js'),'utf8'),ctx);
+function assert(ok,label){if(!ok)throw Error(label)}
+let before=articles[0].dataset.shown;handlers.keydown({key:'ArrowRight',target:{tagName:'ARTICLE',closest:()=>articles[0]},preventDefault(){}});assert(articles[0].dataset.shown==='2','flecha derecha');
+for(const a of articles){for(let i=0;i<10;i++){const shown=Number(a.dataset.shown);const count=a.nodes.filter(n=>n.classes.has('revealed')).length;a.next.fn();assert(Number(a.dataset.shown)>=shown,'no retrocede');assert(a.nodes.filter(n=>n.classes.has('revealed')).length>=count,'no oculta anteriores');}assert(a.next.disabled,'botón termina desactivado');assert(a.nodes.every(n=>n.classes.has('revealed')),'todo visible al final');}
+all.fn();assert(articles.every(a=>a.dataset.shown===a.dataset.total),'mostrar todos');
+fs.writeFileSync(path.join(D,'prueba_pasos_v7.json'),JSON.stringify({logical_controller:'pass',slides:articles.length,keyboard_right:true,monotonic_reveal:true,show_all:true,real_browser_test:false},null,2));console.log('Control lógico de 33 láminas: clic, tecla derecha y permanencia coinciden.');
