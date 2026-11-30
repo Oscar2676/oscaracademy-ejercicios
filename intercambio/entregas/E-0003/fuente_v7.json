@@ -1,0 +1,956 @@
+{
+  "version": "v7",
+  "title": "La integral de Riemann",
+  "credit": "Creado por Oscar Morales León asistido por IA.",
+  "status": "Pendiente de APR",
+  "logo": null,
+  "sources": [
+    {
+      "name": "OpenStax, Calculus Volume 1",
+      "section": "5.2, definición y ejemplo 5.7",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/5-2-the-definite-integral",
+      "comparison": "Notación, malla, sumas y definición. El ejemplo de la parábola ya estaba en la referencia del usuario."
+    },
+    {
+      "name": "Paul’s Online Math Notes, Lamar University",
+      "section": "Calculus I, §5.6",
+      "url": "https://tutorial.math.lamar.edu/Classes/CalcI/DefnOfDefiniteIntegral.aspx",
+      "comparison": "Puntos de muestra y propiedades del límite de sumas."
+    },
+    {
+      "name": "OpenStax, Calculus Volume 1",
+      "section": "5.3, teoremas 5.4 y 5.5",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/5-3-the-fundamental-theorem-of-calculus",
+      "comparison": "Hipótesis de continuidad, acumulado y diferencia de primitivas."
+    },
+    {
+      "name": "OpenStax, Calculus Volume 1",
+      "section": "6.2, discos y arandelas",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/6-2-determining-volumes-by-slicing",
+      "comparison": "Sección transversal, radio interior/exterior y espesor."
+    },
+    {
+      "name": "MIT OpenCourseWare, Analysis I",
+      "section": "Continuous Almost Everywhere, definición 1, lema 2, teorema 3",
+      "url": "https://www.ocw.mit.edu/courses/18-100b-analysis-i-fall-2010/0fd469d484daa1477141879ef252dba4_MIT18_100BF10_RiemannInte.pdf",
+      "comparison": "Acotación, medida nula y criterio de integrabilidad por discontinuidades."
+    }
+  ],
+  "slides": [
+    {
+      "id": 1,
+      "title": "La integral de Riemann",
+      "blocks": [
+        {
+          "text": "Del área bajo la curva al teorema fundamental del cálculo."
+        },
+        {
+          "text": "Cálculo integral. Cuatro clases: idea geométrica, existencia, ejemplo completo y aplicaciones."
+        },
+        {
+          "text": "Avanza a tu ritmo. Cada clic agrega un paso y conserva lo anterior."
+        }
+      ],
+      "graph": null
+    },
+    {
+      "id": 2,
+      "title": "El problema del área",
+      "blocks": [
+        {
+          "text": "Buscamos el área entre una curva no negativa y el eje horizontal. Usaremos la misma función en los ejemplos numéricos.",
+          "math": "f(x)=x^2,\\quad 0\\leq x\\leq2"
+        },
+        {
+          "text": "Aproximar: cada rectángulo tiene base por altura.",
+          "math": "A_i=f(c_i)\\,\\Delta x_i"
+        },
+        {
+          "text": "Refinar: estrechar todos los subintervalos reduce el ancho máximo. La integral es un límite de sumas, si ese límite común existe.",
+          "math": "I=\\lim_{\\|P\\|\\to0}\\sum_{i=1}^{n}f(c_i)\\Delta x_i"
+        }
+      ],
+      "graph": {
+        "kind": "area",
+        "n": 4
+      }
+    },
+    {
+      "id": 3,
+      "title": "Particiones y sumas de Riemann",
+      "blocks": [
+        {
+          "text": "Una partición es una lista ordenada de cortes. Los extremos del intervalo también se incluyen.",
+          "math": "P:\\quad a=x_0<x_1<\\cdots<x_n=b"
+        },
+        {
+          "text": "En cada subintervalo elegimos un punto de muestra. La base es la diferencia de sus extremos.",
+          "math": "c_i\\in[x_{i-1},x_i],\\quad \\Delta x_i=x_i-x_{i-1}>0"
+        },
+        {
+          "text": "Sumatoria se lee: suma desde i igual a uno hasta i igual a ene. El índice enumera los rectángulos.",
+          "math": "S(f,P,c)=\\sum_{i=1}^{n}f(c_i)\\Delta x_i"
+        }
+      ],
+      "graph": {
+        "kind": "right",
+        "n": 4
+      }
+    },
+    {
+      "id": 4,
+      "title": "Refinar la partición",
+      "blocks": [
+        {
+          "text": "Extremos derechos y partes iguales. La aproximación queda sobre el área porque la función crece.",
+          "math": "\\Delta x=\\frac2n,\\quad c_i=\\frac{2i}{n}"
+        },
+        {
+          "text": "Tabla de sumas y error absoluto. Los signos de aproximación indican redondeo a dos decimales.",
+          "table": [
+            [
+              "n",
+              "S_n",
+              "|S_n-8/3|"
+            ],
+            [
+              "4",
+              "\\approx 3{,}75",
+              "\\approx 1{,}08"
+            ],
+            [
+              "8",
+              "\\approx 3{,}19",
+              "\\approx 0{,}52"
+            ],
+            [
+              "16",
+              "\\approx 2{,}92",
+              "\\approx 0{,}26"
+            ],
+            [
+              "32",
+              "\\approx 2{,}79",
+              "\\approx 0{,}13"
+            ],
+            [
+              "64",
+              "\\approx 2{,}73",
+              "\\approx 0{,}06"
+            ]
+          ]
+        },
+        {
+          "text": "La suma tiene esta forma exacta, deducida en las láminas del ejemplo completo.",
+          "math": "S_n=\\frac83+\\frac4n+\\frac{4}{3n^2}"
+        }
+      ],
+      "graph": {
+        "kind": "right",
+        "n": 16
+      }
+    },
+    {
+      "id": 5,
+      "title": "Ínfimo y supremo en un subintervalo",
+      "blocks": [
+        {
+          "text": "Suponemos una función real acotada. Ínfimo: la mayor cota inferior. Supremo: la menor cota superior.",
+          "math": "m_i=\\inf_{[x_{i-1},x_i]}f,\\qquad M_i=\\sup_{[x_{i-1},x_i]}f"
+        },
+        {
+          "text": "No siempre son valores alcanzados por la función. Si es continua en el intervalo cerrado, sí son mínimo y máximo. Este último hecho se usa sin demostrar.",
+          "math": "m_i\\leq f(c_i)\\leq M_i"
+        },
+        {
+          "text": "Multiplicamos por una base positiva. Por eso se conserva el orden.",
+          "math": "m_i\\Delta x_i\\leq f(c_i)\\Delta x_i\\leq M_i\\Delta x_i"
+        }
+      ],
+      "graph": {
+        "kind": "bounds",
+        "n": 4
+      }
+    },
+    {
+      "id": 6,
+      "title": "Tres rectángulos, un mismo subintervalo",
+      "blocks": [
+        {
+          "text": "Ejemplo: escogemos el segundo extremo como máximo, y el punto medio como muestra.",
+          "math": "f(x)=x^2,\\quad [x_{i-1},x_i]=[1,2],\\quad c_i=\\frac32"
+        },
+        {
+          "text": "Base, cota inferior, altura de muestra y cota superior, calculadas por separado.",
+          "math": "\\Delta x_i=2-1=1,\\quad m_i=1^2=1,\\quad f(c_i)=\\left(\\frac32\\right)^2=\\frac94,\\quad M_i=2^2=4"
+        },
+        {
+          "text": "Las áreas están ordenadas porque comparten una base positiva.",
+          "math": "1\\cdot1=1\\leq \\frac94\\cdot1=\\frac94\\leq4\\cdot1=4"
+        }
+      ],
+      "graph": {
+        "kind": "three",
+        "n": 4
+      }
+    },
+    {
+      "id": 7,
+      "title": "Tres sumas, un mismo orden",
+      "blocks": [
+        {
+          "text": "Sumar las cotas de cada subintervalo conserva la desigualdad.",
+          "math": "L(f,P)=\\sum_{i=1}^{n}m_i\\Delta x_i\\leq S(f,P,c)\\leq\\sum_{i=1}^{n}M_i\\Delta x_i=U(f,P)"
+        },
+        {
+          "text": "Cuatro partes iguales. La suma inferior usa extremos izquierdos, la central usa puntos medios y la superior extremos derechos.",
+          "math": "L=\\frac12\\left(0+\\frac14+1+\\frac94\\right)=\\frac74"
+        },
+        {
+          "text": "Las otras dos sumas completan la comparación.",
+          "math": "S=\\frac12\\left(\\frac1{16}+\\frac9{16}+\\frac{25}{16}+\\frac{49}{16}\\right)=\\frac{21}{8},\\qquad U=\\frac{15}{4}"
+        },
+        {
+          "text": "Comparación exacta.",
+          "math": "\\frac74\\leq\\frac{21}{8}\\leq\\frac{15}{4}"
+        }
+      ],
+      "graph": {
+        "kind": "bounds",
+        "n": 4
+      }
+    },
+    {
+      "id": 8,
+      "title": "¿Qué es una partición?",
+      "blocks": [
+        {
+          "text": "Los cortes pueden ser desiguales. La malla, o norma, es el mayor ancho.",
+          "math": "P=\\left\\{0,\\frac14,\\frac34,1,2\\right\\}"
+        },
+        {
+          "text": "Restamos extremos sucesivos y elegimos el máximo.",
+          "math": "\\Delta x_1=\\frac14,\\quad\\Delta x_2=\\frac12,\\quad\\Delta x_3=\\frac14,\\quad\\Delta x_4=1,\\qquad\\|P\\|=1"
+        },
+        {
+          "text": "Refinar significa agregar cortes. Si partimos cada subintervalo por la mitad, todos sus anchos se dividen por dos.",
+          "math": "\\|P_{\\mathrm{ref}}\\|=\\frac12"
+        },
+        {
+          "text": "Aumentar solo la cantidad de cortes no basta: puede quedar sin dividir un subintervalo ancho."
+        }
+      ],
+      "graph": {
+        "kind": "nonuniform",
+        "n": 4
+      }
+    },
+    {
+      "id": 9,
+      "title": "¿De dónde sale la diferencia entre las sumas?",
+      "blocks": [
+        {
+          "text": "Restamos término a término. Se factoriza la base común de cada rectángulo.",
+          "math": "U-L=\\sum_{i=1}^{n}\\left(M_i\\Delta x_i-m_i\\Delta x_i\\right)=\\sum_{i=1}^{n}(M_i-m_i)\\Delta x_i"
+        },
+        {
+          "text": "Para cuatro partes iguales, la base de todas las cajitas es un medio.",
+          "table": [
+            [
+              "i",
+              "m_i",
+              "M_i",
+              "(M_i-m_i)\\Delta x_i"
+            ],
+            [
+              "1",
+              "0",
+              "1/4",
+              "1/8"
+            ],
+            [
+              "2",
+              "1/4",
+              "1",
+              "3/8"
+            ],
+            [
+              "3",
+              "1",
+              "9/4",
+              "5/8"
+            ],
+            [
+              "4",
+              "9/4",
+              "4",
+              "7/8"
+            ]
+          ]
+        },
+        {
+          "text": "La suma de las cuatro diferencias es exacta.",
+          "math": "U-L=\\frac18+\\frac38+\\frac58+\\frac78=\\frac{16}{8}=2"
+        }
+      ],
+      "graph": {
+        "kind": "bounds",
+        "n": 4
+      }
+    },
+    {
+      "id": 10,
+      "title": "El criterio epsilon, a la vista",
+      "blocks": [
+        {
+          "text": "Epsilon es cualquier tolerancia positiva. Para la parábola con partes iguales, la diferencia se simplifica por cancelación de términos consecutivos.",
+          "math": "U-L=\\frac2n\\sum_{i=1}^{n}\\left[\\left(\\frac{2i}{n}\\right)^2-\\left(\\frac{2(i-1)}{n}\\right)^2\\right]=\\frac2n(4-0)=\\frac8n"
+        },
+        {
+          "text": "Probamos una tolerancia de un medio.",
+          "table": [
+            [
+              "n",
+              "\\|P\\|",
+              "U-L",
+              "U-L<1/2"
+            ],
+            [
+              "5",
+              "2/5",
+              "8/5",
+              "\\mathrm{no}"
+            ],
+            [
+              "10",
+              "1/5",
+              "4/5",
+              "\\mathrm{no}"
+            ],
+            [
+              "20",
+              "1/10",
+              "2/5",
+              "\\mathrm{si}"
+            ],
+            [
+              "40",
+              "1/20",
+              "1/5",
+              "\\mathrm{si}"
+            ]
+          ]
+        },
+        {
+          "text": "El criterio exige una diferencia estrictamente menor, no solo igual.",
+          "math": "\\frac8n<\\frac12\\quad\\Longleftrightarrow\\quad16<n"
+        }
+      ],
+      "graph": {
+        "kind": "bounds",
+        "n": 20
+      }
+    },
+    {
+      "id": 11,
+      "title": "El criterio, símbolo por símbolo",
+      "blocks": [
+        {
+          "text": "Dominio: función real acotada sobre un intervalo cerrado de extremos reales distintos.",
+          "math": "f:[a,b]\\to\\mathbb R,\\qquad a<b"
+        },
+        {
+          "text": "Para toda tolerancia positiva: no fijamos una sola tolerancia.",
+          "math": "\\forall\\varepsilon>0"
+        },
+        {
+          "text": "Existe una partición, que puede depender de la tolerancia.",
+          "math": "\\exists P"
+        },
+        {
+          "text": "Sus sumas superior e inferior dejan una brecha menor que la tolerancia.",
+          "math": "U(f,P)-L(f,P)<\\varepsilon"
+        },
+        {
+          "text": "Criterio de Darboux: la equivalencia con integrabilidad de Riemann se usa aquí sin demostración general."
+        }
+      ],
+      "graph": {
+        "kind": "bounds",
+        "n": 8
+      }
+    },
+    {
+      "id": 12,
+      "title": "Para toda tolerancia existe una partición",
+      "blocks": [
+        {
+          "text": "Para la parábola podemos elegir cuántas partes usar. Despejamos la condición.",
+          "math": "\\frac8n<\\varepsilon\\quad\\Longleftrightarrow\\quad8<n\\varepsilon\\quad\\Longleftrightarrow\\quad\\frac8\\varepsilon<n"
+        },
+        {
+          "text": "Tres tolerancias, tres particiones que cumplen.",
+          "table": [
+            [
+              "\\varepsilon",
+              "n",
+              "U-L"
+            ],
+            [
+              "1",
+              "10",
+              "4/5"
+            ],
+            [
+              "1/2",
+              "20",
+              "2/5"
+            ],
+            [
+              "1/4",
+              "40",
+              "1/5"
+            ]
+          ]
+        },
+        {
+          "text": "Por pequeño que sea el tope positivo, existe un natural suficientemente grande. Usamos sin probar la propiedad arquimediana de los números reales.",
+          "math": "n\\in\\mathbb N,\\quad n>\\frac8\\varepsilon"
+        }
+      ],
+      "graph": {
+        "kind": "bounds",
+        "n": 10
+      }
+    },
+    {
+      "id": 13,
+      "title": "De las sumas al límite",
+      "blocks": [
+        {
+          "text": "Para una función integrable, cualquier elección de puntos de muestra queda atrapada entre las dos sumas.",
+          "math": "L(f,P)\\leq S(f,P,c)\\leq U(f,P)"
+        },
+        {
+          "text": "Al llevar a cero la malla, todas las sumas etiquetadas convergen al mismo número. Este es el límite general de Riemann.",
+          "math": "\\int_a^b f(x)\\,dx=\\lim_{\\|P\\|\\to0}\\sum_{i=1}^{n}f(c_i)\\Delta x_i"
+        },
+        {
+          "text": "No se afirma esto para toda función acotada. Dirichlet dará un contraejemplo. La equivalencia entre este límite y el criterio anterior se usa sin demostración."
+        }
+      ],
+      "graph": {
+        "kind": "convergence",
+        "n": 16
+      }
+    },
+    {
+      "id": 14,
+      "title": "Leer la fórmula, pieza por pieza",
+      "blocks": [
+        {
+          "text": "Delta equis sub i: ancho del subintervalo. Efe de ce sub i: altura evaluada en la muestra.",
+          "math": "\\Delta x_i=x_i-x_{i-1},\\qquad f(c_i)"
+        },
+        {
+          "text": "Producto altura por base. Si la altura es negativa, aporta una cantidad con signo.",
+          "math": "f(c_i)\\Delta x_i"
+        },
+        {
+          "text": "Sigma mayúscula: sumar todos los aportes, desde el índice uno hasta el índice ene.",
+          "math": "\\sum_{i=1}^{n}f(c_i)\\Delta x_i"
+        },
+        {
+          "text": "Integral de efe de equis, desde a hasta be, respecto de equis. El diferencial indica la variable y el paso al límite de las bases.",
+          "math": "\\int_a^b f(x)\\,dx"
+        }
+      ],
+      "graph": {
+        "kind": "right",
+        "n": 4
+      }
+    },
+    {
+      "id": 15,
+      "title": "El límite con subintervalos desiguales",
+      "blocks": [
+        {
+          "text": "Los cortes ahora dependen del cuadrado del índice. Elegimos la mitad de cada subintervalo como muestra.",
+          "math": "x_i=2\\left(\\frac in\\right)^2,\\qquad c_i=\\frac{x_{i-1}+x_i}{2}"
+        },
+        {
+          "text": "Calculamos cada base con los cortes reales, no con un ancho uniforme.",
+          "math": "\\Delta x_i=\\frac{2(2i-1)}{n^2},\\qquad\\|P\\|=\\frac{2(2n-1)}{n^2}"
+        },
+        {
+          "text": "La última columna es error absoluto. La tabla usa fracciones exactas antes de redondear. Un error que se muestra como aproximadamente cero no significa error exactamente nulo.",
+          "table": [
+            [
+              "n",
+              "\\|P\\|",
+              "S",
+              "|S-8/3|"
+            ],
+            [
+              "4",
+              "\\approx 0{,}88",
+              "\\approx 2{,}59",
+              "\\approx 0{,}08"
+            ],
+            [
+              "8",
+              "\\approx 0{,}47",
+              "\\approx 2{,}65",
+              "\\approx 0{,}02"
+            ],
+            [
+              "16",
+              "\\approx 0{,}24",
+              "\\approx 2{,}66",
+              "\\approx 0{,}01"
+            ],
+            [
+              "32",
+              "\\approx 0{,}12",
+              "\\approx 2{,}67",
+              "\\approx 0{,}00"
+            ],
+            [
+              "64",
+              "\\approx 0{,}06",
+              "\\approx 2{,}67",
+              "\\approx 0{,}00"
+            ]
+          ]
+        }
+      ],
+      "graph": {
+        "kind": "nonuniform",
+        "n": 8
+      }
+    },
+    {
+      "id": 16,
+      "title": "¿Cuándo existe la integral?",
+      "blocks": [
+        {
+          "text": "Toda función continua sobre un intervalo cerrado y finito es integrable. Una función monótona en ese intervalo también lo es, aunque tenga saltos."
+        },
+        {
+          "text": "Criterio de Lebesgue: para funciones acotadas, es equivalente que sus discontinuidades formen un conjunto de medida nula. Medida nula significa que se puede cubrir el conjunto con intervalos cuya suma de largos sea tan pequeña como se quiera."
+        },
+        {
+          "text": "Estos teoremas se enuncian sin demostración en esta clase. Una función acotada puede fallar el criterio, como veremos con Dirichlet."
+        },
+        {
+          "text": "Para tener en cuenta: integrable no significa necesariamente continua. Acotada tampoco significa necesariamente integrable."
+        }
+      ],
+      "graph": null
+    },
+    {
+      "id": 17,
+      "title": "El contraejemplo de Dirichlet",
+      "blocks": [
+        {
+          "text": "Definimos una función en el intervalo unidad. Racional significa cociente de enteros con denominador no nulo. Irracional significa real que no es racional.",
+          "math": "D(x)=\\begin{cases}1,&x\\in\\mathbb Q,\\\\0,&x\\notin\\mathbb Q,\\end{cases}\\qquad0\\leq x\\leq1"
+        },
+        {
+          "text": "En cualquier subintervalo de largo positivo hay racionales e irracionales. Este hecho, llamado densidad, se usa sin demostrar.",
+          "math": "m_i=0,\\qquad M_i=1"
+        },
+        {
+          "text": "La suma de todas las bases es el largo total, igual a uno.",
+          "math": "L=\\sum_{i=1}^{n}0\\cdot\\Delta x_i=0,\\qquad U=\\sum_{i=1}^{n}1\\cdot\\Delta x_i=1"
+        },
+        {
+          "text": "La brecha nunca se reduce. Con una tolerancia de un medio no hay partición que cumpla el criterio.",
+          "math": "U-L=1>\\frac12"
+        }
+      ],
+      "graph": {
+        "kind": "dirichlet",
+        "n": 8
+      }
+    },
+    {
+      "id": 18,
+      "title": "Un ejemplo completo",
+      "blocks": [
+        {
+          "text": "Meta: calcular la integral por sumas, sin recurrir a una primitiva.",
+          "math": "\\int_0^2x^2\\,dx"
+        },
+        {
+          "text": "Plan: construir los cortes, calcular cada rectángulo, sumar los cuadrados y pasar al límite.",
+          "math": "S_n=\\frac8{n^3}\\sum_{i=1}^{n}i^2"
+        },
+        {
+          "text": "El resultado se demostrará en las cinco láminas siguientes y se comprobará con una primitiva.",
+          "math": "I=\\frac83"
+        }
+      ],
+      "graph": {
+        "kind": "right",
+        "n": 4
+      }
+    },
+    {
+      "id": 19,
+      "title": "Paso 1: repartir en partes iguales",
+      "blocks": [
+        {
+          "text": "El intervalo mide dos unidades. Repartir ese largo en ene partes iguales da la base de cada rectángulo.",
+          "math": "\\Delta x=\\frac{2-0}{n}=\\frac2n,\\qquad n\\in\\mathbb N,\\ n\\geq1"
+        },
+        {
+          "text": "El corte de índice i está a i bases desde el extremo izquierdo.",
+          "math": "x_i=0+i\\Delta x=i\\frac2n=\\frac{2i}{n},\\quad i=0,1,\\ldots,n"
+        },
+        {
+          "text": "Comprobación con cuatro partes.",
+          "math": "x_0=0,\\quad x_1=\\frac12,\\quad x_2=1,\\quad x_3=\\frac32,\\quad x_4=2"
+        }
+      ],
+      "graph": {
+        "kind": "right",
+        "n": 4
+      }
+    },
+    {
+      "id": 20,
+      "title": "Paso 2: armar la suma",
+      "blocks": [
+        {
+          "text": "Elegimos el extremo derecho. Elevamos su coordenada al cuadrado para obtener la altura.",
+          "math": "f(x_i)=\\left(\\frac{2i}{n}\\right)^2=\\frac{4i^2}{n^2}"
+        },
+        {
+          "text": "Multiplicamos altura por base. Primero numeradores y luego denominadores.",
+          "math": "A_i=\\frac{4i^2}{n^2}\\cdot\\frac2n=\\frac{8i^2}{n^3}"
+        },
+        {
+          "text": "Sumamos las áreas. El factor que no depende del índice sale de la suma por distributividad.",
+          "math": "S_n=\\sum_{i=1}^{n}\\frac{8i^2}{n^3}=\\frac8{n^3}\\sum_{i=1}^{n}i^2"
+        },
+        {
+          "text": "Con cuatro partes, las alturas son un cuarto, uno, nueve cuartos y cuatro.",
+          "math": "S_4=\\frac12\\left(\\frac14+1+\\frac94+4\\right)=\\frac12\\cdot\\frac{30}{4}=\\frac{15}{4}"
+        }
+      ],
+      "graph": {
+        "kind": "right",
+        "n": 4
+      }
+    },
+    {
+      "id": 21,
+      "title": "Paso 3: la suma de cuadrados",
+      "blocks": [
+        {
+          "text": "Los casos iniciales son uno, cinco, catorce y treinta. La fórmula propuesta coincide en los cuatro.",
+          "math": "1=\\frac{1\\cdot2\\cdot3}{6},\\quad1+4=5,\\quad1+4+9=14,\\quad1+4+9+16=30"
+        },
+        {
+          "text": "Demostraremos por inducción: verificar el primero y probar que cada caso obliga al siguiente.",
+          "math": "\\sum_{i=1}^{n}i^2=\\frac{n(n+1)(2n+1)}6,\\quad n\\geq1"
+        },
+        {
+          "text": "Suponemos la fórmula para ene y añadimos el cuadrado siguiente. Sacamos el factor común.",
+          "math": "\\frac{n(n+1)(2n+1)}6+(n+1)^2=\\frac{n+1}{6}\\left[n(2n+1)+6(n+1)\\right]"
+        },
+        {
+          "text": "Distribuimos, sumamos términos semejantes y factorizamos. El producto final se comprueba distribuyendo.",
+          "math": "n(2n+1)+6(n+1)=2n^2+7n+6=(n+2)(2n+3)"
+        },
+        {
+          "text": "Queda exactamente la fórmula para el siguiente natural. Con el caso inicial, la inducción queda completa.",
+          "math": "\\sum_{i=1}^{n+1}i^2=\\frac{(n+1)(n+2)(2n+3)}6"
+        }
+      ],
+      "graph": null
+    },
+    {
+      "id": 22,
+      "title": "Paso 3: reemplazar y ordenar",
+      "blocks": [
+        {
+          "text": "Reemplazamos la suma de cuadrados por la fórmula que acabamos de demostrar.",
+          "math": "S_n=\\frac8{n^3}\\cdot\\frac{n(n+1)(2n+1)}6"
+        },
+        {
+          "text": "Simplificamos ocho sextos y repartimos las tres potencias del denominador.",
+          "math": "S_n=\\frac43\\cdot\\frac nn\\cdot\\frac{n+1}{n}\\cdot\\frac{2n+1}{n}"
+        },
+        {
+          "text": "Separamos cada cociente por suma de numeradores. Se puede dividir porque ene es positivo.",
+          "math": "\\frac nn=1,\\quad\\frac{n+1}{n}=1+\\frac1n,\\quad\\frac{2n+1}{n}=2+\\frac1n"
+        },
+        {
+          "text": "Sustituimos. Con cuatro partes se obtiene de nuevo quince cuartos.",
+          "math": "S_n=\\frac43\\left(1+\\frac1n\\right)\\left(2+\\frac1n\\right),\\qquad S_4=\\frac43\\cdot\\frac54\\cdot\\frac94=\\frac{15}{4}"
+        }
+      ],
+      "graph": null
+    },
+    {
+      "id": 23,
+      "title": "Paso 4: el límite",
+      "blocks": [
+        {
+          "text": "Los recíprocos de los naturales positivos se acercan a cero. Usamos sin demostrar las reglas de límites de productos y sumas.",
+          "math": "\\lim_{n\\to\\infty}\\frac1n=0"
+        },
+        {
+          "text": "Reemplazamos el límite de cada factor y multiplicamos.",
+          "math": "I=\\frac43(1+0)(2+0)=\\frac43\\cdot1\\cdot2=\\frac83"
+        },
+        {
+          "text": "Una comprobación diferente usa la derivada de una primitiva y el teorema fundamental, explicado después.",
+          "math": "F(x)=\\frac{x^3}{3},\\quad F'(x)=x^2,\\quad F(2)-F(0)=\\frac83-0=\\frac83"
+        },
+        {
+          "text": "La cifra decimal es aproximada. El resultado exacto sigue siendo una fracción.",
+          "math": "\\frac83\\approx2{,}67"
+        }
+      ],
+      "graph": {
+        "kind": "convergence",
+        "n": 32
+      }
+    },
+    {
+      "id": 24,
+      "title": "Propiedades esenciales",
+      "blocks": [
+        {
+          "text": "Suponemos funciones integrables y coeficientes reales. Linealidad: distribuir en cada suma y pasar al límite.",
+          "math": "\\sum(\\alpha f(c_i)+\\beta g(c_i))\\Delta x_i=\\alpha\\sum f(c_i)\\Delta x_i+\\beta\\sum g(c_i)\\Delta x_i"
+        },
+        {
+          "text": "La integral hereda esa igualdad. Aditividad: separar la suma en un corte interior del intervalo.",
+          "math": "\\int_a^b(\\alpha f+\\beta g)=\\alpha\\int_a^bf+\\beta\\int_a^bg,\\qquad\\int_a^bf=\\int_a^cf+\\int_c^bf"
+        },
+        {
+          "text": "Monotonía: multiplicar una desigualdad por bases positivas, sumar y pasar al límite conserva el orden.",
+          "math": "f\\leq g\\quad\\Longrightarrow\\quad\\int_a^bf\\leq\\int_a^bg"
+        },
+        {
+          "text": "Como el valor de una función queda entre el opuesto de su módulo y su módulo, la monotonía da la desigualdad triangular.",
+          "math": "-|f|\\leq f\\leq|f|\\quad\\Longrightarrow\\quad\\left|\\int_a^bf\\right|\\leq\\int_a^b|f|"
+        }
+      ],
+      "graph": null
+    },
+    {
+      "id": 25,
+      "title": "El teorema fundamental",
+      "blocks": [
+        {
+          "text": "Para una función continua, definimos el acumulado hasta un extremo variable. La letra te es una variable muda: recorre la suma, mientras equis fija dónde terminamos.",
+          "math": "F(x)=\\int_a^xf(t)\\,dt"
+        },
+        {
+          "text": "El cociente incremental es el promedio de la función en un intervalo que se estrecha. Por continuidad, ese promedio tiende al valor en el punto.",
+          "math": "\\frac{F(x+h)-F(x)}h=\\frac1h\\int_x^{x+h}f(t)\\,dt\\longrightarrow f(x)"
+        },
+        {
+          "text": "La primera parte dice que derivar el acumulado devuelve la función. Para una primitiva cualquiera, su diferencia con el acumulado tiene derivada cero.",
+          "math": "F'=f,\\qquad G'=f\\quad\\Longrightarrow\\quad(G-F)'=0"
+        },
+        {
+          "text": "Usamos sin demostrar que derivada cero en un intervalo implica función constante. Al restar extremos, la constante se cancela.",
+          "math": "\\int_a^bf(x)\\,dx=G(b)-G(a)"
+        }
+      ],
+      "graph": {
+        "kind": "area",
+        "n": 8
+      }
+    },
+    {
+      "id": 26,
+      "title": "Temas afines",
+      "blocks": [
+        {
+          "text": "Integral impropia: intervalos infinitos o funciones no acotadas. Se define con un límite de integrales propias; ese límite puede divergir."
+        },
+        {
+          "text": "Integración numérica: trapecios y Simpson combinan datos para estimar una integral. Sus fórmulas y errores se estudian aparte."
+        },
+        {
+          "text": "Riemann–Stieltjes: cambia las bases por incrementos de otra función. Sus condiciones de existencia son distintas.",
+          "math": "\\sum f(c_i)\\bigl(\\alpha(x_i)-\\alpha(x_{i-1})\\bigr)"
+        },
+        {
+          "text": "Integral de Lebesgue: usa medidas de conjuntos. Esta mención es una orientación, sin desarrollar ni demostrar esos métodos."
+        }
+      ],
+      "graph": null
+    },
+    {
+      "id": 27,
+      "title": "La integral de Lebesgue, en simple",
+      "blocks": [
+        {
+          "text": "Riemann divide el dominio en intervalos. Lebesgue aproxima con funciones simples y mide los conjuntos en que toman cada valor. El dibujo por niveles es una intuición, no su definición completa.",
+          "math": "\\int\\left(\\sum_{j=1}^{m}a_j\\,\\mathbf1_{E_j}\\right)d\\mu=\\sum_{j=1}^{m}a_j\\mu(E_j)"
+        },
+        {
+          "text": "Una función indicadora vale uno dentro de su conjunto y cero fuera. La medida extiende la idea de largo. Los conjuntos indicados deben ser medibles.",
+          "math": "\\mathbf1_E(x)=1\\ \\text{si }x\\in E,\\quad\\mathbf1_E(x)=0\\ \\text{si }x\\notin E"
+        },
+        {
+          "text": "Para Dirichlet, el conjunto de racionales del intervalo unidad tiene medida cero. Este hecho y la definición de Lebesgue se usan sin demostración.",
+          "math": "\\int_{[0,1]}\\mathbf1_{\\mathbb Q}\\,d\\mu=\\mu(\\mathbb Q\\cap[0,1])=0"
+        }
+      ],
+      "graph": {
+        "kind": "levels",
+        "n": 4
+      }
+    },
+    {
+      "id": 28,
+      "title": "Aplicaciones",
+      "blocks": [
+        {
+          "text": "Volumen de revolución: sumar áreas de discos por su espesor. Suponemos un radio continuo no negativo.",
+          "math": "V=\\int_a^b\\pi f(x)^2\\,dx"
+        },
+        {
+          "text": "Trabajo de una fuerza variable alineada con el desplazamiento: sumar fuerza por distancia. La fuerza puede tener signo.",
+          "math": "W=\\int_a^bF(x)\\,dx"
+        },
+        {
+          "text": "Valor medio: la altura de un rectángulo con la misma integral. El largo del intervalo es positivo.",
+          "math": "\\overline f=\\frac1{b-a}\\int_a^bf(x)\\,dx,\\qquad a<b"
+        },
+        {
+          "text": "Las láminas siguientes desarrollan cada fórmula y dan ejercicios con pista y solución."
+        }
+      ],
+      "graph": null
+    },
+    {
+      "id": 29,
+      "title": "Volumen: una pila de discos",
+      "blocks": [
+        {
+          "text": "Giramos alrededor del eje horizontal. Una rodaja se aproxima con un cilindro corto, de radio constante en cada muestra.",
+          "math": "\\Delta V_i\\approx\\pi f(c_i)^2\\Delta x_i"
+        },
+        {
+          "text": "Sumar y estrechar todos los espesores produce la integral. La fórmula del área del círculo se usa sin demostración.",
+          "math": "V=\\lim_{\\|P\\|\\to0}\\sum_{i=1}^{n}\\pi f(c_i)^2\\Delta x_i=\\int_a^b\\pi f(x)^2\\,dx"
+        },
+        {
+          "text": "Ejercicio A. Radio constante de dos centímetros y largo de tres. Pista: cada rodaja tiene igual área.",
+          "math": "V=\\int_0^3\\pi\\,2^2\\,dx=\\int_0^34\\pi\\,dx=4\\pi(3-0)=12\\pi\\ \\mathrm{cm}^3"
+        }
+      ],
+      "graph": {
+        "kind": "disks",
+        "n": 5
+      }
+    },
+    {
+      "id": 30,
+      "title": "Volumen entre dos curvas",
+      "blocks": [
+        {
+          "text": "Radio exterior mayor o igual que radio interior, ambos no negativos. El hueco ocupa el disco pequeño.",
+          "math": "0\\leq g(x)\\leq f(x),\\qquad A(x)=\\pi f(x)^2-\\pi g(x)^2"
+        },
+        {
+          "text": "Factorizamos y multiplicamos cada sección por su espesor. En el límite obtenemos arandelas.",
+          "math": "\\Delta V_i\\approx\\pi\\bigl(f(c_i)^2-g(c_i)^2\\bigr)\\Delta x_i,\\quad V=\\pi\\int_a^b(f^2-g^2)\\,dx"
+        },
+        {
+          "text": "Ejercicio B. Tubo de largo tres, radio exterior dos e interior uno. Pista: restar áreas antes de multiplicar por el largo.",
+          "math": "V=\\pi\\int_0^3(2^2-1^2)\\,dx=\\pi\\int_0^3(4-1)\\,dx=3\\pi\\cdot3=9\\pi"
+        },
+        {
+          "text": "Mismas unidades de longitud en radios y largo; el volumen queda en sus unidades cúbicas."
+        }
+      ],
+      "graph": {
+        "kind": "washers",
+        "n": 5
+      }
+    },
+    {
+      "id": 31,
+      "title": "Trabajo de una fuerza que cambia",
+      "blocks": [
+        {
+          "text": "Fuerza constante paralela al desplazamiento: trabajo igual a fuerza por distancia. Si cambia, el aporte de cada subintervalo usa una muestra.",
+          "math": "W=F\\,d,\\qquad\\Delta W_i\\approx F(c_i)\\Delta x_i"
+        },
+        {
+          "text": "El límite de las sumas da el trabajo exacto, con fuerza continua.",
+          "math": "W=\\lim_{\\|P\\|\\to0}\\sum F(c_i)\\Delta x_i=\\int_a^bF(x)\\,dx"
+        },
+        {
+          "text": "Ejercicio C, de la vida cotidiana. Un resorte ideal aumenta su fuerza desde cero hasta veinte newtons al estirarlo medio metro. Pista: el área es un triángulo.",
+          "math": "F(x)=40x\\ \\mathrm{N},\\quad0\\leq x\\leq\\frac12\\ \\mathrm m"
+        },
+        {
+          "text": "Solución por primitiva y comprobación geométrica independiente.",
+          "math": "W=\\left[20x^2\\right]_0^{1/2}=20\\cdot\\frac14-0=5\\ \\mathrm J,\\qquad\\frac{(1/2)\\cdot20}{2}=5"
+        }
+      ],
+      "graph": {
+        "kind": "work",
+        "n": 6
+      }
+    },
+    {
+      "id": 32,
+      "title": "Valor medio: emparejar el terreno",
+      "blocks": [
+        {
+          "text": "Un rectángulo de la misma base y la misma integral debe tener una altura determinada. Para funciones no negativas, ambas figuras tienen igual área.",
+          "math": "\\overline f\\,(b-a)=\\int_a^bf(x)\\,dx"
+        },
+        {
+          "text": "Dividimos por el largo positivo del intervalo.",
+          "math": "\\overline f=\\frac{\\int_a^bf(x)\\,dx}{b-a}"
+        },
+        {
+          "text": "Para la parábola del ejemplo, reemplazamos integral y base.",
+          "math": "\\overline f=\\frac{8/3}{2-0}=\\frac{8/3}{2}=\\frac83\\cdot\\frac12=\\frac43"
+        },
+        {
+          "text": "Comprobamos: la altura media multiplicada por la base devuelve la integral.",
+          "math": "\\frac43\\cdot2=\\frac83"
+        }
+      ],
+      "graph": {
+        "kind": "mean",
+        "n": 8
+      }
+    },
+    {
+      "id": 33,
+      "title": "Ideas clave",
+      "blocks": [
+        {
+          "text": "La integral propia de Riemann es un límite común de sumas, con malla que tiende a cero. La función debe ser acotada e integrable."
+        },
+        {
+          "text": "Continuas y monótonas sobre intervalos cerrados finitos son integrables. La función de Dirichlet no lo es."
+        },
+        {
+          "text": "La suma de cuadrados y la parábola permitieron un cálculo exacto. El teorema fundamental conecta ese número con primitivas.",
+          "math": "\\int_0^2x^2\\,dx=\\frac83"
+        },
+        {
+          "text": "Fin · Muchas gracias"
+        }
+      ],
+      "graph": null
+    }
+  ]
+}
