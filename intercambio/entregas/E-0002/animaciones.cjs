@@ -13,6 +13,7 @@ for(const file of fs.readdirSync(path.join(root,'determinantes/lote28')).filter(
   if(!cases[name] && s.sliders?.[0]?.id!=='paso'){
    const h=file.slice(0,3);v=({H01:{b:1,d:.34},H02:{h:.01},H04:{k:.01,t:0},H05:{b:3.98},H06:{k:.01},H08:{m:.509},H10:{a:.51},H11:{k:.01}})[h]||v;
   }
+  if (name==='det2-vivo') { v={}; s.anim.apply(.377,v); }
   const texts=[],labels={};const noop=()=>{};
   const canvas={clientWidth:340};const c=new Proxy({canvas,measureText:t=>({width:String(t).length*6}),fillText:(t)=>texts.push(String(t))},{get:(o,k)=>k in o?o[k]:noop});
   const S=new Proxy({ctx:c,C:{ink:'#222',sec:'#15a',alt:'#292',tan:'#922',rise:'#a60',muted:'#666'},world:s.world,X:x=>20+x*40,Y:y=>300-y*40,lab:(id,x,y,ax,ay,on)=>labels[id]={x,y,on}}, {get:(o,k)=>k in o?o[k]:noop});

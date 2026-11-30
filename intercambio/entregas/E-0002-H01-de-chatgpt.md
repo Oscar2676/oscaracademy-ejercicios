@@ -18,7 +18,7 @@ No cambié hojas, estado, navegación ni sitio. Esta ficha es revisión cruzada 
 
 ### Defectos y criterio de cierre
 
-1. **Clasificación matemática falsa:** En det2-vivo se usa |D|<0,05 para escribir «cero» y otro umbral para dibujar el área. Con b=1, d=0,34: D=3·0,34−1=0,02, pero el lienzo afirma «flechas alineadas, sin área». El estado cae dentro de los rangos del modelo continuo, aunque no en la retícula manual de paso 0,1. Usar un estado matemático común para figura, clasificación y lectura. El productor debe volver a probar el recorrido completo, preservando la diferencia entre aproximación y cero exacto (B1, B2, B5, C10, F1).
+1. **Clasificación matemática falsa:** En det2-vivo se usa |D|<0,05 para escribir «cero» y otro umbral para dibujar el área. En reproducción automática, progreso 0,377: b≈−2,177995100975055 y d≈−0,7391463590715023. El determinante real es aproximadamente −0,039444 y la lectura redondeada muestra −0,04, pero el lienzo afirma «flechas alineadas, sin área». Es un estado alcanzable mediante anim.apply(0.377), no una entrada artificial fuera de la interfaz. Usar un estado matemático común para figura, clasificación y lectura. El productor debe volver a probar el recorrido completo, preservando la diferencia entre aproximación y cero exacto (B1, B2, B5, C10, F1).
 
 En «El determinante y el área» no hay figura con θ, base, altura y triángulo rectángulo. Para θ obtuso, la altura es el cateto opuesto al ángulo suplementario, no al ángulo obtuso del triángulo rectángulo. Resolver con las dos figuras y rótulos. Cerrar cuando la figura muestre cada objeto nombrado, sus cotas y su relación con las fórmulas (F7, F8, H5, H6).
 
