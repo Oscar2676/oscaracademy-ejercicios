@@ -153,6 +153,7 @@ table.tbl th{font-weight:600;color:var(--muted);font-size:.9rem}
 <body style="margin:0">
 <div class="page">
 <article class="sheet" id="det-tres" data-hoja="L28 H02">
+<style>#det-tres p:has(mjx-container[display="true"]),#det-tres li:has(mjx-container[display="true"]){max-width:none}#det-tres li,#det-tres p{line-height:1.8}#det-tres .card ul,#det-tres .why ul{margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:6px}#det-tres ol.lista{margin:0;padding-left:1.4em;display:flex;flex-direction:column;gap:6px}#det-tres .steps .steps{padding-left:1.1em}@media (max-width:480px){#det-tres li,#det-tres p{line-height:2.05}#det-tres mjx-container[display="true"]{font-size:86% !important}#det-tres .readout{font-size:.78em}}</style>
 <header>
   <section>
     <ol class="route" aria-label="Ruta de selección en oscaracademy.org">
@@ -162,24 +163,74 @@ table.tbl th{font-weight:600;color:var(--muted);font-size:.9rem}
       <li><b>Determinante de tercer orden</b></li>
     </ol>
     <h1>Determinante de tercer orden</h1>
-    <p class="lede">Una matriz de <b>tercer orden</b> es una tabla de números con tres filas (las líneas horizontales) y tres columnas (las verticales); cada número es una <b>entrada</b>. Su determinante es un número que se calcula con lo que ya se sabe: el determinante de segundo orden, \(\begin{vmatrix}p&q\\r&s\end{vmatrix}=ps-qr\), diagonal principal menos la otra diagonal (hoja «Determinante de segundo orden»).</p>
-    <p class="lede"><b>Cómo se arma, con números.</b> Se toma \(\begin{vmatrix}1&2&3\\0&4&5\\1&0&6\end{vmatrix}\) y se recorre la primera fila: \(1\), \(2\), \(3\). Para cada entrada se tapan su fila y su columna; quedan cuatro números, que forman un determinante de segundo orden. Ese determinante chico se llama el <b>menor</b> de la entrada. \[\begin{aligned}\text{con el }1\text{ (se tapan fila 1 y columna 1):}&\quad\begin{vmatrix}4&5\\0&6\end{vmatrix}=4\cdot 6-5\cdot 0=24-0=24&&\text{aporta }+1\cdot 24=24\\ \text{con el }2\text{ (se tapan fila 1 y columna 2):}&\quad\begin{vmatrix}0&5\\1&6\end{vmatrix}=0\cdot 6-5\cdot 1=0-5=-5&&\text{aporta }-2\cdot(-5)=10\\ \text{con el }3\text{ (se tapan fila 1 y columna 3):}&\quad\begin{vmatrix}0&4\\1&0\end{vmatrix}=0\cdot 0-4\cdot 1=0-4=-4&&\text{aporta }+3\cdot(-4)=-12\\ \text{se suman los tres aportes:}&\quad 24+10-12=22\end{aligned}\] <b>La regularidad:</b> las tres líneas hacen lo mismo, «la entrada por su menor», y los signos van alternados: \(+\), \(-\), \(+\).</p>
-    <p class="lede"><b>La fórmula.</b> Con letras en vez de números, eso mismo es la definición del determinante de tercer orden:
-    \[\begin{vmatrix}a&b&c\\d&e&f\\g&h&i\end{vmatrix}=a\begin{vmatrix}e&f\\h&i\end{vmatrix}-b\begin{vmatrix}d&f\\g&i\end{vmatrix}+c\begin{vmatrix}d&e\\g&h\end{vmatrix}\]
-    Se lee: «\(a\) por el menor de \(a\), menos \(b\) por el menor de \(b\), más \(c\) por el menor de \(c\)». Es una <b>definición</b>: no se deduce de otra fórmula. Se eligen esos signos, \(+\), \(-\), \(+\), porque así el número que resulta mide el volumen del cuerpo que forman las tres columnas (recuadro «Lo que mide: un volumen») y cumple las propiedades de la hoja «Propiedades de los determinantes». Esas dos razones se nombran aquí sin demostrarlas.</p>
+    <p class="lede">Una <b>matriz</b> es una tabla de números ordenados en filas (las líneas horizontales) y columnas (las verticales). Cada número de la tabla es una <b>entrada</b>. Una matriz de <b>tercer orden</b> tiene tres filas y tres columnas: nueve entradas. A cada una se le asocia un número, su <b>determinante</b>.</p>
+    <p class="lede">En esta hoja las entradas son <b>números reales cualesquiera</b>: positivos, negativos o cero, enteros o con decimales. El determinante se puede calcular siempre; no hay ningún valor prohibido, porque solo se multiplica, se suma y se resta.</p>
+    <p class="lede">Se calcula con lo que ya se sabe, el determinante de segundo orden (hoja «Determinante de segundo orden»): producto de la diagonal principal, la que va de arriba a la izquierda a abajo a la derecha, menos producto de la otra diagonal. \[\begin{vmatrix}p&q\\r&s\end{vmatrix}=ps-qr\]</p>
+    <div class="card k2">
+    <h3>De dónde sale la fórmula: un caso con números</h3>
+    <p class="lede">Se toma la matriz \(A=\begin{pmatrix}1&2&3\\0&4&5\\1&0&6\end{pmatrix}\) y se recorre su <b>primera fila</b>: \(1\), \(2\), \(3\). Con cada una de esas tres entradas se hace lo mismo:</p>
+    <ol class="lista">
+      <li>Se tapan la fila y la columna de la entrada. Quedan cuatro números.</li>
+      <li>Esos cuatro números forman un determinante de segundo orden. Se llama el <b>menor</b> de la entrada, y se calcula.</li>
+      <li>Se multiplica la entrada por su menor, con un signo delante: \(+\) para la primera entrada, \(-\) para la segunda, \(+\) para la tercera. Ese producto es el <b>aporte</b> de la entrada.</li>
+    </ol>
+    <p class="lede">Una operación por línea; bajo cada línea, en letra chica, lo que se hizo.</p>
+    <ol class="steps">
+    <li><b>Entrada \(1\)</b> (fila \(1\), columna \(1\)). Se tapan la fila \(1\) y la columna \(1\); quedan \(4\), \(5\), \(0\), \(6\). Su menor y su aporte: \[\begin{aligned}\begin{vmatrix}4&5\\0&6\end{vmatrix}&=4\cdot 6-5\cdot 0\\[-2pt] &\ \ {\small \text{diagonal principal menos la otra}}\\[6pt]  &=24-5\cdot 0\\[-2pt] &\ \ {\small \text{primer producto: }4\cdot 6=24}\\[6pt]  &=24-0\\[-2pt] &\ \ {\small \text{segundo producto: }5\cdot 0=0}\\[6pt]  &=24\\[-2pt] &\ \ {\small \text{se resta}}\\[6pt]  \text{aporte}&=+1\cdot 24\\[-2pt] &\ \ {\small \text{signo }+\text{, la entrada }1}\\[-2pt] &\ \ {\small \text{por su menor, }24}\\[6pt]  &=24\\[-2pt] &\ \ {\small \text{se multiplica}}\end{aligned}\]</li>
+    <li><b>Entrada \(2\)</b> (fila \(1\), columna \(2\)). Se tapan la fila \(1\) y la columna \(2\); quedan \(0\), \(5\), \(1\), \(6\). Su menor y su aporte: \[\begin{aligned}\begin{vmatrix}0&5\\1&6\end{vmatrix}&=0\cdot 6-5\cdot 1\\[-2pt] &\ \ {\small \text{diagonal principal menos la otra}}\\[6pt]  &=0-5\cdot 1\\[-2pt] &\ \ {\small \text{primer producto: }0\cdot 6=0}\\[6pt]  &=0-5\\[-2pt] &\ \ {\small \text{segundo producto: }5\cdot 1=5}\\[6pt]  &=-5\\[-2pt] &\ \ {\small \text{se resta}}\\[6pt]  \text{aporte}&=-2\cdot (-5)\\[-2pt] &\ \ {\small \text{signo }-\text{, la entrada }2}\\[-2pt] &\ \ {\small \text{por su menor, }-5}\\[6pt]  &=10\\[-2pt] &\ \ {\small \text{negativo por negativo da positivo}}\end{aligned}\]</li>
+    <li><b>Entrada \(3\)</b> (fila \(1\), columna \(3\)). Se tapan la fila \(1\) y la columna \(3\); quedan \(0\), \(4\), \(1\), \(0\). Su menor y su aporte: \[\begin{aligned}\begin{vmatrix}0&4\\1&0\end{vmatrix}&=0\cdot 0-4\cdot 1\\[-2pt] &\ \ {\small \text{diagonal principal menos la otra}}\\[6pt]  &=0-4\cdot 1\\[-2pt] &\ \ {\small \text{primer producto: }0\cdot 0=0}\\[6pt]  &=0-4\\[-2pt] &\ \ {\small \text{segundo producto: }4\cdot 1=4}\\[6pt]  &=-4\\[-2pt] &\ \ {\small \text{se resta}}\\[6pt]  \text{aporte}&=+3\cdot (-4)\\[-2pt] &\ \ {\small \text{signo }+\text{, la entrada }3}\\[-2pt] &\ \ {\small \text{por su menor, }-4}\\[6pt]  &=-12\\[-2pt] &\ \ {\small \text{positivo por negativo da negativo}}\end{aligned}\]</li>
+    <li><b>Se suman los tres aportes:</b> \[\begin{aligned}\text{suma}&=24+10+(-12)\\[-2pt] &\ \ {\small \text{los tres aportes, con su signo}}\\[6pt]  &=34+(-12)\\[-2pt] &\ \ {\small \text{primera suma: }24+10=34}\\[6pt]  &=34-12\\[-2pt] &\ \ {\small \text{sumar un negativo es}}\\[-2pt] &\ \ {\small \text{restar su opuesto}}\\[6pt]  &=22\\[-2pt] &\ \ {\small \text{se resta}}\end{aligned}\]</li>
+    </ol>
+    <p class="lede">El determinante de esa matriz es \(22\). La animación «El mismo desarrollo, con números», en el ejemplo 1, muestra esta cuenta dibujada.</p>
+    </div>
+    <div class="card k3">
+    <h3>La regularidad, y un caso donde se puede comprobar</h3>
+    <p class="lede"><b>La regularidad:</b> con las tres entradas se hizo lo mismo, «la entrada por su menor», y los signos van alternados: \(+\), \(-\), \(+\).</p>
+    <p class="lede"><b>¿Qué mide ese número?</b> Un volumen. Se ve en un caso donde el volumen ya se conoce: una caja de \(2\) de largo, \(3\) de ancho y \(4\) de alto. Su volumen es largo por ancho por alto: \[\begin{aligned}\text{volumen}&=2\cdot 3\cdot 4\\[-2pt] &\ \ {\small \text{largo por ancho por alto}}\\[6pt]  &=6\cdot 4\\[-2pt] &\ \ {\small \text{primer producto: }2\cdot 3=6}\\[6pt]  &=24\\[-2pt] &\ \ {\small \text{se multiplica}}\end{aligned}\]</p>
+    <p class="lede">Las tres <b>aristas</b> de la caja (los bordes que salen de una misma esquina) se escriben como flechas del espacio. Cada flecha lleva tres números, sus <b>coordenadas</b>: cuánto avanza a lo largo, cuánto a lo ancho y cuánto sube. Son \(\vec u=(2,0,0)\), \(\vec v=(0,3,0)\) y \(\vec w=(0,0,4)\). Se ponen como columnas de una matriz, cada flecha escrita de arriba abajo, y se repite la receta: \(\begin{vmatrix}2&0&0\\0&3&0\\0&0&4\end{vmatrix}\).</p>
+    <ol class="steps">
+    <li><b>Entrada \(2\)</b> (fila \(1\), columna \(1\)). Se tapan la fila \(1\) y la columna \(1\); quedan \(3\), \(0\), \(0\), \(4\). Su menor y su aporte: \[\begin{aligned}\begin{vmatrix}3&0\\0&4\end{vmatrix}&=3\cdot 4-0\cdot 0\\[-2pt] &\ \ {\small \text{diagonal principal menos la otra}}\\[6pt]  &=12-0\cdot 0\\[-2pt] &\ \ {\small \text{primer producto: }3\cdot 4=12}\\[6pt]  &=12-0\\[-2pt] &\ \ {\small \text{segundo producto: }0\cdot 0=0}\\[6pt]  &=12\\[-2pt] &\ \ {\small \text{se resta}}\\[6pt]  \text{aporte}&=+2\cdot 12\\[-2pt] &\ \ {\small \text{signo }+\text{, la entrada }2}\\[-2pt] &\ \ {\small \text{por su menor, }12}\\[6pt]  &=24\\[-2pt] &\ \ {\small \text{se multiplica}}\end{aligned}\]</li>
+    <li><b>Entrada \(0\)</b> (fila \(1\), columna \(2\)). Se tapan la fila \(1\) y la columna \(2\); quedan \(0\), \(0\), \(0\), \(4\). Su menor y su aporte: \[\begin{aligned}\begin{vmatrix}0&0\\0&4\end{vmatrix}&=0\cdot 4-0\cdot 0\\[-2pt] &\ \ {\small \text{diagonal principal menos la otra}}\\[6pt]  &=0-0\cdot 0\\[-2pt] &\ \ {\small \text{primer producto: }0\cdot 4=0}\\[6pt]  &=0-0\\[-2pt] &\ \ {\small \text{segundo producto: }0\cdot 0=0}\\[6pt]  &=0\\[-2pt] &\ \ {\small \text{se resta}}\\[6pt]  \text{aporte}&=-0\cdot 0\\[-2pt] &\ \ {\small \text{signo }-\text{, la entrada }0}\\[-2pt] &\ \ {\small \text{por su menor, }0}\\[6pt]  &=0\\[-2pt] &\ \ {\small \text{cualquier número por }0\text{ da }0}\end{aligned}\]</li>
+    <li><b>Entrada \(0\)</b> (fila \(1\), columna \(3\)). Se tapan la fila \(1\) y la columna \(3\); quedan \(0\), \(3\), \(0\), \(0\). Su menor y su aporte: \[\begin{aligned}\begin{vmatrix}0&3\\0&0\end{vmatrix}&=0\cdot 0-3\cdot 0\\[-2pt] &\ \ {\small \text{diagonal principal menos la otra}}\\[6pt]  &=0-3\cdot 0\\[-2pt] &\ \ {\small \text{primer producto: }0\cdot 0=0}\\[6pt]  &=0-0\\[-2pt] &\ \ {\small \text{segundo producto: }3\cdot 0=0}\\[6pt]  &=0\\[-2pt] &\ \ {\small \text{se resta}}\\[6pt]  \text{aporte}&=+0\cdot 0\\[-2pt] &\ \ {\small \text{signo }+\text{, la entrada }0}\\[-2pt] &\ \ {\small \text{por su menor, }0}\\[6pt]  &=0\\[-2pt] &\ \ {\small \text{cualquier número por }0\text{ da }0}\end{aligned}\]</li>
+    <li><b>Se suman los tres aportes:</b> \[\begin{aligned}\text{suma}&=24+0+0\\[-2pt] &\ \ {\small \text{los tres aportes, con su signo}}\\[6pt]  &=24+0\\[-2pt] &\ \ {\small \text{primera suma: }24+0=24}\\[6pt]  &=24\\[-2pt] &\ \ {\small \text{se suma}}\end{aligned}\]</li>
+    </ol>
+    <p class="lede">Da \(24\): el mismo número que el volumen de la caja.</p>
+    </div>
+    <div class="why">
+    <h3>Por qué el signo del medio es menos: un caso</h3>
+    <p class="lede">Si dos de las tres flechas son la misma, el cuerpo que forman queda plano, como una hoja de papel, y su volumen es \(0\). Entonces la receta tiene que dar \(0\). Se prueba con \(\vec u=(1,2,3)\), \(\vec v=(1,2,3)\) y \(\vec w=(0,1,0)\), puestas como columnas: \(\begin{vmatrix}1&1&0\\2&2&1\\3&3&0\end{vmatrix}\).</p>
+    <ol class="steps">
+    <li><b>Entrada \(1\)</b> (fila \(1\), columna \(1\)). Se tapan la fila \(1\) y la columna \(1\); quedan \(2\), \(1\), \(3\), \(0\). Su menor y su aporte: \[\begin{aligned}\begin{vmatrix}2&1\\3&0\end{vmatrix}&=2\cdot 0-1\cdot 3\\[-2pt] &\ \ {\small \text{diagonal principal menos la otra}}\\[6pt]  &=0-1\cdot 3\\[-2pt] &\ \ {\small \text{primer producto: }2\cdot 0=0}\\[6pt]  &=0-3\\[-2pt] &\ \ {\small \text{segundo producto: }1\cdot 3=3}\\[6pt]  &=-3\\[-2pt] &\ \ {\small \text{se resta}}\\[6pt]  \text{aporte}&=+1\cdot (-3)\\[-2pt] &\ \ {\small \text{signo }+\text{, la entrada }1}\\[-2pt] &\ \ {\small \text{por su menor, }-3}\\[6pt]  &=-3\\[-2pt] &\ \ {\small \text{positivo por negativo da negativo}}\end{aligned}\]</li>
+    <li><b>Entrada \(1\)</b> (fila \(1\), columna \(2\)). Se tapan la fila \(1\) y la columna \(2\); quedan \(2\), \(1\), \(3\), \(0\). Su menor y su aporte: \[\begin{aligned}\begin{vmatrix}2&1\\3&0\end{vmatrix}&=2\cdot 0-1\cdot 3\\[-2pt] &\ \ {\small \text{diagonal principal menos la otra}}\\[6pt]  &=0-1\cdot 3\\[-2pt] &\ \ {\small \text{primer producto: }2\cdot 0=0}\\[6pt]  &=0-3\\[-2pt] &\ \ {\small \text{segundo producto: }1\cdot 3=3}\\[6pt]  &=-3\\[-2pt] &\ \ {\small \text{se resta}}\\[6pt]  \text{aporte}&=-1\cdot (-3)\\[-2pt] &\ \ {\small \text{signo }-\text{, la entrada }1}\\[-2pt] &\ \ {\small \text{por su menor, }-3}\\[6pt]  &=3\\[-2pt] &\ \ {\small \text{negativo por negativo da positivo}}\end{aligned}\]</li>
+    <li><b>Entrada \(0\)</b> (fila \(1\), columna \(3\)). Se tapan la fila \(1\) y la columna \(3\); quedan \(2\), \(2\), \(3\), \(3\). Su menor y su aporte: \[\begin{aligned}\begin{vmatrix}2&2\\3&3\end{vmatrix}&=2\cdot 3-2\cdot 3\\[-2pt] &\ \ {\small \text{diagonal principal menos la otra}}\\[6pt]  &=6-2\cdot 3\\[-2pt] &\ \ {\small \text{primer producto: }2\cdot 3=6}\\[6pt]  &=6-6\\[-2pt] &\ \ {\small \text{segundo producto: }2\cdot 3=6}\\[6pt]  &=0\\[-2pt] &\ \ {\small \text{se resta}}\\[6pt]  \text{aporte}&=+0\cdot 0\\[-2pt] &\ \ {\small \text{signo }+\text{, la entrada }0}\\[-2pt] &\ \ {\small \text{por su menor, }0}\\[6pt]  &=0\\[-2pt] &\ \ {\small \text{cualquier número por }0\text{ da }0}\end{aligned}\]</li>
+    <li><b>Se suman los tres aportes:</b> \[\begin{aligned}\text{suma}&=-3+3+0\\[-2pt] &\ \ {\small \text{los tres aportes, con su signo}}\\[6pt]  &=0+0\\[-2pt] &\ \ {\small \text{primera suma: }-3+3=0}\\[6pt]  &=0\\[-2pt] &\ \ {\small \text{se suma}}\end{aligned}\]</li>
+    </ol>
+    <p class="lede">Da \(0\), como tiene que ser. Con un signo \(+\) en el medio no daría \(0\): \[\begin{aligned}\text{suma}&=-3+(-3)+0\\[-2pt] &\ \ {\small \text{los mismos aportes, el del medio}}\\[-2pt] &\ \ {\small \text{con el signo cambiado}}\\[6pt]  &=-6+0\\[-2pt] &\ \ {\small \text{primera suma: }-3+(-3)=-6}\\[6pt]  &=-6\\[-2pt] &\ \ {\small \text{se suma}}\end{aligned}\] Por eso el signo del medio es \(-\).</p>
+    </div>
+    <div class="card k1">
+    <h3>La fórmula</h3>
+    <p class="lede">Con letras en vez de números, la misma receta es la <b>definición</b> del determinante de tercer orden:
+    \[\begin{vmatrix}a&b&c\\d&e&f\\g&h&i\end{vmatrix}=a\begin{vmatrix}e&f\\h&i\end{vmatrix}-b\begin{vmatrix}d&f\\g&i\end{vmatrix}+c\begin{vmatrix}d&e\\g&h\end{vmatrix}\]</p>
+    <ul>
+      <li>Se lee: «el determinante de la matriz de filas \(a\), \(b\), \(c\); \(d\), \(e\), \(f\); \(g\), \(h\), \(i\) es \(a\) por el menor de \(a\), menos \(b\) por el menor de \(b\), más \(c\) por el menor de \(c\)».</li>
+      <li>Las nueve letras son números reales cualesquiera.</li>
+      <li>Es una definición: no se deduce de otra fórmula. Se eligen esos signos, \(+\), \(-\), \(+\), porque así el número mide el volumen del cuerpo que forman las tres columnas (recuadro «Lo que mide: un volumen») y cumple las propiedades de la hoja «Propiedades de los determinantes». En los tres casos de arriba se comprobó con números; en general, se usa aquí <b>sin demostrarlo</b>.</li>
+    </ul>
+    </div>
   </section>
 </header>
 
 <section>
   <h2>La idea, en una animación</h2>
-  <p>El desarrollo por la primera fila, en cinco pasos. Avanza con el deslizador o con «Reproducir». Lo que aparece en cada paso queda a la vista hasta el final, y bajo la figura queda escrito lo que aporta cada entrada.</p>
+  <p>El desarrollo por la primera fila, con letras, en cinco pasos. Avanza con el deslizador o con «Reproducir». Lo que aparece en cada paso queda a la vista hasta el final.</p>
   <p><b>Cómo leer la animación:</b></p>
   <ol class="steps">
-    <li><b>Paso 1, mira la matriz,</b> con sus nueve entradas, de la \(a\) a la \(i\). La pregunta de arriba es cuánto vale su determinante.</li>
-    <li><b>Paso 2, mira el círculo naranja:</b> marca la entrada \(a\). Las franjas grises tapan su fila y su columna. Las cuatro casillas azules que quedan, \(e\), \(f\), \(h\), \(i\), forman el menor de \(a\). A la derecha queda escrito el aporte: \(+\,a\) por ese menor. Junto a cada aporte queda una matriz chica que recuerda qué se tapó (gris), qué casillas forman el menor (azul) y qué entrada se usó (borde naranja): esas matrices chicas no se borran.</li>
-    <li><b>Pasos 3 y 4:</b> lo mismo con \(b\), que lleva signo \(-\), y con \(c\), que lleva signo \(+\). Los tres aportes quedan escritos uno bajo el otro, a la derecha de la matriz.</li>
-    <li><b>Paso 5:</b> se suman los tres aportes, y la respuesta se escribe junto a la pregunta.</li>
-    <li><b>Lee el registro «Paso a paso» y la cuenta de abajo, línea por línea:</b> cada menor está calculado, diagonal principal menos la otra diagonal. Ninguna línea se borra.</li>
+    <li><b>Paso 1, mira la matriz,</b> con sus nueve entradas, de la \(a\) a la \(i\). A la izquierda está el nombre de cada fila y arriba el de cada columna («col.» es la abreviatura de «columna»). La pregunta de arriba es cuánto vale su determinante, \(\det A\).</li>
+    <li><b>Paso 2, mira el círculo naranja:</b> marca la entrada \(a\). Las franjas grises tapan su fila y su columna. Las cuatro casillas azules que quedan, \(e\), \(f\), \(h\), \(i\), forman el menor de \(a\).</li>
+    <li><b>Mira a la derecha, bajo la palabra «aportes»:</b> queda escrito el aporte de \(a\): signo \(+\), la entrada \(a\) y su menor. Junto a él queda una matriz chica que recuerda qué se tapó (gris), qué casillas forman el menor (azul) y qué entrada se usó (borde naranja).</li>
+    <li><b>Pasos 3 y 4:</b> lo mismo con \(b\), que lleva signo \(-\), y con \(c\), que lleva signo \(+\). Los tres aportes, con sus matrices chicas, quedan uno bajo el otro.</li>
+    <li><b>Paso 5:</b> se suman los tres aportes, y la respuesta se escribe arriba, junto a la pregunta.</li>
+    <li><b>Lee el registro «Paso a paso» de la figura y la cuenta de abajo, línea por línea:</b> en el registro queda la frase de cada paso con su expresión; abajo, cada menor calculado y cada aporte. Ninguna línea se borra.</li>
   </ol>
   <div class="stage" data-scene="det3-idea"></div>
 <p class="oa-credito" style="display:block;text-align:right;font-size:.82em;color:#6b6b6b;margin:.35em 0 0">Creado por Oscar Morales León asistido por IA.</p>
@@ -187,50 +238,108 @@ table.tbl th{font-weight:600;color:var(--muted);font-size:.9rem}
     <li><b>Círculo naranja:</b> la entrada de la primera fila que se está usando. Las entradas ya usadas quedan con un círculo fino hasta el final.</li>
     <li><b>Franjas grises:</b> la fila y la columna de esa entrada, que se tapan.</li>
     <li><b>Casillas azules:</b> las cuatro entradas que quedan. Forman un determinante de segundo orden, el <b>menor</b> de esa entrada.</li>
+    <li><b>Matrices chicas, a la derecha:</b> una por aporte. Gris, lo tapado; azul, el menor; borde naranja, la entrada usada.</li>
   </ul>
 </section>
 
 <section>
+  <div class="card k3">
+    <h3>Símbolos de esta hoja y cómo se leen</h3>
+    <ul>
+      <li>\(\begin{vmatrix}p&q\\r&s\end{vmatrix}\): las dos barras verticales con una tabla dentro se leen «determinante de». No son valor absoluto: un determinante puede ser negativo.</li>
+      <li>\(\det A\) se lee «determinante de \(A\)». Es otra forma de escribir lo mismo.</li>
+      <li>\(|-5|\), con un número dentro, se lee «valor absoluto de \(-5\)»: es el número sin su signo, \(|-5|=5\) y \(|5|=5\).</li>
+      <li>\(\vec u\) se lee «vector u»: es una flecha. \((2,0,0)\) son sus tres coordenadas, y se lee «dos, cero, cero».</li>
+      <li>\(\tfrac12\) se lee «un medio»: es \(0{,}5\).</li>
+      <li>\(h\gt 0\) se lee «\(h\) mayor que \(0\)»; \(h\lt 0\), «\(h\) menor que \(0\)»; \(h\ge 0\), «\(h\) mayor o igual que \(0\)».</li>
+      <li>\(x^{2}\) se lee «\(x\) al cuadrado»: es \(x\cdot x\).</li>
+      <li>\(\Longrightarrow\), la flecha doble de las animaciones, se lee «entonces».</li>
+      <li>\(\text{cm}^{3}\) se lee «centímetros cúbicos». El signo ✓ quiere decir «comprobado».</li>
+    </ul>
+  </div>
+
   <div class="card k1">
     <h3>Desarrollo por la primera fila</h3>
+    <p>Es lo que muestra la animación, escrito. «Desarrollar por la primera fila» quiere decir armar el determinante con las entradas de esa fila, \(a\), \(b\), \(c\).</p>
     <ol class="steps">
-      <li>Primera entrada, \(a\): se tapan la fila 1 y la columna 1. Queda \(\begin{vmatrix}e&f\\h&i\end{vmatrix}=ei-fh\). Signo \(+\).</li>
-      <li>Segunda entrada, \(b\): se tapan la fila 1 y la columna 2. Queda \(\begin{vmatrix}d&f\\g&i\end{vmatrix}=di-fg\). Signo \(-\).</li>
-      <li>Tercera entrada, \(c\): se tapan la fila 1 y la columna 3. Queda \(\begin{vmatrix}d&e\\g&h\end{vmatrix}=dh-eg\). Signo \(+\).</li>
-      <li>Se suma todo. Llamamos \(A\) a la matriz y \(\det A\) (se lee «determinante de A») a su determinante: \(\det A=a(ei-fh)-b(di-fg)+c(dh-eg)\).</li>
+      <li><b>Primera entrada, \(a\).</b> Se tapan la fila \(1\) y la columna \(1\). Queda su menor: \(\begin{vmatrix}e&f\\h&i\end{vmatrix}=ei-fh\) (diagonal principal menos la otra). Signo \(+\). Aporte: \(+\,a\,(ei-fh)\).</li>
+      <li><b>Segunda entrada, \(b\).</b> Se tapan la fila \(1\) y la columna \(2\). Queda su menor: \(\begin{vmatrix}d&f\\g&i\end{vmatrix}=di-fg\). Signo \(-\). Aporte: \(-\,b\,(di-fg)\).</li>
+      <li><b>Tercera entrada, \(c\).</b> Se tapan la fila \(1\) y la columna \(3\). Queda su menor: \(\begin{vmatrix}d&e\\g&h\end{vmatrix}=dh-eg\). Signo \(+\). Aporte: \(+\,c\,(dh-eg)\).</li>
+      <li><b>Se suman los tres aportes.</b> Se llama \(A\) a la matriz y \(\det A\) a su determinante: \[\begin{gathered}\det A=a(ei-fh)-b(di-fg)\\+\,c(dh-eg)\end{gathered}\]</li>
     </ol>
   </div>
 
   <div class="card k2">
     <h3>La misma fórmula, desarrollada</h3>
-    <p><b>Qué se hace en este recuadro:</b> se parte de \(\det A=a(ei-fh)-b(di-fg)+c(dh-eg)\), el último paso del recuadro anterior, y se quitan los paréntesis. <b>Cómo:</b> con la propiedad distributiva, un paréntesis por línea.</p>
-    <ol class="steps">
-      <li>Se distribuye \(a\): \(a(ei-fh)=a\cdot ei-a\cdot fh=aei-afh\).</li>
-      <li>Se distribuye \(-b\): \(-b(di-fg)=-b\cdot di+b\cdot fg=-bdi+bfg\). El segundo queda con \(+\) porque menos por menos da más.</li>
-      <li>Se distribuye \(c\): \(c(dh-eg)=c\cdot dh-c\cdot eg=cdh-ceg\).</li>
-      <li>Se suman los tres resultados: \(\det A=aei-afh-bdi+bfg+cdh-ceg\).</li>
-      <li>Se cambia el orden de los sumandos, primero los tres con signo \(+\) y después los tres con signo \(-\):
-        \[\det A=aei+bfg+cdh-ceg-afh-bdi\]</li>
-    </ol>
-    <p>Son seis productos de tres entradas, una de cada fila y una de cada columna. Esta forma es la que usa la regla de Sarrus. <b>Comprobación con la matriz del encabezado</b> (\(a=1\), \(b=2\), \(c=3\), \(d=0\), \(e=4\), \(f=5\), \(g=1\), \(h=0\), \(i=6\)): \[\begin{aligned}aei+bfg+cdh&=1\cdot 4\cdot 6+2\cdot 5\cdot 1+3\cdot 0\cdot 0=24+10+0=34\\ ceg+afh+bdi&=3\cdot 4\cdot 1+1\cdot 5\cdot 0+2\cdot 0\cdot 6=12+0+0=12\\ \det A&=34-12=22&&\text{el mismo }22\text{ del encabezado}\end{aligned}\]</p>
+    <p><b>Qué se demuestra:</b> que \(\det A\) es también una suma de seis productos, \(aei+bfg+cdh-ceg-afh-bdi\). <b>Cómo funciona el método:</b> se parte del último paso del recuadro anterior y se quitan los paréntesis con la propiedad distributiva (multiplicar un número por una resta es multiplicarlo por cada término), un paréntesis por línea.</p>
+    \[\begin{aligned}\det A&=a(ei-fh)-b(di-fg)+c(dh-eg)\\[-2pt] &\ \ {\small \text{el recuadro anterior}}\\[6pt]  &=aei-afh-b(di-fg)+c(dh-eg)\\[-2pt] &\ \ {\small \text{se distribuye }a\text{:}}\\[-2pt] &\ \ {\small a(ei-fh)=a\cdot ei-a\cdot fh}\\[6pt]  &=aei-afh-bdi+bfg+c(dh-eg)\\[-2pt] &\ \ {\small \text{se distribuye }-b\text{:}}\\[-2pt] &\ \ {\small -b(di-fg)=-b\cdot di+b\cdot fg}\\[-2pt] &\ \ {\small \text{(menos por menos da más)}}\\[6pt]  &=aei-afh-bdi+bfg+cdh-ceg\\[-2pt] &\ \ {\small \text{se distribuye }c\text{:}}\\[-2pt] &\ \ {\small c(dh-eg)=c\cdot dh-c\cdot eg}\\[6pt]  &=aei+bfg+cdh-ceg-afh-bdi\\[-2pt] &\ \ {\small \text{se cambia el orden}}\\[-2pt] &\ \ {\small \text{de los sumandos:}}\\[-2pt] &\ \ {\small \text{primero los tres con }+\text{,}}\\[-2pt] &\ \ {\small \text{después los tres con }-}\end{aligned}\]
+    <p>Son seis productos de tres entradas; en cada uno hay una entrada de cada fila y una de cada columna. Esta forma es la que usa la hoja «Regla de Sarrus».</p>
+    <p><b>Comprobación con la matriz del encabezado:</b> \(a=1\), \(b=2\), \(c=3\), \(d=0\), \(e=4\), \(f=5\), \(g=1\), \(h=0\), \(i=6\). Los tres productos con signo \(+\): \[\begin{aligned}aei&=1\cdot 4\cdot 6\\[-2pt] &\ \ {\small \text{se reemplaza}}\\[6pt]  &=4\cdot 6\\[-2pt] &\ \ {\small \text{primer producto: }1\cdot 4=4}\\[6pt]  &=24\\[-2pt] &\ \ {\small \text{se multiplica}}\\[6pt]  bfg&=2\cdot 5\cdot 1\\[-2pt] &\ \ {\small \text{se reemplaza}}\\[6pt]  &=10\cdot 1\\[-2pt] &\ \ {\small \text{primer producto: }2\cdot 5=10}\\[6pt]  &=10\\[-2pt] &\ \ {\small \text{se multiplica}}\\[6pt]  cdh&=3\cdot 0\cdot 0\\[-2pt] &\ \ {\small \text{se reemplaza}}\\[6pt]  &=0\cdot 0\\[-2pt] &\ \ {\small \text{primer producto: }3\cdot 0=0}\\[6pt]  &=0\\[-2pt] &\ \ {\small \text{cualquier número por }0\text{ da }0}\\[6pt]  \text{suma}&=24+10+0\\[-2pt] &\ \ {\small \text{los tres productos}}\\[6pt]  &=34+0\\[-2pt] &\ \ {\small \text{primera suma: }24+10=34}\\[6pt]  &=34\\[-2pt] &\ \ {\small \text{se suma}}\end{aligned}\] Los tres productos con signo \(-\): \[\begin{aligned}ceg&=3\cdot 4\cdot 1\\[-2pt] &\ \ {\small \text{se reemplaza}}\\[6pt]  &=12\cdot 1\\[-2pt] &\ \ {\small \text{primer producto: }3\cdot 4=12}\\[6pt]  &=12\\[-2pt] &\ \ {\small \text{se multiplica}}\\[6pt]  afh&=1\cdot 5\cdot 0\\[-2pt] &\ \ {\small \text{se reemplaza}}\\[6pt]  &=5\cdot 0\\[-2pt] &\ \ {\small \text{primer producto: }1\cdot 5=5}\\[6pt]  &=0\\[-2pt] &\ \ {\small \text{cualquier número por }0\text{ da }0}\\[6pt]  bdi&=2\cdot 0\cdot 6\\[-2pt] &\ \ {\small \text{se reemplaza}}\\[6pt]  &=0\cdot 6\\[-2pt] &\ \ {\small \text{primer producto: }2\cdot 0=0}\\[6pt]  &=0\\[-2pt] &\ \ {\small \text{cualquier número por }0\text{ da }0}\\[6pt]  \text{suma}&=12+0+0\\[-2pt] &\ \ {\small \text{los tres productos}}\\[6pt]  &=12+0\\[-2pt] &\ \ {\small \text{primera suma: }12+0=12}\\[6pt]  &=12\\[-2pt] &\ \ {\small \text{se suma}}\end{aligned}\] Y la resta: \(\det A=34-12=22\) ✓, el mismo \(22\) del encabezado.</p>
   </div>
 
   <div class="card k3">
     <h3>Lo que mide: un volumen</h3>
-    <p>Las tres columnas de la matriz, vistas como vectores del espacio, forman un cuerpo de seis caras, todas paralelogramos: un <b>paralelepípedo</b>. Su volumen es el valor absoluto del determinante. Aquí se usa sin demostrarlo; la demostración necesita el producto cruz, que se ve en las hojas de vectores.</p>
-    <p>En el dibujo, las dos primeras columnas están fijas en el suelo y la tercera sube o baja con \(h\).</p>
+    <p><b>Qué se muestra en este recuadro:</b> que el determinante de tercer orden mide un volumen, y qué dice su signo.</p>
+    <ul>
+      <li>Las tres columnas de la matriz se dibujan como tres flechas del espacio que salen del mismo punto, el <b>origen</b> \(O=(0,0,0)\). Cada flecha se llama <b>vector</b>.</li>
+      <li>Cada vector lleva tres <b>coordenadas</b>, \((x,y,z)\): cuánto avanza hacia la derecha, cuánto hacia el fondo y cuánto sube. En el dibujo hay un eje para cada una: el eje \(x\), el eje \(y\) y el eje \(z\).</li>
+      <li>Las tres flechas son las aristas de un cuerpo de seis caras, todas paralelogramos (figuras de cuatro lados con los lados opuestos paralelos). Ese cuerpo se llama <b>paralelepípedo</b>: es una caja, derecha o inclinada.</li>
+      <li>Su volumen es el <b>valor absoluto</b> del determinante. Aquí se usa <b>sin demostrarlo</b>; la demostración necesita el producto cruz, que se ve en las hojas de vectores.</li>
+    </ul>
+    <p><b>Un caso que se puede comprobar con «base por altura».</b> Las columnas son \(\vec u=(2,0,0)\), \(\vec v=(1,2,0)\) y \(\vec w=\left(\tfrac12,\tfrac12,h\right)\).</p>
+    <ul>
+      <li>El <b>suelo</b> es el plano donde la tercera coordenada vale \(0\). Las flechas \(\vec u\) y \(\vec v\) están en el suelo: su tercera coordenada es \(0\).</li>
+      <li>\(h\) es la tercera coordenada de \(\vec w\). Es un número real cualquiera: si \(h\gt 0\), la flecha sube; si \(h\lt 0\), baja bajo el suelo; si \(h=0\), queda en el suelo.</li>
+      <li>La <b>altura</b> del cuerpo es la distancia de la punta de \(\vec w\) al suelo. Una distancia nunca es negativa: la altura es \(|h|\), el valor absoluto de \(h\). No es lo mismo que la coordenada \(h\), que sí puede ser negativa.</li>
+      <li>En este recuadro la letra \(h\) es esa coordenada; no es la entrada \(h\) de la matriz de letras del encabezado.</li>
+    </ul>
     <ol class="steps">
-      <li><b>Mira la base:</b> el paralelogramo gris del suelo, formado por \(\vec u=(2,0,0)\) y \(\vec v=(1,2,0)\). En el espacio cada flecha lleva tres números: \((x,\ y,\ \text{altura})\); las dos tienen altura \(0\) porque están en el suelo. Su área es \(4\) y no cambia: en el suelo las flechas son \((2,0)\) y \((1,2)\), y \(\begin{vmatrix}2&1\\0&2\end{vmatrix}=2\cdot 2-1\cdot 0=4-0=4\).</li>
-      <li><b>Mira la altura:</b> la línea punteada burdeo, de largo \(h\), que va del suelo a la punta de \(\vec w\).</li>
-      <li><b>Mueve \(h\)</b> (o pulsa «Reproducir»): el cuerpo se estira, se aplasta cuando \(h=0\) y pasa bajo el suelo cuando \(h\lt 0\).</li>
-      <li><b>Lee la cuenta de abajo, línea por línea:</b> el determinante da \(4h\), que es base por altura; su valor absoluto es el volumen y su signo dice de qué lado del suelo quedó el cuerpo.</li>
+      <li><b>Área de la base.</b> La base es el paralelogramo que forman \(\vec u\) y \(\vec v\) en el suelo. Ahí las flechas son \((2,0)\) y \((1,2)\). El área de un paralelogramo es el valor absoluto del determinante de segundo orden de sus dos flechas, puestas como columnas (demostrado en la hoja «Determinante de segundo orden»): \[\begin{aligned}\begin{vmatrix}2&1\\0&2\end{vmatrix}&=2\cdot 2-1\cdot 0\\[-2pt] &\ \ {\small \text{diagonal principal menos la otra}}\\[6pt]  &=4-1\cdot 0\\[-2pt] &\ \ {\small \text{primer producto: }2\cdot 2=4}\\[6pt]  &=4-0\\[-2pt] &\ \ {\small \text{segundo producto: }1\cdot 0=0}\\[6pt]  &=4\\[-2pt] &\ \ {\small \text{se resta}}\\[6pt]  \text{área}&=|4|\\[-2pt] &\ \ {\small \text{área de la base: valor}}\\[-2pt] &\ \ {\small \text{absoluto del determinante}}\\[6pt]  &=4\\[-2pt] &\ \ {\small \text{el }4\text{ ya es positivo}}\end{aligned}\] No depende de \(h\): la base no cambia.</li>
+      <li><b>Volumen, por geometría.</b> El volumen de un paralelepípedo es el área de su base por su altura (se usa sin demostrarlo; es la misma regla de una caja derecha, que no cambia si la caja se inclina sin cambiar su altura): \[\text{volumen}=4\cdot|h|\]</li>
+      <li><b>El determinante, por la primera fila.</b> Las tres flechas se ponen como columnas: \(\begin{vmatrix}2&1&\frac12\\0&2&\frac12\\0&0&h\end{vmatrix}\). Menor y aporte de la entrada \(2\): \[\begin{aligned}\begin{vmatrix}2&\frac12\\0&h\end{vmatrix}&=2\cdot h-\tfrac12\cdot 0\\[-2pt] &\ \ {\small \text{diagonal principal menos la otra}}\\[6pt]  &=2h-\tfrac12\cdot 0\\[-2pt] &\ \ {\small \text{primer producto: }2\cdot h=2h}\\[6pt]  &=2h-0\\[-2pt] &\ \ {\small \text{cualquier número por }0\text{ da }0}\\[6pt]  &=2h\\[-2pt] &\ \ {\small \text{se resta}}\\[6pt]  \text{aporte}&=+2\cdot 2h\\[-2pt] &\ \ {\small \text{signo }+\text{, la entrada }2}\\[-2pt] &\ \ {\small \text{por su menor, }2h}\\[6pt]  &=4h\\[-2pt] &\ \ {\small \text{se multiplica: }2\cdot 2=4}\end{aligned}\] Menor y aporte de la entrada \(1\): \[\begin{aligned}\begin{vmatrix}0&\frac12\\0&h\end{vmatrix}&=0\cdot h-\tfrac12\cdot 0\\[-2pt] &\ \ {\small \text{diagonal principal menos la otra}}\\[6pt]  &=0-\tfrac12\cdot 0\\[-2pt] &\ \ {\small \text{primer producto: }0\cdot h=0}\\[6pt]  &=0-0\\[-2pt] &\ \ {\small \text{segundo producto: }\tfrac12\cdot 0=0}\\[6pt]  &=0\\[-2pt] &\ \ {\small \text{se resta}}\\[6pt]  \text{aporte}&=-1\cdot 0\\[-2pt] &\ \ {\small \text{signo }-\text{, la entrada }1}\\[-2pt] &\ \ {\small \text{por su menor, }0}\\[6pt]  &=0\\[-2pt] &\ \ {\small \text{cualquier número por }0\text{ da }0}\end{aligned}\] Menor y aporte de la entrada \(\tfrac12\): \[\begin{aligned}\begin{vmatrix}0&2\\0&0\end{vmatrix}&=0\cdot 0-2\cdot 0\\[-2pt] &\ \ {\small \text{diagonal principal menos la otra}}\\[6pt]  &=0-2\cdot 0\\[-2pt] &\ \ {\small \text{primer producto: }0\cdot 0=0}\\[6pt]  &=0-0\\[-2pt] &\ \ {\small \text{segundo producto: }2\cdot 0=0}\\[6pt]  &=0\\[-2pt] &\ \ {\small \text{se resta}}\\[6pt]  \text{aporte}&=+\tfrac12\cdot 0\\[-2pt] &\ \ {\small \text{signo }+\text{, la entrada }\tfrac12}\\[-2pt] &\ \ {\small \text{por su menor, }0}\\[6pt]  &=0\\[-2pt] &\ \ {\small \text{cualquier número por }0\text{ da }0}\end{aligned}\] Se suman los tres aportes: \[\begin{aligned}\text{suma}&=4h+0+0\\[-2pt] &\ \ {\small \text{los tres aportes}}\\[6pt]  &=4h+0\\[-2pt] &\ \ {\small \text{primera suma: }4h+0=4h}\\[6pt]  &=4h\\[-2pt] &\ \ {\small \text{se suma}}\end{aligned}\]</li>
+      <li><b>Se comparan los dos resultados,</b> \(4h\) y \(4\cdot|h|\), en los tres casos posibles:
+        <ol class="lista">
+          <li><b>Caso \(h\gt 0\)</b> (el cuerpo sobre el suelo). Por ejemplo, \(h=2\). Determinante: \(4\cdot 2=8\). Altura: \(|2|=2\). Volumen: \(4\cdot 2=8\). El determinante es positivo y es igual al volumen.</li>
+          <li><b>Caso \(h=0\)</b> (la tercera flecha en el suelo). Determinante: \(4\cdot 0=0\). Altura: \(|0|=0\). Volumen: \(4\cdot 0=0\). Las tres flechas quedan en el suelo: el cuerpo se aplasta y no tiene volumen.</li>
+          <li><b>Caso \(h\lt 0\)</b> (el cuerpo bajo el suelo). Por ejemplo, \(h=-1{,}5\). Determinante: \(4\cdot(-1{,}5)=-6\). Altura: \(|-1{,}5|=1{,}5\). Volumen: \(4\cdot 1{,}5=6\). El determinante es negativo, y su valor absoluto, \(|-6|=6\), es el volumen.</li>
+        </ol>
+        En los tres casos el volumen es el valor absoluto del determinante, \(|4h|\), y el signo dice de qué lado del suelo quedó el cuerpo.</li>
+    </ol>
+    <p><b>El número y la figura, juntos.</b> En la animación las dos primeras flechas están fijas en el suelo y la tercera sube o baja con \(h\).</p>
+    <p><b>Cómo leer la animación:</b></p>
+    <ol class="steps">
+      <li><b>Mira los tres ejes,</b> \(x\), \(y\), \(z\), que salen del origen \(O\). El eje \(z\) es el vertical y lleva su escala: los números de su izquierda.</li>
+      <li><b>Mira la base:</b> el paralelogramo gris del suelo, formado por la flecha azul, \(\vec u=(2,0,0)\), y la naranja, \(\vec v=(1,2,0)\). Lleva escrito «base: área \(4\)».</li>
+      <li><b>Mira la flecha burdeo,</b> \(\vec w\). De su punta sale una línea punteada hasta el eje \(z\): ahí, en la marca con la letra \(h\), se lee su tercera coordenada. El valor de \(h\) va escrito bajo la figura.</li>
+      <li><b>Mira la altura:</b> la línea punteada vertical que baja de la punta de \(\vec w\) al suelo, y la cota de la izquierda, «altura \(|h|\)». Una <b>cota</b> es una línea fina con una marca en cada extremo que indica una medida.</li>
+      <li><b>Mueve \(h\)</b> (o pulsa «Reproducir»): el cuerpo se achica, se aplasta cuando \(h=0\) y pasa bajo el suelo cuando \(h\lt 0\). Al reproducir, la animación se detiene unos segundos justo en \(h=0\), donde el determinante vale \(0\).</li>
+      <li><b>Lee la cuenta de abajo, línea por línea:</b> el determinante da \(4h\); su valor absoluto es el volumen, que coincide con área de la base por altura; y su signo dice de qué lado del suelo quedó el cuerpo.</li>
     </ol>
     <div class="stage" data-scene="det3-vol"></div>
 <p class="oa-credito" style="display:block;text-align:right;font-size:.82em;color:#6b6b6b;margin:.35em 0 0">Creado por Oscar Morales León asistido por IA.</p>
     <ul class="keys">
-      <li><b>Flechas azul y naranja:</b> \(\vec u=(2,0,0)\) y \(\vec v=(1,2,0)\), en el suelo. Su paralelogramo es la base, de área \(4\).</li>
-      <li><b>Flecha burdeo:</b> \(\vec w=\left(\tfrac12,\tfrac12,h\right)\). Su altura sobre el suelo es \(h\).</li>
-      <li><b>Bajo el dibujo:</b> el determinante, \(4h\), y el volumen, \(|4h|\): área de la base por altura.</li>
+      <li><b>Flechas azul y naranja:</b> \(\vec u=(2,0,0)\) y \(\vec v=(1,2,0)\), en el suelo. Su paralelogramo gris es la base, de área \(4\).</li>
+      <li><b>Flecha burdeo:</b> \(\vec w=\left(\tfrac12,\tfrac12,h\right)\). <b>Marca \(h\) en el eje \(z\):</b> su tercera coordenada.</li>
+      <li><b>Cota «altura \(|h|\)», a la izquierda:</b> la altura del cuerpo, del nivel del suelo al nivel de la punta de \(\vec w\).</li>
+      <li><b>Cuerpo burdeo:</b> \(h\gt 0\), determinante positivo. <b>Cuerpo verde:</b> \(h\lt 0\), determinante negativo. <b>Sin cuerpo:</b> \(h=0\), determinante \(0\).</li>
+      <li><b>Aristas de trazos:</b> las que quedan detrás del cuerpo y no se verían si fuera macizo.</li>
+      <li><b>«Unidades cúbicas»:</b> la unidad del volumen cuando las coordenadas no llevan unidad. Si estuvieran en centímetros, serían centímetros cúbicos.</li>
+    </ul>
+  </div>
+
+  <div class="card k1">
+    <h3>Se usó sin demostrarlo en esta hoja</h3>
+    <p>Cada cosa se demuestra en la hoja de su materia:</p>
+    <ul>
+      <li>Que el valor absoluto del determinante de tercer orden es el volumen del paralelepípedo que forman sus tres columnas (hojas de vectores, con el producto cruz). En esta hoja se comprobó en casos: la caja y el cuerpo de base \(4\) y altura \(|h|\).</li>
+      <li>Que con los signos \(+\), \(-\), \(+\) el determinante cumple las propiedades de la hoja «Propiedades de los determinantes».</li>
+      <li>Que el volumen de un paralelepípedo es el área de su base por su altura, y que el volumen de una caja derecha es largo por ancho por alto.</li>
+      <li>Que el área de un paralelogramo es el valor absoluto del determinante de segundo orden de sus dos flechas (demostrado en la hoja «Determinante de segundo orden»).</li>
+      <li>Que tres flechas que están en un mismo plano forman un cuerpo de volumen \(0\), y que si el volumen es \(0\) las tres flechas están en un mismo plano (caso del signo y ejercicio B).</li>
+      <li>La propiedad distributiva, que el orden de los sumandos y de los factores no cambia el resultado, y que cualquier número por \(0\) da \(0\).</li>
+      <li>Las reglas de los signos: negativo por negativo da positivo, positivo por negativo da negativo, y restar un negativo es sumar su opuesto (el opuesto de \(-8\) es \(8\)).</li>
+      <li>Que un producto vale \(0\) solo si alguno de sus factores vale \(0\) (ejemplo 4).</li>
+      <li>Que \(1\) litro son \(1000\) centímetros cúbicos (ejercicio C).</li>
     </ul>
   </div>
 </section>
@@ -241,11 +350,27 @@ table.tbl th{font-weight:600;color:var(--muted);font-size:.9rem}
   <div class="prop p1">
   <h3>Ejemplo 1: \(\begin{vmatrix}1&2&3\\0&4&5\\1&0&6\end{vmatrix}\)</h3>
   <div class="body">
+  <p>Es la matriz del encabezado. Aquí la misma cuenta va dibujada.</p>
+  <p><b>El mismo desarrollo, con números. Cómo leer la animación:</b></p>
   <ol class="steps">
-    <li>Con el \(1\): \(\begin{vmatrix}4&5\\0&6\end{vmatrix}=4\cdot 6-5\cdot 0=24\). Aporta \(+1\cdot 24=24\).</li>
-    <li>Con el \(2\): \(\begin{vmatrix}0&5\\1&6\end{vmatrix}=0\cdot 6-5\cdot 1=-5\). Aporta \(-2\cdot(-5)=10\).</li>
-    <li>Con el \(3\): \(\begin{vmatrix}0&4\\1&0\end{vmatrix}=0\cdot 0-4\cdot 1=-4\). Aporta \(+3\cdot(-4)=-12\).</li>
-    <li>Suma: \(24+10-12=22\).</li>
+    <li><b>Paso 1, mira la matriz</b> y su primera fila: \(1\), \(2\), \(3\).</li>
+    <li><b>Paso 2, mira el círculo naranja</b> sobre la entrada \(1\) y las franjas grises que tapan su fila y su columna. Las casillas azules, \(4\), \(5\), \(0\), \(6\), son su menor. A la derecha, bajo «aportes», queda escrito \(+1\) por ese menor, con su matriz chica.</li>
+    <li><b>Pasos 3 y 4:</b> lo mismo con la entrada \(2\), con signo \(-\), y con la entrada \(3\), con signo \(+\).</li>
+    <li><b>Paso 5:</b> se suman los tres aportes y la respuesta, \(22\), se escribe arriba, junto a la pregunta.</li>
+    <li><b>Lee el registro y la cuenta de abajo, línea por línea:</b> en el registro, cada aporte con su valor; abajo, cada menor calculado producto por producto. Ninguna línea se borra.</li>
+  </ol>
+  <div class="stage" data-scene="det3-num"></div>
+<p class="oa-credito" style="display:block;text-align:right;font-size:.82em;color:#6b6b6b;margin:.35em 0 0">Creado por Oscar Morales León asistido por IA.</p>
+  <ul class="keys">
+    <li><b>Círculo naranja:</b> la entrada que se usa. <b>Franjas grises:</b> su fila y su columna, tapadas. <b>Casillas azules:</b> su menor.</li>
+    <li><b>Matrices chicas, a la derecha:</b> recuerdan qué se tapó en cada aporte.</li>
+  </ul>
+  <p><b>Lo mismo, escrito:</b></p>
+  <ol class="steps">
+    <li>Entrada \(1\): su menor es \(\begin{vmatrix}4&5\\0&6\end{vmatrix}=24\) y su aporte es \(+1\cdot 24=24\).</li>
+    <li>Entrada \(2\): su menor es \(\begin{vmatrix}0&5\\1&6\end{vmatrix}=-5\) y su aporte es \(-2\cdot(-5)=10\).</li>
+    <li>Entrada \(3\): su menor es \(\begin{vmatrix}0&4\\1&0\end{vmatrix}=-4\) y su aporte es \(+3\cdot(-4)=-12\).</li>
+    <li>Suma: \(24+10=34\) y \(34-12=22\). El determinante vale \(22\). Cada menor está calculado, operación por operación, en el encabezado y bajo la animación.</li>
   </ol>
   </div>
   </div>
@@ -254,10 +379,11 @@ table.tbl th{font-weight:600;color:var(--muted);font-size:.9rem}
   <h3>Ejemplo 2: con entradas negativas, \(\begin{vmatrix}2&-1&0\\3&1&-2\\-1&4&5\end{vmatrix}\)</h3>
   <div class="body">
   <ol class="steps">
-    <li>Con el \(2\): \(\begin{vmatrix}1&-2\\4&5\end{vmatrix}=1\cdot 5-(-2)\cdot 4=5+8=13\). Aporta \(+2\cdot 13=26\).</li>
-    <li>Con el \(-1\): \(\begin{vmatrix}3&-2\\-1&5\end{vmatrix}=3\cdot 5-(-2)\cdot(-1)=15-2=13\). Aporta \(-(-1)\cdot 13=13\).</li>
-    <li>Con el \(0\): aporta \(0\), valga lo que valga su menor.</li>
-    <li>Suma: \(26+13+0=39\).</li>
+    <li><b>Entrada \(2\)</b> (fila \(1\), columna \(1\)). Se tapan la fila \(1\) y la columna \(1\); quedan \(1\), \(-2\), \(4\), \(5\). Su menor y su aporte: \[\begin{aligned}\begin{vmatrix}1&-2\\4&5\end{vmatrix}&=1\cdot 5-(-2)\cdot 4\\[-2pt] &\ \ {\small \text{diagonal principal menos la otra}}\\[6pt]  &=5-(-2)\cdot 4\\[-2pt] &\ \ {\small \text{primer producto: }1\cdot 5=5}\\[6pt]  &=5-(-8)\\[-2pt] &\ \ {\small \text{segundo producto: }(-2)\cdot 4=-8}\\[6pt]  &=5+8\\[-2pt] &\ \ {\small \text{restar un negativo}}\\[-2pt] &\ \ {\small \text{es sumar su opuesto}}\\[6pt]  &=13\\[-2pt] &\ \ {\small \text{se suma}}\\[6pt]  \text{aporte}&=+2\cdot 13\\[-2pt] &\ \ {\small \text{signo }+\text{, la entrada }2}\\[-2pt] &\ \ {\small \text{por su menor, }13}\\[6pt]  &=26\\[-2pt] &\ \ {\small \text{se multiplica}}\end{aligned}\]</li>
+    <li><b>Entrada \(-1\)</b> (fila \(1\), columna \(2\)). Se tapan la fila \(1\) y la columna \(2\); quedan \(3\), \(-2\), \(-1\), \(5\). Su menor y su aporte: \[\begin{aligned}\begin{vmatrix}3&-2\\-1&5\end{vmatrix}&=3\cdot 5-(-2)\cdot (-1)\\[-2pt] &\ \ {\small \text{diagonal principal menos la otra}}\\[6pt]  &=15-(-2)\cdot (-1)\\[-2pt] &\ \ {\small \text{primer producto: }3\cdot 5=15}\\[6pt]  &=15-2\\[-2pt] &\ \ {\small \text{segundo producto: }(-2)\cdot (-1)=2}\\[6pt]  &=13\\[-2pt] &\ \ {\small \text{se resta}}\\[6pt]  \text{aporte}&=-(-1)\cdot 13\\[-2pt] &\ \ {\small \text{signo }-\text{, la entrada }-1}\\[-2pt] &\ \ {\small \text{por su menor, }13}\\[6pt]  &=+1\cdot 13\\[-2pt] &\ \ {\small \text{menos por menos da más:}}\\[-2pt] &\ \ {\small -(-1)=+1}\\[6pt]  &=13\\[-2pt] &\ \ {\small \text{se multiplica}}\end{aligned}\]</li>
+    <li><b>Entrada \(0\)</b> (fila \(1\), columna \(3\)). Se tapan la fila \(1\) y la columna \(3\); quedan \(3\), \(1\), \(-1\), \(4\). Su menor y su aporte: \[\begin{aligned}\begin{vmatrix}3&1\\-1&4\end{vmatrix}&=3\cdot 4-1\cdot (-1)\\[-2pt] &\ \ {\small \text{diagonal principal menos la otra}}\\[6pt]  &=12-1\cdot (-1)\\[-2pt] &\ \ {\small \text{primer producto: }3\cdot 4=12}\\[6pt]  &=12-(-1)\\[-2pt] &\ \ {\small \text{segundo producto: }1\cdot (-1)=-1}\\[6pt]  &=12+1\\[-2pt] &\ \ {\small \text{restar un negativo}}\\[-2pt] &\ \ {\small \text{es sumar su opuesto}}\\[6pt]  &=13\\[-2pt] &\ \ {\small \text{se suma}}\\[6pt]  \text{aporte}&=+0\cdot 13\\[-2pt] &\ \ {\small \text{signo }+\text{, la entrada }0}\\[-2pt] &\ \ {\small \text{por su menor, }13}\\[6pt]  &=0\\[-2pt] &\ \ {\small \text{cualquier número por }0\text{ da }0}\end{aligned}\]</li>
+    <li><b>Se suman los tres aportes:</b> \[\begin{aligned}\text{suma}&=26+13+0\\[-2pt] &\ \ {\small \text{los tres aportes, con su signo}}\\[6pt]  &=39+0\\[-2pt] &\ \ {\small \text{primera suma: }26+13=39}\\[6pt]  &=39\\[-2pt] &\ \ {\small \text{se suma}}\end{aligned}\]</li>
+    <li>El determinante vale \(39\). La tercera entrada es \(0\): su aporte es \(0\), valga lo que valga su menor.</li>
   </ol>
   </div>
   </div>
@@ -265,11 +391,14 @@ table.tbl th{font-weight:600;color:var(--muted);font-size:.9rem}
   <div class="prop p3">
   <h3>Ejemplo 3: matriz triangular, \(\begin{vmatrix}2&5&-1\\0&3&4\\0&0&-2\end{vmatrix}\)</h3>
   <div class="body">
+  <p>Una matriz es <b>triangular superior</b> cuando todas las entradas que están bajo la diagonal principal valen \(0\). La diagonal principal va de arriba a la izquierda a abajo a la derecha: aquí, \(2\), \(3\), \(-2\).</p>
   <ol class="steps">
-    <li>Con el \(2\): \(\begin{vmatrix}3&4\\0&-2\end{vmatrix}=3\cdot(-2)-4\cdot 0=-6\). Aporta \(2\cdot(-6)=-12\).</li>
-    <li>Con el \(5\): \(\begin{vmatrix}0&4\\0&-2\end{vmatrix}=0\cdot(-2)-4\cdot 0=0\). Aporta \(0\).</li>
-    <li>Con el \(-1\): \(\begin{vmatrix}0&3\\0&0\end{vmatrix}=0\cdot 0-3\cdot 0=0\). Aporta \(0\).</li>
-    <li>Suma: \(-12\). Coincide con el producto de la diagonal: \(2\cdot 3\cdot(-2)=-12\).</li>
+    <li><b>Entrada \(2\)</b> (fila \(1\), columna \(1\)). Se tapan la fila \(1\) y la columna \(1\); quedan \(3\), \(4\), \(0\), \(-2\). Su menor y su aporte: \[\begin{aligned}\begin{vmatrix}3&4\\0&-2\end{vmatrix}&=3\cdot (-2)-4\cdot 0\\[-2pt] &\ \ {\small \text{diagonal principal menos la otra}}\\[6pt]  &=-6-4\cdot 0\\[-2pt] &\ \ {\small \text{primer producto: }3\cdot (-2)=-6}\\[6pt]  &=-6-0\\[-2pt] &\ \ {\small \text{segundo producto: }4\cdot 0=0}\\[6pt]  &=-6\\[-2pt] &\ \ {\small \text{se resta}}\\[6pt]  \text{aporte}&=+2\cdot (-6)\\[-2pt] &\ \ {\small \text{signo }+\text{, la entrada }2}\\[-2pt] &\ \ {\small \text{por su menor, }-6}\\[6pt]  &=-12\\[-2pt] &\ \ {\small \text{positivo por negativo da negativo}}\end{aligned}\]</li>
+    <li><b>Entrada \(5\)</b> (fila \(1\), columna \(2\)). Se tapan la fila \(1\) y la columna \(2\); quedan \(0\), \(4\), \(0\), \(-2\). Su menor y su aporte: \[\begin{aligned}\begin{vmatrix}0&4\\0&-2\end{vmatrix}&=0\cdot (-2)-4\cdot 0\\[-2pt] &\ \ {\small \text{diagonal principal menos la otra}}\\[6pt]  &=0-4\cdot 0\\[-2pt] &\ \ {\small \text{primer producto: }0\cdot (-2)=0}\\[6pt]  &=0-0\\[-2pt] &\ \ {\small \text{segundo producto: }4\cdot 0=0}\\[6pt]  &=0\\[-2pt] &\ \ {\small \text{se resta}}\\[6pt]  \text{aporte}&=-5\cdot 0\\[-2pt] &\ \ {\small \text{signo }-\text{, la entrada }5}\\[-2pt] &\ \ {\small \text{por su menor, }0}\\[6pt]  &=0\\[-2pt] &\ \ {\small \text{cualquier número por }0\text{ da }0}\end{aligned}\]</li>
+    <li><b>Entrada \(-1\)</b> (fila \(1\), columna \(3\)). Se tapan la fila \(1\) y la columna \(3\); quedan \(0\), \(3\), \(0\), \(0\). Su menor y su aporte: \[\begin{aligned}\begin{vmatrix}0&3\\0&0\end{vmatrix}&=0\cdot 0-3\cdot 0\\[-2pt] &\ \ {\small \text{diagonal principal menos la otra}}\\[6pt]  &=0-3\cdot 0\\[-2pt] &\ \ {\small \text{primer producto: }0\cdot 0=0}\\[6pt]  &=0-0\\[-2pt] &\ \ {\small \text{segundo producto: }3\cdot 0=0}\\[6pt]  &=0\\[-2pt] &\ \ {\small \text{se resta}}\\[6pt]  \text{aporte}&=+(-1)\cdot 0\\[-2pt] &\ \ {\small \text{signo }+\text{, la entrada }-1}\\[-2pt] &\ \ {\small \text{por su menor, }0}\\[6pt]  &=0\\[-2pt] &\ \ {\small \text{cualquier número por }0\text{ da }0}\end{aligned}\]</li>
+    <li><b>Se suman los tres aportes:</b> \[\begin{aligned}\text{suma}&=-12+0+0\\[-2pt] &\ \ {\small \text{los tres aportes, con su signo}}\\[6pt]  &=-12+0\\[-2pt] &\ \ {\small \text{primera suma: }-12+0=-12}\\[6pt]  &=-12\\[-2pt] &\ \ {\small \text{se suma}}\end{aligned}\]</li>
+    <li>El determinante vale \(-12\). Coincide con el producto de la diagonal principal: \(2\cdot 3=6\) y \(6\cdot(-2)=-12\) ✓.</li>
+    <li><b>No es casualidad. Qué se demuestra:</b> que en toda matriz triangular superior de tercer orden el determinante es el producto de la diagonal principal, \(aei\). <b>Cómo funciona el método:</b> se desarrolla por la primera fila con letras, poniendo \(0\) en las tres entradas de abajo de la diagonal. \[\begin{aligned}\begin{vmatrix}a&b&c\\0&e&f\\0&0&i\end{vmatrix}&=a\begin{vmatrix}e&f\\0&i\end{vmatrix}-b\begin{vmatrix}0&f\\0&i\end{vmatrix}\\ &\quad+c\begin{vmatrix}0&e\\0&0\end{vmatrix}\\[-2pt] &\ \ {\small \text{la definición}}\\[6pt]  \begin{vmatrix}e&f\\0&i\end{vmatrix}&=e\cdot i-f\cdot 0\\[-2pt] &\ \ {\small \text{menor de }a}\\[6pt]  &=ei-0\\[-2pt] &\ \ {\small \text{cualquier número por }0\text{ da }0}\\[6pt]  &=ei\\[-2pt] &\ \ {\small \text{se resta}}\\[6pt]  \begin{vmatrix}0&f\\0&i\end{vmatrix}&=0\cdot i-f\cdot 0\\[-2pt] &\ \ {\small \text{menor de }b}\\[6pt]  &=0-0\\[-2pt] &\ \ {\small \text{los dos productos valen }0}\\[6pt]  &=0\\[-2pt] &\ \ {\small \text{se resta}}\\[6pt]  \begin{vmatrix}0&e\\0&0\end{vmatrix}&=0\cdot 0-e\cdot 0\\[-2pt] &\ \ {\small \text{menor de }c}\\[6pt]  &=0-0\\[-2pt] &\ \ {\small \text{los dos productos valen }0}\\[6pt]  &=0\\[-2pt] &\ \ {\small \text{se resta}}\\[6pt]  \text{suma}&=a\cdot ei-b\cdot 0+c\cdot 0\\[-2pt] &\ \ {\small \text{se reemplazan los tres menores}}\\[6pt]  &=aei-0+0\\[-2pt] &\ \ {\small \text{cualquier número por }0\text{ da }0}\\[6pt]  &=aei\\[-2pt] &\ \ {\small \text{restar y sumar }0\text{ no cambia nada}}\end{aligned}\] Vale para cualesquiera \(a\), \(b\), \(c\), \(e\), \(f\), \(i\) reales, también si alguno es \(0\).</li>
   </ol>
   </div>
   </div>
@@ -277,20 +406,44 @@ table.tbl th{font-weight:600;color:var(--muted);font-size:.9rem}
   <div class="prop p4">
   <h3>Ejemplo 4: con una incógnita, \(\begin{vmatrix}x&1&0\\2&x&1\\0&1&1\end{vmatrix}=0\)</h3>
   <div class="body">
+  <p>Se busca para qué números reales \(x\) el determinante vale \(0\). No hay valores de \(x\) prohibidos: las entradas pueden ser cualquier número real.</p>
   <ol class="steps">
-    <li>Con \(x\): \(\begin{vmatrix}x&1\\1&1\end{vmatrix}=x\cdot 1-1\cdot 1=x-1\). Aporta \(x(x-1)\).</li>
-    <li>Con el \(1\): \(\begin{vmatrix}2&1\\0&1\end{vmatrix}=2\cdot 1-1\cdot 0=2\). Aporta \(-1\cdot 2=-2\).</li>
-    <li>Con el \(0\): aporta \(0\).</li>
-    <li>Se suman los aportes: \(x(x-1)-2+0\). Se distribuye: \(x(x-1)=x\cdot x-x\cdot 1=x^{2}-x\). Determinante: \(x^{2}-x-2\).</li>
-    <li>La ecuación es \(x^{2}-x-2=0\). Se factoriza: se buscan dos números que multiplicados den \(-2\) y sumados den \(-1\). Son \(-2\) y \(1\), porque \(-2\cdot 1=-2\) y \(-2+1=-1\). Entonces \((x-2)(x+1)=0\).</li>
-    <li>Un producto vale \(0\) solo si alguno de sus factores vale \(0\): \(x-2=0\) o \(x+1=0\). Entonces \(x=2\) o \(x=-1\).</li>
-    <li>Comprobación en \(x(x-1)-2\): con \(x=2\), \(2\cdot(2-1)-2=2\cdot 1-2=2-2=0\) ✓; con \(x=-1\), \((-1)\cdot(-1-1)-2=(-1)\cdot(-2)-2=2-2=0\) ✓.</li>
+    <li><b>Entrada \(x\)</b> (fila \(1\), columna \(1\)). Se tapan la fila \(1\) y la columna \(1\); quedan \(x\), \(1\), \(1\), \(1\). \[\begin{aligned}\begin{vmatrix}x&1\\1&1\end{vmatrix}&=x\cdot 1-1\cdot 1\\[-2pt] &\ \ {\small \text{diagonal principal menos la otra}}\\[6pt]  &=x-1\cdot 1\\[-2pt] &\ \ {\small \text{primer producto: }x\cdot 1=x}\\[6pt]  &=x-1\\[-2pt] &\ \ {\small \text{segundo producto: }1\cdot 1=1}\\[6pt]  \text{aporte}&=+x\,(x-1)\\[-2pt] &\ \ {\small \text{signo }+\text{, la entrada }x}\\[-2pt] &\ \ {\small \text{por su menor, }x-1}\end{aligned}\]</li>
+    <li><b>Entrada \(1\)</b> (fila \(1\), columna \(2\)). Se tapan la fila \(1\) y la columna \(2\); quedan \(2\), \(1\), \(0\), \(1\). \[\begin{aligned}\begin{vmatrix}2&1\\0&1\end{vmatrix}&=2\cdot 1-1\cdot 0\\[-2pt] &\ \ {\small \text{diagonal principal menos la otra}}\\[6pt]  &=2-1\cdot 0\\[-2pt] &\ \ {\small \text{primer producto: }2\cdot 1=2}\\[6pt]  &=2-0\\[-2pt] &\ \ {\small \text{segundo producto: }1\cdot 0=0}\\[6pt]  &=2\\[-2pt] &\ \ {\small \text{se resta}}\\[6pt]  \text{aporte}&=-1\cdot 2\\[-2pt] &\ \ {\small \text{signo }-\text{, la entrada }1}\\[-2pt] &\ \ {\small \text{por su menor, }2}\\[6pt]  &=-2\\[-2pt] &\ \ {\small \text{positivo por negativo da negativo}}\end{aligned}\]</li>
+    <li><b>Entrada \(0\)</b> (fila \(1\), columna \(3\)). Se tapan la fila \(1\) y la columna \(3\); quedan \(2\), \(x\), \(0\), \(1\). \[\begin{aligned}\begin{vmatrix}2&x\\0&1\end{vmatrix}&=2\cdot 1-x\cdot 0\\[-2pt] &\ \ {\small \text{diagonal principal menos la otra}}\\[6pt]  &=2-x\cdot 0\\[-2pt] &\ \ {\small \text{primer producto: }2\cdot 1=2}\\[6pt]  &=2-0\\[-2pt] &\ \ {\small \text{cualquier número por }0\text{ da }0}\\[6pt]  &=2\\[-2pt] &\ \ {\small \text{se resta}}\\[6pt]  \text{aporte}&=+0\cdot 2\\[-2pt] &\ \ {\small \text{signo }+\text{, la entrada }0}\\[-2pt] &\ \ {\small \text{por su menor, }2}\\[6pt]  &=0\\[-2pt] &\ \ {\small \text{cualquier número por }0\text{ da }0}\end{aligned}\]</li>
+    <li><b>Se suman los tres aportes</b> y se distribuye: \[\begin{aligned}\text{suma}&=x\,(x-1)+(-2)+0\\[-2pt] &\ \ {\small \text{los tres aportes, con su signo}}\\[6pt]  &=x\,(x-1)-2+0\\[-2pt] &\ \ {\small \text{sumar un negativo es}}\\[-2pt] &\ \ {\small \text{restar su opuesto}}\\[6pt]  &=x\,(x-1)-2\\[-2pt] &\ \ {\small \text{sumar }0\text{ no cambia nada}}\\[6pt]  &=x\cdot x-x\cdot 1-2\\[-2pt] &\ \ {\small \text{se distribuye: }x\text{ por cada}}\\[-2pt] &\ \ {\small \text{término del paréntesis}}\\[6pt]  &=x^{2}-x-2\\[-2pt] &\ \ {\small \text{porque }x\cdot x=x^{2}\text{ y }x\cdot 1=x}\end{aligned}\] La ecuación es \(x^{2}-x-2=0\).</li>
+    <li><b>Se factoriza,</b> es decir, se escribe como un producto. Se buscan dos números \(p\) y \(q\) con \((x+p)(x+q)=x^{2}-x-2\). Se multiplica para ver qué tienen que cumplir: \[\begin{aligned}(x+p)(x+q)&=x\cdot x+x\cdot q+p\cdot x+p\cdot q\\[-2pt] &\ \ {\small \text{cada término por cada término}}\\[6pt]  &=x^{2}+qx+px+pq\\[-2pt] &\ \ {\small \text{se calcula cada producto}}\\[6pt]  &=x^{2}+(p+q)x+pq\\[-2pt] &\ \ {\small \text{se juntan:}}\\[-2pt] &\ \ {\small qx+px=(p+q)x}\end{aligned}\] Para que eso sea \(x^{2}-x-2\), tienen que cumplir \(p+q=-1\) y \(p\cdot q=-2\). Sirven \(-2\) y \(1\), porque \(-2+1=-1\) y \(-2\cdot 1=-2\). Entonces \((x-2)(x+1)=0\). Se comprueba multiplicando: \[\begin{aligned}(x-2)(x+1)&=x\cdot x+x\cdot 1-2\cdot x-2\cdot 1\\[-2pt] &\ \ {\small \text{cada término por cada término}}\\[6pt]  &=x^{2}+x-2x-2\\[-2pt] &\ \ {\small \text{se calcula cada producto}}\\[6pt]  &=x^{2}-x-2\ ✓\\[-2pt] &\ \ {\small \text{se juntan: }x-2x=-x}\end{aligned}\]</li>
+    <li>Un producto vale \(0\) solo si alguno de sus factores vale \(0\): \(x-2=0\) o \(x+1=0\).</li>
+    <li>En \(x-2=0\) se suma \(2\) a los dos lados: \(x-2+2=0+2\), es decir, \(x=2\).</li>
+    <li>En \(x+1=0\) se resta \(1\) a los dos lados: \(x+1-1=0-1\), es decir, \(x=-1\).</li>
+    <li><b>Comprobación con \(x=2\).</b> La matriz es \(\begin{vmatrix}2&1&0\\2&2&1\\0&1&1\end{vmatrix}\).
+      <ol class="steps">
+    <li><b>Entrada \(2\)</b> (fila \(1\), columna \(1\)). Se tapan la fila \(1\) y la columna \(1\); quedan \(2\), \(1\), \(1\), \(1\). Su menor y su aporte: \[\begin{aligned}\begin{vmatrix}2&1\\1&1\end{vmatrix}&=2\cdot 1-1\cdot 1\\[-2pt] &\ \ {\small \text{diagonal principal menos la otra}}\\[6pt]  &=2-1\cdot 1\\[-2pt] &\ \ {\small \text{primer producto: }2\cdot 1=2}\\[6pt]  &=2-1\\[-2pt] &\ \ {\small \text{segundo producto: }1\cdot 1=1}\\[6pt]  &=1\\[-2pt] &\ \ {\small \text{se resta}}\\[6pt]  \text{aporte}&=+2\cdot 1\\[-2pt] &\ \ {\small \text{signo }+\text{, la entrada }2}\\[-2pt] &\ \ {\small \text{por su menor, }1}\\[6pt]  &=2\\[-2pt] &\ \ {\small \text{se multiplica}}\end{aligned}\]</li>
+    <li><b>Entrada \(1\)</b> (fila \(1\), columna \(2\)). Se tapan la fila \(1\) y la columna \(2\); quedan \(2\), \(1\), \(0\), \(1\). Su menor y su aporte: \[\begin{aligned}\begin{vmatrix}2&1\\0&1\end{vmatrix}&=2\cdot 1-1\cdot 0\\[-2pt] &\ \ {\small \text{diagonal principal menos la otra}}\\[6pt]  &=2-1\cdot 0\\[-2pt] &\ \ {\small \text{primer producto: }2\cdot 1=2}\\[6pt]  &=2-0\\[-2pt] &\ \ {\small \text{segundo producto: }1\cdot 0=0}\\[6pt]  &=2\\[-2pt] &\ \ {\small \text{se resta}}\\[6pt]  \text{aporte}&=-1\cdot 2\\[-2pt] &\ \ {\small \text{signo }-\text{, la entrada }1}\\[-2pt] &\ \ {\small \text{por su menor, }2}\\[6pt]  &=-2\\[-2pt] &\ \ {\small \text{positivo por negativo da negativo}}\end{aligned}\]</li>
+    <li><b>Entrada \(0\)</b> (fila \(1\), columna \(3\)). Se tapan la fila \(1\) y la columna \(3\); quedan \(2\), \(2\), \(0\), \(1\). Su menor y su aporte: \[\begin{aligned}\begin{vmatrix}2&2\\0&1\end{vmatrix}&=2\cdot 1-2\cdot 0\\[-2pt] &\ \ {\small \text{diagonal principal menos la otra}}\\[6pt]  &=2-2\cdot 0\\[-2pt] &\ \ {\small \text{primer producto: }2\cdot 1=2}\\[6pt]  &=2-0\\[-2pt] &\ \ {\small \text{segundo producto: }2\cdot 0=0}\\[6pt]  &=2\\[-2pt] &\ \ {\small \text{se resta}}\\[6pt]  \text{aporte}&=+0\cdot 2\\[-2pt] &\ \ {\small \text{signo }+\text{, la entrada }0}\\[-2pt] &\ \ {\small \text{por su menor, }2}\\[6pt]  &=0\\[-2pt] &\ \ {\small \text{cualquier número por }0\text{ da }0}\end{aligned}\]</li>
+    <li><b>Se suman los tres aportes:</b> \[\begin{aligned}\text{suma}&=2+(-2)+0\\[-2pt] &\ \ {\small \text{los tres aportes, con su signo}}\\[6pt]  &=0+0\\[-2pt] &\ \ {\small \text{primera suma: }2+(-2)=0}\\[6pt]  &=0\\[-2pt] &\ \ {\small \text{se suma}}\end{aligned}\]</li>
+      </ol>
+      Da \(0\) ✓.</li>
+    <li><b>Comprobación con \(x=-1\).</b> La matriz es \(\begin{vmatrix}-1&1&0\\2&-1&1\\0&1&1\end{vmatrix}\).
+      <ol class="steps">
+    <li><b>Entrada \(-1\)</b> (fila \(1\), columna \(1\)). Se tapan la fila \(1\) y la columna \(1\); quedan \(-1\), \(1\), \(1\), \(1\). Su menor y su aporte: \[\begin{aligned}\begin{vmatrix}-1&1\\1&1\end{vmatrix}&=(-1)\cdot 1-1\cdot 1\\[-2pt] &\ \ {\small \text{diagonal principal menos la otra}}\\[6pt]  &=-1-1\cdot 1\\[-2pt] &\ \ {\small \text{primer producto: }(-1)\cdot 1=-1}\\[6pt]  &=-1-1\\[-2pt] &\ \ {\small \text{segundo producto: }1\cdot 1=1}\\[6pt]  &=-2\\[-2pt] &\ \ {\small \text{se resta}}\\[6pt]  \text{aporte}&=+(-1)\cdot (-2)\\[-2pt] &\ \ {\small \text{signo }+\text{, la entrada }-1}\\[-2pt] &\ \ {\small \text{por su menor, }-2}\\[6pt]  &=2\\[-2pt] &\ \ {\small \text{negativo por negativo da positivo}}\end{aligned}\]</li>
+    <li><b>Entrada \(1\)</b> (fila \(1\), columna \(2\)). Se tapan la fila \(1\) y la columna \(2\); quedan \(2\), \(1\), \(0\), \(1\). Su menor y su aporte: \[\begin{aligned}\begin{vmatrix}2&1\\0&1\end{vmatrix}&=2\cdot 1-1\cdot 0\\[-2pt] &\ \ {\small \text{diagonal principal menos la otra}}\\[6pt]  &=2-1\cdot 0\\[-2pt] &\ \ {\small \text{primer producto: }2\cdot 1=2}\\[6pt]  &=2-0\\[-2pt] &\ \ {\small \text{segundo producto: }1\cdot 0=0}\\[6pt]  &=2\\[-2pt] &\ \ {\small \text{se resta}}\\[6pt]  \text{aporte}&=-1\cdot 2\\[-2pt] &\ \ {\small \text{signo }-\text{, la entrada }1}\\[-2pt] &\ \ {\small \text{por su menor, }2}\\[6pt]  &=-2\\[-2pt] &\ \ {\small \text{positivo por negativo da negativo}}\end{aligned}\]</li>
+    <li><b>Entrada \(0\)</b> (fila \(1\), columna \(3\)). Se tapan la fila \(1\) y la columna \(3\); quedan \(2\), \(-1\), \(0\), \(1\). Su menor y su aporte: \[\begin{aligned}\begin{vmatrix}2&-1\\0&1\end{vmatrix}&=2\cdot 1-(-1)\cdot 0\\[-2pt] &\ \ {\small \text{diagonal principal menos la otra}}\\[6pt]  &=2-(-1)\cdot 0\\[-2pt] &\ \ {\small \text{primer producto: }2\cdot 1=2}\\[6pt]  &=2-0\\[-2pt] &\ \ {\small \text{segundo producto: }(-1)\cdot 0=0}\\[6pt]  &=2\\[-2pt] &\ \ {\small \text{se resta}}\\[6pt]  \text{aporte}&=+0\cdot 2\\[-2pt] &\ \ {\small \text{signo }+\text{, la entrada }0}\\[-2pt] &\ \ {\small \text{por su menor, }2}\\[6pt]  &=0\\[-2pt] &\ \ {\small \text{cualquier número por }0\text{ da }0}\end{aligned}\]</li>
+    <li><b>Se suman los tres aportes:</b> \[\begin{aligned}\text{suma}&=2+(-2)+0\\[-2pt] &\ \ {\small \text{los tres aportes, con su signo}}\\[6pt]  &=0+0\\[-2pt] &\ \ {\small \text{primera suma: }2+(-2)=0}\\[6pt]  &=0\\[-2pt] &\ \ {\small \text{se suma}}\end{aligned}\]</li>
+      </ol>
+      Da \(0\) ✓.</li>
+    <li>Respuesta: el determinante vale \(0\) para \(x=2\) y para \(x=-1\), y para ningún otro número.</li>
   </ol>
   </div>
   </div>
 
   <div class="why">
-    <p><b>Tres errores frecuentes.</b> Uno: olvidar el signo \(-\) del término del medio. Dos: al tapar, sacar la fila o la columna equivocada; el menor de \(b\) no contiene a \(b\) ni a nada de su fila ni de su columna. Tres: con una entrada negativa, juntar mal los signos; \(-(-1)\cdot 13\) es \(+13\).</p>
+    <h3>Tres errores frecuentes</h3>
+    <ul>
+      <li><b>Olvidar el signo \(-\) del aporte del medio.</b> Los signos son \(+\), \(-\), \(+\).</li>
+      <li><b>Tapar la fila o la columna equivocada.</b> El menor de \(b\) no contiene a \(b\) ni a ninguna entrada de su fila ni de su columna.</li>
+      <li><b>Juntar mal los signos con una entrada negativa.</b> En el ejemplo 2, el aporte del medio es \(-(-1)\cdot 13\): menos por menos da más, y vale \(+13\), no \(-13\).</li>
+    </ul>
   </div>
 </section>
 
@@ -298,47 +451,54 @@ table.tbl th{font-weight:600;color:var(--muted);font-size:.9rem}
   <h2>Ahora tú</h2>
   <div class="ex">
     <p><span class="n">A</span>Calcula \(\begin{vmatrix}3&0&2\\1&-1&4\\2&1&0\end{vmatrix}\).</p>
-    <details><summary>Pista</summary><div><p>La entrada \(0\) de la primera fila no aporta nada: quedan dos menores por calcular.</p></div></details>
+    <details><summary>Pista</summary><div><p>La entrada \(0\) de la primera fila aporta \(0\): quedan dos aportes por calcular.</p></div></details>
     <details><summary>Solución paso a paso</summary><div>
       <ol class="steps">
-        <li>Con el \(3\): \(\begin{vmatrix}-1&4\\1&0\end{vmatrix}=(-1)\cdot 0-4\cdot 1=-4\). Aporta \(3\cdot(-4)=-12\).</li>
-        <li>Con el \(0\): aporta \(0\).</li>
-        <li>Con el \(2\): \(\begin{vmatrix}1&-1\\2&1\end{vmatrix}=1\cdot 1-(-1)\cdot 2=1+2=3\). Aporta \(2\cdot 3=6\).</li>
-        <li>Suma: \(-12+0+6=-6\).</li>
+    <li><b>Entrada \(3\)</b> (fila \(1\), columna \(1\)). Se tapan la fila \(1\) y la columna \(1\); quedan \(-1\), \(4\), \(1\), \(0\). Su menor y su aporte: \[\begin{aligned}\begin{vmatrix}-1&4\\1&0\end{vmatrix}&=(-1)\cdot 0-4\cdot 1\\[-2pt] &\ \ {\small \text{diagonal principal menos la otra}}\\[6pt]  &=0-4\cdot 1\\[-2pt] &\ \ {\small \text{primer producto: }(-1)\cdot 0=0}\\[6pt]  &=0-4\\[-2pt] &\ \ {\small \text{segundo producto: }4\cdot 1=4}\\[6pt]  &=-4\\[-2pt] &\ \ {\small \text{se resta}}\\[6pt]  \text{aporte}&=+3\cdot (-4)\\[-2pt] &\ \ {\small \text{signo }+\text{, la entrada }3}\\[-2pt] &\ \ {\small \text{por su menor, }-4}\\[6pt]  &=-12\\[-2pt] &\ \ {\small \text{positivo por negativo da negativo}}\end{aligned}\]</li>
+    <li><b>Entrada \(0\)</b> (fila \(1\), columna \(2\)). Se tapan la fila \(1\) y la columna \(2\); quedan \(1\), \(4\), \(2\), \(0\). Su menor y su aporte: \[\begin{aligned}\begin{vmatrix}1&4\\2&0\end{vmatrix}&=1\cdot 0-4\cdot 2\\[-2pt] &\ \ {\small \text{diagonal principal menos la otra}}\\[6pt]  &=0-4\cdot 2\\[-2pt] &\ \ {\small \text{primer producto: }1\cdot 0=0}\\[6pt]  &=0-8\\[-2pt] &\ \ {\small \text{segundo producto: }4\cdot 2=8}\\[6pt]  &=-8\\[-2pt] &\ \ {\small \text{se resta}}\\[6pt]  \text{aporte}&=-0\cdot (-8)\\[-2pt] &\ \ {\small \text{signo }-\text{, la entrada }0}\\[-2pt] &\ \ {\small \text{por su menor, }-8}\\[6pt]  &=0\\[-2pt] &\ \ {\small \text{cualquier número por }0\text{ da }0}\end{aligned}\]</li>
+    <li><b>Entrada \(2\)</b> (fila \(1\), columna \(3\)). Se tapan la fila \(1\) y la columna \(3\); quedan \(1\), \(-1\), \(2\), \(1\). Su menor y su aporte: \[\begin{aligned}\begin{vmatrix}1&-1\\2&1\end{vmatrix}&=1\cdot 1-(-1)\cdot 2\\[-2pt] &\ \ {\small \text{diagonal principal menos la otra}}\\[6pt]  &=1-(-1)\cdot 2\\[-2pt] &\ \ {\small \text{primer producto: }1\cdot 1=1}\\[6pt]  &=1-(-2)\\[-2pt] &\ \ {\small \text{segundo producto: }(-1)\cdot 2=-2}\\[6pt]  &=1+2\\[-2pt] &\ \ {\small \text{restar un negativo}}\\[-2pt] &\ \ {\small \text{es sumar su opuesto}}\\[6pt]  &=3\\[-2pt] &\ \ {\small \text{se suma}}\\[6pt]  \text{aporte}&=+2\cdot 3\\[-2pt] &\ \ {\small \text{signo }+\text{, la entrada }2}\\[-2pt] &\ \ {\small \text{por su menor, }3}\\[6pt]  &=6\\[-2pt] &\ \ {\small \text{se multiplica}}\end{aligned}\]</li>
+    <li><b>Se suman los tres aportes:</b> \[\begin{aligned}\text{suma}&=-12+0+6\\[-2pt] &\ \ {\small \text{los tres aportes, con su signo}}\\[6pt]  &=-12+6\\[-2pt] &\ \ {\small \text{primera suma: }-12+0=-12}\\[6pt]  &=-6\\[-2pt] &\ \ {\small \text{se suma}}\end{aligned}\]</li>
+        <li>El determinante vale \(-6\).</li>
       </ol>
     </div></details>
   </div>
   <div class="ex">
     <p><span class="n">B</span>Calcula \(\begin{vmatrix}1&2&3\\4&5&6\\7&8&9\end{vmatrix}\). ¿Qué dice el resultado sobre el cuerpo que forman sus columnas?</p>
-    <details><summary>Pista</summary><div><p>Después de calcular, prueba esta combinación de columnas: primera, menos dos veces la segunda, más la tercera.</p></div></details>
+    <details><summary>Pista</summary><div><p>Después de calcular, prueba esta combinación de columnas: la primera, menos dos veces la segunda, más la tercera.</p></div></details>
     <details><summary>Solución paso a paso</summary><div>
       <ol class="steps">
-        <li>Con el \(1\): \(\begin{vmatrix}5&6\\8&9\end{vmatrix}=5\cdot 9-6\cdot 8=45-48=-3\). Aporta \(+1\cdot(-3)=-3\).</li>
-        <li>Con el \(2\): \(\begin{vmatrix}4&6\\7&9\end{vmatrix}=4\cdot 9-6\cdot 7=36-42=-6\). Aporta \(-2\cdot(-6)=12\).</li>
-        <li>Con el \(3\): \(\begin{vmatrix}4&5\\7&8\end{vmatrix}=4\cdot 8-5\cdot 7=32-35=-3\). Aporta \(+3\cdot(-3)=-9\).</li>
-        <li>Suma: \(-3+12-9=0\).</li>
-        <li>El volumen es \(0\): las tres columnas están en un mismo plano. Se comprueba con \((1,4,7)-2\,(2,5,8)+(3,6,9)=(1-4+3,\ 4-10+6,\ 7-16+9)=(0,0,0)\): la tercera columna es \(2\,(2,5,8)-(1,4,7)\).</li>
+    <li><b>Entrada \(1\)</b> (fila \(1\), columna \(1\)). Se tapan la fila \(1\) y la columna \(1\); quedan \(5\), \(6\), \(8\), \(9\). Su menor y su aporte: \[\begin{aligned}\begin{vmatrix}5&6\\8&9\end{vmatrix}&=5\cdot 9-6\cdot 8\\[-2pt] &\ \ {\small \text{diagonal principal menos la otra}}\\[6pt]  &=45-6\cdot 8\\[-2pt] &\ \ {\small \text{primer producto: }5\cdot 9=45}\\[6pt]  &=45-48\\[-2pt] &\ \ {\small \text{segundo producto: }6\cdot 8=48}\\[6pt]  &=-3\\[-2pt] &\ \ {\small \text{se resta}}\\[6pt]  \text{aporte}&=+1\cdot (-3)\\[-2pt] &\ \ {\small \text{signo }+\text{, la entrada }1}\\[-2pt] &\ \ {\small \text{por su menor, }-3}\\[6pt]  &=-3\\[-2pt] &\ \ {\small \text{positivo por negativo da negativo}}\end{aligned}\]</li>
+    <li><b>Entrada \(2\)</b> (fila \(1\), columna \(2\)). Se tapan la fila \(1\) y la columna \(2\); quedan \(4\), \(6\), \(7\), \(9\). Su menor y su aporte: \[\begin{aligned}\begin{vmatrix}4&6\\7&9\end{vmatrix}&=4\cdot 9-6\cdot 7\\[-2pt] &\ \ {\small \text{diagonal principal menos la otra}}\\[6pt]  &=36-6\cdot 7\\[-2pt] &\ \ {\small \text{primer producto: }4\cdot 9=36}\\[6pt]  &=36-42\\[-2pt] &\ \ {\small \text{segundo producto: }6\cdot 7=42}\\[6pt]  &=-6\\[-2pt] &\ \ {\small \text{se resta}}\\[6pt]  \text{aporte}&=-2\cdot (-6)\\[-2pt] &\ \ {\small \text{signo }-\text{, la entrada }2}\\[-2pt] &\ \ {\small \text{por su menor, }-6}\\[6pt]  &=12\\[-2pt] &\ \ {\small \text{negativo por negativo da positivo}}\end{aligned}\]</li>
+    <li><b>Entrada \(3\)</b> (fila \(1\), columna \(3\)). Se tapan la fila \(1\) y la columna \(3\); quedan \(4\), \(5\), \(7\), \(8\). Su menor y su aporte: \[\begin{aligned}\begin{vmatrix}4&5\\7&8\end{vmatrix}&=4\cdot 8-5\cdot 7\\[-2pt] &\ \ {\small \text{diagonal principal menos la otra}}\\[6pt]  &=32-5\cdot 7\\[-2pt] &\ \ {\small \text{primer producto: }4\cdot 8=32}\\[6pt]  &=32-35\\[-2pt] &\ \ {\small \text{segundo producto: }5\cdot 7=35}\\[6pt]  &=-3\\[-2pt] &\ \ {\small \text{se resta}}\\[6pt]  \text{aporte}&=+3\cdot (-3)\\[-2pt] &\ \ {\small \text{signo }+\text{, la entrada }3}\\[-2pt] &\ \ {\small \text{por su menor, }-3}\\[6pt]  &=-9\\[-2pt] &\ \ {\small \text{positivo por negativo da negativo}}\end{aligned}\]</li>
+    <li><b>Se suman los tres aportes:</b> \[\begin{aligned}\text{suma}&=-3+12+(-9)\\[-2pt] &\ \ {\small \text{los tres aportes, con su signo}}\\[6pt]  &=9+(-9)\\[-2pt] &\ \ {\small \text{primera suma: }-3+12=9}\\[6pt]  &=9-9\\[-2pt] &\ \ {\small \text{sumar un negativo es}}\\[-2pt] &\ \ {\small \text{restar su opuesto}}\\[6pt]  &=0\\[-2pt] &\ \ {\small \text{se resta}}\end{aligned}\]</li>
+        <li>El determinante vale \(0\). El volumen es su valor absoluto, \(|0|=0\): el cuerpo que forman las tres columnas es plano, y las tres flechas están en un mismo plano.</li>
+        <li>Se ve en las columnas, \((1,4,7)\), \((2,5,8)\) y \((3,6,9)\). Dos veces la segunda, coordenada por coordenada: \(2\cdot 2=4\), \(2\cdot 5=10\), \(2\cdot 8=16\); es \((4,10,16)\).</li>
+        <li>La primera menos eso: \(1-4=-3\), \(4-10=-6\), \(7-16=-9\); es \((-3,-6,-9)\).</li>
+        <li>Más la tercera: \(-3+3=0\), \(-6+6=0\), \(-9+9=0\); es \((0,0,0)\).</li>
+        <li>Entonces la tercera columna se arma con las otras dos: es dos veces la segunda menos la primera. Se comprueba: \(4-1=3\), \(10-4=6\), \(16-7=9\); es \((3,6,9)\) ✓. Por eso está en el mismo plano que ellas.</li>
       </ol>
     </div></details>
   </div>
   <div class="ex">
-    <p><span class="n">C</span><b>De la vida cotidiana.</b> Una jardinera de hormigón tiene forma de paralelepípedo inclinado. Desde una esquina, sus tres aristas son, en centímetros, \(\vec u=(40,0,0)\), \(\vec v=(10,30,0)\) y \(\vec w=(5,5,20)\). ¿Cuántos litros de tierra le caben, si se llena completa? (\(1\) litro \(=1000\ \text{cm}^{3}\).)</p>
+    <p><span class="n">C</span><b>De la vida cotidiana.</b> Una jardinera de hormigón tiene forma de paralelepípedo inclinado. Desde una esquina, sus tres aristas son, en centímetros, \(\vec u=(40,0,0)\), \(\vec v=(10,30,0)\) y \(\vec w=(5,5,20)\). ¿Cuántos litros de tierra le caben, si se llena completa? (\(1\) litro son \(1000\ \text{cm}^{3}\).)</p>
     <details><summary>Pista</summary><div><p>Pon las tres aristas como columnas. La matriz queda triangular.</p></div></details>
     <details><summary>Solución paso a paso</summary><div>
       <ol class="steps">
         <li>El volumen es el valor absoluto del determinante cuyas columnas son las tres aristas (recuadro «Lo que mide: un volumen»): \(\begin{vmatrix}40&10&5\\0&30&5\\0&0&20\end{vmatrix}\).</li>
-        <li>Con el \(40\): \(\begin{vmatrix}30&5\\0&20\end{vmatrix}=30\cdot 20-5\cdot 0=600-0=600\). Aporta \(+40\cdot 600=24\,000\).</li>
-        <li>Con el \(10\): \(\begin{vmatrix}0&5\\0&20\end{vmatrix}=0\cdot 20-5\cdot 0=0-0=0\). Aporta \(-10\cdot 0=0\).</li>
-        <li>Con el \(5\): \(\begin{vmatrix}0&30\\0&0\end{vmatrix}=0\cdot 0-30\cdot 0=0-0=0\). Aporta \(+5\cdot 0=0\).</li>
-        <li>Determinante: \(24\,000+0+0=24\,000\). Volumen \(=|24\,000|=24\,000\ \text{cm}^{3}\).</li>
+    <li><b>Entrada \(40\)</b> (fila \(1\), columna \(1\)). Se tapan la fila \(1\) y la columna \(1\); quedan \(30\), \(5\), \(0\), \(20\). Su menor y su aporte: \[\begin{aligned}\begin{vmatrix}30&5\\0&20\end{vmatrix}&=30\cdot 20-5\cdot 0\\[-2pt] &\ \ {\small \text{diagonal principal menos la otra}}\\[6pt]  &=600-5\cdot 0\\[-2pt] &\ \ {\small \text{primer producto: }30\cdot 20=600}\\[6pt]  &=600-0\\[-2pt] &\ \ {\small \text{segundo producto: }5\cdot 0=0}\\[6pt]  &=600\\[-2pt] &\ \ {\small \text{se resta}}\\[6pt]  \text{aporte}&=+40\cdot 600\\[-2pt] &\ \ {\small \text{signo }+\text{, la entrada }40}\\[-2pt] &\ \ {\small \text{por su menor, }600}\\[6pt]  &=24\,000\\[-2pt] &\ \ {\small \text{se multiplica}}\end{aligned}\]</li>
+    <li><b>Entrada \(10\)</b> (fila \(1\), columna \(2\)). Se tapan la fila \(1\) y la columna \(2\); quedan \(0\), \(5\), \(0\), \(20\). Su menor y su aporte: \[\begin{aligned}\begin{vmatrix}0&5\\0&20\end{vmatrix}&=0\cdot 20-5\cdot 0\\[-2pt] &\ \ {\small \text{diagonal principal menos la otra}}\\[6pt]  &=0-5\cdot 0\\[-2pt] &\ \ {\small \text{primer producto: }0\cdot 20=0}\\[6pt]  &=0-0\\[-2pt] &\ \ {\small \text{segundo producto: }5\cdot 0=0}\\[6pt]  &=0\\[-2pt] &\ \ {\small \text{se resta}}\\[6pt]  \text{aporte}&=-10\cdot 0\\[-2pt] &\ \ {\small \text{signo }-\text{, la entrada }10}\\[-2pt] &\ \ {\small \text{por su menor, }0}\\[6pt]  &=0\\[-2pt] &\ \ {\small \text{cualquier número por }0\text{ da }0}\end{aligned}\]</li>
+    <li><b>Entrada \(5\)</b> (fila \(1\), columna \(3\)). Se tapan la fila \(1\) y la columna \(3\); quedan \(0\), \(30\), \(0\), \(0\). Su menor y su aporte: \[\begin{aligned}\begin{vmatrix}0&30\\0&0\end{vmatrix}&=0\cdot 0-30\cdot 0\\[-2pt] &\ \ {\small \text{diagonal principal menos la otra}}\\[6pt]  &=0-30\cdot 0\\[-2pt] &\ \ {\small \text{primer producto: }0\cdot 0=0}\\[6pt]  &=0-0\\[-2pt] &\ \ {\small \text{segundo producto: }30\cdot 0=0}\\[6pt]  &=0\\[-2pt] &\ \ {\small \text{se resta}}\\[6pt]  \text{aporte}&=+5\cdot 0\\[-2pt] &\ \ {\small \text{signo }+\text{, la entrada }5}\\[-2pt] &\ \ {\small \text{por su menor, }0}\\[6pt]  &=0\\[-2pt] &\ \ {\small \text{cualquier número por }0\text{ da }0}\end{aligned}\]</li>
+    <li><b>Se suman los tres aportes:</b> \[\begin{aligned}\text{suma}&=24\,000+0+0\\[-2pt] &\ \ {\small \text{los tres aportes, con su signo}}\\[6pt]  &=24\,000+0\\[-2pt] &\ \ {\small \text{primera suma: }24\,000+0=24\,000}\\[6pt]  &=24\,000\\[-2pt] &\ \ {\small \text{se suma}}\end{aligned}\]</li>
+        <li>El determinante vale \(24\,000\). El volumen es su valor absoluto: \(|24\,000|=24\,000\). Las medidas están en centímetros; centímetros por centímetros por centímetros da centímetros cúbicos: \(24\,000\ \text{cm}^{3}\).</li>
         <li>De centímetros cúbicos a litros se divide por \(1000\): \(24\,000:1000=24\). Le caben \(24\) litros de tierra.</li>
+        <li><b>Comprobación por otro camino,</b> base por altura. La base está en el suelo y la forman \((40,0)\) y \((10,30)\); su área es \(\begin{vmatrix}40&10\\0&30\end{vmatrix}=40\cdot 30-10\cdot 0\), es decir, \(1200-0=1200\). La altura es la tercera coordenada de \(\vec w\), \(20\). Volumen: \(1200\cdot 20=24\,000\) ✓.</li>
       </ol>
     </div></details>
   </div>
 </section>
 
 <footer>
-  <span class="status">AL-L28-H02 · v006 · Pendiente de APR</span>
+  <span class="status">AL-L28-H02 · v007 · Pendiente de APR</span>
   <span class="oa-credito" style="display:block;text-align:right;font-size:.82em;color:#6b6b6b;margin:.35em 0 0">Creado por Oscar Morales León asistido por IA.</span>
 </footer>
 </article>
@@ -581,110 +741,213 @@ function dtQue(S, l1, l2){ var c = S.ctx, C = S.C, x = S.X(S.world ? S.world.x0 
   c.fillStyle = 'rgba(31,93,134,0.08)'; c.fillRect(x0, y0, w, h); c.fillStyle = C.sec; c.fillRect(x0, y0, 3, h);
   c.textAlign = 'left'; c.textBaseline = 'middle'; c.font = '700 12px ' + F; c.fillStyle = C.sec; c.fillText('Qué muestra:', x0 + 9, y0 + 13); var tw = c.measureText('Qué muestra: ').width;
   c.font = '600 12px ' + F; c.fillStyle = C.ink; c.fillText(l1, x0 + 9 + tw, y0 + 13); if (l2) c.fillText(l2, x0 + 9, y0 + 31); }
-/* L28 H02 · desarrollo por la primera fila */
-OA.scene('det3-idea', (function(){
-  var N = 5, LET = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i'];
-  var PZ = LET.map(function(l, j){ return ['M' + j, l, l, '']; }).concat([
-    ['Q', '\\det A=\\ ?', 'det A = ?', 'pt'], ['F', '\\small\\Longrightarrow\\ a(ei-fh)-b(di-fg)+c(dh-eg)', '⟹ a(ei − fh) − b(di − fg) + c(dh − eg)', 'diff'],
-    ['N2', '+\\,a\\begin{vmatrix}e&f\\\\h&i\\end{vmatrix}', '+ a |e f; h i|', 'diff'], ['N3', '-\\,b\\begin{vmatrix}d&f\\\\g&i\\end{vmatrix}', '− b |d f; g i|', 'diff'], ['N4', '+\\,c\\begin{vmatrix}d&e\\\\g&h\\end{vmatrix}', '+ c |d e; g h|', 'diff'],
-    ['R1', '\\text{se recorre la primera fila: }a,\\ b,\\ c', 'primera fila: a, b, c', ''],
-    ['R2', '+\\,a\\begin{vmatrix}e&f\\\\h&i\\end{vmatrix}=a\\,(ei-fh)', '+ a(ei − fh)', ''],
-    ['R3', '-\\,b\\begin{vmatrix}d&f\\\\g&i\\end{vmatrix}=-\\,b\\,(di-fg)', '− b(di − fg)', ''],
-    ['R4', '+\\,c\\begin{vmatrix}d&e\\\\g&h\\end{vmatrix}=c\\,(dh-eg)', '+ c(dh − eg)', ''],
-    ['R5', '\\det A=a(ei-fh)-b(di-fg)+c(dh-eg)', 'det A = a(ei − fh) − b(di − fg) + c(dh − eg)', 'diff']]);
-  var TXT = [['Una matriz de tres filas y tres columnas.', 'Su determinante se arma con la primera fila.'],
-    ['Primera entrada. Se tapan su fila y su columna:', 'quedan cuatro casillas. Signo más.'],
-    ['Segunda entrada. Se tapan su fila y su columna:', 'quedan otras cuatro casillas. Signo menos.'],
-    ['Tercera entrada. Se tapan su fila y su columna:', 'quedan las cuatro de la izquierda. Signo más.'],
-    ['Se suman los tres aportes, con sus signos.', 'La pregunta de arriba ya tiene respuesta.']];
-  function cx(j){ return (j % 3)*0.95; } function cy(j){ return 2.75 - Math.floor(j/3)*0.9; }
+/* rótulo con valor que cambia: se vuelve a dibujar como fórmula solo cuando su texto cambia (regla E1: ningún número del lienzo como texto plano) */
+function dtDin(S, PZ, id, tex, fb){ var i, e = null, ch = S.ctx.canvas.parentNode.children; for (i = 0; i < PZ.length; i++) if (PZ[i][0] === id) e = ch[i + 1]; if (!e || (e.dataset.tex === tex && e.dataset.mj === (OA.mj ? '1' : '0'))) return; e.dataset.tex = tex; e.dataset.fb = fb; e.dataset.mj = OA.mj ? '1' : '0'; if (OA.mj && window.MathJax && MathJax.tex2svg) e.replaceChildren(MathJax.tex2svg(tex, {display:false})); else e.textContent = fb; }
+/* registro acumulado con la frase de cada paso: la frase y la expresión de cada paso quedan escritas, numeradas, y ninguna se reemplaza por la siguiente (regla G-2) */
+function oaRegF(S, k, n, xw, yw, FILA, FR){ var c = S.ctx, C = S.C, x0 = S.X(xw), y0 = S.Y(yw), i, act, F = '"Source Sans 3", system-ui, sans-serif';
+  c.font = '600 11.5px ' + F; c.fillStyle = C.muted || '#6b6b6b'; c.textAlign = 'left'; c.textBaseline = 'middle'; c.fillText('Paso a paso: lo que se hace y lo que se obtiene', x0, y0 - 30);
+  for (i = 0; i < n; i++){ if (i >= k){ S.lab('R' + (i + 1), 0, 0, 0, 0, false); continue; } act = i === k - 1;
+    c.beginPath(); c.arc(x0 + 9, y0 + FILA[i] - 9, 9, 0, 6.2832); c.fillStyle = act ? C.rise : 'rgba(0,0,0,0.08)'; c.fill();
+    c.font = '700 11px ' + F; c.fillStyle = act ? '#fff' : C.ink; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('' + (i + 1), x0 + 9, y0 + FILA[i] - 8.5);
+    c.font = '600 12px ' + F; c.fillStyle = C.ink; c.textAlign = 'left'; c.fillText(FR[i], x0 + 25, y0 + FILA[i] - 9);
+    S.lab('R' + (i + 1), x0 + 25, y0 + FILA[i] + 14, 0, -50, true); } }
+/* ritmo según lo que hay que leer (regla G-7): D = duración de cada paso en milisegundos; el movimiento de cada paso dura 2,8 s y después la figura queda quieta hasta el paso siguiente */
+function dtRitmo(D){ var T = 0, A = [], i; for (i = 0; i < D.length; i++){ A.push(T); T += D[i]; } return {run:T, apply:function(p, v){ var t = Math.min(T - 1, Math.max(0, p*T)), k = D.length - 1; while (k > 0 && t < A[k]) k--; v.q = p; v.paso = k + 1; v.u = dtSuave((t - A[k])/2800); }}; }
+/* duración de cada paso a partir de cuántas líneas de lectura lleva acumuladas: 4 s más 2,5 s por línea nueva */
+function dtDur(CORTES){ return CORTES.map(function(c, i){ return 4000 + 2500*(c - (i ? CORTES[i - 1] : 0)); }); }
+/* L28 H02 · ayudantes propios de la hoja (prefijo h2) */
+/* reparto del tiempo por pasos: cada paso dura lo que indica DUR (en milisegundos), según las líneas nuevas que hay que leer; la transición de cada paso dura TR y después la figura queda quieta */
+function h2Paso(p, DUR, TR){ var n = DUR.length, tot = 0, i, t, k = 0; for (i = 0; i < n; i++) tot += DUR[i]; t = Math.max(0, Math.min(1, p))*tot; while (k < n - 1 && t >= DUR[k]){ t -= DUR[k]; k++; } return {k:k + 1, u:dtSuave(Math.min(1, t/TR))}; }
+function h2Suma(DUR){ var s = 0, i; for (i = 0; i < DUR.length; i++) s += DUR[i]; return s; }
+/* línea de lectura: la expresión y, debajo, en letra chica, el nombre de la operación (debajo y no al lado, para que la línea no se corte en un teléfono) */
+function h2L(nota, expr){ return expr + '\\\\[-3pt]&\\qquad{\\small\\text{' + nota + '}}'; }
+/* desarrollo por la primera fila, en cinco pasos: la misma figura sirve con letras (det3-idea) y con números (det3-num) */
+function h2Fila(cfg){
+  var N = 5, j, DUR = cfg.corte.map(function(c, i){ return 4000 + 2500*(c - (i ? cfg.corte[i - 1] : 0)); }); /* ritmo: cada paso dura 4 s más 2,5 s por cada línea nueva de la lectura */
+  var PZ = cfg.ent.map(function(l, i){ return ['M' + i, l, l.replace('-', '−'), '']; }).concat([
+    ['Q', cfg.Q[0], cfg.Q[1], 'pt'], ['F', cfg.F[0], cfg.F[1], 'diff'],
+    ['N2', cfg.ap[0][0], cfg.ap[0][1], 'diff'], ['N3', cfg.ap[1][0], cfg.ap[1][1], 'diff'], ['N4', cfg.ap[2][0], cfg.ap[2][1], 'diff'],
+    ['f1', '\\small\\text{fila }1', 'fila 1', ''], ['f2', '\\small\\text{fila }2', 'fila 2', ''], ['f3', '\\small\\text{fila }3', 'fila 3', ''],
+    ['c1', '\\small\\text{col. }1', 'col. 1', ''], ['c2', '\\small\\text{col. }2', 'col. 2', ''], ['c3', '\\small\\text{col. }3', 'col. 3', ''],
+    ['PS', '\\small\\text{paso }1\\text{ de }5', 'paso 1 de 5', '']]);
+  for (j = 0; j < N; j++) PZ.push(['R' + (j + 1), cfg.reg[j][0], cfg.reg[j][1], j === N - 1 ? 'diff' : '']);
+  function cx(i){ return 0.2 + (i % 3)*0.8; } function cy(i){ return 2.6 - Math.floor(i/3)*0.8; }
   return {
-    world:{x0:-1.3, x1:5.3, y0:-5.45, y1:4.95}, aspect:10.4/6.6,
-    aria:'Animación en cinco pasos. Uno: una matriz de tres por tres con entradas a, b, c en la primera fila, d, e, f en la segunda y g, h, i en la tercera. Dos: se marca la entrada a, se tapan su fila y su columna, y quedan las casillas e, f, h, i; a la derecha se escribe más a por el determinante de esas cuatro. Tres: lo mismo con b; quedan d, f, g, i, con signo menos. Cuatro: lo mismo con c; quedan d, e, g, h, con signo más. Cinco: se suman los tres aportes. Bajo la figura, un registro numerado guarda la expresión de cada paso, una bajo la otra, sin borrar las anteriores.',
+    world:{x0:-1.3, x1:5.3, y0:-6.4, y1:5.4}, aspect:11.8/6.6,
+    aria:cfg.aria,
     labels:PZ,
     sliders:[{id:'paso', tex:'\\text{paso}', min:1, max:N, step:1, value:1}],
     legend:'<span><i class="sw rise"></i> entrada de la primera fila que se usa</span><span><i class="sw sec"></i> las cuatro casillas que quedan: su menor</span>',
-    anim:{run:26000, hold:3000, still:1, apply:function(p, v){ var t = Math.min(N - 1e-6, p*N); v.q = p; v.paso = 1 + Math.floor(t); v.u = dtSuave((t - Math.floor(t))*1.4); }},
+    anim:{run:h2Suma(DUR), hold:3000, still:1, apply:function(p, v){ var e = h2Paso(p, DUR, 2800); v.q = p; v.paso = e.k; v.u = e.u; }},
     onInput:function(v){ v.q = null; v.u = 1; },
     draw:function(S, v){
-      var k = Math.round(v.paso || 1), u = v.u == null ? 1 : v.u, C = S.C, c = S.ctx, X = S.X, Y = S.Y, T = dtEtq(S, PZ), L = T.L, F = '"Source Sans 3", system-ui, sans-serif', j, col = k - 2, s = X(1) - X(0), hw = 0.36;
-      function txt(t, x, y){ c.font = '600 12.5px ' + F; c.fillStyle = C.ink; c.textAlign = 'left'; c.textBaseline = 'middle'; c.fillText(t, X(x), Y(y)); }
+      var k = Math.round(v.paso || 1), u = v.u == null ? 1 : v.u, C = S.C, c = S.ctx, X = S.X, Y = S.Y, T = dtEtq(S, PZ), L = T.L, F = '"Source Sans 3", system-ui, sans-serif', G = C.muted || '#6b6b6b', i, col = k - 2, s = X(1) - X(0), hw = 0.33;
       /* barras del determinante */
-      c.strokeStyle = C.ink; c.lineWidth = 1.5; c.beginPath(); c.moveTo(X(-0.55), Y(3.25)); c.lineTo(X(-0.55), Y(0.45)); c.moveTo(X(2.45), Y(3.25)); c.lineTo(X(2.45), Y(0.45)); c.stroke();
+      c.strokeStyle = C.ink; c.lineWidth = 1.5; c.setLineDash([]); c.beginPath(); c.moveTo(X(-0.25), Y(3.02)); c.lineTo(X(-0.25), Y(0.58)); c.moveTo(X(2.25), Y(3.02)); c.lineTo(X(2.25), Y(0.58)); c.stroke();
+      /* nombre de cada fila y de cada columna */
+      for (i = 0; i < 3; i++){ L('f' + (i + 1), -0.36, cy(3*i), -100); L('c' + (i + 1), cx(i), 3.32); }
       if (k >= 2 && k <= 4){
-        /* las cuatro casillas que quedan */
-        for (j = 3; j < 9; j++) if (j % 3 !== col){ c.globalAlpha = 0.24*u; c.fillStyle = C.sec; c.fillRect(X(cx(j) - hw), Y(cy(j) + hw), 2*hw*s, 2*hw*s); c.globalAlpha = 1; }
+        /* las cuatro casillas que quedan: el menor */
+        for (i = 3; i < 9; i++) if (i % 3 !== col){ c.globalAlpha = 0.24*u; c.fillStyle = C.sec; c.fillRect(X(cx(i) - hw), Y(cy(i) + hw), 2*hw*s, 2*hw*s); c.globalAlpha = 1; }
         /* fila y columna tapadas: las franjas crecen */
-        c.globalAlpha = 0.16; c.fillStyle = C.ink; c.fillRect(X(-0.45), Y(cy(0) + 0.3), (2.8*u)*s, 0.6*s); c.fillRect(X(cx(col) - 0.3), Y(cy(0) + 0.3), 0.6*s, (2.4*u)*s); c.globalAlpha = 1;
+        c.globalAlpha = 0.16; c.fillStyle = C.ink; c.fillRect(X(-0.18), Y(cy(0) + 0.3), (2.36*u)*s, 0.6*s); c.fillRect(X(cx(col) - 0.3), Y(cy(0) + 0.3), 0.6*s, (2.2*u)*s); c.globalAlpha = 1;
         /* la entrada que se usa */
         c.strokeStyle = C.rise; c.lineWidth = 2; c.beginPath(); c.arc(X(cx(col)), Y(cy(0)), 13, 0, 6.2832); c.stroke();
       }
       /* las entradas ya usadas quedan marcadas con un círculo fino hasta el final (nada desaparece) */
-      for (j = 0; j < Math.min(k - 2, 3); j++) if (k > 4 || j !== col){ c.save(); c.globalAlpha = 0.55; c.strokeStyle = C.rise; c.lineWidth = 1.2; c.beginPath(); c.arc(X(cx(j)), Y(cy(0)), 13, 0, 6.2832); c.stroke(); c.restore(); }
-      /* los aportes ya obtenidos no se borran: quedan uno bajo el otro */
-      for (j = 2; j <= Math.min(k, 4); j++) if (j < k || u > 0.45){ var yj = 2.75 - (j - 2)*0.9, cj = j - 2, rr, cc, q = 0.15;
-        /* mini matriz de ese paso: fila y columna tapadas en gris, las cuatro casillas del menor en azul, la entrada usada en naranja. Queda hasta el final */
-        for (rr = 0; rr < 3; rr++) for (cc = 0; cc < 3; cc++){ c.globalAlpha = (rr === 0 || cc === cj) ? 0.16 : 0.4; c.fillStyle = (rr === 0 || cc === cj) ? C.ink : C.sec; c.fillRect(X(2.7 + cc*q) + 0.5, Y(yj + 1.5*q - rr*q) + 0.5, q*s - 1, q*s - 1); }
-        c.globalAlpha = 1; c.strokeStyle = C.rise; c.lineWidth = 1.4; c.strokeRect(X(2.7 + cj*q), Y(yj + 1.5*q), q*s, q*s);
-        L('N' + j, 3.3, yj, 0); }
-      for (j = 0; j < 9; j++) L('M' + j, cx(j), cy(j));
-      L('Q', -1.2, 3.72, 0); if (k === 5 && u > 0.5) L('F', 0.12, 3.72, 0); /* la pregunta queda; la respuesta se escribe a su lado */
-      txt(TXT[k - 1][0], -1.2, -0.15); txt(TXT[k - 1][1], -1.2, -0.15 - 21/s);
-      c.font = '600 11px ' + F; c.fillStyle = C.muted || '#6b6b6b'; c.textAlign = 'right'; c.textBaseline = 'middle'; c.fillText('paso ' + k + ' de ' + N, X(5.2), Y(0.3));
-      dtQue(S, 'cómo se arma con la primera fila:', 'cada entrada, por el menor que queda al tapar.');
-      T.fin();
-      oaReg(S, k, N, -1.2, -1.7, [0, 38, 80, 122, 160]);
+      for (i = 0; i < Math.min(k - 2, 3); i++) if (k > 4 || i !== col){ c.save(); c.globalAlpha = 0.55; c.strokeStyle = C.rise; c.lineWidth = 1.2; c.beginPath(); c.arc(X(cx(i)), Y(cy(0)), 13, 0, 6.2832); c.stroke(); c.restore(); }
+      /* los aportes ya obtenidos no se borran: quedan uno bajo el otro, cada uno con su matriz chica */
+      if (k > 2 || (k === 2 && u > 0.45)){ c.font = '600 11.5px ' + F; c.fillStyle = G; c.textAlign = 'left'; c.textBaseline = 'middle'; c.fillText('aportes:', X(2.42), Y(3.32)); }
+      for (j = 2; j <= Math.min(k, 4); j++) if (j < k || u > 0.45){ var yj = 2.6 - (j - 2)*0.8, cj = j - 2, rr, cc, q = 0.15;
+        /* matriz chica de ese paso: fila y columna tapadas en gris, las cuatro casillas del menor en azul, la entrada usada con borde naranja. Queda hasta el final */
+        for (rr = 0; rr < 3; rr++) for (cc = 0; cc < 3; cc++){ c.globalAlpha = (rr === 0 || cc === cj) ? 0.16 : 0.4; c.fillStyle = (rr === 0 || cc === cj) ? C.ink : C.sec; c.fillRect(X(2.42 + cc*q) + 0.5, Y(yj + 1.5*q - rr*q) + 0.5, q*s - 1, q*s - 1); }
+        c.globalAlpha = 1; c.strokeStyle = C.rise; c.lineWidth = 1.4; c.strokeRect(X(2.42 + cj*q), Y(yj + 1.5*q), q*s, q*s);
+        L('N' + j, 2.98, yj, 0); }
+      for (i = 0; i < 9; i++) L('M' + i, cx(i), cy(i));
+      L('Q', -1.2, 3.92, 0); /* la pregunta queda; la respuesta se escribe a su lado */
+      dtQue(S, cfg.que[0], cfg.que[1]);
+      T.fin(); S.lab('F', X(-1.2) + S.labW('Q') + 8, Y(3.92), 0, -50, k === N && u > 0.5);
+      dtDin(S, PZ, 'PS', '\\small\\text{paso }' + k + '\\text{ de }' + N, 'paso ' + k + ' de ' + N); S.lab('PS', X(5.2), Y(0.3), -100, -50, true);
+      oaRegF(S, k, N, -1.2, -0.9, cfg.fila, cfg.FR);
     },
-    caption:function(v){ var k = Math.round(v.paso || 1); return 'Paso ' + k + '. ' + TXT[k - 1][0] + ' ' + TXT[k - 1][1]; },
-    readout:function(v){ var k = Math.round(v.paso || 1), R = ['A=\\begin{pmatrix}a&b&c\\\\d&e&f\\\\g&h&i\\end{pmatrix}', '+\\,a\\begin{vmatrix}e&f\\\\h&i\\end{vmatrix}=a\\,(ei-fh)', '-\\,b\\begin{vmatrix}d&f\\\\g&i\\end{vmatrix}=-\\,b\\,(di-fg)', '+\\,c\\begin{vmatrix}d&e\\\\g&h\\end{vmatrix}=c\\,(dh-eg)', '\\det A=a(ei-fh)-b(di-fg)+c(dh-eg)']; return dtPasos(R.slice(0, k)); }
+    caption:function(v){ return 'Cada paso deja su frase y su cuenta en el registro numerado de la figura: nada se borra.'; },
+    readout:function(v){ var k = Math.round(v.paso || 1); return dtPasos(cfg.R.slice(0, cfg.corte[k - 1])); }
   };
-})());
-/* número ↔ figura: el determinante como volumen (base fija, altura h) */
+}
+/* L28 H02 · desarrollo por la primera fila, con letras */
+OA.scene('det3-idea', h2Fila({
+  ent:['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i'],
+  Q:['\\det A=\\ ?', 'det A = ?'], F:['\\small\\Longrightarrow\\ a(ei-fh)-b(di-fg)+c(dh-eg)', '⟹ a(ei − fh) − b(di − fg) + c(dh − eg)'],
+  ap:[['+\\,a\\begin{vmatrix}e&f\\\\h&i\\end{vmatrix}', '+ a |e f; h i|'], ['-\\,b\\begin{vmatrix}d&f\\\\g&i\\end{vmatrix}', '− b |d f; g i|'], ['+\\,c\\begin{vmatrix}d&e\\\\g&h\\end{vmatrix}', '+ c |d e; g h|']],
+  reg:[['\\text{primera fila: }a,\\ b,\\ c', 'primera fila: a, b, c'],
+    ['+\\,a\\begin{vmatrix}e&f\\\\h&i\\end{vmatrix}=+\\,a\\,(ei-fh)', '+ a(ei − fh)'],
+    ['-\\,b\\begin{vmatrix}d&f\\\\g&i\\end{vmatrix}=-\\,b\\,(di-fg)', '− b(di − fg)'],
+    ['+\\,c\\begin{vmatrix}d&e\\\\g&h\\end{vmatrix}=+\\,c\\,(dh-eg)', '+ c(dh − eg)'],
+    ['\\det A=a(ei-fh)-b(di-fg)+c(dh-eg)', 'det A = a(ei − fh) − b(di − fg) + c(dh − eg)']],
+  FR:['La matriz. Se recorre su primera fila.', 'Primera entrada: se tapan su fila y su columna.', 'Segunda entrada: lo mismo, con signo menos.', 'Tercera entrada: lo mismo, con signo más.', 'Se suman los tres aportes: es el determinante.'],
+  fila:[0, 44, 98, 152, 206],
+  que:['el desarrollo por la primera fila:', 'cada entrada, con su signo, por su menor.'],
+  aria:'Animación en cinco pasos. Uno: una matriz de tres filas y tres columnas, con entradas a, b, c en la fila 1; d, e, f en la fila 2; g, h, i en la fila 3. Cada fila y cada columna lleva su nombre. Dos: se marca la entrada a, se tapan su fila y su columna, y quedan las casillas e, f, h, i, que forman su menor; a la derecha se escribe el aporte, más a por ese menor. Tres: lo mismo con b; quedan d, f, g, i, con signo menos. Cuatro: lo mismo con c; quedan d, e, g, h, con signo más. Cinco: se suman los tres aportes. Bajo la figura, un registro numerado guarda la frase y la expresión de cada paso, una bajo la otra, sin borrar las anteriores.',
+  R:[h2L('la matriz', 'A=\\begin{pmatrix}a&b&c\\\\d&e&f\\\\g&h&i\\end{pmatrix}'), '\\text{se busca su determinante, }\\det A',
+    '\\text{entrada }a\\text{: se tapan la fila }1\\text{ y la columna }1', h2L('queda su menor', '\\begin{vmatrix}e&f\\\\h&i\\end{vmatrix}=ei-fh'), h2L('aporte, con signo más', '+\\,a\\,(ei-fh)'),
+    '\\text{entrada }b\\text{: se tapan la fila }1\\text{ y la columna }2', h2L('queda su menor', '\\begin{vmatrix}d&f\\\\g&i\\end{vmatrix}=di-fg'), h2L('aporte, con signo menos', '-\\,b\\,(di-fg)'),
+    '\\text{entrada }c\\text{: se tapan la fila }1\\text{ y la columna }3', h2L('queda su menor', '\\begin{vmatrix}d&e\\\\g&h\\end{vmatrix}=dh-eg'), h2L('aporte, con signo más', '+\\,c\\,(dh-eg)'),
+    '\\text{se suman los tres aportes:}', '\\det A=a(ei-fh)-b(di-fg)+c(dh-eg)'],
+  corte:[2, 5, 8, 11, 13]
+}));
+/* L28 H02 · el mismo desarrollo con números: la matriz del encabezado y del ejemplo 1 */
+OA.scene('det3-num', h2Fila({
+  ent:['1', '2', '3', '0', '4', '5', '1', '0', '6'],
+  Q:['\\det A=\\ ?', 'det A = ?'], F:['\\Longrightarrow\\ \\det A=22', '⟹ det A = 22'],
+  ap:[['+1\\cdot\\begin{vmatrix}4&5\\\\0&6\\end{vmatrix}', '+1 · |4 5; 0 6|'], ['-2\\cdot\\begin{vmatrix}0&5\\\\1&6\\end{vmatrix}', '−2 · |0 5; 1 6|'], ['+3\\cdot\\begin{vmatrix}0&4\\\\1&0\\end{vmatrix}', '+3 · |0 4; 1 0|']],
+  reg:[['\\text{primera fila: }1,\\ 2,\\ 3', 'primera fila: 1, 2, 3'],
+    ['+1\\cdot\\begin{vmatrix}4&5\\\\0&6\\end{vmatrix}=+1\\cdot 24=24', '+1 · 24 = 24'],
+    ['-2\\cdot\\begin{vmatrix}0&5\\\\1&6\\end{vmatrix}=-2\\cdot(-5)=10', '−2 · (−5) = 10'],
+    ['+3\\cdot\\begin{vmatrix}0&4\\\\1&0\\end{vmatrix}=+3\\cdot(-4)=-12', '+3 · (−4) = −12'],
+    ['24+10+(-12)=34+(-12)=22', '24 + 10 + (−12) = 34 + (−12) = 22']],
+  FR:['La matriz. Se recorre su primera fila.', 'Primera entrada: su menor y su aporte.', 'Segunda entrada: su menor y su aporte.', 'Tercera entrada: su menor y su aporte.', 'Se suman los tres aportes: es el determinante.'],
+  fila:[0, 44, 98, 152, 206],
+  que:['lo mismo, con números:', 'cada entrada, con su signo, por su menor.'],
+  aria:'Animación en cinco pasos, con números. Uno: la matriz de filas 1, 2, 3; 0, 4, 5; 1, 0, 6. Dos: se marca la entrada 1, se tapan su fila y su columna, y quedan 4, 5, 0, 6; ese menor vale 24 y el aporte es más 1 por 24, igual a 24. Tres: con la entrada 2 quedan 0, 5, 1, 6; el menor vale menos 5 y el aporte es menos 2 por menos 5, igual a 10. Cuatro: con la entrada 3 quedan 0, 4, 1, 0; el menor vale menos 4 y el aporte es más 3 por menos 4, igual a menos 12. Cinco: se suman los tres aportes, 24 más 10 menos 12, igual a 22. Bajo la figura, un registro numerado guarda la frase y la cuenta de cada paso, sin borrar las anteriores.',
+  R:[h2L('la matriz', 'A=\\begin{pmatrix}1&2&3\\\\0&4&5\\\\1&0&6\\end{pmatrix}'), '\\text{se recorre la primera fila: }1,\\ 2,\\ 3',
+    '\\text{entrada }1\\text{: se tapan la fila }1\\text{ y la columna }1', h2L('su menor', '\\begin{vmatrix}4&5\\\\0&6\\end{vmatrix}=4\\cdot 6-5\\cdot 0'), h2L('primer producto', '=24-5\\cdot 0'), h2L('segundo producto', '=24-0'), h2L('se resta', '=24'), h2L('aporte, con signo más', '+1\\cdot 24=24'),
+    '\\text{entrada }2\\text{: se tapan la fila }1\\text{ y la columna }2', h2L('su menor', '\\begin{vmatrix}0&5\\\\1&6\\end{vmatrix}=0\\cdot 6-5\\cdot 1'), h2L('primer producto', '=0-5\\cdot 1'), h2L('segundo producto', '=0-5'), h2L('se resta', '=-5'), h2L('aporte, con signo menos', '-2\\cdot(-5)=10'),
+    '\\text{entrada }3\\text{: se tapan la fila }1\\text{ y la columna }3', h2L('su menor', '\\begin{vmatrix}0&4\\\\1&0\\end{vmatrix}=0\\cdot 0-4\\cdot 1'), h2L('primer producto', '=0-4\\cdot 1'), h2L('segundo producto', '=0-4'), h2L('se resta', '=-4'), h2L('aporte, con signo más', '+3\\cdot(-4)=-12'),
+    h2L('se suman los tres aportes', '24+10+(-12)'), h2L('primera suma', '=34+(-12)'), h2L('sumar un negativo es restar', '=34-12'), h2L('se resta', '=22'), '\\det A=22'],
+  corte:[2, 8, 14, 20, 25]
+}));
+/* número ↔ figura: el determinante como volumen (base fija, tercera flecha que sube o baja con h) */
 OA.scene('det3-vol', (function(){
-  var U = [2, 0, 0], V = [1, 2, 0];
-  var PZ = [['PU', '\\vec u', 'u', 'c-sec'], ['PV', '\\vec v', 'v', 'diff'], ['PW', '\\vec w', 'w', 'c-tan'], ['PH', 'h', 'h', 'c-tan']];
+  var U = [2, 0, 0], V = [1, 2, 0], VIS = [0.55, -1, 0.32], gi;
+  var PZ = [['PU', '\\vec u=(2,0,0)', 'u = (2, 0, 0)', 'c-sec'], ['PV', '\\vec v=(1,2,0)', 'v = (1, 2, 0)', 'diff'], ['PW', '\\vec w', 'w', 'c-tan'],
+    ['AX', 'x', 'x', ''], ['AY', 'y', 'y', ''], ['AZ', 'z', 'z', ''], ['AO', 'O', 'O', ''],
+    ['BA', '\\text{base: área }4', 'base: área 4', ''], ['CH', 'h', 'h', 'c-tan'], ['AH', '\\small\\text{altura }|h|', 'altura |h|', 'c-tan'],
+    ['VW', '\\vec w=\\left(\\tfrac12,\\tfrac12,h\\right),\\ \\ h=2{,}00', 'w = (1/2, 1/2, h), h = 2,00', 'c-tan'],
+    ['VA', '\\text{altura}=|h|=2{,}00', 'altura = |h| = 2,00', ''],
+    ['VV', '\\text{volumen}=4\\cdot 2{,}00=8{,}00', 'volumen = 4 · 2,00 = 8,00', 'pt']];
+  for (gi = -2; gi <= 3; gi++) if (gi) PZ.push(['gz' + gi, '' + gi, ('' + gi).replace('-', '−'), '']);
   function pr(p){ return [p[0] + 0.55*p[1], p[2] + 0.32*p[1]]; }
+  function ad(p, q){ return [p[0] + q[0], p[1] + q[1], p[2] + q[2]]; }
+  function re(p, q){ return [p[0] - q[0], p[1] - q[1], p[2] - q[2]]; }
+  function pe(p, q){ return p[0]*q[0] + p[1]*q[1] + p[2]*q[2]; }
+  function cr(p, q){ return [p[1]*q[2] - p[2]*q[1], p[2]*q[0] - p[0]*q[2], p[0]*q[1] - p[1]*q[0]]; }
+  var CARAS = [[0, 1, 2, 3], [4, 5, 6, 7], [0, 1, 5, 4], [1, 2, 6, 5], [2, 3, 7, 6], [3, 0, 4, 7]];
   return {
-    world:{x0:-0.9, x1:5.5, y0:-3.6, y1:4.6}, aspect:8.2/6.4,
-    aria:'Un paralelepípedo dibujado en tres dimensiones. Su base, en el suelo, es el paralelogramo de los vectores u igual a (2, 0, 0) y v igual a (1, 2, 0), de área 4. El tercer vector, w igual a (un medio, un medio, h), sube o baja con h. Con h positivo el cuerpo queda sobre el suelo y es burdeo; con h igual a cero se aplasta y no tiene volumen; con h negativo queda bajo el suelo y es verde. Bajo el dibujo se calcula el determinante, 4 por h, y el volumen, su valor absoluto.',
+    world:{x0:-3.1, x1:5.2, y0:-5.5, y1:5.1}, aspect:10.6/8.3,
+    aria:'Un paralelepípedo dibujado en tres dimensiones, con los ejes x, y, z y el origen O. Su base, en el suelo, es el paralelogramo de los vectores u igual a (2, 0, 0) y v igual a (1, 2, 0), de área 4. El tercer vector, w igual a (un medio, un medio, h), sube o baja con h. La coordenada h se lee en el eje z, que lleva su escala; a la izquierda, una cota marca la altura del cuerpo, que es el valor absoluto de h. Con h positivo el cuerpo queda sobre el suelo y es burdeo; con h igual a cero se aplasta y no tiene volumen; con h negativo queda bajo el suelo y es verde. Bajo la figura van escritos el valor de h, la altura y el volumen. Bajo el dibujo se calcula el determinante, 4 por h, y el volumen, su valor absoluto.',
     labels:PZ,
     sliders:[{id:'h', tex:'h', min:-2, max:2.5, step:0.1, value:2}],
     legend:'<span><i class="sw sec"></i> \\(\\vec u\\)</span><span><i class="sw rise"></i> \\(\\vec v\\)</span><span><i class="sw tan"></i> \\(\\vec w\\) y el cuerpo, con \\(h\\gt 0\\)</span><span><i class="sw alt"></i> el cuerpo, con \\(h\\lt 0\\)</span>',
-    anim:{run:18000, hold:4000, still:1, apply:function(p, v){ v.q = p; v.h = 2.5 - 4.5*dtSuave(p); }},
+    /* la reproducción baja de h = 2,5 hasta h = 0 exacto, se detiene ahí (determinante 0) y después sigue hasta h = −2 */
+    anim:{run:26000, hold:3000, still:1, apply:function(p, v){ var A = 0.38, B = 0.62; v.q = p; v.h = p < A ? 2.5*(1 - dtSuave(p/A)) : (p <= B ? 0 : -2*dtSuave((p - B)/(1 - B))); }},
     onInput:function(v){ v.q = null; },
     draw:function(S, v){
-      var h = (Math.round((v.h == null ? 2 : +v.h)*100)/100), C = S.C, c = S.ctx, X = S.X, Y = S.Y, T = dtEtq(S, PZ), W = [0.5, 0.5, h], F = '"Source Sans 3", system-ui, sans-serif', col = h >= 0 ? C.tan : C.alt, t;
-      function ad(p, q){ return [p[0] + q[0], p[1] + q[1], p[2] + q[2]]; }
-      function Q(p){ var m = pr(p); return [m[0], m[1]]; }
-      function cara(ps, a){ S.poly(ps.map(Q), {fill:col, alpha:a}); c.strokeStyle = col; c.lineWidth = 1.1; c.beginPath(); ps.forEach(function(p, i){ var m = Q(p); if (i) c.lineTo(X(m[0]), Y(m[1])); else c.moveTo(X(m[0]), Y(m[1])); }); c.closePath(); c.stroke(); }
-      function fl(p, cl){ var m = Q(p); dtFlecha(S, 0, 0, m[0], m[1], cl, 2); }
-      var O = [0, 0, 0], UV = ad(U, V), base = [O, U, UV, V], top = base.map(function(p){ return ad(p, W); }), i;
+      var hc = Math.round((v.h == null ? 2 : +v.h)*100), h = hc/100, C = S.C, c = S.ctx, X = S.X, Y = S.Y, T = dtEtq(S, PZ), W = [0.5, 0.5, h], F = '"Source Sans 3", system-ui, sans-serif', G = C.muted || '#6b6b6b', col = h >= 0 ? C.tan : C.alt, t, i, j;
+      var n2 = function(z){ return OA.num(z, 2); }, f2 = function(z){ return oaDec(z, 2); }, ah = Math.abs(h), vol = Math.abs(4*hc)/100;
+      function Q(p){ return pr(p); }
+      function ruta(ps){ c.beginPath(); ps.forEach(function(p, m){ var z = Q(p); if (m) c.lineTo(X(z[0]), Y(z[1])); else c.moveTo(X(z[0]), Y(z[1])); }); c.closePath(); }
+      var O = [0, 0, 0], UV = ad(U, V), base = [O, U, UV, V], P = base.concat(base.map(function(p){ return ad(p, W); })), cen = [0, 0, 0], vis = [], ar = {}, w0 = Q([0.5, 0.5, 0]), w1 = Q(W), x0 = X(0), yb = Y(-2.55);
       /* suelo */
-      S.poly([[-0.7, -0.25], [3.6, -0.25], [5.2, 1.0], [0.9, 1.0]].map(function(p){ return p; }), {fill:C.ink, alpha:0.05});
-      if (h < 0) { cara(top, 0.3); for (i = 0; i < 4; i++) cara([base[i], base[(i + 1) % 4], top[(i + 1) % 4], top[i]], 0.16); }
-      S.poly(base.map(Q), {fill:C.ink, alpha:0.12}); c.strokeStyle = C.ink; c.lineWidth = 1; c.setLineDash([4, 3]); c.beginPath(); base.forEach(function(p, j){ var m = Q(p); if (j) c.lineTo(X(m[0]), Y(m[1])); else c.moveTo(X(m[0]), Y(m[1])); }); c.closePath(); c.stroke(); c.setLineDash([]);
-      if (h > 0) { for (i = 0; i < 4; i++) cara([base[i], base[(i + 1) % 4], top[(i + 1) % 4], top[i]], 0.16); cara(top, 0.3); }
-      fl(U, C.sec); fl(V, C.rise); fl(W, C.tan);
-      /* altura h: del extremo de w hasta el suelo */
-      var w0 = Q([0.5, 0.5, 0]), w1 = Q(W); c.strokeStyle = C.tan; c.lineWidth = 1; c.setLineDash([3, 3]); c.beginPath(); c.moveTo(X(w0[0]), Y(w0[1])); c.lineTo(X(w1[0]), Y(w1[1])); c.stroke(); c.setLineDash([]);
+      c.globalAlpha = 0.05; c.fillStyle = C.ink; ruta([[-0.6, -0.5, 0], [3.9, -0.5, 0], [3.9, 2.6, 0], [-0.6, 2.6, 0]]); c.fill(); c.globalAlpha = 1;
+      /* ejes x, y, z, finos, con punta */
+      t = Q([4.3, 0, 0]); dtFlecha(S, -0.5, 0, t[0], t[1], G, 1); t = Q([0, 2.7, 0]); j = Q([0, -0.4, 0]); dtFlecha(S, j[0], j[1], t[0], t[1], G, 1); dtFlecha(S, 0, -2.45, 0, 3.45, G, 1);
+      /* escala del eje z: una marca y su número, a la izquierda del eje */
+      c.strokeStyle = G; c.lineWidth = 1; c.setLineDash([]);
+      for (i = -2; i <= 3; i++) if (i){ c.beginPath(); c.moveTo(x0 - 3, Y(i)); c.lineTo(x0 + 3, Y(i)); c.stroke(); S.lab('gz' + i, x0 - 6, Y(i), -100, -50, true); }
+      /* la base, en el suelo: paralelogramo de u y v */
+      c.globalAlpha = 0.12; c.fillStyle = C.ink; ruta(base); c.fill(); c.globalAlpha = 1;
+      if (hc !== 0){
+        /* caras: una cara se ve si su normal hacia afuera apunta hacia quien mira; las aristas de las caras que no se ven van de trazos */
+        for (i = 0; i < 8; i++) cen = ad(cen, [P[i][0]/8, P[i][1]/8, P[i][2]/8]);
+        CARAS.forEach(function(f, fi){ var n = cr(re(P[f[1]], P[f[0]]), re(P[f[3]], P[f[0]])), m = [0, 0, 0]; f.forEach(function(q){ m = ad(m, [P[q][0]/4, P[q][1]/4, P[q][2]/4]); }); if (pe(n, re(m, cen)) < 0) n = [-n[0], -n[1], -n[2]]; vis[fi] = pe(n, VIS) > 1e-9;
+          f.forEach(function(a, m2){ var b = f[(m2 + 1) % 4], key = Math.min(a, b) + '-' + Math.max(a, b); if (!ar[key]) ar[key] = [a, b, false]; if (vis[fi]) ar[key][2] = true; }); });
+        [false, true].forEach(function(pasada){ CARAS.forEach(function(f, fi){ if (vis[fi] !== pasada) return; var ps = f.map(function(q){ return P[q]; }), ys = ps.map(function(p){ return Y(Q(p)[1]); }), g;
+          ruta(ps); c.globalAlpha = pasada ? 0.2 : 0.1; c.fillStyle = col; c.fill(); c.globalAlpha = 1;
+          if (pasada){ g = c.createLinearGradient(0, Math.min.apply(null, ys), 0, Math.max.apply(null, ys) + 1); g.addColorStop(0, 'rgba(255,255,255,0.16)'); g.addColorStop(1, 'rgba(0,0,0,0.12)'); c.fillStyle = g; c.fill(); } }); });
+        Object.keys(ar).forEach(function(key){ var e = ar[key], a = Q(P[e[0]]), b = Q(P[e[1]]); c.strokeStyle = col; c.lineWidth = e[2] ? 1.3 : 0.9; c.globalAlpha = e[2] ? 1 : 0.7; c.setLineDash(e[2] ? [] : [3, 3]); c.beginPath(); c.moveTo(X(a[0]), Y(a[1])); c.lineTo(X(b[0]), Y(b[1])); c.stroke(); }); c.setLineDash([]); c.globalAlpha = 1;
+      } else { c.strokeStyle = C.ink; c.lineWidth = 1; c.setLineDash([4, 3]); ruta(base); c.stroke(); c.setLineDash([]); }
+      /* las tres flechas */
+      t = Q(U); dtFlecha(S, 0, 0, t[0], t[1], C.sec, 2); t = Q(V); dtFlecha(S, 0, 0, t[0], t[1], C.rise, 2); dtFlecha(S, 0, 0, w1[0], w1[1], C.tan, 2);
       c.fillStyle = C.ink; c.beginPath(); c.arc(X(0), Y(0), 2.4, 0, 6.2832); c.fill();
-      T.L('PU', Q(U)[0], Q(U)[1], -50, 0, 13); T.L('PV', Q(V)[0], Q(V)[1], 0, 8, -4); T.L('PW', w1[0], w1[1], -100, -8, h >= 0 ? -8 : 10); if (Math.abs(h) > 1e-9) T.L('PH', w0[0], (w0[1] + w1[1])/2, 0, 6, 0);
-      t = Math.abs(h) < 1e-9 ? ['Determinante cero: el cuerpo se aplasta, sin volumen', C.ink] : (h > 0 ? ['Determinante positivo: el cuerpo sobre el suelo', C.tan] : ['Determinante negativo: el cuerpo bajo el suelo', C.alt]);
-      c.font = '600 12.5px ' + F; c.fillStyle = t[1]; c.textAlign = 'left'; c.textBaseline = 'middle'; c.fillText(t[0], X(-0.8), Y(-3.2));
-      dtQue(S, 'el determinante es el volumen del cuerpo,', 'con signo: base (4) por altura (h). Sube y baja h.');
-      T.fin();
+      /* altura: de la punta de w al suelo, en ángulo recto con el suelo */
+      c.strokeStyle = C.tan; c.lineWidth = 1.2; c.setLineDash([3, 3]); c.beginPath(); c.moveTo(X(w0[0]), Y(w0[1])); c.lineTo(X(w1[0]), Y(w1[1])); c.stroke(); c.setLineDash([]);
+      c.fillStyle = C.tan; c.beginPath(); c.arc(X(w0[0]), Y(w0[1]), 1.8, 0, 6.2832); c.fill();
+      if (ah >= 0.3){ j = h > 0 ? -7 : 7; c.strokeStyle = C.tan; c.lineWidth = 1; c.beginPath(); c.moveTo(X(w0[0]) + 7, Y(w0[1])); c.lineTo(X(w0[0]) + 7, Y(w0[1]) + j); c.lineTo(X(w0[0]), Y(w0[1]) + j); c.stroke(); }
+      /* la coordenada h se lee en el eje z: guía desde la punta de w, marca y letra */
+      c.strokeStyle = C.tan; c.globalAlpha = 0.75; c.lineWidth = 1; c.setLineDash([3, 4]); c.beginPath(); c.moveTo(X(w1[0]), Y(w1[1])); c.lineTo(x0, Y(h)); c.stroke(); c.setLineDash([]); c.globalAlpha = 1;
+      c.fillStyle = C.tan; c.fillRect(x0 - 5, Y(h) - 1.5, 10, 3); S.lab('CH', x0 - 30, Y(h), -100, -50, true);
+      /* cota de la altura |h|: línea fina con una marca en cada extremo, del nivel del suelo al nivel de la punta de w */
+      c.strokeStyle = C.tan; c.lineWidth = 0.7; c.globalAlpha = 0.6; c.setLineDash([1, 3]); c.beginPath(); c.moveTo(x0 - 5, Y(0)); c.lineTo(x0 - 48, Y(0)); c.moveTo(x0 - 5, Y(h)); c.lineTo(x0 - 48, Y(h)); c.stroke(); c.setLineDash([]); c.globalAlpha = 1;
+      c.lineWidth = 1.2; c.beginPath(); c.moveTo(x0 - 44, Y(0)); c.lineTo(x0 - 44, Y(h)); c.moveTo(x0 - 48, Y(0)); c.lineTo(x0 - 40, Y(0)); c.moveTo(x0 - 48, Y(h)); c.lineTo(x0 - 40, Y(h)); c.stroke();
+      S.lab('AH', x0 - 51, Y(h/2), -100, -50, true);
+      /* rótulos fijos: ejes, origen, coordenadas de u y de v, área de la base */
+      t = Q([4.3, 0, 0]); S.lab('AX', X(t[0]) + 5, Y(t[1]), 0, -50, true); t = Q([0, 2.7, 0]); S.lab('AY', X(t[0]) + 2, Y(t[1]) - 9, -50, -50, true); S.lab('AZ', x0 - 8, Y(3.45), -100, -50, true); S.lab('AO', x0 - 6, Y(0) + 11, -100, -50, true);
+      S.lab('PU', X(1.8), Y(0) + 14, -50, -50, true); S.lab('PV', X(2.3), Y(0.64) - 16, 0, -50, true); S.lab('BA', X(2.8), Y(0.3), -50, -50, true);
+      /* la letra de w va más allá de su punta, del lado contrario al suelo */
+      S.lab('PW', X(w1[0]) - 12, Y(w1[1]) + (h >= 0 ? -19 : 19), -50, -50, true);
+      /* valores que cambian, escritos como fórmulas bajo la figura */
+      dtDin(S, PZ, 'VW', '\\vec w=\\left(\\tfrac12,\\tfrac12,h\\right),\\ \\ h=' + n2(h), 'w = (1/2, 1/2, h), h = ' + f2(h)); S.lab('VW', X(-3.0), yb + 20, 0, -50, true);
+      dtDin(S, PZ, 'VA', '\\text{altura}=|h|=' + (h < 0 ? '\\left|' + n2(h) + '\\right|=' : '') + n2(ah), 'altura = |h| = ' + f2(ah)); S.lab('VA', X(-3.0), yb + 46, 0, -50, true);
+      dtDin(S, PZ, 'VV', '\\text{volumen}=4\\cdot ' + n2(ah) + '=' + n2(vol), 'volumen = 4 · ' + f2(ah) + ' = ' + f2(vol)); S.lab('VV', X(-3.0), yb + 68, 0, -50, true);
+      t = hc === 0 ? ['Determinante cero: cuerpo aplastado, sin volumen', C.ink] : (h > 0 ? ['Determinante positivo: el cuerpo sobre el suelo', C.tan] : ['Determinante negativo: el cuerpo bajo el suelo', C.alt]);
+      c.font = '600 12.5px ' + F; c.fillStyle = t[1]; c.textAlign = 'left'; c.textBaseline = 'middle'; c.fillText(t[0], X(-3.0), yb + 92);
+      dtQue(S, 'el determinante es el volumen', 'del cuerpo, con signo: base por altura.');
     },
-    caption:function(v){ var R = function(z){ return Math.round(z*100)/100; }, N = function(z){ return '\\(' + OA.num(R(z), 2) + '\\)'; }, M = function(t){ return '\\(' + t + '\\)'; }, n2 = function(z){ return OA.num(R(z), 2); }, h = R(v.h == null ? 2 : +v.h); return 'Con ' + M('h=' + n2(h)) + ' el determinante vale ' + N(4*h) + ' y el cuerpo mide ' + N(Math.abs(4*h)) + ' unidades cúbicas: área de la base, ' + M('4') + ', por altura, ' + N(Math.abs(h)); },
-    readout:function(v){ var h = Math.round((v.h == null ? 2 : +v.h)*100)/100, D = Math.round(4*h*100)/100, n = OA.num, p = function(z){ return z < 0 ? '(' + n(z, 2) + ')' : n(z, 2); };
-      return dtPasos(['\\text{columnas: }\\vec u=(2,0,0),\\ \\vec v=(1,2,0),\\ \\vec w=\\left(\\tfrac12,\\tfrac12,h\\right)',
-        '\\begin{vmatrix}2&1&\\frac12\\\\0&2&\\frac12\\\\0&0&h\\end{vmatrix}\\ \\text{se desarrolla por la primera fila:}',
-        '=2\\begin{vmatrix}2&\\frac12\\\\0&h\\end{vmatrix}-1\\begin{vmatrix}0&\\frac12\\\\0&h\\end{vmatrix}+\\tfrac12\\begin{vmatrix}0&2\\\\0&0\\end{vmatrix}',
-        '\\begin{vmatrix}2&\\frac12\\\\0&h\\end{vmatrix}=2\\cdot h-\\tfrac12\\cdot 0=2h',
-        '\\begin{vmatrix}0&\\frac12\\\\0&h\\end{vmatrix}=0\\cdot h-\\tfrac12\\cdot 0=0',
-        '\\begin{vmatrix}0&2\\\\0&0\\end{vmatrix}=0\\cdot 0-2\\cdot 0=0',
-        '\\text{determinante}=2\\cdot 2h-1\\cdot 0+\\tfrac12\\cdot 0=4h',
-        '4h=4\\cdot ' + p(h) + '=' + n(D, 2),
-        '\\text{volumen}=\\left|' + n(D, 2) + '\\right|=' + n(Math.abs(D), 2)]); }
+    caption:function(v){ var hc = Math.round((v.h == null ? 2 : +v.h)*100), h = hc/100, D = 4*hc/100, M = function(t){ return '\\(' + t + '\\)'; }, n2 = function(z){ return OA.num(z, 2); }; return 'Con ' + M('h=' + n2(h)) + ' el determinante vale ' + M(n2(D)) + ' y el cuerpo mide ' + M(n2(Math.abs(D))) + ' unidades cúbicas: área de la base, ' + M('4') + ', por altura, ' + M(n2(Math.abs(h))) + '.'; },
+    readout:function(v){ var hc = Math.round((v.h == null ? 2 : +v.h)*100), h = hc/100, D = 4*hc/100, n = function(z){ return OA.num(z, 2); }, p = function(z){ return z < 0 ? '(' + n(z) + ')' : n(z); }, L = h2L;
+      return dtPasos([L('datos', '\\vec u=(2,0,0),\\quad \\vec v=(1,2,0)'),
+        '\\vec w=\\left(\\tfrac12,\\tfrac12,h\\right),\\quad\\text{con }h=' + n(h),
+        L('las tres columnas', '\\begin{vmatrix}2&1&\\frac12\\\\0&2&\\frac12\\\\0&0&h\\end{vmatrix}'),
+        L('por la primera fila', '=2\\begin{vmatrix}2&\\frac12\\\\0&h\\end{vmatrix}-1\\begin{vmatrix}0&\\frac12\\\\0&h\\end{vmatrix}\\\\[2pt]&\\qquad\\quad+\\tfrac12\\begin{vmatrix}0&2\\\\0&0\\end{vmatrix}'),
+        L('menor de la primera entrada', '\\begin{vmatrix}2&\\frac12\\\\0&h\\end{vmatrix}=2\\cdot h-\\tfrac12\\cdot 0'), L('primer producto', '=2h-\\tfrac12\\cdot 0'), L('segundo producto', '=2h-0'), L('se resta', '=2h'),
+        L('menor de la segunda entrada', '\\begin{vmatrix}0&\\frac12\\\\0&h\\end{vmatrix}=0\\cdot h-\\tfrac12\\cdot 0'), L('primer producto', '=0-\\tfrac12\\cdot 0'), L('segundo producto', '=0-0'), L('se resta', '=0'),
+        L('menor de la tercera entrada', '\\begin{vmatrix}0&2\\\\0&0\\end{vmatrix}=0\\cdot 0-2\\cdot 0'), L('primer producto', '=0-2\\cdot 0'), L('segundo producto', '=0-0'), L('se resta', '=0'),
+        L('se reemplazan los tres menores', '2\\cdot 2h-1\\cdot 0+\\tfrac12\\cdot 0'), L('primer producto', '=4h-1\\cdot 0+\\tfrac12\\cdot 0'), L('segundo producto', '=4h-0+\\tfrac12\\cdot 0'), L('tercer producto', '=4h-0+0'), L('se resta cero', '=4h+0'), L('se suma cero', '=4h'),
+        L('se reemplaza la coordenada', '4h=4\\cdot ' + p(h)), L('se multiplica', '=' + n(D)),
+        L('volumen, valor absoluto del determinante', '\\left|' + n(D) + '\\right|=' + n(Math.abs(D))),
+        L('altura, valor absoluto de la coordenada', '|h|=\\left|' + n(h) + '\\right|=' + n(Math.abs(h))),
+        L('área de la base por altura', '4\\cdot ' + n(Math.abs(h)) + '=' + n(Math.abs(D)) + '\\ ✓'),
+        hc === 0 ? '\\text{determinante }0\\text{: el cuerpo no tiene volumen}' : (h > 0 ? '\\text{signo }+\\text{: el cuerpo queda sobre el suelo}' : '\\text{signo }-\\text{: el cuerpo queda bajo el suelo}')]); }
   };
 })());
 OA.boot();

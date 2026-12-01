@@ -1,6 +1,6 @@
 # Control del prompt maestro · Lote 28 · Determinantes
 
-Fecha: 25-nov-2026 (última corrida: 1-dic-2026). Estado: **en curso**. Ninguna hoja tiene APR. Ninguna hoja tiene 24 de 24. H01 controlada el 1-dic en tres vueltas: 12, 17 y 14 de 24; la última versión está sin revisar (ficha al final). Sigue una vuelta más de H01 y después H02.
+Fecha: 25-nov-2026 (última corrida: 1-dic-2026 08:21 UTC). Estado: **en curso**. Ninguna hoja tiene APR. Ninguna hoja tiene 24 de 24. Último control independiente: H01 v008, 12 de 24; H02 v007, 14 de 24; 0 errores de cálculo en las dos (fichas al final). Sigue: corregir los «no» de H01 y H02 y volver a revisarlas completas; después H03.
 
 ## Resultado del primer control (3 revisores independientes)
 
@@ -157,3 +157,69 @@ Leídas en corridas anteriores para este lote (lista completa en «Fuentes leíd
 ### Para las demás hojas del lote (H02–H11)
 
 Lo aprendido en H01 que se repite: pasar `qa/rigor/latex_crudo.py` después de cada cambio; registro con frases (`oaRegF`); graduaciones en un marco, fuera del alcance de las flechas; notas de cada línea bajo la línea (no a la derecha) para que no se corten; `dtDin` en `_det.js` para valores del lienzo como fórmula; la reproducción de las animaciones de deslizador debe pasar exactamente por el caso cero y detenerse; recuadro de símbolos; casos límite en cada demostración.
+
+## Ficha de control · H01 «Determinante de segundo orden» · v008 (corrida del 1-dic-2026 08:21 UTC)
+
+Archivo: `determinantes/lote28/H01_determinante_de_segundo_orden.html` · AL-L28-H01 · v008 · Pendiente de APR.
+
+**Estado: NO pasa la puerta (12 de 24, cuarto revisor independiente). No está lista para Óscar.** Errores de cálculo: 0 (472 igualdades rehechas por el revisor, más 2 601 posiciones y 3 001 instantes de `det2-vivo`).
+
+Hecho en v008 (pendientes de la tercera vuelta): cadenas separadas en una operación por línea en toda la hoja y en las lecturas; animación nueva `det2-casos` (θ = 90°, 0°, 180° y flecha nula); duración de cada paso según lo que hay que leer (`dtRitmo`, `dtDur` en `_det.js`: 4 s + 2,5 s por línea nueva; totales 66,5 s, 38,5 s, 117 s, 128,5 s; `det2-vivo` 30 s); «unidades cuadradas» explicada.
+
+Comprobación por código: `verificar_lote_28.py` sin errores (bloque «H01 v008»); `latex_crudo.py` 0; `solapes_rotulos_lote_28_h01.py` 0 malos (incluye `det2-casos`); `barrido_animaciones_lote_28.py` 0 discrepancias (lo informó el productor).
+
+| Pregunta | Resultado | Qué falta (según el revisor) |
+|---|---|---|
+| 1, 2, 5, 7, 8, 9, 14, 15, 21 | sí | 15 solo por código: no se vio en movimiento |
+| 3, 16, 17 | no aplica | sin recurrencias, diferenciales ni ejes de giro |
+| 4 | no | Ejercicio C paso 2: «la cuarta esquina es u + v, coordenada a coordenada» sin definir ni avisar |
+| 6 | no | Dos operaciones por línea: «3² + 1² → 9 + 1», «3·1 + 1·2 → 3 + 2», «(−2)² + 1² → 4 + 1», «3·(−2) + 1·1 → −6 + 1»; «se distribuye» del paso 4 de la demostración. Líneas sin nombre: paso 2 (primera línea), lectura de `det2-diag` l. 8, de `det2-casos` l. 7, 12, 20, 24 |
+| 10 | no | «ángulo agudo» usado antes de definirse; «opuesto» definido recién en el ejercicio A; «binomio», «incógnita», «ecuación» sin explicar; «·» y «²» sin decir cómo se leen |
+| 11 | no | `det2-vivo`: la lista no lleva el título «Cómo leer la animación». A 390 px se salen de su caja lecturas de `det2-diag` (l. 3 y 7), `det2-casos` (l. 11 y parecidas) y `det2-idea` (l. 10) |
+| 12 | no | Sin dibujo: producto punto y cos θ; los dos casos numéricos del encabezado (la animación va con letras); paralelogramo del ejemplo 2; terreno del ejercicio C |
+| 13 | no | «Demostración: el área es \|ad − bc\|» sin animación; Área² = \|u\|²\|v\|² − (u·v)² no se ve en una figura |
+| 18 | no | `det2-area`: «O» tapa la marca inicial de la cota de la base y «u = (3,1)» pisa el borde del paralelogramo. `det2-casos` a 390 px: pregunta encimada con la franja; «sin ángulo y sin altura» encimada con «O»; «h = 0» sin línea guía. `det2-idea`: ac/2 y bd/2 casi ilegibles. (La prueba automática de solapes no los detecta: hay que ampliarla.) |
+| 19 | no | Texto plano en el lienzo: «0 grados, 180 grados» en la franja de `det2-casos`; contadores «paso k de N» |
+| 20 | no | Entradilla de 12 líneas; primer recuadro de 9; viñeta de Pitágoras y paso 5 de `det2-vivo` muy densos; la demostración «determinante 0 ⇔ múltiplo» comparte recuadro; falta «Para tener en cuenta» |
+| 22 | no | Logotipo: no hay archivo oficial en el repositorio |
+| 23, 24 | no | La hoja no trae fuentes ni lo no contrastado (están solo en esta ficha) |
+
+Fuentes: **ninguna leída en esta corrida.** La lectura web se intentó con las cinco de la lista de arriba (OpenStax Calculus 3 §2.4, OpenStax Algebra and Trigonometry 2e §11.8, LibreTexts Nicholson 3.1, LibreTexts Margalit–Rabinoff 4.3, Math Insight) y las cinco fueron rechazadas por permiso. `det2-casos` y lo demás de v007 y v008 no está contrastado con una fuente leída.
+
+No se pudo comprobar: movimiento en tiempo real; fuentes; tipografía institucional; anchos distintos de 820 y 390 px (a 360 px el revisor midió 16 fórmulas más anchas que su caja); lector de pantalla y modo oscuro. A medias en `det2-casos`: θ = 0° sin marca de ángulo.
+
+## Ficha de control · H02 «Determinante de tercer orden» · v007 (corrida del 1-dic-2026 08:21 UTC)
+
+Archivo: `determinantes/lote28/H02_determinante_de_tercer_orden.html` · AL-L28-H02 · v007 · Pendiente de APR.
+
+**Estado: NO pasa la puerta (14 de 24, revisor independiente). No está lista para Óscar.** Errores de cálculo: 0 (unas 900 comprobaciones rehechas por el revisor).
+
+Hecho en v007 (entrega E-0002-H02 de ChatGPT y pendientes del primer control): hoja rehecha con entradas reales declaradas, origen de la fórmula en tres casos, una operación por línea, recuadros «Símbolos» y «Se usó sin demostrarlo», triangular demostrada con letras, ejemplo 4 despejado y comprobado, A, B y C completos; `det3-idea` con registro de frases; animación nueva `det3-num` (con números); `det3-vol` rehecha (ejes, coordenadas de u, v y w, «base: área 4», cota de altura, coordenada h y altura |h|, detención de 6,2 s en h = 0). Duraciones: 52,5 s, 82,5 s y 26 s.
+
+De E-0002-H02: corregido el umbral «determinante cero» (ya en v006; ahora comprobado en 1 047 estados), cota que se perdía, ejes y coordenadas, operaciones agrupadas, raíces del ejemplo 4, «largo h» con h negativo, números como texto plano. No corregido: logotipo (no hay archivo) y fuentes (no se pudo leer ninguna).
+
+Comprobación por código: bloque «H02 v007» de `verificar_lote_28.py`: 89 121 comprobaciones (29 093 igualdades leídas de la hoja y de las escenas), 0 errores; `latex_crudo.py` 0.
+
+| Pregunta | Resultado | Qué falta (según el revisor) |
+|---|---|---|
+| 1, 2, 5, 7, 8, 9, 11, 15, 19, 20, 21 | sí | 15 solo por código |
+| 3, 16, 17 | no aplica | |
+| 4 | no | Sin avisar: «sumar un negativo es restar su opuesto», «sumar o restar 0 no cambia nada», x·1 = x |
+| 6 | no | Ejemplo 3 paso 6 (ei − 0, 0 − 0, aei − 0 + 0); ejemplo 4 pasos 4 y 5; comprobación del ejercicio C (40·30 − 10·0 → 1200 − 0) |
+| 10 | no | Paréntesis grandes frente a barras y «:» como división, sin lectura; «incógnita», «factor», «sumando», «término», «ecuación» sin explicar |
+| 12 | no | `det3-vol`: el plano gris sin rótulo «suelo». Diagonal principal y la otra, sin dibujo. Sin figura: caja 2·3·4, cuerpo plano del recuadro del signo, propiedad triangular, ejemplos 2 y 4 |
+| 13 | no | ei − fh y 4·6 − 5·0 sin las diagonales del menor marcadas; la forma de seis productos sin gráfica |
+| 14 | no | `det3-idea` y `det3-num`: la franja de columna y las casillas azules de la matriz grande se reemplazan de un paso al otro y en el paso 5 desaparecen (queda la matriz chica de cada aporte) |
+| 18 | no | `det3-vol`: la marca de la cota toca la letra h («-h»); con |h| ≤ 0,3 se amontonan «altura |h|», h y O; ejes x e y sin escala |
+| 22 | no | Logotipo |
+| 23, 24 | no | La hoja no trae fuentes ni lo no contrastado |
+
+**Dos imprecisiones que el revisor halló (se corrigen primero en la próxima corrida):** en la comprobación del ejercicio C, el área se escribe como el determinante sin valor absoluto; y «el signo dice de qué lado del suelo quedó el cuerpo» vale solo para esa base.
+
+Fuentes: **ninguna leída** (mismo rechazo de permiso). No se pudo comprobar: movimiento en tiempo real; fuentes; modo oscuro e impresión; a 390 px el productor miró solo parte de la página. A medias: en `det3-vol`, degradado simple y aristas ocultas de trazos (H9, H4).
+
+### Dudas para Óscar (se suman a las de arriba)
+
+5. Pregunta 14 en H02: cuando el resaltado pasa de una columna a la siguiente en la matriz grande, ¿basta con que quede la matriz chica de cada aporte, o el resaltado debe quedar también en la grande?
+6. Preguntas 23 y 24: ¿las fuentes y lo no contrastado van también dentro de la hoja publicada, o basta la ficha de control? Dos revisores las contaron como «no» por no estar en la hoja.
+7. La lectura de páginas web está bloqueada en las corridas programadas: ninguna hoja puede cumplir M1 y M2 con fuentes leídas mientras no se permitan esos dominios (openstax.org, math.libretexts.org, es.khanacademy.org y los demás de la Parte 7).

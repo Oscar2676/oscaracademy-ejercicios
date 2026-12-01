@@ -28,3 +28,7 @@ function oaRegF(S, k, n, xw, yw, FILA, FR){ var c = S.ctx, C = S.C, x0 = S.X(xw)
     c.font = '700 11px ' + F; c.fillStyle = act ? '#fff' : C.ink; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('' + (i + 1), x0 + 9, y0 + FILA[i] - 8.5);
     c.font = '600 12px ' + F; c.fillStyle = C.ink; c.textAlign = 'left'; c.fillText(FR[i], x0 + 25, y0 + FILA[i] - 9);
     S.lab('R' + (i + 1), x0 + 25, y0 + FILA[i] + 14, 0, -50, true); } }
+/* ritmo según lo que hay que leer (regla G-7): D = duración de cada paso en milisegundos; el movimiento de cada paso dura 2,8 s y después la figura queda quieta hasta el paso siguiente */
+function dtRitmo(D){ var T = 0, A = [], i; for (i = 0; i < D.length; i++){ A.push(T); T += D[i]; } return {run:T, apply:function(p, v){ var t = Math.min(T - 1, Math.max(0, p*T)), k = D.length - 1; while (k > 0 && t < A[k]) k--; v.q = p; v.paso = k + 1; v.u = dtSuave((t - A[k])/2800); }}; }
+/* duración de cada paso a partir de cuántas líneas de lectura lleva acumuladas: 4 s más 2,5 s por línea nueva */
+function dtDur(CORTES){ return CORTES.map(function(c, i){ return 4000 + 2500*(c - (i ? CORTES[i - 1] : 0)); }); }

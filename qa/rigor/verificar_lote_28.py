@@ -549,7 +549,7 @@ for a_, b_, c_, d_ in itertools.product(range(-3, 4), repeat=4):
         elif c_ != 0: k_ = Fr(d_, c_); ok(b_ == 0 and (k_*0, k_*c_) == (b_, d_), 'H01 v007 k3 vuelta, caso a = 0, c ≠ 0')
         else: ok((0*b_, 0*d_) == (a_, c_), 'H01 v007 k3 vuelta, caso a = c = 0')
 _h01 = open(__file__.replace('qa/rigor/verificar_lote_28.py', 'taller/src/l28/partes/01.art.html'), encoding='utf-8').read()
-ok('AL-L28-H01 · v007 · Pendiente de APR' in _h01 and _h01.count('data-scene=') == 4, 'H01 v007 pie y cuatro animaciones')
+ok('AL-L28-H01 · v008 · Pendiente de APR' in _h01 and _h01.count('data-scene=') == 5, 'H01 v008 pie y cinco animaciones')
 ok(3*Fr(-7, 10) - Fr(-21, 10)*1 == 0 and 3*Fr(7, 10) - Fr(21, 10)*1 == 0 and (Fr(21, 10), Fr(7, 10)) == (Fr(7, 10)*3, Fr(7, 10)*1), 'H01 v007 det2-vivo: detenciones en (−2,1; −0,7) y (2,1; 0,7), determinante 0')
 for _p, _q in itertools.product(range(-3, 4), repeat=2): ok((_p*_q)**2 == _p*_p*_q*_q and (_p - _q)*(_p - _q) == _p*_p - _p*_q - _q*_p + _q*_q, 'H01 v007 (pq)² y (p − q)²')
 for _b, _d, k_ in itertools.product((-2, 0, 3), (-1, 0, 2), (Fr(-1, 2), 0, 3)): ok(det2(k_*_b, _b, k_*_d, _d) == 0, 'H01 v007 k3 ida con u = k v')
@@ -558,6 +558,233 @@ for _m in _re.finditer(r'\\\[(.*?)\\\]|\\\((.*?)\\\)', _h01, _re.S):
     _b = _m.group(1) or _m.group(2) or ''; _n = 0; _bad = False
     for _ch in _b:
         _n += (_ch == '{') - (_ch == '}'); _bad = _bad or _n < 0
-    ok(_n == 0 and not _bad and _b.count('\\begin{') == _b.count('\\end{') and _b.count('\\left') == _b.count('\\right'), 'H01 v007 fórmula con llaves o entornos sin cerrar: ' + _b[:60])
+    ok(_n == 0 and not _bad and _b.count('\\begin{') == _b.count('\\end{') and _b.count('\\left') == _b.count('\\right'), 'H01 v008 fórmula con llaves o entornos sin cerrar: ' + _b[:60])
 # <<< H01 v007
+# >>> H01 v008 · casos especiales de la altura (θ = 90°, 0°, 180° y flecha nula) y líneas separadas de una operación
+def _caso(v):
+    return (3*v[0] + 1*v[1], v[0]**2 + v[1]**2, det2(3, v[0], 1, v[1]))
+ok(_caso((-1, 3)) == (0, 10, 10) and 3*(-1) == -3 and 1*3 == 3 and -3 + 3 == 0 and (-1)**2 == 1 and 3**2 == 9 and 1 + 9 == 10 and 3*3 == 9 and (-1)*1 == -1 and 9 - (-1) == 9 + 1 == 10 and abs(10) == 10 and 10*10 == 10**2, 'H01 v008 caso θ = 90°: u·v = 0, |v|² = 10, Área² = 10·10 = 100, ad − bc = 10')
+ok(_caso((6, 2)) == (20, 40, 0) and 3*6 == 18 and 1*2 == 2 and 18 + 2 == 20 and 6*6 == 36 and 2*2 == 4 and 36 + 4 == 40 and 10*40 == 400 == 20*20 and Fr(20, 20) == 1 and Fr(20**2, 10*40) == 1 and 3*2 == 6 and 6*1 == 6 and 6 - 6 == 0 and (2*3, 2*1) == (6, 2), 'H01 v008 caso θ = 0°: cos θ = 1, ad − bc = 0, v = 2u')
+ok(_caso((-3, -1)) == (-10, 10, 0) and 3*(-3) == -9 and 1*(-1) == -1 and -9 + (-1) == -10 and (-3)*(-3) == 9 and (-1)*(-1) == 1 and 9 + 1 == 10 and Fr(-10, 10) == -1 and 3*(-1) == -3 and (-3)*1 == -3 and -3 - (-3) == -3 + 3 == 0 and ((-1)*3, (-1)*1) == (-3, -1), 'H01 v008 caso θ = 180°: cos θ = −1, ad − bc = 0, v = (−1)·u')
+ok(_caso((0, 0)) == (0, 0, 0) and 3*0 == 0 and 0*1 == 0 and 0 - 0 == 0, 'H01 v008 flecha nula: ad − bc = 0')
+for _v in ((-1, 3), (6, 2), (-3, -1), (0, 0)): ok(10*(_v[0]**2 + _v[1]**2) - (3*_v[0] + _v[1])**2 == det2(3, _v[0], 1, _v[1])**2, 'H01 v008 casos especiales: Área² = |u|²|v|² − (u·v)² = (ad − bc)²')
+ok(Fr(1*2, 2) == Fr(2, 2) == 1 and Fr(4*1, 2) == Fr(4, 2) == 2 and Fr(3*1, 2) == Fr(3, 2) and 3*2 == 6 and 1*1 == 1 and 6 - 1 == 5 and abs(6 - 1*1) == abs(6 - 1) == abs(5) == 5 and abs(3 - (-2)*1) == abs(3 - (-2)) == abs(3 + 2) == 5, 'H01 v008 encabezado y comprobaciones, línea por línea')
+ok(6*6 - 9*4 == 36 - 9*4 == 36 - 36 == 0 and Fr(9, 6) == Fr(3, 2) and Fr(3*6, 2) == Fr(18, 2) == 9 and Fr(3*4, 2) == Fr(12, 2) == 6 and -Fr(3*4, 2) == -Fr(12, 2) == -6 and -Fr(3, 2)*(-6) == Fr(3*6, 2) == 9 and Fr(6, 4) == Fr(3, 2) and Fr(-6, 4) == -Fr(3, 2), 'H01 v008 ejemplo 3 y ejercicio B, línea por línea')
+ok(1*4 - 2*3 == 4 - 2*3 == 4 - 6 == -2 and 12 - 10 == 2 and 2 - 12 == -10 and 36 - 36 == 0 and (30 + 10, 10 + 40) == (40, 50) and 3*Fr(-7, 10) == Fr(-21, 10) and Fr(-21, 10)*1 == Fr(-21, 10) and Fr(-21, 10) - Fr(-21, 10) == Fr(-21, 10) + Fr(21, 10) == 0 and Fr(21, 10)*1 == Fr(21, 10), 'H01 v008 errores frecuentes, ejemplos 1 a 3, ejercicio C y detenciones')
+for _p, _q in itertools.product(range(-3, 4), repeat=2): ok((_p + _q)*(_p + _q) == _p*_p + _p*_q + _q*_p + _q*_q and (_p - _q)*(_p - _q) == _p*_p - _p*_q - _q*_p + _q*_q == _p*_p - 2*_p*_q + _q*_q and (_p*_q)**2 == _p*_q*_p*_q == _p*_p*_q*_q, 'H01 v008 binomios y (pq)², línea por línea')
+for a_, b_, c_, d_ in itertools.product(range(-2, 3), repeat=4): ok(2*Fr(a_*c_, 2) == a_*c_ and 2*Fr(b_*d_, 2) == b_*d_ and a_*c_ + a_*d_ + b_*c_ + b_*d_ - 2*b_*c_ - (a_*c_ + b_*d_) == a_*c_ + a_*d_ + b_*c_ + b_*d_ - 2*b_*c_ - a_*c_ - b_*d_ == a_*d_ + b_*c_ - 2*b_*c_ == a_*d_ - b_*c_, 'H01 v008 lectura de det2-idea, línea por línea')
+_s01 = open(__file__.replace('qa/rigor/verificar_lote_28.py', 'taller/src/l28/partes/01.scene.js'), encoding='utf-8').read()
+ok(_s01.count("OA.scene('det2-") == 5 and "OA.scene('det2-casos'" in _s01 and _s01.count('dtRitmo(dtDur(CT))') == 4, 'H01 v008 cinco escenas; las cuatro por pasos con ritmo según la lectura')
+for _ct, _run in (([1, 2, 3, 4, 8, 17], 66500), ([2, 4, 6, 9], 38500), ([2, 5, 6, 14, 20, 22, 25, 34], 117000), ([13, 25, 37, 45], 128500)): ok(sum(4000 + 2500*(c_ - (_ct[i_ - 1] if i_ else 0)) for i_, c_ in enumerate(_ct)) == _run and str(_ct) in _s01, 'H01 v008 duración de cada animación = 4 s por paso + 2,5 s por línea nueva')
+# <<< H01 v008
+# >>> H02 v007
+# Control del prompt maestro (1-dic): H02 «Determinante de tercer orden» v007. Tres caminos distintos:
+#  (1) cada línea numérica o con letras de la hoja se lee del archivo y se evalúa con fracciones exactas (un evaluador de TeX);
+#  (2) las mismas cuentas, escritas a mano aquí como números;
+#  (3) las escenas se ejecutan con node: lecturas, registro, rótulos que cambian, frases del lienzo y recorrido de la reproducción.
+import re as _re2, os as _os2, json as _js2, random as _rd2, subprocess as _sp2
+_RZ = _os2.path.dirname(_os2.path.dirname(_os2.path.dirname(_os2.path.abspath(__file__))))
+_h02 = open(_RZ + '/taller/src/l28/partes/02.art.html', encoding='utf-8').read()
+_s02 = open(_RZ + '/taller/src/l28/partes/02.scene.js', encoding='utf-8').read()
+_c02 = [0, 0]  # comprobaciones, igualdades evaluadas desde el texto
+def ok2(c, m):
+    _c02[0] += 1; ok(c, 'H02 v007 ' + m)
+def _d3x(m): return m[0][0]*(m[1][1]*m[2][2] - m[1][2]*m[2][1]) - m[0][1]*(m[1][0]*m[2][2] - m[1][2]*m[2][0]) + m[0][2]*(m[1][0]*m[2][1] - m[1][1]*m[2][0])
+class _NoEv(Exception): pass
+def _ev(s, env):
+    """valor exacto de una expresión TeX sencilla (números, letras sueltas, productos, fracciones, potencias, valor absoluto, determinantes 2×2 y 3×3)"""
+    s = _re2.sub(r'(\d)\\,(\d\d\d)', r'\1\2', s)  # 24\,000 es el número 24000
+    for q in ('\\left', '\\right', '\\,', '\\;', '\\!', '\\qquad', '\\quad', '✓', '\\small'): s = s.replace(q, ' ')
+    s = s.replace('\\ ', ' ').strip()
+    if not s: raise _NoEv()
+    val = []
+    def guarda(x): val.append(x); return ' §%d§ ' % (len(val) - 1)
+    def mat(m):
+        filas = [[_ev(c, env) for c in f.split('&')] for f in m.group(1).split('\\\\')]
+        if len(filas) == 2 and all(len(f) == 2 for f in filas): return guarda(filas[0][0]*filas[1][1] - filas[0][1]*filas[1][0])
+        if len(filas) == 3 and all(len(f) == 3 for f in filas): return guarda(_d3x(filas))
+        raise _NoEv()
+    s = _re2.sub(r'\\begin\{vmatrix\}(.*?)\\end\{vmatrix\}', mat, s)
+    s = _re2.sub(r'\\[dt]?frac\{([^{}]*)\}\{([^{}]*)\}', lambda m: guarda(_ev(m.group(1), env)/_ev(m.group(2), env)), s)
+    s = _re2.sub(r'\\[dt]?frac(\d)(\d)', lambda m: guarda(Fr(int(m.group(1)), int(m.group(2)))), s)
+    s = _re2.sub(r'\|([^|]+)\|', lambda m: guarda(abs(_ev(m.group(1), env))), s)
+    s = s.replace('{,}', '.').replace('\\cdot', '*').replace(':', '/')
+    s = _re2.sub(r'\^\{(\d+)\}', r' ^\1 ', s)
+    if '\\' in s or '{' in s or '}' in s or '&' in s: raise _NoEv()
+    tok = _re2.findall(r'§\d+§|\^\d+|\d+(?:\.\d+)?|[a-z]|[-+*/()]', s)
+    if ''.join(tok) != s.replace(' ', ''): raise _NoEv()
+    out = []; prev = None
+    for tk in tok:
+        if tk[0] == '§': cur = 'V'; py = '_v[%s]' % tk[1:-1]
+        elif tk[0] == '^': cur = 'P'; py = '**%s' % tk[1:]
+        elif tk[0].isdigit(): cur = 'V'; py = "Fr('%s')" % tk
+        elif tk.isalpha():
+            if tk not in env: raise _NoEv()
+            cur = 'V'; py = "_e['%s']" % tk
+        elif tk == '(': cur = '('; py = tk
+        elif tk == ')': cur = ')'; py = tk
+        else: cur = 'O'; py = tk
+        if prev in ('V', ')', 'P') and cur in ('V', '('): out.append('*')
+        out.append(py); prev = cur
+    try: return eval(''.join(out), {'Fr': Fr, '_v': val, '_e': env, '__builtins__': {}})
+    except _NoEv: raise
+    except Exception: raise _NoEv()
+_rd2.seed(2802)
+_ENVS = [dict((ch, Fr(_rd2.choice([-7, -5, -3, -2, 2, 3, 5, 7, 11]), _rd2.choice([1, 2, 3]))) for ch in 'abcdefghipqx') for _ in range(4)]
+def _cadena(f, envs, donde, cur=None):
+    """comprueba una cadena «A = B = C»; devuelve el último valor en cada entorno (o None si no se pudo evaluar)"""
+    partes = f.split('='); res = cur
+    for i_, pz in enumerate(partes):
+        if i_ == 0 and not pz.strip(): continue
+        try: vs = [_ev(pz, e) for e in envs]
+        except _NoEv: res = None; continue
+        if res is not None:
+            _c02[1] += 1; ok2(vs == res, 'cuenta que no calza en «' + donde[:70] + '»: ' + pz.strip()[:50])
+        res = vs
+    return res
+def _trozos(nota, envs, donde):
+    for pz in _re2.split(r'\\text\{[^{}]*\}', nota):
+        pz = _re2.sub(r'^\^\{\d\}', '', pz.strip())
+        if '=' in pz: _cadena(pz, envs, donde)
+_PIN = [dict(a=Fr(1), b=Fr(2), c=Fr(3), d=Fr(0), e=Fr(4), f=Fr(5), g=Fr(1), h=Fr(0), i=Fr(6))]
+_bloques = _re2.findall(r'\\\[\\begin\{aligned\}(.*?)\\end\{aligned\}\\\]', _h02, _re2.S)
+for _b in _bloques:
+    envs = _PIN if ('aei&=1\\cdot 4' in _b or 'ceg&=3\\cdot 4' in _b) else _ENVS; cur = None
+    for fila_ in _b.split('\\\\[6pt]'):
+        sub = fila_.split('\\\\[-2pt]'); ppal = sub[0].replace('\\\\ &\\quad', ' ').strip()  # una fila larga puede seguir en un segundo renglón
+        for nt in sub[1:]:
+            nt = nt.strip(); ok2(nt.startswith('&\\ \\ {\\small ') and nt.endswith('}'), 'nota mal formada: ' + nt[:50]); _trozos(nt[len('&\\ \\ {\\small '):-1], envs, nt)
+        ok2(ppal.count('&=') == 1 and len(sub) >= 2, 'fila sin su nota o sin «&=»: ' + ppal[:60])
+        izq, der = ppal.split('&=', 1)
+        if izq.strip():
+            cur = None
+            if '\\text' not in izq:
+                try: cur = [_ev(izq, e) for e in envs]
+                except _NoEv: cur = None
+        cur = _cadena('=' + der, envs, ppal, cur)
+        ok2(cur is not None, 'lado derecho que no se pudo evaluar: ' + ppal[:70])
+_sinbloq = _re2.sub(r'\\\[.*?\\\]', ' ', _h02, flags=_re2.S)
+for _f in _re2.findall(r'\\\((.*?)\\\)', _sinbloq, _re2.S):
+    if '=' not in _f: continue
+    lim = _re2.sub(r'\\[a-zA-Z]+', '', _re2.sub(r'\\text\{[^{}]*\}', '', _f))
+    if _re2.search(r'[a-zA-Z]', lim): continue  # con letras: son definiciones o ecuaciones; se comprueban a mano más abajo
+    _trozos(_f, [{}], _f)
+ok2(len(_bloques) >= 57 and _c02[1] >= 400, 'el evaluador leyó menos bloques o igualdades de lo esperado: %d bloques, %d igualdades' % (len(_bloques), _c02[1]))
+# fórmulas bien cerradas (llaves, entornos, \left y \right)
+for _m in _re2.finditer(r'\\\[(.*?)\\\]|\\\((.*?)\\\)', _h02, _re2.S):
+    _b = _m.group(1) or _m.group(2) or ''; _n = 0; _bad = False
+    for _ch in _b:
+        _n += (_ch == '{') - (_ch == '}'); _bad = _bad or _n < 0
+    ok2(_n == 0 and not _bad and _b.count('\\begin{') == _b.count('\\end{') and _b.count('\\left') == _b.count('\\right'), 'fórmula con llaves o entornos sin cerrar: ' + _b[:60])
+ok2(_h02.count('\\(') == _h02.count('\\)') and _h02.count('\\[\\begin{aligned}') == _h02.count('\\end{aligned}\\]'), 'delimitadores de fórmula desparejados')
+# pie, animaciones y molde
+ok2('AL-L28-H02 · v007 · Pendiente de APR' in _h02 and _h02.count('data-scene=') == 3 and all('data-scene="%s"' % n_ in _h02 for n_ in ('det3-idea', 'det3-num', 'det3-vol')), 'pie v007 y tres animaciones')
+ok2(_h02.count('Cómo leer la animación') == 3 and _h02.count('<ul class="keys">') == 3 and 'Se usó sin demostrarlo en esta hoja' in _h02 and 'Símbolos de esta hoja y cómo se leen' in _h02 and 'De la vida cotidiana' in _h02 and _h02.count('<summary>Pista</summary>') == 3 and _h02.count('<summary>Solución paso a paso</summary>') == 3, 'molde: cómo leer, claves, símbolos, usado sin demostrar, ejercicios A, B, C')
+ok2(not _re2.search(r'aprobad|\bAPR de', _h02, _re2.I), 'la hoja no declara aprobación')
+# (2) las cuentas, escritas a mano
+ok2(4*6 == 24 and 5*0 == 0 and 24 - 0 == 24 and 1*24 == 24 and 0*6 == 0 and 5*1 == 5 and 0 - 5 == -5 and -2*(-5) == 10 and 0*0 == 0 and 4*1 == 4 and 0 - 4 == -4 and 3*(-4) == -12 and 24 + 10 == 34 and 34 + (-12) == 34 - 12 == 22 == det3([[1, 2, 3], [0, 4, 5], [1, 0, 6]]), 'encabezado y ejemplo 1: menores 24, −5, −4; aportes 24, 10, −12; suma 22')
+ok2(2*3 == 6 and 6*4 == 24 and 3*4 == 12 and 0*0 == 0 and 12 - 0 == 12 and 2*12 == 24 and 0*4 == 0 and -0*0 == 0 and 3*0 == 0 and 24 + 0 == 24 and det3([[2, 0, 0], [0, 3, 0], [0, 0, 4]]) == 24, 'caja 2 × 3 × 4: volumen 24 y determinante 24')
+ok2(2*0 == 0 and 1*3 == 3 and 0 - 3 == -3 and 1*(-3) == -3 and -1*(-3) == 3 and 2*3 == 6 and 6 - 6 == 0 and 0*0 == 0 and -3 + 3 == 0 and 0 + 0 == 0 and det3([[1, 1, 0], [2, 2, 1], [3, 3, 0]]) == 0 and -3 + (-3) == -6 and -6 + 0 == -6, 'caso del signo: dos columnas iguales dan 0; con signo + daría −6')
+ok2(all(det3([[p_, p_, r_], [q_, q_, s_], [t_, t_, u_]]) == 0 for p_, q_, t_, r_, s_, u_ in itertools.product(range(-2, 3), repeat=6)), 'dos columnas iguales: determinante 0 (rejilla de enteros)')
+ok2(1*4 == 4 and 4*6 == 24 and 2*5 == 10 and 10*1 == 10 and 3*0 == 0 and 0*0 == 0 and 24 + 10 == 34 and 34 + 0 == 34 and 3*4 == 12 and 12*1 == 12 and 1*5 == 5 and 5*0 == 0 and 2*0 == 0 and 0*6 == 0 and 12 + 0 == 12 and 34 - 12 == 22, 'seis productos con la matriz del encabezado: 34 − 12 = 22')
+for a_, b_, c_, d_, e_, f_, g_, h_, i_ in itertools.product((-2, 0, 3), (-1, 2), (0, 5), (-3, 1), (2, -2), (0, 4), (1, -1), (3, 0), (-2, 2)):
+    ok2(a_*(e_*i_ - f_*h_) - b_*(d_*i_ - f_*g_) + c_*(d_*h_ - e_*g_) == a_*e_*i_ - a_*f_*h_ - b_*(d_*i_ - f_*g_) + c_*(d_*h_ - e_*g_) == a_*e_*i_ - a_*f_*h_ - b_*d_*i_ + b_*f_*g_ + c_*(d_*h_ - e_*g_) == a_*e_*i_ - a_*f_*h_ - b_*d_*i_ + b_*f_*g_ + c_*d_*h_ - c_*e_*g_ == a_*e_*i_ + b_*f_*g_ + c_*d_*h_ - c_*e_*g_ - a_*f_*h_ - b_*d_*i_ == det3([[a_, b_, c_], [d_, e_, f_], [g_, h_, i_]]), 'la misma fórmula, desarrollada: cada línea (rejilla de enteros)')
+    ok2(det3([[a_, b_, c_], [0, e_, f_], [0, 0, i_]]) == a_*(e_*i_ - f_*0) - b_*(0*i_ - f_*0) + c_*(0*0 - e_*0) == a_*e_*i_, 'ejemplo 3: triangular superior, determinante = producto de la diagonal')
+ok2(2*2 == 4 and 1*0 == 0 and 4 - 0 == 4 and abs(4) == 4 and det2(2, 1, 0, 2) == 4, 'área de la base: 4')
+for _hc in range(-200, 251):
+    _hh = Fr(_hc, 100); _D = det3([[2, 1, Fr(1, 2)], [0, 2, Fr(1, 2)], [0, 0, _hh]])
+    ok2(2*_hh - Fr(1, 2)*0 == 2*_hh and 0*_hh - Fr(1, 2)*0 == 0 and 0*0 - 2*0 == 0 and 2*(2*_hh) - 1*0 + Fr(1, 2)*0 == 4*_hh == _D and abs(_D) == 4*abs(_hh) and (_D > 0) == (_hh > 0) and (_D == 0) == (_hh == 0), 'volumen: determinante 4h, volumen |4h| = 4|h|, signo según h (h de −2 a 2,5, de centésima en centésima)')
+ok2(4*2 == 8 and abs(2) == 2 and 4*0 == 0 and 4*Fr(-3, 2) == -6 and abs(Fr(-3, 2)) == Fr(3, 2) and 4*Fr(3, 2) == 6 and abs(-6) == 6, 'volumen: los tres casos con números (h = 2, 0, −1,5)')
+ok2(1*5 == 5 and (-2)*4 == -8 and 5 - (-8) == 5 + 8 == 13 and 2*13 == 26 and 3*5 == 15 and (-2)*(-1) == 2 and 15 - 2 == 13 and -(-1) == 1 and 1*13 == 13 and 3*4 == 12 and 1*(-1) == -1 and 12 - (-1) == 12 + 1 == 13 and 0*13 == 0 and 26 + 13 == 39 and 39 + 0 == 39 == det3([[2, -1, 0], [3, 1, -2], [-1, 4, 5]]), 'ejemplo 2: 39')
+ok2(3*(-2) == -6 and 4*0 == 0 and -6 - 0 == -6 and 2*(-6) == -12 and 0*(-2) == 0 and 0 - 0 == 0 and -5*0 == 0 and 3*0 == 0 and (-1)*0 == 0 and -12 + 0 == -12 and 2*3 == 6 and 6*(-2) == -12 == det3([[2, 5, -1], [0, 3, 4], [0, 0, -2]]), 'ejemplo 3: −12')
+for x_ in _G + [Fr(7), Fr(-9, 4)]:
+    ok2(x_*1 - 1*1 == x_ - 1 and 2*1 - 1*0 == 2 and -1*2 == -2 and 2*1 - x_*0 == 2 and 0*2 == 0 and x_*(x_ - 1) + (-2) + 0 == x_*(x_ - 1) - 2 == x_*x_ - x_*1 - 2 == x_*x_ - x_ - 2 == det3([[x_, 1, 0], [2, x_, 1], [0, 1, 1]]) == (x_ - 2)*(x_ + 1) == x_*x_ + x_*1 - 2*x_ - 2*1 == x_*x_ + x_ - 2*x_ - 2, 'ejemplo 4: determinante x² − x − 2 = (x − 2)(x + 1)')
+    for p_, q_ in itertools.product((-2, 1, 3), repeat=2): ok2((x_ + p_)*(x_ + q_) == x_*x_ + x_*q_ + p_*x_ + p_*q_ == x_*x_ + (p_ + q_)*x_ + p_*q_, 'ejemplo 4: (x + p)(x + q)')
+ok2(-2 + 1 == -1 and -2*1 == -2 and 2 - 2 + 2 == 0 + 2 == 2 and -1 + 1 - 1 == 0 - 1 == -1 and [x_ for x_ in range(-60, 61) if det3([[x_, 1, 0], [2, x_, 1], [0, 1, 1]]) == 0] == [-1, 2], 'ejemplo 4: raíces 2 y −1, y ninguna otra entera (un polinomio de grado 2 tiene a lo más 2)')
+ok2(2*1 == 2 and 1*1 == 1 and 2 - 1 == 1 and 2*1 == 2 and 1*0 == 0 and 2 - 0 == 2 and -1*2 == -2 and 2*1 - 2*0 == 2 and 0*2 == 0 and 2 + (-2) == 0 and 0 + 0 == 0 and det3([[2, 1, 0], [2, 2, 1], [0, 1, 1]]) == 0, 'ejemplo 4: comprobación con x = 2')
+ok2((-1)*1 == -1 and -1 - 1 == -2 and (-1)*(-2) == 2 and 2*1 - (-1)*0 == 2 and 2 + (-2) == 0 and det3([[-1, 1, 0], [2, -1, 1], [0, 1, 1]]) == 0, 'ejemplo 4: comprobación con x = −1')
+ok2((-1)*0 == 0 and 4*1 == 4 and 0 - 4 == -4 and 3*(-4) == -12 and 1*0 == 0 and 4*2 == 8 and 0 - 8 == -8 and -0*(-8) == 0 and 1*1 == 1 and (-1)*2 == -2 and 1 - (-2) == 1 + 2 == 3 and 2*3 == 6 and -12 + 0 == -12 and -12 + 6 == -6 == det3([[3, 0, 2], [1, -1, 4], [2, 1, 0]]), 'ejercicio A: −6')
+ok2(5*9 == 45 and 6*8 == 48 and 45 - 48 == -3 and 1*(-3) == -3 and 4*9 == 36 and 6*7 == 42 and 36 - 42 == -6 and -2*(-6) == 12 and 4*8 == 32 and 5*7 == 35 and 32 - 35 == -3 and 3*(-3) == -9 and -3 + 12 == 9 and 9 + (-9) == 9 - 9 == 0 == det3([[1, 2, 3], [4, 5, 6], [7, 8, 9]]) and abs(0) == 0, 'ejercicio B: 0')
+ok2((2*2, 2*5, 2*8) == (4, 10, 16) and (1 - 4, 4 - 10, 7 - 16) == (-3, -6, -9) and (-3 + 3, -6 + 6, -9 + 9) == (0, 0, 0) and (4 - 1, 10 - 4, 16 - 7) == (3, 6, 9), 'ejercicio B: la tercera columna es dos veces la segunda menos la primera')
+ok2(30*20 == 600 and 5*0 == 0 and 600 - 0 == 600 and 40*600 == 24000 and 0*20 == 0 and 0 - 0 == 0 and -10*0 == 0 and 0*0 == 0 and 30*0 == 0 and 5*0 == 0 and 24000 + 0 == 24000 == det3([[40, 10, 5], [0, 30, 5], [0, 0, 20]]) and abs(24000) == 24000 and Fr(24000, 1000) == 24 and 40*30 == 1200 and 10*0 == 0 and 1200 - 0 == 1200 == det2(40, 10, 0, 30) and 1200*20 == 24000, 'ejercicio C: 24 000 cm³, 24 litros; por base por altura, 1200 · 20 = 24 000')
+# (3) las escenas, ejecutadas con node
+_JS = r"""
+const fs = require('fs'), R = process.argv[1];
+const OA = {scenes:{}, mj:false, scene(n, d){ this.scenes[n] = d; }, num(v, d){ let s = v.toFixed(d); if (Number(s) === 0) s = (0).toFixed(d); return s.replace('.', '{,}'); }};
+globalThis.OA = OA; globalThis.window = {};
+(0, eval)(['_txt.js', '_det.js', '02.scene.js'].map(f => fs.readFileSync(R + '/taller/src/l28/partes/' + f, 'utf8')).join('\n'));
+function corre(def, v){ const txt = [], labs = {}, kids = [{}].concat(def.labels.map(l => ({dataset:{tex:l[1]}, replaceChildren(){}, id:l[0]})));
+  const canvas = {clientWidth:340, parentNode:{children:kids}};
+  const ctx = new Proxy({canvas}, {get(t, k){ if (k in t) return t[k]; if (k === 'fillText') return (s) => { txt.push(String(s)); }; if (k === 'measureText') return () => ({width:60}); if (k === 'createLinearGradient') return () => ({addColorStop(){}}); return () => {}; }, set(t, k, x){ t[k] = x; return true; }});
+  const W = def.world, w = 340, h = 340*def.aspect;
+  const S = {W, world:W, ctx, w, h, C:{ink:'#000', muted:'#666', sec:'#00f', rise:'#f80', tan:'#800', alt:'#080', bg:'#fff', grid:'#ccc'}, X:x => (x - W.x0)/(W.x1 - W.x0)*w, Y:y => h - (y - W.y0)/(W.y1 - W.y0)*h,
+    line(){}, poly(){}, arc(){}, lab(id, px, py, ax, ay, show){ labs[id] = show ? [Math.round(px), Math.round(py)] : null; }, labW(){ return 60; }};
+  def.draw(S, v); const din = {}; kids.slice(1).forEach(k => { din[k.id] = k.dataset.tex; });
+  return {txt, labs, din, lectura:def.readout(v)[0][1], pie:def.caption(v)}; }
+const out = {};
+for (const n of Object.keys(OA.scenes)){ const def = OA.scenes[n], o = out[n] = {run:def.anim.run, world:def.world, aspect:def.aspect, labels:def.labels, est:[], rec:[]};
+  if (n === 'det3-vol'){ for (let c = -20; c <= 25; c++){ const v = {h:c/10}; def.onInput(v); o.est.push(Object.assign({h:c/10}, corre(def, v))); }
+    for (let i = 0; i <= 1000; i++){ const v = {}; def.anim.apply(i/1000, v); const r = corre(def, v); o.rec.push({p:i/1000, h:v.h, txt:r.txt, din:r.din, lectura:r.lectura, pie:r.pie}); } }
+  else { for (let k = 1; k <= 5; k++){ const v = {paso:k}; def.onInput(v); o.est.push(Object.assign({k}, corre(def, v))); }
+    for (let i = 0; i <= 1000; i++){ const v = {}; def.anim.apply(i/1000, v); o.rec.push({p:i/1000, k:v.paso, u:v.u}); } } }
+process.stdout.write(JSON.stringify(out));
+"""
+try: _esc = _js2.loads(_sp2.run(['node', '-e', _JS, _RZ], capture_output=True, text=True, timeout=120, check=True).stdout)
+except Exception as _x: _esc = None; ok2(False, 'no se pudieron ejecutar las escenas con node: ' + str(_x)[:300])
+def _lineas(lec):
+    ok2(lec.startswith('\\begin{aligned}') and lec.endswith('\\end{aligned}'), 'lectura que no viene de dtPasos')
+    ls = lec[len('\\begin{aligned}'):-len('\\end{aligned}')].split('\\\\[5pt]'); out_ = []
+    for n_, l_ in enumerate(ls):
+        pre = '&\\textbf{%d.}\\ \\ ' % (n_ + 1); ok2(l_.startswith(pre), 'línea de lectura sin su número'); out_.append(l_[len(pre):].split('\\\\[-3pt]&\\qquad{\\small')[0].replace('\\\\[2pt]&\\qquad\\quad', ' '))  # una línea larga puede seguir en un segundo renglón
+    return out_
+def _lee(ls, envs, donde):
+    cur = None; n0 = _c02[1]
+    for l_ in ls:
+        if l_.startswith('='): cur = _cadena(l_, envs, donde + ' · ' + l_, cur); ok2(cur is not None, 'línea de lectura que no se pudo evaluar: ' + l_[:60])
+        elif '\\text' in l_: _trozos(l_, envs, donde + ' · ' + l_); cur = None
+        else: cur = _cadena(l_, envs, donde + ' · ' + l_)
+    return _c02[1] - n0
+def _frases(txts, donde):
+    for t_ in txts:
+        if _re2.fullmatch(r'\d', t_): continue  # número de orden de cada fila del registro
+        ok2(len(t_) <= 50 and not _re2.search(r'\d|[=+<>|·−]', t_), 'frase del lienzo de más de 50 caracteres o con números o signos como texto plano (%s): %s' % (donde, t_))
+if _esc:
+    ok2(sorted(_esc) == ['det3-idea', 'det3-num', 'det3-vol'], 'tres escenas definidas')
+    for _n in ('det3-idea', 'det3-num'):
+        _e = _esc[_n]; _ct = [len(_lineas(s_['lectura'])) for s_ in _e['est']]
+        ok2(_ct == ([2, 5, 8, 11, 13] if _n == 'det3-idea' else [2, 8, 14, 20, 25]), _n + ': la lectura crece paso a paso y no pierde líneas')
+        ok2(all(_lineas(_e['est'][j_]['lectura']) == _lineas(_e['est'][4]['lectura'])[:_ct[j_]] for j_ in range(5)), _n + ': cada paso conserva las líneas de los anteriores')
+        ok2(_e['run'] == sum(4000 + 2500*(c_ - (_ct[j_ - 1] if j_ else 0)) for j_, c_ in enumerate(_ct)), _n + ': duración según las líneas nuevas de cada paso')
+        _nl = _lee(_lineas(_e['est'][4]['lectura']), _ENVS, _n + ' lectura'); ok2(_nl >= (3 if _n == 'det3-idea' else 18), _n + ': igualdades evaluadas en la lectura: %d' % _nl)
+        _lab = dict((l_[0], l_[1]) for l_ in _e['labels']); _nr = _c02[1]
+        for j_ in range(1, 6): _trozos(_lab['R%d' % j_], _ENVS, _n + ' registro R%d' % j_)
+        ok2(_c02[1] - _nr >= (3 if _n == 'det3-idea' else 8), _n + ': igualdades evaluadas en el registro')
+        for j_, s_ in enumerate(_e['est']):
+            _frases(s_['txt'], _n)
+            ok2(all(s_['labs'].get('R%d' % m_) is not None for m_ in range(1, j_ + 2)) and all(s_['labs'].get('R%d' % m_) is None for m_ in range(j_ + 2, 6)), _n + ': el registro acumula una fila por paso')
+            ok2(all(s_['labs'].get('N%d' % m_) is not None for m_ in range(2, min(j_ + 1, 4) + 1)) and all(s_['labs'].get(i_) is not None for i_ in ['Q', 'PS', 'f1', 'f2', 'f3', 'c1', 'c2', 'c3'] + ['M%d' % m_ for m_ in range(9)]), _n + ': aportes, pregunta, filas, columnas y entradas quedan a la vista en cada paso')
+            ok2(s_['din']['PS'] == '\\small\\text{paso }%d\\text{ de }5' % (j_ + 1) and (s_['labs'].get('F') is not None) == (j_ == 4), _n + ': contador de pasos como fórmula; la respuesta aparece en el paso 5')
+        ok2([r_['k'] for r_ in _e['rec']] == sorted(r_['k'] for r_ in _e['rec']) and set(r_['k'] for r_ in _e['rec']) == {1, 2, 3, 4, 5} and _e['rec'][-1]['u'] == 1 and _e['rec'][0]['u'] == 0, _n + ': la reproducción pasa por los cinco pasos en orden y termina completa')
+        for k_ in range(1, 6):
+            ms = [r_ for r_ in _e['rec'] if r_['k'] == k_]; quieto = sum(1 for r_ in ms if r_['u'] == 1)*_e['run']/1000
+            ok2(quieto >= 0.55*(len(ms)*_e['run']/1000) and quieto >= 5500, _n + ': el paso %d queda quieto menos de 5,5 s' % k_)
+    _e = _esc['det3-vol']; ok2(_e['run'] == 26000 and len(_e['est']) == 46, 'det3-vol: duración y 46 posiciones del deslizador')
+    for s_ in _e['est'] + _e['rec']:
+        hc_ = round(s_['h']*100); hh_ = Fr(hc_, 100); ls_ = _lineas(s_['lectura']); nl_ = _lee(ls_, [dict(h=hh_)], 'det3-vol h=%s' % hh_)
+        ok2(len(ls_) == 28 and nl_ >= 24, 'det3-vol: lectura de 28 líneas con al menos 24 igualdades evaluadas (h = %s): %d' % (hh_, nl_))
+        ok2(('h=' + ('%.2f' % float(hh_)).replace('.', '{,}').replace('-0{,}00', '0{,}00')) in ls_[1], 'det3-vol: la lectura usa el mismo h redondeado que la figura (h = %s): %s' % (hh_, ls_[1]))
+        cl_ = 'determinante }0' if hc_ == 0 else ('signo }+' if hc_ > 0 else 'signo }-'); fr_ = 'Determinante cero' if hc_ == 0 else ('Determinante positivo' if hc_ > 0 else 'Determinante negativo')
+        ok2(cl_ in ls_[27] and sum(1 for t_ in s_['txt'] if t_.startswith(fr_)) == 1 and sum(1 for t_ in s_['txt'] if t_.startswith('Determinante')) == 1, 'det3-vol: dibujo, clasificación y lectura dicen lo mismo (h = %s)' % hh_)
+        _frases(s_['txt'], 'det3-vol')
+        for id_ in ('VA', 'VV'): _trozos(s_['din'][id_].replace('|h|=', '|%s|=' % ('(%s)' % float(hh_) if hh_ < 0 else float(hh_))).replace('.', '{,}'), [dict(h=hh_)], 'det3-vol rótulo ' + id_)
+        ok2(s_['din']['VV'].endswith('=' + ('%.2f' % float(4*abs(hh_))).replace('.', '{,}')) and ('=' + ('%.2f' % float(abs(hh_))).replace('.', '{,}')) in s_['din']['VA'] and ('%.2f' % float(4*hh_)).replace('.', '{,}').replace('-0{,}00', '0{,}00') in s_['pie'], 'det3-vol: altura, volumen y pie con los valores exactos (h = %s)' % hh_)
+    for s_ in _e['est']: ok2(all(s_['labs'].get(i_) is not None for i_ in ('PU', 'PV', 'PW', 'AX', 'AY', 'AZ', 'AO', 'BA', 'CH', 'AH', 'VW', 'VA', 'VV', 'gz-2', 'gz-1', 'gz1', 'gz2', 'gz3')), 'det3-vol: ejes, coordenadas de u y v, base, marca h, cota de altura y valores quedan siempre a la vista')
+    _rec = _e['rec']; _z = [r_['p'] for r_ in _rec if r_['h'] == 0]
+    ok2(_rec[0]['h'] == 2.5 and _rec[-1]['h'] == -2 and all(_rec[j_]['h'] >= _rec[j_ + 1]['h'] for j_ in range(1000)) and len(_z) >= 240 and min(_z) <= 0.38 and max(_z) >= 0.62 and (max(_z) - min(_z))*_e['run'] >= 6000, 'det3-vol: la reproducción baja de 2,5 a −2, pasa exactamente por h = 0 y se detiene ahí al menos 6 s')
+    ok2(max(abs(_rec[j_]['h'] - _rec[j_ + 1]['h']) for j_ in range(1000)) < 0.012, 'det3-vol: h avanza sin saltos')
+    ok2(all(0 < len(l_) <= 45 for l_ in _re2.findall(r"dtQue\(S, '([^']*)', '([^']*)'\)", _s02)[0]) and all(0 < len(l_) <= 45 for m_ in _re2.findall(r"que:\['([^']*)', '([^']*)'\]", _s02) for l_ in m_), 'franjas «Qué muestra» de 45 caracteres o menos por línea')
+ok2(_s02.count('dtQue(') == 2 and _s02.count('dtPasos(') == 2 and _s02.count('oaRegF(') == 1 and _s02.count("OA.scene('det3-") == 3 and 'fillText(\'paso' not in _s02, 'escenas: franja, lectura con dtPasos y registro con frases')
+print('H02 v007: %d comprobaciones (%d igualdades leídas de la hoja y de las escenas), %d errores' % (_c02[0], _c02[1], len(set(m_ for m_ in err if m_.startswith('H02 v007')))))
+for m_ in sorted(set(m_ for m_ in err if m_.startswith('H02 v007')))[:40]: print('   ·', m_)
+# <<< H02 v007
 print('Lote 28 H01–H11: sin errores' if not err else 'ERRORES: ' + '; '.join(sorted(set(err)))); sys.exit(1 if err else 0)
