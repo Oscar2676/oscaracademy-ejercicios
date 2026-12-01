@@ -16,6 +16,9 @@ function h2Fila(cfg){
   for (j = 0; j < N; j++) PZ.push(['R' + (j + 1), cfg.reg[j][0], cfg.reg[j][1], j === N - 1 ? 'diff' : '']);
   /* segunda fila del último paso del registro (una operación por fila): solo si la escena la trae */
   if (cfg.reg2) PZ.push(['R6', cfg.reg2[0], cfg.reg2[1], 'diff']);
+  /* segundo renglón de la respuesta (cuando no cabe en uno en un teléfono): solo si la escena lo trae */
+  if (cfg.F2) PZ.push(['F2', cfg.F2[0], cfg.F2[1], 'diff']);
+  var QY = cfg.F2 ? 4.08 : 3.92; /* con respuesta de dos renglones, la pregunta sube un poco para dejarle sitio al segundo */
   function cx(i){ return 0.2 + (i % 3)*0.8; } function cy(i){ return 2.6 - Math.floor(i/3)*0.8; }
   return {
     /* con una segunda fila en el último paso del registro, el lienzo baja medio renglón más para que no se corte en un teléfono */
@@ -50,9 +53,10 @@ function h2Fila(cfg){
         c.globalAlpha = 1; c.strokeStyle = C.rise; c.lineWidth = 1.4; c.strokeRect(X(2.42 + cj*q), Y(yj + 1.5*q), q*s, q*s);
         L('N' + j, 2.98, yj, 0); }
       for (i = 0; i < 9; i++) L('M' + i, cx(i), cy(i));
-      L('Q', -1.2, 3.92, 0); /* la pregunta queda; la respuesta se escribe a su lado */
+      L('Q', -1.2, QY, 0); /* la pregunta queda; la respuesta se escribe a su lado */
       dtQue(S, cfg.que[0], cfg.que[1]);
-      T.fin(); S.lab('F', X(-1.2) + S.labW('Q') + 8, Y(3.92), 0, -50, k === N && u > 0.5);
+      T.fin(); S.lab('F', X(-1.2) + S.labW('Q') + 8, Y(QY), 0, -50, k === N && u > 0.5);
+      if (cfg.F2) S.lab('F2', X(-1.2) + S.labW('Q') + 8 + 34, Y(QY - 0.38), 0, -50, k === N && u > 0.5);
       dtDin(S, PZ, 'PS', '\\small\\text{paso }' + k + '\\text{ de }' + N, 'paso ' + k + ' de ' + N); S.lab('PS', X(5.2), Y(0.3), -100, -50, true);
       oaRegF(S, k, N, -1.2, -0.9, cfg.fila, cfg.FR);
       if (cfg.reg2) S.lab('R6', X(-1.2) + 25, Y(-0.9) + cfg.fila[N - 1] + 38, 0, -50, k === N && u > 0.5);
@@ -64,7 +68,7 @@ function h2Fila(cfg){
 /* L28 H02 · desarrollo por la primera fila, con letras */
 OA.scene('det3-idea', h2Fila({
   ent:['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i'],
-  Q:['\\det A=\\ ?', 'det A = ?'], F:['\\small\\Longrightarrow\\ a(ei-fh)-b(di-fg)+c(dh-eg)', '⟹ a(ei − fh) − b(di − fg) + c(dh − eg)'],
+  Q:['\\det A=\\ ?', 'det A = ?'], F:['\\small\\Longrightarrow\\ \\det A=a(ei-fh)', '⟹ det A = a(ei − fh)'], F2:['\\small{}-\\,b(di-fg)+c(dh-eg)', '− b(di − fg) + c(dh − eg)'],
   ap:[['+\\,a\\begin{vmatrix}e&f\\\\h&i\\end{vmatrix}', '+ a |e f; h i|'], ['-\\,b\\begin{vmatrix}d&f\\\\g&i\\end{vmatrix}', '− b |d f; g i|'], ['+\\,c\\begin{vmatrix}d&e\\\\g&h\\end{vmatrix}', '+ c |d e; g h|']],
   reg:[['\\text{primera fila: }a,\\ b,\\ c', 'primera fila: a, b, c'],
     ['+\\,a\\begin{vmatrix}e&f\\\\h&i\\end{vmatrix}=+\\,a\\,(ei-fh)', '+ a(ei − fh)'],
@@ -79,7 +83,7 @@ OA.scene('det3-idea', h2Fila({
     '\\text{entrada }a\\text{: se tapan la fila }1\\text{ y la columna }1', h2L('queda su menor', '\\begin{vmatrix}e&f\\\\h&i\\end{vmatrix}=ei-fh'), h2L('aporte, con signo más', '+\\,a\\,(ei-fh)'),
     '\\text{entrada }b\\text{: se tapan la fila }1\\text{ y la columna }2', h2L('queda su menor', '\\begin{vmatrix}d&f\\\\g&i\\end{vmatrix}=di-fg'), h2L('aporte, con signo menos', '-\\,b\\,(di-fg)'),
     '\\text{entrada }c\\text{: se tapan la fila }1\\text{ y la columna }3', h2L('queda su menor', '\\begin{vmatrix}d&e\\\\g&h\\end{vmatrix}=dh-eg'), h2L('aporte, con signo más', '+\\,c\\,(dh-eg)'),
-    '\\text{se suman los tres aportes:}', '\\det A=a(ei-fh)-b(di-fg)+c(dh-eg)'],
+    '\\text{se suman los tres aportes:}', h2L('sumar el opuesto de un número', '\\det A=a(ei-fh)-b(di-fg)+c(dh-eg)') + '\\\\[-3pt]&\\qquad{\\small\\text{es restar ese número}}'],
   corte:[2, 5, 8, 11, 13]
 }));
 /* L28 H02 · el mismo desarrollo con números: la matriz del encabezado y del ejemplo 1 */

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Lote 30 · H11 «Límites de funciones trigonométricas» (v002, con las correcciones del segundo revisor: sección 2 ter): comprobación de las cuentas de la hoja. Autocontenido.
+"""Lote 30 · H11 «Límites de funciones trigonométricas» (v002, con las correcciones del segundo revisor, sección 2 ter, y del tercero, sección 2 quáter): comprobación de las cuentas de la hoja. Autocontenido.
 
 EXACTO (sin decimales de máquina):
   · racionales con fractions.Fraction;
@@ -290,7 +290,7 @@ for z in ('mide \\(2\\pi r\\)', 'el teorema de Pitágoras', 'suman \\(180\\) gra
 ok(A.count('sin demostrar') >= 12 and '\\dfrac{\\operatorname{sen}x}{x}' in A and A.count('\\dfrac{\\operatorname{sen}x}{x}') == 1 and '\\infty' not in A, 'H11: avisos «sin demostrar»; sen x / x solo se menciona; sin límites al infinito')
 
 # ───────── 2) todas las relaciones numéricas de la hoja, recalculadas ─────────
-NH = relaciones('hoja', mates_de(A), 190)
+NH = relaciones('hoja', mates_de(A), 340)
 
 dec = lambda q, nd=2: ('%.*f' % (nd, q)).replace('.', '{,}')
 def red(x, nd): return dec(math.floor(abs(x)*10**nd + 0.5)/10**nd*(1 if x >= 0 else -1), nd)
@@ -319,7 +319,7 @@ def cadenas(et, formulas, minimo=0):
             elif lados[0].strip() or not fin: ultimo = None
     ok(hechas >= minimo, '%s: se esperaban al menos %d continuaciones de cadena y se comprobaron %d' % (et, minimo, hechas))
     return hechas
-NC = cadenas('hoja', re.findall(r'\\\[(.*?)\\\]', A, re.S), 14)
+NC = cadenas('hoja', re.findall(r'\\\[(.*?)\\\]', A, re.S), 23)
 # prueba del comprobador de cadenas: una cadena buena pasa y una mala se detecta
 _e = len(err); cadenas('prueba', ['\\begin{aligned}\\tan\\dfrac{\\pi}{6}&=\\dfrac{\\frac{1}{2}}{\\frac{\\sqrt{3}}{2}}&&\\text{x}\\\\ &=\\dfrac{1}{\\sqrt{3}}\\\\ &\\approx 0{,}58\\end{aligned}'], 2); ok(len(err) == _e, 'comprobador de cadenas: rechazó una cadena correcta')
 cadenas('prueba', ['\\begin{aligned}\\tan\\dfrac{\\pi}{6}&=\\dfrac{\\frac{1}{2}}{\\frac{\\sqrt{3}}{2}}\\\\ &=\\dfrac{2}{\\sqrt{3}}\\end{aligned}']); _malo = len(err) > _e; del err[_e:]; ok(_malo, 'comprobador de cadenas: no detectó una cadena falsa')
@@ -440,7 +440,7 @@ antes('el punto del eje donde llega se llama <b>pie de la perpendicular</b>', r'
 antes('(el <b>radio</b> es la distancia del centro al borde)', r'\bradio\b')
 antes('su <b>arco</b>, el pedazo de borde que abarca', r'\barco\b')
 antes('(divisiones; el denominador es el número que divide)', r'denominador', r'cocientes?\b')
-antes('si el numerador (lo que se divide; va arriba)', r'numerador')
+antes('el <b>numerador</b> es el número de arriba y el <b>denominador</b>, el de abajo', r'numerador'); dice('si el numerador (lo que se divide; va arriba)')
 antes('Los dos <b>ejes</b> son las dos rectas, una horizontal y otra vertical, que se cruzan en \\(O\\)', r'eje vertical')
 antes('(su imagen de espejo: está a la misma distancia del eje, al otro lado)', r'reflejo')
 antes('lo que sube es <b>proporcional</b> a lo que avanza: si lo que avanza se divide por un número', r'proporcional')
@@ -499,6 +499,78 @@ ok(A.count('<td>\\(\\cos x\\ne 0\\)</td>') == 2 and A.count('<td>\\(\\operatorna
 # tangentes notables y los límites de los ejemplos y ejercicios, con la tabla exacta
 tanK = lambda k: senK(k)/cosK(k)
 ok(tanK(2) == UNO/R3 == K(0, 0, Fr(1, 3)) and tanK(3) == UNO and tanK(4) == R3 and tanK(0) == CERO and red(float(tanK(2)), 2) == '0{,}58' and red(float(R3), 2) == '1{,}73', 'tangentes notables')
+# ───────── 2 quáter) v002: correcciones tras el tercer revisor independiente ─────────
+SENX4 = '\\operatorname{sen}'; AVISO = A[A.index('<b>Aviso de rigor'):A.index('<h2>De dónde sale, con números</h2>')]
+# imprecisión 1: el pie H tampoco es P (P no está en el eje horizontal), dicho antes de «Así hay dos triángulos»
+dice('Tampoco es \\(P\\): el ángulo \\(\\dfrac{\\pi}{3}\\) está entre \\(0\\) y \\(\\pi\\), así que \\(P\\) está por encima del eje horizontal (se toma de la figura; está en el aviso de rigor), y \\(H\\) está en ese eje. Así hay dos triángulos')
+ok(A.index('El punto \\(H\\) no es \\(O\\)') < A.index('y no es \\(A\\)') < A.index('Tampoco es \\(P\\)') < A.index('Así hay dos triángulos con ángulo recto en \\(H\\)') and 'su punto \\(P\\) está por encima del eje horizontal' in AVISO, 'π/3: H ≠ O, H ≠ A y H ≠ P se descartan, en ese orden, antes de los dos triángulos; lo tomado de la figura está en el aviso')
+ok(senK(4) != CERO and float(senK(4)) > 0 and cosK(4) != CERO and cosK(4) != UNO and 0 < Fr(1, 3) < 1, 'π/3: P no está en el eje horizontal (ordenada positiva, exacta), ni H en O ni en A')
+# imprecisión 2: la tangente es la ordenada de T (altura con signo); en el II cuadrante T queda bajo el eje
+dice('El trazo burdeo va del eje horizontal a \\(T\\), y \\(\\tan a\\) es la altura de \\(T\\) con su signo (su ordenada). En el II cuadrante (en \\(\\dfrac{2\\pi}{3}\\), \\(\\dfrac{3\\pi}{4}\\) y \\(\\dfrac{5\\pi}{6}\\)) \\(T\\) queda por debajo del eje horizontal: su ordenada es negativa, la tangente es negativa, y el largo del trazo burdeo es \\(|\\tan a|\\).',
+     '<li><b>Burdeo:</b> \\(\\tan a\\), la ordenada del punto \\(T\\) (su altura con signo), que está en la recta vertical de abscisa \\(1\\). En el II cuadrante \\(T\\) queda por debajo del eje horizontal y \\(\\tan a\\) es negativa.</li>',
+     'Aquí «altura» es la ordenada de \\(T\\), con su signo: cuando \\(\\tan a\\) es negativa, \\(T\\) queda por debajo del eje horizontal.')
+ok('El trazo burdeo, del eje a \\(T\\), es \\(\\tan a\\)' not in A and 'la altura del punto \\(T\\), que está' not in A and 'esa altura es la tangente' not in E and 'la altura de }T' not in E and 'el trazo burdeo del eje a T es tangente de a' not in E, 'tangente: no queda ninguna frase que la llame «altura» sin signo')
+for k in (8, 9, 10): ok(float(tanK(k)) < 0 and float(senK(k)) > 0 and float(cosK(k)) < 0 and tanK(k) == -tanK(12 - k), 'II cuadrante: tangente negativa (exacta) en %dπ/12, opuesta a la de su reflejo' % k)
+for k in (0, 2, 3, 4, 12): ok(float(tanK(k)) >= 0, 'fuera del II cuadrante la tangente de los ángulos de la escena no es negativa: %dπ/12' % k)
+ok(all(z in E for z in ("\\\\text{: la ordenada de }T\\\\text{, si }\\\\cos a\\\\ne 0", "'tan a = sen a / cos a: la ordenada de T, si cos a ≠ 0'", "['La recta por O y el punto corta a la vertical de', 'la derecha en T. La tangente es la ordenada de T.']", 'tangente de a es la ordenada de T, es decir, su altura con signo. En el segundo cuadrante, en dos pi tercios, tres pi cuartos y cinco pi sextos, el punto T queda por debajo del eje horizontal, su ordenada es negativa y la tangente es negativa.', "\\\\(\\\\tan a\\\\): la ordenada de \\\\(T\\\\)</span>")), 'trig-vivo: registro, pie del paso 4, descripción y leyenda dicen «ordenada» y avisan el signo')
+# P10 a) la barra «/» como raya de fracción: leída en su primera aparición, antes de la primera animación
+_b = A.index('\\(\\pi/6\\) es la misma fracción \\(\\dfrac{\\pi}{6}\\), con barra en vez de raya horizontal, y se lee igual, «pi sextos» o «pi partido por \\(6\\)»')
+ok(re.search(r'\\pi\s*/', A).start() == _b + 2 and _b < A.index('class="stage"') and '/' not in re.sub(r'<[^>]*>', '', re.search(r'<p class="lede">(.*?)</p>', A, re.S).group(1)) and not re.search(r'/', ''.join(mates_de(A[:_b]))), 'barra de fracción: la primera «π/6» de la hoja es la de su lectura, antes de la primera animación')
+ok('π/6' in E and E.index("OA.scene('trig-idea'") > 0 and 'se lee «límite cuando \\(x\\) tiende a pi sextos»' in A and '(bajo \\(\\lim\\), \\(\\pi/6\\) es la fracción \\(\\dfrac{\\pi}{6}\\) escrita con barra: se lee «pi sextos»)' in A, 'barra de fracción: lectura bajo lim y recordatorio en «La regularidad»')
+ok(A.index('va escrito «sube / avanza»: ahí la barra «/» también es una raya de fracción y se lee «sube partido por avanza»') < A.index('\\text{sube / avanza}'), 'barra de fracción: «sube / avanza» se lee antes de usarse')
+ok(all(re.fullmatch(r'\\pi/[2346]', z) for z in re.findall(r'\\pi\s*/\s*\S', A)) and set(re.findall(r'[^<\s]\s*/\s*[^>\s]', re.sub(r'</[a-z0-9]+>', '', SINTEX))) <= {'e / a', '«/»'}, 'barra de fracción: las únicas barras de la hoja son π/2, π/3, π/4, π/6 y «sube / avanza»: %s' % set(re.findall(r'[^<\s]\s*/\s*[^>\s]', re.sub(r'</[a-z0-9]+>', '', SINTEX))))
+# P10 b) factor común: explicado en el aviso (antes de usarse) y en su primer uso; la distributiva, avisada y comprobada exacta
+dice('Sacar <b>factor común</b> es escribir \\(p\\cdot q+p\\cdot u\\) como \\(p\\cdot(q+u)\\)', 'Es la propiedad distributiva, \\(p\\cdot(q+u)=p\\cdot q+p\\cdot u\\), leída al revés (de derecha a izquierda)',
+     'la propiedad distributiva, \\(p\\cdot(q+u)=p\\cdot q+p\\cdot u\\) (con ella se multiplican paréntesis y se saca factor común)',
+     '«Factor común \\(' + SENX4 + 'a\\)»: los dos primeros términos tienen el factor \\(' + SENX4 + 'a\\), y se escribe una sola vez, fuera de un paréntesis.', 'con \\(p=' + SENX4 + 'a\\), \\(q=\\cos h\\) y \\(u=-1\\)', '\\(3\\cdot 5-3=15-3=12\\) y \\(3\\cdot(5-1)=3\\cdot 4=12\\)',
+     '«Factor común \\(\\cos a\\)» es la misma operación del paso 3 del seno, ahora con \\(p=\\cos a\\)', '(un <b>factor</b> es cada uno de los números que se multiplican)')
+ok(A.index('Sacar <b>factor común</b>') < re.search(r'\\text\{factor común', A).start() and A.count('\\text{factor común') == 2 and 'Sacar <b>factor común</b>' in AVISO and 'la propiedad distributiva, \\(p\\cdot(q+u)' in AVISO and A.index('(un <b>factor</b> es') < A.index('Sacar <b>factor común</b>'), 'factor común: se explica antes de su primer uso y la distributiva está en el aviso de rigor')
+_G = [Fr(i, 4) for i in range(-9, 10)]
+for p in _G:
+    for q in _G:
+        ok(all(p*q + p*u == p*(q + u) for u in _G) and p*q - p == p*q + p*(-1) == p*(q - 1), 'distributiva y factor común (exacto) en p = %s, q = %s' % (p, q))
+for i in range(-40, 41):
+    a_, h_ = i/7.0, i/11.0 + 0.3
+    ok(abs((math.sin(a_)*math.cos(h_) - math.sin(a_)) - math.sin(a_)*(math.cos(h_) - 1)) < 1e-12 and abs((math.cos(a_)*math.cos(h_) - math.cos(a_)) - math.cos(a_)*(math.cos(h_) - 1)) < 1e-12, 'factor común sen a y cos a (rejilla)')
+# P10 c) simplificar: explicado antes de la primera vez que se usa; avisado; cada «se simplifica» de la hoja, recalculado exacto
+dice('<b>Simplificar</b> una fracción es dividir su numerador y su denominador por un mismo número distinto de \\(0\\); eso no cambia el valor de la fracción.', '«Se simplifica el \\(2\\)» quiere decir que arriba y abajo se dividió por \\(2\\).',
+     'que una fracción no cambia de valor al simplificarla (al dividir su numerador y su denominador por un mismo número distinto de \\(0\\))', 'Ahí se simplificó la \\(r\\): arriba y abajo se dividió por \\(r\\), que no es \\(0\\).',
+     '«Se simplifica el \\(2\\)»: \\(2\\cdot\\dfrac{\\varepsilon}{2}\\) es \\(\\dfrac{2\\cdot\\varepsilon}{2}\\), y al dividir el numerador y el denominador por \\(2\\) queda \\(\\varepsilon\\).', '\\(2\\cdot\\dfrac{0{,}1}{2}=\\dfrac{0{,}2}{2}=0{,}1\\)')
+ok(re.search(r'[Ss]implific', A).start() == A.index('<b>Simplificar</b> una fracción') + 3 and '<b>Simplificar</b>' in AVISO and 'al simplificarla' in AVISO and len(re.findall(r'[Ss]e simplifica el', A)) == 13, 'simplificar: la primera vez que aparece la palabra es su explicación, y está en el aviso de rigor (usos: %d)' % len(re.findall(r'[Ss]e simplifica el', A)))
+ok(K_de('\\dfrac{6}{4}') == K_de('\\dfrac{3}{2}') == K(Fr(6, 2))/K(Fr(4, 2)) == K(Fr(3, 2)) and K_de('\\dfrac{2\\cdot\\sqrt{3}}{4}') == K_de('\\dfrac{\\sqrt{3}}{2}') and K_de('\\dfrac{2}{4}') == K(Fr(1, 2)) and valor('\\dfrac{2\\pi}{6}').pim == Fr(1, 3) == valor('\\dfrac{\\pi}{3}').pim and K_de('\\dfrac{1\\cdot 2}{2\\cdot\\sqrt{3}}') == K_de('\\dfrac{1}{\\sqrt{3}}') and K_de('\\dfrac{\\sqrt{3}\\cdot 2}{2\\cdot 1}') == R3 and K_de('\\dfrac{2\\cdot\\sqrt{2}}{2}') == R2, 'cada simplificación de la hoja, exacta')
+for q in _G:
+    for d in _G:
+        if d != 0: ok(all((q*c)/(d*c) == q/d for c in _G if c != 0) and 2*(q/2) == (2*q)/2 == q, 'simplificar no cambia el valor (exacto): %s / %s' % (q, d))
+for i in range(-30, 31):
+    x_ = i/9.0 + 0.05
+    if abs(math.cos(x_)) > 1e-6: ok(abs(10*math.sin(x_)/(10*math.cos(x_)) - math.tan(x_)) < 1e-9, 'ejercicio C: se simplifica el 10 (rejilla)')
+# fracción invertida: explicada y avisada
+dice('que es la que tiene el numerador y el denominador cambiados de lugar (la invertida de \\(\\dfrac{\\sqrt{3}}{2}\\) es \\(\\dfrac{2}{\\sqrt{3}}\\); se usa sin demostrar)', 'que dividir por una fracción es multiplicar por la fracción invertida (la que tiene el numerador y el denominador cambiados de lugar)')
+ok((K(Fr(1, 2))/(R3/K(2))) == K(Fr(1, 2))*(K(2)/R3) and (R3/K(2))*(K(2)/R3) == UNO and 'fracción invertida (la que' in AVISO, 'dividir por una fracción = multiplicar por la invertida (exacto), y está en el aviso')
+# P4: |u|² = u², avisado
+dice('y que el cuadrado de un valor absoluto es el cuadrado del número, \\(|u|^{2}=u^{2}\\) (con números: \\(|{-3}|^{2}=3^{2}=9\\) y \\((-3)^{2}=9\\))', 'Que \\(|u|^{2}=u^{2}\\) (el cuadrado de un valor absoluto es el cuadrado del número) se usa sin demostrar: está en el aviso de rigor.', 'El cuadrado de un valor absoluto es el cuadrado del número, \\(|u|^{2}=u^{2}\\) (se usa sin demostrar; está en el aviso de rigor)')
+ok('\\(|u|^{2}=u^{2}\\)' in AVISO and all(abs(q)**2 == q**2 for q in _G) and '\\(p\\), \\(q\\), \\(u\\) y \\(h\\) son números cualesquiera' in AVISO, '|u|² = u²: en el aviso de rigor y exacto en la rejilla')
+# P6: solución A c), el producto y la simplificación por separado
+dice('Primer producto: \\(4\\cdot\\dfrac{1}{2}=\\dfrac{4\\cdot 1}{2}=\\dfrac{4}{2}\\); se divide: \\(\\dfrac{4}{2}=2\\). Segundo producto: \\(2\\cdot\\dfrac{\\sqrt{3}}{2}=\\dfrac{2\\cdot\\sqrt{3}}{2}\\); se simplifica el \\(2\\) (arriba y abajo se divide por \\(2\\)): \\(\\dfrac{2\\cdot\\sqrt{3}}{2}=\\sqrt{3}\\).')
+ok('\\(2\\cdot\\dfrac{\\sqrt{3}}{2}=\\sqrt{3}\\)' not in A and K(4)*K(Fr(1, 2)) == K(Fr(4*1, 2)) == K(2) and K(2)*(R3/K(2)) == (K(2)*R3)/K(2) == R3 and K(2) - R3 == K(2, 0, -1) and red(2 - math.sqrt(3), 2) == '0{,}27', 'ejercicio A c): 2·(√3/2) ya no va en un solo paso; producto y simplificación exactos')
+# P8: comprobación numérica de las fórmulas de la suma, con valores notables exactos (a = h = π/6), una operación por línea
+_s6, _c6 = SENX4 + '\\dfrac{\\pi}{6}', '\\cos\\dfrac{\\pi}{6}'
+dice2('<b>Comprobación con números</b> (es un solo caso: acompaña, no demuestra), con \\(a=\\dfrac{\\pi}{6}\\) y \\(h=\\dfrac{\\pi}{6}\\).',
+      '&\\dfrac{\\pi}{6}+\\dfrac{\\pi}{6}=\\dfrac{2\\pi}{6}\\\\ &\\qquad\\text{se suman}\\\\ &=\\dfrac{\\pi}{3}\\\\ &\\qquad\\text{se simplifica el }2',
+      '&' + _s6 + '\\cdot' + _c6 + '\\\\ &\\quad +' + _c6 + '\\cdot' + _s6 + '\\\\ &=\\dfrac{1}{2}\\cdot\\dfrac{\\sqrt{3}}{2}+\\dfrac{\\sqrt{3}}{2}\\cdot\\dfrac{1}{2}\\\\ &\\qquad\\text{valores notables}\\\\ &=\\dfrac{\\sqrt{3}}{4}+\\dfrac{\\sqrt{3}}{2}\\cdot\\dfrac{1}{2}\\\\ &\\qquad\\text{primer producto}\\\\ &=\\dfrac{\\sqrt{3}}{4}+\\dfrac{\\sqrt{3}}{4}\\\\ &\\qquad\\text{segundo producto}\\\\ &=\\dfrac{2\\cdot\\sqrt{3}}{4}\\\\ &\\qquad\\text{se suman}\\\\ &=\\dfrac{\\sqrt{3}}{2}\\\\ &\\qquad\\text{se simplifica el }2',
+      '&' + _c6 + '\\cdot' + _c6 + '\\\\ &\\quad -' + _s6 + '\\cdot' + _s6 + '\\\\ &=\\dfrac{\\sqrt{3}}{2}\\cdot\\dfrac{\\sqrt{3}}{2}-\\dfrac{1}{2}\\cdot\\dfrac{1}{2}\\\\ &\\qquad\\text{valores notables}\\\\ &=\\dfrac{3}{4}-\\dfrac{1}{2}\\cdot\\dfrac{1}{2}\\\\ &\\qquad\\text{primer producto}\\\\ &=\\dfrac{3}{4}-\\dfrac{1}{4}\\\\ &\\qquad\\text{segundo producto}\\\\ &=\\dfrac{2}{4}\\\\ &\\qquad\\text{resta}\\\\ &=\\dfrac{1}{2}\\\\ &\\qquad\\text{se simplifica el }2',
+      'Los dos lados dan \\(\\dfrac{\\sqrt{3}}{2}\\).', 'Los dos lados dan \\(\\dfrac{1}{2}\\).', '\\(\\dfrac{\\sqrt{3}}{2}\\cdot\\dfrac{\\sqrt{3}}{2}=\\dfrac{\\sqrt{3}\\cdot\\sqrt{3}}{2\\cdot 2}=\\dfrac{3}{4}\\)')
+ok('<b>Comprobación con números</b> (es un solo caso' in AVISO and AVISO.index('las fórmulas de la suma de ángulos') < AVISO.index('<b>Comprobación con números</b> (es un solo caso') < AVISO.index('la desigualdad triangular'), 'fórmulas de la suma: la comprobación numérica va en el aviso, junto a las fórmulas')
+_h = K(Fr(1, 2)); _r = R3/K(2); _c4 = R3/K(4)
+ok(Fr(1, 6) + Fr(1, 6) == Fr(2, 6) == Fr(1, 3) and senK(2) == _h and cosK(2) == _r and senK(4) == _r and cosK(4) == _h, 'suma de ángulos: π/6 + π/6 = 2π/6 = π/3 y los cuatro valores notables usados')
+ok(_h*_r == _c4 and _r*_h == _c4 and _c4 + _c4 == (K(2)*R3)/K(4) == _r == senK(4) and senK(2)*cosK(2) + cosK(2)*senK(2) == senK(2 + 2), 'fórmula del seno en a = h = π/6, línea por línea: √3/4 + √3/4 = 2√3/4 = √3/2 = sen(π/3) (exacto)')
+ok(_r*_r == K(Fr(3, 4)) and _h*_h == K(Fr(1, 4)) and K(Fr(3, 4)) - K(Fr(1, 4)) == K(Fr(2, 4)) == _h == cosK(4) and cosK(2)*cosK(2) - senK(2)*senK(2) == cosK(2 + 2), 'fórmula del coseno en a = h = π/6, línea por línea: 3/4 − 1/4 = 2/4 = 1/2 = cos(π/3) (exacto)')
+_n4 = 0
+for k1 in range(-24, 25):
+    for k2 in range(-24, 25):
+        if all(z % 2 == 0 or z % 3 == 0 for z in (k1, k2, k1 + k2)):
+            _n4 += 1; ok(senK(k1 + k2) == senK(k1)*cosK(k2) + cosK(k1)*senK(k2) and cosK(k1 + k2) == cosK(k1)*cosK(k2) - senK(k1)*senK(k2), 'fórmulas de la suma, exactas en Q(√2, √3), en %dπ/12 y %dπ/12' % (k1, k2))
+ok(_n4 > 800, 'fórmulas de la suma: pares de ángulos notables comprobados: %d' % _n4)
 ok(senK(4) == K(0, 0, Fr(1, 2)) and cosK(12) == -UNO and red(math.sin(1.04), 2) == '0{,}86' and red(math.sin(1.06), 2) == '0{,}87' and red(math.cos(3.1), 3) == '-0{,}999' and red(math.cos(3.2), 3) == '-0{,}998', 'ejemplo 1')
 ok(K(2)*senK(6) + K(3)*cosK(6) == K(2) and senK(4)*cosK(4) == K(0, 0, Fr(1, 4)) and red(float(K(0, 0, Fr(1, 4))), 2) == '0{,}43' and red(math.sin(1.56), 2) == '1{,}00' and red(math.cos(1.56), 2) == '0{,}01' and 2*Fr('1.00') + 3*Fr('0.01') == Fr('2.03') and red(math.cos(1.04), 2) == '0{,}51' and Fr('0.86')*Fr('0.51') == Fr('0.4386'), 'ejemplo 2')
 dice('\\(\\lim_{x\\to \\pi/2}(2\\operatorname{sen}x+3\\cos x)=2\\)', '\\(\\dfrac{\\sqrt{3}\\cdot 1}{2\\cdot 2}=\\dfrac{\\sqrt{3}}{4}\\approx 0{,}43\\)')
@@ -647,6 +719,7 @@ if not SIN_NODO:
             ok(K_de(Vv['TA%d' % i].split('a=', 1)[1]) == tanK(k) and bool(mt) and K_de(mt.group(1)) == tanK(k) and ('\\text{denominador: }\\cos a=' in lv), et + ': tangente en el rótulo y en la lectura')
         if 6 < k < 12: ok(('\\text{II cuadrante: }\\pi-') in lv and senK(12 - k) == senK(k) and cosK(12 - k) == -cosK(k) and cosK(k).c != cosK(12 - k).c, et + ': reflejo del I cuadrante')
         else: ok('II cuadrante' not in lv, et + ': no es del II cuadrante')
+        if cosK(k) != CERO: ok('\\text{es la ordenada de }T=(1,\\ \\tan a)' in lv and (('\\text{II cuadrante: }\\tan a\\text{ es negativa;}\\\\&\\qquad T\\text{ queda bajo el eje horizontal}' in lv) == (float(tanK(k)) < 0) == (6 < k < 12)), et + ': la lectura avisa que T queda bajo el eje justo cuando la tangente es negativa')
     ok(Vv['R2'].startswith('\\lim_{x\\to a}' + SENX + 'x=' + SENX + 'a') and Vv['R3'].startswith('\\lim_{x\\to a}\\cos x=\\cos a') and Vv['R4'].startswith('\\tan a=\\dfrac{' + SENX + 'a}{\\cos a}') and '\\cos a\\ne 0' in Vv['R4'] and Vv['R5'] == '\\lim_{x\\to a}\\tan x=\\tan a\\text{, si }\\cos a\\ne 0', 'trig-vivo: registro, con la condición cos a ≠ 0')
     ok('tn === null' in E and "var co = Math.abs(Math.cos(z)) < 1e-9 ? 0 : Math.cos(z), si = Math.abs(Math.sin(z)) < 1e-9 ? 0 : Math.sin(z), Ax = CX + R*co, Ay = CY + R*si, tn = co === 0 ? null : si/co" in E and 'tgSeg(S, CX + R, CY, CX + R, CY + R*tn*a, C.tan, 3, 0)' in E and 'tgSeg(S, CX, CY, CX, CY + R*si*a, C.sec, 3, 0)' in E and 'tgSeg(S, CX, CY, CX + R*co*a, CY, C.alt, 3, 0)' in E, 'trig-vivo: el dibujo usa cos a, sen a y sen a / cos a del mismo ángulo')
 

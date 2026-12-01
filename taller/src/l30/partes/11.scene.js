@@ -209,7 +209,7 @@ OA.scene('trig-cota', (function(){
   };
 })());
 
-/* Escena 3 (trig-vivo, número ↔ figura): el círculo goniométrico completo. Deslizador a (nueve ángulos notables, de 0 a π): sen a en el eje vertical (azul), cos a en el eje horizontal (verde) y tan a como altura del punto T, donde la recta por O y A corta a la vertical de abscisa 1 (burdeo). Caso límite: a = π/2, sin punto T y sin límite de la tangente (por pasos) */
+/* Escena 3 (trig-vivo, número ↔ figura): el círculo goniométrico completo. Deslizador a (nueve ángulos notables, de 0 a π): sen a en el eje vertical (azul), cos a en el eje horizontal (verde) y tan a como ordenada (altura con signo: negativa en el II cuadrante, con T bajo el eje horizontal) del punto T, donde la recta por O y A corta a la vertical de abscisa 1 (burdeo). Caso límite: a = π/2, sin punto T y sin límite de la tangente (por pasos) */
 OA.scene('trig-vivo', (function(){
   var N = 5, Q = '\\\\&\\qquad ', SEN = '\\operatorname{sen}', PI = Math.PI;
   var CX = 1.3, CY = 4.45, R = 1.7;
@@ -237,7 +237,7 @@ OA.scene('trig-vivo', (function(){
     ['R1', 'A=(\\cos a,\\ ' + SEN + 'a)\\text{, en el círculo de radio }r=1', 'A = (cos a, sen a), en el círculo de radio r = 1', ''],
     ['R2', '\\lim_{x\\to a}' + SEN + 'x=' + SEN + 'a\\text{: la ordenada de }A', 'lím x→a sen x = sen a: la ordenada de A', 'c-sec'],
     ['R3', '\\lim_{x\\to a}\\cos x=\\cos a\\text{: la abscisa de }A', 'lím x→a cos x = cos a: la abscisa de A', 'c-alt'],
-    ['R4', '\\tan a=\\dfrac{' + SEN + 'a}{\\cos a}\\text{: la altura de }T\\text{, si }\\cos a\\ne 0', 'tan a = sen a / cos a: la altura de T, si cos a ≠ 0', 'c-tan'],
+    ['R4', '\\tan a=\\dfrac{' + SEN + 'a}{\\cos a}\\text{: la ordenada de }T\\text{, si }\\cos a\\ne 0', 'tan a = sen a / cos a: la ordenada de T, si cos a ≠ 0', 'c-tan'],
     ['R5', '\\lim_{x\\to a}\\tan x=\\tan a\\text{, si }\\cos a\\ne 0', 'lím x→a tan x = tan a, si cos a ≠ 0', 'diff']];
   AS.forEach(function(A, i){
     PZ.push(['Q' + i, '\\text{¿límites en }a=' + tf(A.a) + '\\text{?}', '¿límites en a = ' + pl(A.a) + '?', 'pt']);
@@ -247,7 +247,7 @@ OA.scene('trig-vivo', (function(){
   var TXT = [['El arco gris con flecha marca el ángulo elegido.', 'El radio, de largo 1, llega al punto del círculo.'],
     ['La altura del punto, llevada al eje vertical', '(trazo azul), es el seno: ahí está su límite.'],
     ['La abscisa del punto, en el eje horizontal', '(trazo verde), es el coseno: ahí está su límite.'],
-    ['La recta por el centro y el punto corta a la', 'vertical de la derecha: esa altura es la tangente.'],
+    ['La recta por O y el punto corta a la vertical de', 'la derecha en T. La tangente es la ordenada de T.'],
     ['Los tres límites se calculan reemplazando,', 'salvo la tangente cuando el coseno vale 0.']];
   var TXN = ['La recta por el centro y el punto es vertical:', 'no corta a la otra. No hay tangente ni límite.'];
   /* dónde va cada rótulo en cada uno de los nueve ángulos: [dx, dy] es el corrimiento en píxeles del centro del rótulo respecto de lo que nombra; si sigue [ax, ay, bx, by], es su línea guía. Se eligieron para que ningún rótulo tape un trazo ni se encime con otro (pregunta 18), y se midieron con el lienzo a 298 y a 340 píxeles de ancho */
@@ -264,10 +264,10 @@ OA.scene('trig-vivo', (function(){
   function idx(v){ return Math.max(0, Math.min(8, Math.round(v.pos == null ? 3 : v.pos))); }
   return {
     world:{x0:-1.3, x1:5.3, y0:-5.0, y1:9.5}, aspect:14.5/6.6,
-    aria:'Arriba, una franja dice qué muestra: el seno, el coseno y la tangente de un ángulo, vistos en el círculo de radio 1, son los límites en ese ángulo. Animación en cinco pasos con un deslizador que elige el ángulo a entre nueve ángulos notables, de 0 a pi. Uno: el círculo de radio 1 con centro O; un arco gris con flecha marca el ángulo a y el radio llega al punto A. Dos: una línea punteada lleva la altura de A hasta el eje vertical; el trazo azul en ese eje mide seno de a, y su valor va escrito por encima de la punta del eje; cuando el seno vale 0, un anillo azul marca el punto O. Tres: otra punteada baja de A al eje horizontal; el trazo verde en ese eje, desde O, marca coseno de a, hacia la izquierda si es negativo; cuando el coseno vale 0, un anillo verde marca el punto O. Cuatro: la recta segmentada que pasa por O y A corta a la recta vertical de abscisa 1 en el punto T; el trazo burdeo del eje a T es tangente de a. Cuando a es pi medios, la recta por O y A es vertical, no hay punto T y la tangente no está definida. Cinco: la respuesta: los límites del seno, el coseno y la tangente en a son sus valores en a; en pi medios la tangente no tiene límite. Bajo la figura, un registro numerado guarda lo obtenido en cada paso, sin borrar lo anterior.',
+    aria:'Arriba, una franja dice qué muestra: el seno, el coseno y la tangente de un ángulo, vistos en el círculo de radio 1, son los límites en ese ángulo. Animación en cinco pasos con un deslizador que elige el ángulo a entre nueve ángulos notables, de 0 a pi. Uno: el círculo de radio 1 con centro O; un arco gris con flecha marca el ángulo a y el radio llega al punto A. Dos: una línea punteada lleva la altura de A hasta el eje vertical; el trazo azul en ese eje mide seno de a, y su valor va escrito por encima de la punta del eje; cuando el seno vale 0, un anillo azul marca el punto O. Tres: otra punteada baja de A al eje horizontal; el trazo verde en ese eje, desde O, marca coseno de a, hacia la izquierda si es negativo; cuando el coseno vale 0, un anillo verde marca el punto O. Cuatro: la recta segmentada que pasa por O y A corta a la recta vertical de abscisa 1 en el punto T; el trazo burdeo va del eje horizontal a T, y tangente de a es la ordenada de T, es decir, su altura con signo. En el segundo cuadrante, en dos pi tercios, tres pi cuartos y cinco pi sextos, el punto T queda por debajo del eje horizontal, su ordenada es negativa y la tangente es negativa. Cuando a es pi medios, la recta por O y A es vertical, no hay punto T y la tangente no está definida. Cinco: la respuesta: los límites del seno, el coseno y la tangente en a son sus valores en a; en pi medios la tangente no tiene límite. Bajo la figura, un registro numerado guarda lo obtenido en cada paso, sin borrar lo anterior.',
     labels:PZ,
     sliders:[{id:'paso', tex:'\\text{paso}', min:1, max:N, step:1, value:1}, {id:'pos', tex:'a', min:0, max:8, step:1, value:3}],
-    legend:'<span><i class="sw sec"></i> \\(\\operatorname{sen}a\\): la ordenada de \\(A\\)</span><span><i class="sw alt"></i> \\(\\cos a\\): la abscisa de \\(A\\)</span><span><i class="sw tan"></i> \\(\\tan a\\): la altura de \\(T\\)</span><span><i class="sw rise"></i> la respuesta</span>',
+    legend:'<span><i class="sw sec"></i> \\(\\operatorname{sen}a\\): la ordenada de \\(A\\)</span><span><i class="sw alt"></i> \\(\\cos a\\): la abscisa de \\(A\\)</span><span><i class="sw tan"></i> \\(\\tan a\\): la ordenada de \\(T\\)</span><span><i class="sw rise"></i> la respuesta</span>',
     anim:{run:35000, hold:3000, still:1, apply:function(p, v){ var t = Math.min(N - 1e-6, p*N); v.q = p; v.paso = 1 + Math.floor(t); v.u = dtSuave((t - Math.floor(t))*1.4); }},
     onInput:function(v){ v.q = null; v.u = 1; },
     draw:function(S, v){
@@ -325,7 +325,7 @@ OA.scene('trig-vivo', (function(){
         '\\text{ordenada de }A:' + Q + SEN + A.a + '=' + ap2(A.s, A.sd) + (A.sd ? Q + '\\text{(decimal: recuadro del radián)}' : '') + Q + '\\text{el seno tiene límite siempre:}' + Q + '\\lim_{x\\to a}' + SEN + 'x=' + SEN + 'a=' + A.s,
         '\\text{abscisa de }A:' + Q + '\\cos ' + A.a + '=' + ap2(A.c, A.cd) + (A.cd ? Q + '\\text{(decimal: recuadro del radián)}' : '') + Q + '\\text{el coseno tiene límite siempre:}' + Q + '\\lim_{x\\to a}\\cos x=\\cos a=' + A.c,
         A.tn === null ? '\\text{denominador: }\\cos\\dfrac{\\pi}{2}=0' + Q + '\\text{no se divide por }0:' + Q + '\\text{la tangente no está definida}' + Q + '\\text{recta por }O\\text{ y }A\\text{: vertical}' + Q + '\\text{no hay punto }T' + Q + '\\text{cerca de }\\dfrac{\\pi}{2}\\approx 1{,}57:' + Q + '\\tan 1{,}56\\approx 92{,}62' + Q + '\\tan 1{,}58\\approx -108{,}65' + Q + '\\text{no se acercan a ningún número}'
-          : '\\text{denominador: }\\cos a=' + A.c + Q + '\\text{no es }0\\text{: se puede dividir}' + Q + '\\tan a=\\dfrac{' + SEN + 'a}{\\cos a}' + Q + '\\text{una operación por línea:}' + Q + A.div.join(Q) + (A.td ? Q + '\\text{(decimal: tangentes notables)}' : '') + Q + '\\text{es la altura de }T=(1,\\ \\tan a)',
+          : '\\text{denominador: }\\cos a=' + A.c + Q + '\\text{no es }0\\text{: se puede dividir}' + Q + '\\tan a=\\dfrac{' + SEN + 'a}{\\cos a}' + Q + '\\text{una operación por línea:}' + Q + A.div.join(Q) + (A.td ? Q + '\\text{(decimal: tangentes notables)}' : '') + Q + '\\text{es la ordenada de }T=(1,\\ \\tan a)' + (A.ref ? Q + '\\text{II cuadrante: }\\tan a\\text{ es negativa;}' + Q + 'T\\text{ queda bajo el eje horizontal}' : ''),
         A.tn === null ? '\\lim_{x\\to a}' + SEN + 'x=1' + Q + '\\lim_{x\\to a}\\cos x=0' + Q + '\\text{arriba, límite }1\\text{; abajo, límite }0' + Q + '\\lim_{x\\to \\pi/2}\\tan x\\text{ no existe}' + Q + '\\text{ahí no se puede reemplazar}'
           : '\\text{propiedad del cociente:}' + Q + '\\lim_{x\\to a}\\tan x=\\tan a=' + A.tn + Q + '\\text{los tres límites en }a=' + A.a + ':' + Q + SEN + 'a=' + A.s + ',\\ \\ \\cos a=' + A.c + Q + '\\tan a=' + A.tn];
       return dtPasos(R.slice(0, k)); }
