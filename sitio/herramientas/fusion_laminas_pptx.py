@@ -1,0 +1,234 @@
+# Fusiona secuencias "Título · k" de láminas de pasos (sin figura) en menos láminas, misma letra.
+import sys,re,copy,json,os,math
+from lxml import etree
+from PIL import ImageFont
+A='http://schemas.openxmlformats.org/drawingml/2006/main';P='http://schemas.openxmlformats.org/presentationml/2006/main';R='http://schemas.openxmlformats.org/officeDocument/2006/relationships';PR='http://schemas.openxmlformats.org/package/2006/relationships'
+ns={'a':A,'p':P,'r':R}
+X=sys.argv[1]; EMU=914400
+FONT='/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf'
+def q(t,n): return '{%s}%s'%(t,n)
+pres=etree.parse(X+'/ppt/presentation.xml'); prels=etree.parse(X+'/ppt/_rels/presentation.xml.rels')
+rm={r.get('Id'):r.get('Target').lstrip('/') for r in prels.getroot()}
+sldIdLst=pres.getroot().find('p:sldIdLst',ns)
+order=[(s,rm[s.get(q(R,'id'))]) for s in sldIdLst]
+class S:
+    def __init__(s,el,path):
+        s.el=el; s.path=path; s.tree=etree.parse(X+'/'+path); s.root=s.tree.getroot(); s.sp=s.root.find('.//p:spTree',ns)
+        s.relp=X+'/'+os.path.dirname(path)+'/_rels/'+os.path.basename(path)+'.rels'; s.rels=etree.parse(s.relp)
+    def shapes(s): return [e for e in s.sp if etree.QName(e).localname in('sp','pic','grpSp','cxnSp','graphicFrame')]
+def nm(e): return e.find('.//p:cNvPr',ns).get('name')
+def box(e):
+    xf=e.find('.//a:xfrm',ns); o=xf.find('a:off',ns); x=xf.find('a:ext',ns)
+    return [int(o.get('x')),int(o.get('y')),int(x.get('cx')),int(x.get('cy'))]
+def setpos(e,x=None,y=None,cx=None,cy=None):
+    xf=e.find('.//a:xfrm',ns); o=xf.find('a:off',ns); t=xf.find('a:ext',ns)
+    if x is not None:o.set('x',str(int(x)))
+    if y is not None:o.set('y',str(int(y)))
+    if cx is not None:t.set('cx',str(int(cx)))
+    if cy is not None:t.set('cy',str(int(cy)))
+def text(e): return ''.join(t.text or '' for t in e.iter(q(A,'t')))
+def head(sl):
+    for e in sl.shapes():
+        if nm(e).startswith('headline'): return e
+def textheight(e):
+    # alto real del texto (líneas envueltas) con su tamaño de letra
+    sz=None
+    for r in e.iter(q(A,'rPr'),q(A,'defRPr')):
+        if r.get('sz'): sz=int(r.get('sz'))/100; 
+        if sz: break
+    sz=sz or 15.75
+    f=ImageFont.truetype(FONT,int(sz*10)); w=box(e)[2]/EMU*72*10
+    lines=0
+    for p in e.iter(q(A,'p')):
+        words=''.join(t.text or '' for t in p.iter(q(A,'t'))).split(' '); cur=''; n=1
+        for wd in words:
+            t=(cur+' '+wd).strip()
+            if f.getlength(t)>w*0.97 and cur: n+=1; cur=wd
+            else: cur=t
+        lines+=n
+    return int(lines*sz*1.2/72*EMU)
+import hashlib
+FIG=('v_','visual','what')
+ALLOWED=('v_','visual','what','template','nav','headline','credit','status','step_band','step_circle','step_number','formula','reason','question','hint','answer','reading')
+slides=[S(el,p) for el,p in order]
+def kind(sl):
+    names=[nm(e) for e in sl.shapes()]
+    if any(not n.startswith(ALLOWED) for n in names): return 'otro'
+    if not any(n.startswith('step_band') for n in names): return 'otro'
+    tm=sl.root.find('p:timing',ns)
+    if tm is not None:
+        idn={e.find('.//p:cNvPr',ns).get('id'):nm(e) for e in sl.shapes()}
+        for x in set(re.findall(r'spid="(\d+)"',etree.tostring(tm).decode())):
+            n=idn.get(x,'')
+            if n.startswith(FIG) and not n.startswith('visual_frame'): return 'otro'
+    return 'pasos'
+def figsig(sl):
+    out=[]
+    for e in sl.shapes():
+        if nm(e).startswith(FIG):
+            t=etree.tostring(e).decode(); out.append(re.sub(r'id="[^"]*"|r:embed="[^"]*"|val="\d+"','',t))
+    return hashlib.md5(''.join(out).encode()).hexdigest()
+def base(sl):
+    h=head(sl); t=text(h) if h is not None else ''
+    return re.sub(r'\s·\s\d+$','',t)
+# grupos de láminas consecutivas de pasos con el mismo título base
+groups=[];i=0
+while i<len(slides):
+    if kind(slides[i])=='pasos':
+        j=i
+        while j+1<len(slides) and kind(slides[j+1])=='pasos' and base(slides[j+1])==base(slides[i]) and figsig(slides[j+1])==figsig(slides[i]): j+=1
+        if j>i: groups.append((i,j))
+        i=j+1
+    else: i+=1
+def steps_of(sl):
+    sh=sl.shapes(); bands=sorted([e for e in sh if nm(e).startswith('step_band')],key=lambda e:box(e)[1]); out=[]
+    for b in bands:
+        bx=box(b); mem=[]
+        for e in sh:
+            n=nm(e)
+            if e is b or not n.startswith(('step_circle','step_number','formula','reason')): continue
+            x,y,cx,cy=box(e)
+            if bx[1]-1000<=y+cy/2<=bx[1]+bx[3]+1000: mem.append(e)
+        out.append((b,mem))
+    extras=[e for e in sh if nm(e).startswith(('reading','answer'))]
+    return out,extras
+def card(b,mem):
+    # devuelve alto compacto y función que coloca la tarjeta en y
+    bx=box(b); f=[e for e in mem if nm(e).startswith('formula')]; r=[e for e in mem if nm(e).startswith('reason')]
+    fb=max((box(e)[1]+box(e)[3] for e in f),default=bx[1])
+    pad=int(0.08*EMU)
+    rh=0
+    for e in r:
+        h=textheight(e) if etree.QName(e).localname=='sp' else box(e)[3]
+        rh=max(rh,h)
+    r_y0=min((box(e)[1] for e in r),default=fb)
+    H=(r_y0-bx[1])+rh+pad if r else (fb-bx[1])+pad
+    return H,rh
+rid_n=[0]
+def move(e,src,dst):
+    # copia relaciones de imagen
+    for bl in e.iter(q(A,'blip')):
+        rid=bl.get(q(R,'embed'))
+        if rid is None: continue
+        tgt=[x for x in src.rels.getroot() if x.get('Id')==rid][0]
+        rid_n[0]+=1; new='rF%d'%rid_n[0]
+        n=copy.deepcopy(tgt); n.set('Id',new); dst.rels.getroot().append(n); bl.set(q(R,'embed'),new)
+    return e
+def timing(spids):
+    n=[2]
+    def nid(): n[0]+=1; return n[0]
+    pars=''
+    for sp in spids:
+        a,b,c,d,e=nid(),nid(),nid(),nid(),nid()
+        pars+=f'<p:par><p:cTn id="{a}" fill="hold"><p:stCondLst><p:cond delay="indefinite"/></p:stCondLst><p:childTnLst><p:par><p:cTn id="{b}" fill="hold"><p:stCondLst><p:cond delay="0"/></p:stCondLst><p:childTnLst><p:par><p:cTn id="{c}" presetID="10" presetClass="entr" presetSubtype="0" fill="hold" nodeType="clickEffect"><p:stCondLst><p:cond delay="0"/></p:stCondLst><p:childTnLst><p:set><p:cBhvr><p:cTn id="{d}" dur="1" fill="hold"><p:stCondLst><p:cond delay="0"/></p:stCondLst></p:cTn><p:tgtEl><p:spTgt spid="{sp}"/></p:tgtEl><p:attrNameLst><p:attrName>style.visibility</p:attrName></p:attrNameLst></p:cBhvr><p:to><p:strVal val="visible"/></p:to></p:set><p:animEffect transition="in" filter="fade"><p:cBhvr><p:cTn id="{e}" dur="500"/><p:tgtEl><p:spTgt spid="{sp}"/></p:tgtEl></p:cBhvr></p:animEffect></p:childTnLst></p:cTn></p:par></p:childTnLst></p:cTn></p:par></p:childTnLst></p:cTn></p:par>'
+    return etree.fromstring(f'<p:timing xmlns:p="{P}"><p:tnLst><p:par><p:cTn id="1" dur="indefinite" restart="never" nodeType="tmRoot"><p:childTnLst><p:seq concurrent="1" nextAc="seek"><p:cTn id="2" dur="indefinite" nodeType="mainSeq"><p:childTnLst>{pars}</p:childTnLst></p:cTn><p:prevCondLst><p:cond evt="onPrev" delay="0"><p:tgtEl><p:sldTgt/></p:tgtEl></p:cond></p:prevCondLst><p:nextCondLst><p:cond evt="onNext" delay="0"><p:tgtEl><p:sldTgt/></p:tgtEl></p:cond></p:nextCondLst></p:seq></p:childTnLst></p:cTn></p:par></p:tnLst></p:timing>')
+GAP=int(0.06*EMU); BOTTOM=int(5.30*EMU)
+report=[]; remove=[]
+for (i,j) in groups:
+    src=slides[i:j+1]
+    items=[]  # (slide, band, mem, H, extras_si_es_ultimo_paso_de_su_lámina)
+    for sl in src:
+        st,ex=steps_of(sl)
+        for k,(b,mem) in enumerate(st):
+            H,rh=card(b,mem); items.append(dict(sl=sl,b=b,mem=mem,H=H,ex=ex if k==len(st)-1 else []))
+    top=box(items[0]['b'])[1]
+    chunks=[[]]; y=top
+    for it in items:
+        lim=BOTTOM
+        if it['ex']: lim=min(box(e)[1] for e in it['ex'])-int(0.08*EMU)
+        if chunks[-1] and y+it['H']>lim:
+            chunks.append([]); y=top
+        chunks[-1].append(it); y+=it['H']+GAP
+        if it['ex']: chunks.append([]); y=top
+    chunks=[c for c in chunks if c]
+    if len(chunks)>=len(src): report.append((base(src[0]),len(src),len(src),'sin cambio')); continue
+    # desprender todo de sus láminas
+    for it in items:
+        for e in [it['b']]+it['mem']+it['ex']: e.getparent().remove(e)
+    for ci,ch in enumerate(chunks):
+        dst=src[ci]; y=top; spids=[]; 
+        ids=[int(c.get('id')) for c in dst.sp.iter(q(P,'cNvPr'))]; nxt=[max(ids+[100])+1000]
+        def newid():
+            nxt[0]+=1; return nxt[0]
+        tm=dst.root.find('p:timing',ns)
+        if tm is not None: dst.root.remove(tm)
+        anchor=[e for e in dst.shapes() if nm(e).startswith('credit')][0]
+        for it in ch:
+            b=it['b']; by=box(b)[1]; dy=y-by
+            grp=etree.SubElement(dst.sp,q(P,'grpSp')); anchor.addprevious(grp)
+            gid=newid()
+            grp.append(etree.fromstring(f'<p:nvGrpSpPr xmlns:p="{P}"><p:cNvPr id="{gid}" name="paso_{text([m for m in it["mem"] if nm(m).startswith("step_number")][0])}"/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr>'))
+            bx=box(b)
+            grp.append(etree.fromstring(f'<p:grpSpPr xmlns:p="{P}" xmlns:a="{A}"><a:xfrm><a:off x="{bx[0]}" y="{y}"/><a:ext cx="{bx[2]}" cy="{it["H"]}"/><a:chOff x="{bx[0]}" y="{y}"/><a:chExt cx="{bx[2]}" cy="{it["H"]}"/></a:xfrm></p:grpSpPr>'))
+            setpos(b,y=y,cy=it['H'])
+            els=[b]+it['mem']
+            for e in els:
+                if e is not b: setpos(e,y=box(e)[1]+dy)
+                if nm(e).startswith('reason') and etree.QName(e).localname=='sp': setpos(e,cy=textheight(e))
+                move(e,it['sl'],dst); e.find('.//p:cNvPr',ns).set('id',str(newid())); grp.append(e)
+            spids.append(gid); y+=it['H']+GAP
+            for e in it['ex']:
+                move(e,it['sl'],dst); e.find('.//p:cNvPr',ns).set('id',str(newid())); anchor.addprevious(e); spids.append(int(e.find('.//p:cNvPr',ns).get('id')))
+        vf=[e for e in dst.shapes() if nm(e).startswith('visual_frame')]
+        if vf and spids: spids.insert(1,int(vf[0].find('.//p:cNvPr',ns).get('id')))
+
+        # timing va después de clrMapOvr / transition
+        t=timing(spids)
+        ext=dst.root.find('p:extLst',ns)
+        if ext is not None: ext.addprevious(t)
+        else: dst.root.append(t)
+        h=head(dst); ts=[x for x in h.iter(q(A,'t'))]
+    for sl in src[len(chunks):]: remove.append(sl)
+    report.append((base(src[0]),len(src),len(chunks),[len(c) for c in chunks]))
+
+merged=set()
+for (i,j) in groups:
+    pass
+def regroup(sl):
+    st,ex=steps_of(sl)
+    if not st: return
+    ids=[int(c.get('id')) for c in sl.sp.iter(q(P,'cNvPr'))]; nxt=max(ids+[100])+2000; spids=[]
+    anchor=[e for e in sl.shapes() if nm(e).startswith('credit')][0]
+    for b,mem in st:
+        bx=box(b); nxt+=1; gid=nxt
+        grp=etree.Element(q(P,'grpSp')); b.addprevious(grp)
+        num=[m for m in mem if nm(m).startswith('step_number')]
+        grp.append(etree.fromstring(f'<p:nvGrpSpPr xmlns:p="{P}"><p:cNvPr id="{gid}" name="paso_{text(num[0]) if num else ""}"/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr>'))
+        grp.append(etree.fromstring(f'<p:grpSpPr xmlns:p="{P}" xmlns:a="{A}"><a:xfrm><a:off x="{bx[0]}" y="{bx[1]}"/><a:ext cx="{bx[2]}" cy="{bx[3]}"/><a:chOff x="{bx[0]}" y="{bx[1]}"/><a:chExt cx="{bx[2]}" cy="{bx[3]}"/></a:xfrm></p:grpSpPr>'))
+        for e in [b]+mem: grp.append(e)
+        spids.append(gid)
+    vf=[e for e in sl.shapes() if nm(e).startswith('visual_frame')]
+    if vf: spids.insert(1,int(vf[0].find('.//p:cNvPr',ns).get('id')))
+    for e in ex: spids.append(int(e.find('.//p:cNvPr',ns).get('id')))
+    tm=sl.root.find('p:timing',ns)
+    if tm is not None: sl.root.remove(tm)
+    t=timing(spids); ext=sl.root.find('p:extLst',ns)
+    if ext is not None: ext.addprevious(t)
+    else: sl.root.append(t)
+for sl in remove: sldIdLst.remove(sl.el)
+for sl in slides:
+    if sl in remove: continue
+    if kind(sl)=='pasos' and not any(etree.QName(e).localname=='grpSp' and nm(e).startswith('paso_') for e in sl.shapes()): regroup(sl)
+keep=[s for s in slides if s not in remove]; n=len(keep)
+# renumerar «Título · k» por título base
+from collections import defaultdict
+cnt=defaultdict(list)
+for sl in keep:
+    h=head(sl)
+    if h is not None and re.search(r'\s·\s\d+$',text(h)): cnt[base(sl)].append(sl)
+for b,ls in cnt.items():
+    for k,sl in enumerate(ls,1):
+        ts=[x for x in head(sl).iter(q(A,'t'))]
+        ts[0].text=b+(f' · {k}' if len(ls)>1 else '')
+        for x in ts[1:]: x.text=''
+for k,sl in enumerate(keep,1):
+    for e in sl.shapes():
+        if nm(e).startswith('status'):
+            for t in e.iter(q(A,'t')):
+                if t.text: t.text=re.sub(r'REV01','REV02',re.sub(r'\d+/\d+$',f'{k}/{n}',t.text))
+    sl.tree.write(X+'/'+sl.path,xml_declaration=True,encoding='UTF-8',standalone=True)
+    sl.rels.write(sl.relp,xml_declaration=True,encoding='UTF-8',standalone=True)
+pres.write(X+'/ppt/presentation.xml',xml_declaration=True,encoding='UTF-8',standalone=True)
+json.dump(report,open('report.json','w'),ensure_ascii=False,indent=1)
+print(len(slides),'->',n); 
+for r in report: print(r)
