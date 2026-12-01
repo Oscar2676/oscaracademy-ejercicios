@@ -653,6 +653,8 @@ for _b in _bloques:
     envs = _PIN if ('aei&=1\\cdot 4' in _b or 'ceg&=3\\cdot 4' in _b) else _ENVS; cur = None
     if _b.startswith('x-2&=0'): envs = [dict(x=Fr(2))]   # despeje de una ecuación: cada línea tiene que ser cierta en su solución
     if _b.startswith('x+1&=0'): envs = [dict(x=Fr(-1))]
+    if _b.startswith('4\\cdot|h|&=4\\cdot h'): envs = [dict(h=Fr(n_, 100)) for n_ in range(1, 251)]       # caso h > 0: cada línea tiene que ser cierta con todo h positivo de la rejilla
+    if _b.startswith('4\\cdot|h|&=4\\cdot(-h)'): envs = [dict(h=Fr(-n_, 100)) for n_ in range(1, 201)]   # caso h < 0
     for fila_ in _b.split('\\\\[6pt]'):
         sub = fila_.split('\\\\[-2pt]'); ppal = sub[0].replace('\\\\ &\\quad', ' ').strip()  # una fila larga puede seguir en un segundo renglón
         for nt in sub[1:]:
@@ -672,7 +674,7 @@ for _f in _re2.findall(r'\\\((.*?)\\\)', _sinbloq, _re2.S):
     lim = _re2.sub(r'\\[a-zA-Z]+', '', _re2.sub(r'\\text\{[^{}]*\}', '', _f))
     if _re2.search(r'[a-zA-Z]', lim): continue  # con letras: son definiciones o ecuaciones; se comprueban a mano más abajo
     _trozos(_f, [{}], _f)
-ok2(len(_bloques) >= 64 and _c02[1] >= 480 and sum(1 for _b in _bloques if _b.startswith('x-2&=0') or _b.startswith('x+1&=0')) == 2, 'el evaluador leyó menos bloques o igualdades de lo esperado: %d bloques, %d igualdades' % (len(_bloques), _c02[1]))
+ok2(len(_bloques) >= 83 and _c02[1] >= 600 and sum(1 for _b in _bloques if _b.startswith('x-2&=0') or _b.startswith('x+1&=0')) == 2, 'el evaluador leyó menos bloques o igualdades de lo esperado: %d bloques, %d igualdades' % (len(_bloques), _c02[1]))
 # fórmulas bien cerradas (llaves, entornos, \left y \right)
 for _m in _re2.finditer(r'\\\[(.*?)\\\]|\\\((.*?)\\\)', _h02, _re2.S):
     _b = _m.group(1) or _m.group(2) or ''; _n = 0; _bad = False
@@ -698,17 +700,50 @@ ok2(all(t_ in _h02 for t_ in ('<b>Números enteros:</b>', 'Los <b>números enter
 ok2(_h02.index('Los <b>números enteros</b>') < _h02.index('números enteros cuyo producto') and _h02.index('<b>Paralelos:</b>') < _h02.index('<b>Paralelogramo:</b>') and _h02.index('<b>Cara:</b>') < _h02.index('cuerpo de seis caras') and _h02.index('<b>Cuerpo:</b>') > _h02.index('un cuerpo (una figura del espacio'), 'revisor 5: cada término se explica antes de usarse, o en el mismo lugar')
 ok2('sin descontar el espesor de las paredes ni del fondo' in _h02 and 'se contó el volumen del cuerpo completo como capacidad' in _h02, 'revisor 7: el ejercicio C avisa que se toma el volumen del cuerpo como capacidad, sin el espesor de las paredes')
 ok2('primero \\(24+10+(-12)=34+(-12)\\) y debajo \\(34+(-12)=22\\)' in _h02 and 'Lee la franja «Qué muestra», arriba de la figura' in _h02, 'revisor 2 y 6: «Cómo leer» nombra la franja de la escena de volumen y las dos filas del paso 5')
+# correcciones del segundo revisor independiente (1-dic, sigue v008): E1, I1, I2, I3, I4, P6 y P10
+# E1: de los seis órdenes de las columnas, tres dan 4h y tres dan −4h; cambia el signo con un intercambio de dos columnas, no con cualquier reordenamiento
+_UVW = {'u': (Fr(2), Fr(0), Fr(0)), 'v': (Fr(1), Fr(2), Fr(0))}
+def _d6(o_, hh_):
+    c_ = [dict(_UVW, w=(Fr(1, 2), Fr(1, 2), hh_))[k_] for k_ in o_]; return det3([[c_[j_][i_] for j_ in range(3)] for i_ in range(3)])
+ok2([''.join(o_) for o_ in itertools.permutations('uvw')] == ['uvw', 'uwv', 'vuw', 'vwu', 'wuv', 'wvu'] and 3*2 == 6 and 6*1 == 6, 'E1: son seis órdenes')
+ok2([_d6(o_, Fr(2)) for o_ in ('uvw', 'vwu', 'wuv', 'vuw', 'uwv', 'wvu')] == [8, 8, 8, -8, -8, -8], 'E1: los seis órdenes con h = 2 dan 8, 8, 8, −8, −8, −8')
+for _hc in range(-200, 251):
+    _hh = Fr(_hc, 100)
+    ok2(all(_d6(o_, _hh) == 4*_hh for o_ in ('uvw', 'vwu', 'wuv')) and all(_d6(o_, _hh) == -4*_hh for o_ in ('vuw', 'uwv', 'wvu')) and all(abs(_d6(''.join(o_), _hh)) == 4*abs(_hh) for o_ in itertools.permutations('uvw')), 'E1: seis órdenes en la rejilla de h (de −2 a 2,5): tres dan 4h, tres dan −4h, y el volumen es el mismo')
+    # I1: 4·|h| = |4h|, caso por caso
+    ok2((abs(_hh) == _hh and 4*abs(_hh) == 4*_hh == abs(4*_hh) and 4*_hh > 0) if _hh > 0 else ((abs(_hh) == 0 and 4*abs(_hh) == 0 == abs(4*_hh)) if _hh == 0 else (abs(_hh) == -_hh and 4*abs(_hh) == 4*(-_hh) == -(4*_hh) == -4*_hh == abs(4*_hh) and 4*_hh < 0 and -4*_hh > 0)), 'I1: 4·|h| = |4h| en el caso de h = %s' % _hh)
+# los cuatro órdenes que faltaban, con h = 2, a mano: menores, aportes y sumas
+_m = Fr(1, 2)
+ok2(_m*0 == 0 and 2*2 == 4 and 0 - 4 == -4 and 2*(-4) == -8 and 0*0 == 0 and 2*0 == 0 and 0 - 0 == 0 and -_m*0 == 0 and 0*2 == 0 and _m*0 == 0 and 1*0 == 0 and -8 + 0 == -8 and -8 + 0 + 0 == -8 == _d6('uwv', Fr(2)), 'E1: orden u, w, v con h = 2: −8')
+ok2(2*0 == 0 and 0*0 == 0 and _m*0 == 0 and 0 - 0 == 0 and -1*0 == 0 and 0*2 == 0 and 2*2 == 4 and 0 - 4 == -4 and 2*(-4) == -8 and 0 + 0 == 0 and 0 + (-8) == -8 == _d6('wvu', Fr(2)), 'E1: orden w, v, u con h = 2: −8')
+ok2(_m*0 == 0 and 0*2 == 0 and 0 - 0 == 0 and 1*0 == 0 and 2*0 == 0 and 0*0 == 0 and -_m*0 == 0 and 2*2 == 4 and 4 - 0 == 4 and 2*4 == 8 and 0 + 0 == 0 and 0 + 8 == 8 == _d6('vwu', Fr(2)), 'E1: orden v, w, u con h = 2: 8')
+ok2(0*0 == 0 and 2*0 == 0 and 0 - 0 == 0 and _m*0 == 0 and 2*2 == 4 and 0 - 4 == -4 and -2*(-4) == 8 and 0*2 == 0 and 1*0 == 0 and 0 + 8 == 8 and 8 + 0 == 8 == _d6('wuv', Fr(2)), 'E1: orden w, u, v con h = 2: 8')
+ok2(all(_h02.count(t_) == 1 for t_ in ('\\begin{vmatrix}2&\\frac12&1\\\\0&\\frac12&2\\\\0&2&0\\end{vmatrix}', '\\begin{vmatrix}\\frac12&1&2\\\\\\frac12&2&0\\\\2&0&0\\end{vmatrix}', '\\begin{vmatrix}1&\\frac12&2\\\\2&\\frac12&0\\\\0&2&0\\end{vmatrix}', '\\begin{vmatrix}\\frac12&2&1\\\\\\frac12&0&2\\\\2&0&0\\end{vmatrix}')), 'E1: los cuatro determinantes que faltaban están escritos en la hoja')
+ok2(all(t_ in _h02 for t_ in ('\\(\\vec u\\), \\(\\vec v\\), \\(\\vec w\\): \\(8\\). Es el orden de partida.', '\\(\\vec v\\), \\(\\vec u\\), \\(\\vec w\\): \\(-8\\). Un intercambio (primera y segunda columnas).', '\\(\\vec u\\), \\(\\vec w\\), \\(\\vec v\\): \\(-8\\). Un intercambio (segunda y tercera).', '\\(\\vec w\\), \\(\\vec v\\), \\(\\vec u\\): \\(-8\\). Un intercambio (primera y tercera).', '\\(\\vec v\\), \\(\\vec w\\), \\(\\vec u\\): \\(8\\). Dos intercambios seguidos', '\\(\\vec w\\), \\(\\vec u\\), \\(\\vec v\\): \\(8\\). Dos intercambios seguidos')), 'E1: la lista de los seis órdenes con su valor')
+# cada orden sale del de partida con los intercambios que dice la hoja
+def _sw(o_, a_, b_): l_ = list(o_); l_[a_], l_[b_] = l_[b_], l_[a_]; return ''.join(l_)
+ok2(_sw('uvw', 0, 1) == 'vuw' and _sw('uvw', 1, 2) == 'uwv' and _sw('uvw', 0, 2) == 'wvu' and _sw(_sw('uvw', 0, 1), 1, 2) == 'vwu' and _sw(_sw('uvw', 0, 2), 1, 2) == 'wuv', 'E1: un intercambio lleva a v,u,w; u,w,v; w,v,u; dos intercambios, a v,w,u y a w,u,v')
+ok2('en otro orden. <b>Cómo:</b>' not in _h02 and 'es al revés' not in _h02 and 'al revés, cambia' not in _s02 and 'Cambia cuando dos de las tres columnas se cambian de lugar entre sí' in _h02 and 'No cambia con cualquier otro reordenamiento' in _h02 and 'pero no cambia con cualquier cambio de orden' in _h02 and 'el signo cambia si dos de las tres flechas se cambian de lugar como columnas' in _h02 and "L('con las columnas en el orden }\\\\vec u,\\\\ \\\\vec v,\\\\ \\\\vec w\\\\text{'" in _s02, 'E1: la hoja y la lectura dicen que el signo cambia con un intercambio de dos columnas, no con cualquier otro orden')
+ok2('Los ejemplos con números no bastan' in _h02 and 'para cualquier \\(h\\), \\(4\\cdot|h|=|4h|\\)' in _h02 and sum(1 for _b in _bloques if _b.startswith('4\\cdot|h|&=4\\cdot h') or _b.startswith('4\\cdot|h|&=4\\cdot(-h)') or _b.startswith('4\\cdot|0|&=4\\cdot 0')) == 3 and 4*abs(0) == 4*0 == 0 == abs(4*0), 'I1: la igualdad 4·|h| = |4h| está hecha en general, en los tres casos')
+ok2('restar un negativo es sumar}' not in _h02 and '\\text{restar el opuesto de un número}' in _h02 and '-(-bfg)=+bfg' in _h02 and '(-b)\\cdot fg=-(bfg)' in _h02 and 'restar el opuesto de un número es sumar ese número' in _h02 and '\\((-b)\\cdot x=-(b\\cdot x)\\) y \\(a\\cdot(-x)=-(a\\cdot x)\\)' in _h02, 'I2: con letras se dice «restar el opuesto de un número es sumar ese número», y está avisado')
+for a_, b_, x_ in itertools.product([Fr(n_, 2) for n_ in range(-6, 7)], repeat=3): ok2((-b_)*x_ == -(b_*x_) and a_*(-x_) == -(a_*x_) and a_ - (-b_) == a_ + b_ and a_ + (-b_) == a_ - b_, 'I2: reglas del opuesto (rejilla)')
+ok2('las aristas de un cuerpo de seis caras' not in _h02 and 'Las tres <b>aristas</b> de la caja' not in _h02 and 'La caja tiene doce <b>aristas</b>' in _h02 and 'tres de las doce aristas de un cuerpo: las que salen de un mismo vértice (esquina)' in _h02 and '<b>Vértice:</b>' in _h02 and 8*3 == 24 and Fr(24, 2) == 12, 'I3: tres de las doce aristas, las que salen de un mismo vértice; 8 · 3 : 2 = 12')
+# un paralelepípedo: 8 vértices (los 2·2·2 modos de sumar o no cada flecha) y 12 aristas (pares de vértices que difieren en una sola flecha)
+_vs = list(itertools.product((0, 1), repeat=3)); ok2(len(_vs) == 8 and sum(1 for p_, q_ in itertools.combinations(_vs, 2) if sum(abs(x_ - y_) for x_, y_ in zip(p_, q_)) == 1) == 12 and all(sum(1 for q_ in _vs if sum(abs(x_ - y_) for x_, y_ in zip(p_, q_)) == 1) == 3 for p_ in _vs), 'I3: 8 vértices, 12 aristas, 3 aristas por vértice')
+ok2('superficie lisa' not in _h02 and _h02.count('superficie sin fin que no se curva en ninguna dirección: si dos puntos están en ella, toda la recta que pasa por los dos también está en ella') == 2, 'I4: plano, descrito sin «lisa», en el recuadro de palabras y en el ejercicio B')
+ok2('sumarlo es restar' not in _h02 and '&=x^{2}+(-x)-2\\\\[-2pt]' in _h02 and '\\text{es restar ese número: }+(-x)=-x' in _h02, 'P6: ejemplo 4, paso 5: línea intermedia x² + (−x) − 2')
+ok2(_h02.count('roducto cruz') == 3 and _h02.count('una operación entre dos flechas del espacio que da otra flecha') == 3 and '<b>Producto cruz:</b>' in _h02, 'P10: cada vez que se nombra el producto cruz se dice qué es')
 # (2) las cuentas, escritas a mano
 for _hc in range(-200, 251):
     _hh = Fr(_hc, 100); _D = det3([[1, 2, Fr(1, 2)], [2, 0, Fr(1, 2)], [0, 0, _hh]])
     ok2(0*_hh - Fr(1, 2)*0 == 0 and 1*0 == 0 and 2*_hh - Fr(1, 2)*0 == 2*_hh - 0 == 2*_hh and -2*(2*_hh) == -4*_hh and 2*0 - 0*0 == 0 and Fr(1, 2)*0 == 0 and 0 + (-4*_hh) + 0 == -4*_hh + 0 == -4*_hh == _D == -det3([[2, 1, Fr(1, 2)], [0, 2, Fr(1, 2)], [0, 0, _hh]]) and abs(_D) == 4*abs(_hh), 'v008 para tener en cuenta: con las columnas v, u, w el determinante es −4h y el volumen no cambia (h de −2 a 2,5)')
 ok2(4*2 == 8 and -4*2 == -8 and abs(8) == 8 == abs(-8), 'v008 para tener en cuenta: h = 2 da 8 y −8')
 for a_, b_, c_, d_, e_, f_, g_, h_, i_ in itertools.product((-2, 0, 3), (-1, 2), (0, 5), (-3, 1), (2, -2), (0, 4), (1, -1), (3, 0), (-2, 2)):
-    ok2(det3([[b_, a_, c_], [e_, d_, f_], [h_, g_, i_]]) == -det3([[a_, b_, c_], [d_, e_, f_], [g_, h_, i_]]) and -b_*(d_*i_ - f_*g_) == -b_*d_*i_ - (-b_)*f_*g_ == -b_*d_*i_ + b_*f_*g_, 'v008: cambiar de lugar las dos primeras columnas cambia el signo (rejilla); distribución de −b en dos líneas')
+    ok2(det3([[b_, a_, c_], [e_, d_, f_], [h_, g_, i_]]) == -det3([[a_, b_, c_], [d_, e_, f_], [g_, h_, i_]]) and -b_*(d_*i_ - f_*g_) == -b_*d_*i_ - (-b_)*f_*g_ == -b_*d_*i_ - (-(b_*f_*g_)) == -b_*d_*i_ + b_*f_*g_ and (-b_)*(f_*g_) == -(b_*f_*g_), 'v008: cambiar de lugar las dos primeras columnas cambia el signo (rejilla); distribución de −b en dos líneas')
     ok2(e_*i_ - f_*0 == e_*i_ - 0 == e_*i_ and 0*i_ - f_*0 == 0 - f_*0 == 0 - 0 == 0 and 0*0 - e_*0 == 0 - e_*0 == 0 and a_*(e_*i_) - b_*0 + c_*0 == a_*e_*i_ - b_*0 + c_*0 == a_*e_*i_ - 0 + c_*0 == a_*e_*i_ - 0 + 0 == a_*e_*i_ + 0 == a_*e_*i_, 'v008 ejemplo 3: demostración triangular, una operación por línea')
 for x_ in _G + [Fr(7), Fr(-9, 4)]:
     ok2(x_*(x_ - 1) + (-2) + 0 == x_*(x_ - 1) - 2 + 0 == x_*(x_ - 1) - 2 == x_*x_ - x_*1 - 2 == x_**2 - x_*1 - 2 == x_**2 - x_ - 2, 'v008 ejemplo 4 paso 4, línea por línea')
-    ok2((x_ - 2)*(x_ + 1) == x_*(x_ + 1) - 2*(x_ + 1) == x_*x_ + x_*1 - 2*(x_ + 1) == x_*x_ + x_*1 - 2*x_ - 2*1 == x_**2 + x_ - 2*x_ - 2 == x_**2 + (1 - 2)*x_ - 2 == x_**2 + (-1)*x_ - 2 == x_**2 - x_ - 2, 'v008 ejemplo 4 paso 5: (x − 2)(x + 1), línea por línea')
+    ok2((x_ - 2)*(x_ + 1) == x_*(x_ + 1) - 2*(x_ + 1) == x_*x_ + x_*1 - 2*(x_ + 1) == x_*x_ + x_*1 - 2*x_ - 2*1 == x_**2 + x_ - 2*x_ - 2 == x_**2 + (1 - 2)*x_ - 2 == x_**2 + (-1)*x_ - 2 == x_**2 + (-x_) - 2 == x_**2 - x_ - 2 and (-1)*x_ == -x_, 'v008 ejemplo 4 paso 5: (x − 2)(x + 1), línea por línea')
     for p_, q_ in itertools.product((-2, 1, 3), repeat=2): ok2((x_ + p_)*(x_ + q_) == x_*(x_ + q_) + p_*(x_ + q_) == x_*x_ + x_*q_ + p_*(x_ + q_) == x_**2 + q_*x_ + p_*x_ + p_*q_ == x_**2 + (q_ + p_)*x_ + p_*q_ == x_**2 + (p_ + q_)*x_ + p_*q_, 'v008 ejemplo 4 paso 5: (x + p)(x + q), línea por línea')
 ok2(sorted((p_, q_) for p_ in range(-50, 51) for q_ in range(p_, 51) if p_*q_ == -2) == [(-2, 1), (-1, 2)] and 1 + (-2) == -1 and -1 + 2 == 1 and -2*1 == -2 and -2 + 1 == -1, 'v008 ejemplo 4: las dos parejas de enteros de producto −2 y sus sumas')
 ok2(2 - 2 == 0 and 2 - 2 + 2 == 0 + 2 == 2 and -2 + 2 == 0 and -1 + 1 == 0 and -1 + 1 - 1 == 0 - 1 == -1 and 1 - 1 == 0, 'v008 ejemplo 4: los dos despejes, línea por línea')
@@ -810,7 +845,9 @@ if _esc:
     _e = _esc['det3-vol']; ok2(_e['run'] == 26000 and len(_e['est']) == 46, 'det3-vol: duración y 46 posiciones del deslizador')
     for s_ in _e['est'] + _e['rec']:
         hc_ = round(s_['h']*100); hh_ = Fr(hc_, 100); ls_ = _lineas(s_['lectura']); nl_ = _lee(ls_, [dict(h=hh_)], 'det3-vol h=%s' % hh_)
-        ok2(len(ls_) == 29 and nl_ >= 24, 'det3-vol: lectura de 29 líneas con al menos 24 igualdades evaluadas (h = %s): %d' % (hh_, nl_))
+        ok2(len(ls_) == 30 and nl_ >= 24, 'det3-vol: lectura de 30 líneas con al menos 24 igualdades evaluadas (h = %s): %d' % (hh_, nl_))
+        # segundo revisor (E1): la última línea da el determinante con dos columnas cambiadas de lugar, −4h, y ya no dice «al revés, cambia»
+        ok2(ls_[29] == '\\text{con dos columnas cambiadas de lugar: }' + ('0' if hc_ == 0 else ('%.2f' % float(-4*hh_)).replace('.', '{,}')) and -4*hh_ == det3([[1, 2, Fr(1, 2)], [2, 0, Fr(1, 2)], [0, 0, hh_]]) == det3([[2, Fr(1, 2), 1], [0, Fr(1, 2), 2], [0, hh_, 0]]) == det3([[Fr(1, 2), 1, 2], [Fr(1, 2), 2, 0], [hh_, 0, 0]]), 'det3-vol: última línea de la lectura, determinante con dos columnas cambiadas de lugar (h = %s): %s' % (hh_, ls_[29]))
         ok2(('h=' + ('%.2f' % float(hh_)).replace('.', '{,}').replace('-0{,}00', '0{,}00')) in ls_[1], 'det3-vol: la lectura usa el mismo h redondeado que la figura (h = %s): %s' % (hh_, ls_[1]))
         cl_ = 'determinante }0' if hc_ == 0 else ('signo }+' if hc_ > 0 else 'signo }-'); fr_ = 'Determinante cero' if hc_ == 0 else ('Determinante positivo' if hc_ > 0 else 'Determinante negativo')
         ok2(cl_ in ls_[28] and ls_[25].startswith('|h|=') and ls_[26].startswith('=') and sum(1 for t_ in s_['txt'] if t_.startswith(fr_)) == 1 and sum(1 for t_ in s_['txt'] if t_.startswith('Determinante')) == 1, 'det3-vol: dibujo, clasificación y lectura dicen lo mismo (h = %s)' % hh_)

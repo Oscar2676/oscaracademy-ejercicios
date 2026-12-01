@@ -10,6 +10,8 @@ lo avisado en el aviso de rigor, cada despeje línea por línea en una rejilla, 
 de las escenas, que los rótulos con números solo quedan a la vista cuando la figura está detenida en el valor que dicen).
 No se comprueba por código: la demostración con letras («para todo K», «para todo ε»; solo su caso numérico y rejillas), los
 argumentos de signo escritos en palabras (se revisa el signo en una rejilla), la redacción, y que cada animación se entienda.
+Segunda revisión independiente (la versión sigue v002): se agregan las comprobaciones de sus cinco imprecisiones y de P4, P5, P6, P7 y P10
+(sección «segunda revisión independiente», al final).
 Para sembrar errores: la variable de entorno H10_PARTES apunta a una copia de la carpeta de partes."""
 from fractions import Fraction as Fr
 import json, os, pathlib, re, shutil, subprocess, sys, tempfile
@@ -207,7 +209,7 @@ for x in rej('0.5', '3.5'): ok(abs(x - 2) < Fr(3, 2) and x + 1 > Fr(3, 2) and ab
 for s in (r'\(K=10\)', r'La tolerancia es \(\dfrac{3}{2}=1{,}5\)'.replace('La', 'la'), r'\(|(x+1)-3|=|x-2|\), porque \(1-3=-2\)', r'Sirve \(\delta_{1}=1{,}5\)', r'\(x\gt 2-1{,}5\), es decir, \(x\gt 0{,}5\)', r'\(x+1\gt 1{,}5\)', r'producto \(2\cdot 10=20\); la tolerancia es \(\dfrac{3}{20}=0{,}15\)', r'Sirve \(\delta_{2}=0{,}15\)',
           r'\(\delta=\min\{1{,}5;\ 0{,}15;\ 1\}=0{,}15\)', r'Su distancia a \(2\) es \(2{,}1-2=0{,}1\), menor que \(0{,}15\)', r'Numerador: \(2{,}1+1=3{,}1\), mayor que \(1{,}5\)', r'Denominador: \(2{,}1-2=0{,}1\), menor que \(0{,}15\) y distinto de \(0\)',
           r'\(\dfrac{1}{0{,}1}=10\) y \(\dfrac{2\cdot 10}{3}=\dfrac{20}{3}\); como \(10=\dfrac{30}{3}\), se cumple \(10\gt \dfrac{20}{3}\)', r'\(f(2{,}1)=\dfrac{3{,}1}{0{,}1}=31\), y \(31\gt 10\)', r'\(1{,}5\cdot \dfrac{20}{3}=\dfrac{30}{3}=10\)',
-          r'<br>\(|b|=|(b-N(x))+N(x)|\) — se resta y se suma \(N(x)\)', r'<br>\(|b|\le |b-N(x)|+|N(x)|\) — desigualdad triangular', r'<br>\(|b|\lt \dfrac{|b|}{2}+|N(x)|\) — por el paso 2', r'<br>\(\dfrac{|b|}{2}\lt |N(x)|\) — se hace la resta de la izquierda', r'<br>\(|f(x)|=\dfrac{|N(x)|}{|D(x)|}\) — valor absoluto de un cociente', r'<br>\({}=|N(x)|\cdot \dfrac{1}{|D(x)|}\) — dividir es multiplicar por el inverso', r'<br>\({}\gt \dfrac{|b|}{2}\cdot \dfrac{2K}{|b|}\) — pasos 6 y 7', r'<br>\({}=K\) — se simplifica el \(2\)',
+          r'<br>\(|b|=|(b-N(x))+N(x)|\) — se resta y se suma \(N(x)\)', r'<br>\(|b|\le |b-N(x)|+|N(x)|\) — desigualdad triangular', r'<br>\(|b|\lt \dfrac{|b|}{2}+|N(x)|\) — se encadenan las líneas segunda y quinta', r'<br>\(\dfrac{|b|}{2}\lt |N(x)|\) — se hace la resta de la izquierda', r'<br>\(|f(x)|=\dfrac{|N(x)|}{|D(x)|}\) — valor absoluto de un cociente', r'<br>\({}=|N(x)|\cdot \dfrac{1}{|D(x)|}\) — dividir es multiplicar por el inverso', r'<br>\({}\gt \dfrac{|b|}{2}\cdot \dfrac{2K}{|b|}\) — pasos 6 y 7', r'<br>\({}=K\) — se simplifica el \(2\)',
           r'<br>\(|f(x)|=|(f(x)-L)+L|\) — se resta y se suma \(L\)', r'<br>\({}\le |f(x)-L|+|L|\) — desigualdad triangular', r'<br>\({}\lt 1+|L|\) — por el paso 1</li>', r'\(\delta=\min\{\delta_{1},\ \delta_{2},\ r\}\)', r'\(x_{0}=a+\dfrac{m}{2}\)', r'\(K=1+|L|\)'): esta(s)
 # las identidades con letras de la demostración, en una rejilla de valores (b ≠ 0, K > 0, N cerca de b, D chico y no nulo)
 for bb in (Fr(3), Fr(-3), Fr(1, 2), Fr(-7, 3)):
@@ -255,7 +257,7 @@ CU = [  # (lo que debe ser cierto, la cuenta tal como está escrita)
  (g.num(1) == -3 and g.den(1) == 0, r'Resta: \(1-4=-3\)'), (True, r'Resta: \(1-1=0\). Potencia: \(0^{2}=0\cdot 0=0\)'), (g.caso(1) == 2, r'Queda \(\dfrac{-3}{0}\): indefinido'),
  (g.num(X('1.1')) == X('-2.9') and g.den(X('1.1')) == X('0.01') and g(X('1.1')) == -290, r'Numerador: \(1{,}1-4=-2{,}9\). Denominador: \(1{,}1-1=0{,}1\) y \(0{,}1\cdot 0{,}1=0{,}01\). Cociente: \(g(1{,}1)=\dfrac{-2{,}9}{0{,}01}=-290\)'),
  (g.num(X('0.9')) == X('-3.1') and g.den(X('0.9')) == X('0.01') and g(X('0.9')) == -310, r'Numerador: \(0{,}9-4=-3{,}1\). Denominador: \(0{,}9-1=-0{,}1\) y \((-0{,}1)\cdot(-0{,}1)=0{,}01\). Cociente: \(g(0{,}9)=\dfrac{-3{,}1}{0{,}01}=-310\)'),
- (g(X('1.01')) == -29900 and g(X('0.99')) == -30100 and g.den(X('1.01')) == X('0.0001') == g.den(X('0.99')), r'\(g(1{,}01)=\dfrac{-2{,}99}{0{,}0001}=-29900\) y \(g(0{,}99)=\dfrac{-3{,}01}{0{,}0001}=-30100\) (las cuentas: \(1{,}01-4=-2{,}99\); \(0{,}01\cdot 0{,}01=0{,}0001\); \(0{,}99-4=-3{,}01\); \((-0{,}01)\cdot(-0{,}01)=0{,}0001\))'),
+ (g(X('1.01')) == -29900 and g(X('0.99')) == -30100 and g.den(X('1.01')) == X('0.0001') == g.den(X('0.99')), r'\(g(1{,}01)=\dfrac{-2{,}99}{0{,}0001}=-29900\) y \(g(0{,}99)=\dfrac{-3{,}01}{0{,}0001}=-30100\) (las cuentas: en \(1{,}01\), numerador \(1{,}01-4=-2{,}99\); denominador \(1{,}01-1=0{,}01\) y \(0{,}01\cdot 0{,}01=0{,}0001\). En \(0{,}99\), numerador \(0{,}99-4=-3{,}01\); denominador \(0{,}99-1=-0{,}01\) y \((-0{,}01)\cdot(-0{,}01)=0{,}0001\))'),
  (h.num(3) == 6 and h.den(3) == 6, r'Numerador: \(3\cdot 3-3\); producto \(3\cdot 3=9\); resta \(9-3=6\). Denominador: \(3^{2}-3\); potencia \(3^{2}=3\cdot 3=9\); resta \(9-3=6\)'), (h(3) == 1, r'División: \(\dfrac{6}{6}=1\)'),
  (h.num(0) == -3 and h.den(0) == 0, r'Numerador: \(3\cdot 0-3\); producto \(3\cdot 0=0\); resta \(0-3=-3\). Denominador: \(0^{2}-0\); potencia \(0^{2}=0\cdot 0=0\); resta \(0-0=0\)'),
  (h.num(X('0.1')) == X('-2.7') and h.den(X('0.1')) == X('-0.09') and h(X('0.1')) == 30, r'Numerador: \(3\cdot 0{,}1=0{,}3\) y \(0{,}3-3=-2{,}7\). Denominador: \(0{,}1\cdot 0{,}1=0{,}01\) y \(0{,}01-0{,}1=-0{,}09\). Cociente: \(h(0{,}1)=\dfrac{-2{,}7}{-0{,}09}=30\)'),
@@ -306,7 +308,7 @@ IDEA = [
  r'\text{a la derecha de }2\text{, en }2{,}2:' + Q + pt('2.2') + Q + r'\text{más cerca, en }2{,}1:' + Q + pt('2.1') + Q + r'\text{más cerca de }2\text{, más alto: sube}',
  r'\text{a la izquierda de }2\text{, en }1{,}8:' + Q + pt('1.8') + Q + r'\text{más cerca, en }1{,}9:' + Q + pt('1.9') + Q + r'\text{más cerca de }2\text{, más abajo: baja}',
  r'\text{se elige un tope: }K=10' + Q + r'\text{distancia de la demostración:}' + Q + r'\dfrac{3}{2\cdot 10}\text{; producto: }2\cdot 10=%d' % (2*10) + Q + r'\text{división: }\dfrac{3}{20}=%s' % t(delta(10)) + Q + r'\text{banda: }0\lt |x-2|\lt %s' % t(delta(10)) + Q + r'\text{desde }2-0{,}15=%s' % t(2 - delta(10)) + Q + r'\text{hasta }2+0{,}15=%s' % t(2 + delta(10)) + Q + r'\text{dentro de la banda: }|f(x)|\gt 10' + Q + r'\text{prueba en }2{,}1:\ 2{,}1-2=%s' % t(Fr('2.1') - 2) + Q + r'%s\lt %s\text{: dentro de la banda}' % (t(Fr('2.1') - 2), t(delta(10))) + Q + r'f(2{,}1)=%s\text{ y }31\gt 10' % t(f(Fr('2.1'))) + Q + r'\text{prueba en }1{,}9:\ 2-1{,}9=%s' % t(2 - Fr('1.9')) + Q + r'%s\lt %s\text{: dentro de la banda}' % (t(2 - Fr('1.9')), t(delta(10))) + Q + r'f(1{,}9)=%s\text{; }|{-29}|=%s' % (t(f(Fr('1.9'))), t(abs(f(Fr('1.9'))))) + Q + r'29\gt 10',
- r'\text{a la derecha de }2:' + Q + r'\text{denominador }x-2\gt 0\text{, positivo}' + Q + r'\text{numerador cerca de }3\text{, positivo}' + Q + r'\text{positivo entre positivo: }f(x)\gt 0' + Q + r'\text{sube sobre todo tope:}' + Q + r'\lim_{x\to 2^{+}}f(x)=+\infty' + Q + r'\text{a la izquierda de }2:' + Q + r'\text{denominador }x-2\lt 0\text{, negativo}' + Q + r'\text{positivo entre negativo: }f(x)\lt 0' + Q + r'\text{baja bajo todo tope:}' + Q + r'\lim_{x\to 2^{-}}f(x)=-\infty',
+ r'\text{a la derecha de }2:' + Q + r'\text{denominador }x-2\gt 0\text{, positivo}' + Q + r'\text{numerador cerca de }3\text{, positivo}' + Q + r'\text{positivo entre positivo: }f(x)\gt 0' + Q + r'\text{sube sobre todo tope }K:' + Q + r'\lim_{x\to 2^{+}}f(x)=+\infty' + Q + r'\text{a la izquierda de }2:' + Q + r'\text{denominador }x-2\lt 0\text{, negativo}' + Q + r'\text{positivo entre negativo: }f(x)\lt 0' + Q + r'\text{baja bajo }{-K}\text{, el opuesto}' + Q + r'\text{de todo tope }K:' + Q + r'\lim_{x\to 2^{-}}f(x)=-\infty',
  r'{+\infty}\text{ y }{-\infty}\text{ no son números:}' + Q + r'\text{dicen cómo se comportan los valores}' + Q + r'\text{los valores no se acercan}' + Q + r'\text{a ningún número}' + Q + r'\text{respuesta: no hay límite en }2' + Q + r'\text{la señal: numerador }3\ne 0' + Q + r'\text{sobre denominador }0']
 ok(f.signo(2, 1) == (1, True) and f.signo(2, -1) == (-1, True) and 2 - delta(10) == Fr('1.85') and 2 + delta(10) == Fr('2.15') and 0 < abs(Fr('2.1') - 2) < delta(10) and 0 < abs(Fr('1.9') - 2) < delta(10), 'ind-idea: signos, banda y puntos de prueba dentro de la banda')
 def ro_tope(K):
@@ -469,7 +471,7 @@ ok(A.count(r'<br>\(x-1=0\) — el factor vale \(0\)' + '\n      ' + r'<br>\(x-1+
 ok('se simplifican el' not in A, 'v002, P6: queda una línea con dos simplificaciones')
 # cada desarrollo «línea por línea» va como líneas de texto (ecuación — lo que se hizo), que se acomodan al ancho de un teléfono; el único bloque alineado que queda es la regla del encabezado
 LIN = re.findall(r'<br>\\\((.*?)\\\) — ([^\n<]+)', A)
-ok(A.count('\\begin{aligned}') == 1 and '&&' not in A and len(LIN) == 42 and all(len(b_.strip()) >= 10 for a_, b_ in LIN), 'v002: líneas de desarrollo sin su operación nombrada, o queda un bloque alineado ancho (%d líneas)' % len(LIN))
+ok(A.count('\\begin{aligned}') == 1 and '&&' not in A and len(LIN) == 48 and all(len(b_.strip()) >= 10 for a_, b_ in LIN), 'v002: líneas de desarrollo sin su operación nombrada, o queda un bloque alineado ancho (%d líneas)' % len(LIN))
 for x in [Fr(i, 8) for i in range(-80, 81)]:
     ok(len(set([x - 1 == 0, x - 1 + 1 == 0 + 1, x == 1])) == 1 and len(set([2*x - 6 == 0, 2*x == 6, x == 3])) == 1 and len(set([3*x - 3 < 0, 3*x < 3, x < 1])) == 1 and len(set([2*x - 6 > 0, 2*x > 6, x > 3])) == 1 and len(set([2*x + 1 > 0, 2*x > -1, x > Fr(-1, 2)])) == 1 and len(set([x + 2 == 0, x + 2 - 2 == 0 - 2, x == -2])) == 1, 'P6: las líneas de un despeje no son equivalentes en x = %s' % x)
 for bb in (Fr(3), Fr(-3), Fr(1, 2), Fr(-7, 3)):
@@ -518,6 +520,116 @@ if shutil.which('node') is not None and R:
     ok("frase('punto fuera del dibujo:'" not in E and E.count("frase('punto fuera'") == 2 and E.count("frase('del dibujo:'") == 2 and "frase('sobre el 2 no hay" not in E, 'frases largas del lienzo partidas en dos líneas')
     ok('inCota(S, M, A, A + dc' in E and "inNumF(S, M, lmT(i/10, 1)" in E, 'ind-tope: cota de δ y eje x numerado')
 for s in (r'la cota naranja (una línea fina con una punta de flecha en cada extremo) mide la distancia \(\delta\)', r'la cota de la distancia \(\delta\), bajo el eje \(x\)', 'los rótulos con números se quitan un momento'): esta(s, 'v002, animaciones: ' + s)
+
+# ───────── segunda revisión independiente (la versión sigue v002) ─────────
+SINT = re.sub(r'<[^>]+>', '', A)
+# frases observadas que ya no pueden estar (en la hoja ni en las escenas)
+for s in ('mientras más chico es el divisor', 'por uno muy chico da un resultado muy grande', 'por debajo de cualquier tope', 'bajo todo tope:', 'en los seis lugares cercanos de las listas no valió', 'Las mismas tres líneas', 'se lee igual, con', 'es lo mismo con',
+          'Lo mismo vale por la izquierda', 'lo mismo para el producto', 'la resta es la misma de antes', 'lo mismo le pasa a cualquier otro', 'Se hace lo mismo que en d)', 'La cota de la tercera línea', '— por el paso 2', 'de igual modo', 'de igual manera', 'del mismo modo', 'análogamente', 'Análogamente'):
+    ok(s not in A and s not in E, '2ª revisión: sigue una frase observada: ' + s)
+ok(sorted(set(re.findall(r'[^.;:(«]*\blo mismo\b[^.;:)»]*', SINT))) == sorted(set(re.findall(r'[^.;:(«]*\b(?:vale|valen|dicen|dieron|pierden siempre) lo mismo\b[^.;:)»]*', SINT))), '2ª revisión, P7: queda un «lo mismo» que puede estar reemplazando un desarrollo')
+# 1: tamaño del divisor y tamaño del resultado, con las dos listas del encabezado
+for s in (r'El <b>tamaño</b> de un número es el número sin su signo: el tamaño de \(-0{,}001\) es \(0{,}001\) y el de \(-2999\) es \(2999\)', r'Dividir un número cercano a \(3\) por uno de tamaño muy chico da un resultado de tamaño muy grande, y mientras más chico es el tamaño del divisor, más grande es el tamaño del resultado',
+          r'los divisores \(-0{,}1\); \(-0{,}01\) y \(-0{,}001\), de tamaños \(0{,}1\); \(0{,}01\) y \(0{,}001\), dieron \(-29\), \(-299\) y \(-2999\), de tamaños \(29\), \(299\) y \(2999\)', r'los divisores \(0{,}1\); \(0{,}01\) y \(0{,}001\) dieron \(31\), \(301\) y \(3001\)', 'El <b>divisor</b> es el número por el que se divide'): esta(s, '2ª revisión, 1: ' + s)
+LD = [Fr(1, 10), Fr(1, 100), Fr(1, 1000)]
+ok([f(2 + d) for d in LD] == [31, 301, 3001] and [f(2 - d) for d in LD] == [-29, -299, -2999] and [f.den(2 - d) for d in LD] == [-d for d in LD] and [abs(f(2 - d)) for d in LD] == [29, 299, 2999], '1: las dos listas, con sus divisores y sus tamaños')
+ok(not (f.den(2 - LD[2]) < f.den(2 - LD[0])) and f(2 - LD[2]) < f(2 - LD[0]), '1: a la izquierda, el divisor −0,001 no es «más chico» que −0,1 y su resultado es menor: por eso la frase habla de tamaños')
+for s_ in (1, -1):
+    xs = [2 + s_*Fr(1, k) for k in range(2, 400)]
+    ok(all(abs(f.den(xs[i + 1])) < abs(f.den(xs[i])) and abs(f(xs[i + 1])) > abs(f(xs[i])) for i in range(len(xs) - 1)), '1: divisor de tamaño más chico, resultado de tamaño más grande (rejilla)')
+# 2: −∞ es «por debajo de −K», con K positivo
+for s in (r'los valores bajan por debajo de \(-K\), el opuesto de cualquier tope \(K\) (el opuesto de un número es ese número con el signo cambiado: para el tope \(10\), bajan por debajo de \(-10\))', r'entonces \(f(x)\lt -K\). Los valores bajan por debajo de \(-K\), el opuesto de cualquier tope \(K\)',
+          r'se lee «el límite de \(f\) de \(x\), cuando \(x\) tiende a \(2\) por la izquierda, es menos infinito»', 'un tope cualquiera se nombra con la letra \\(K\\)'): esta(s, '2ª revisión, 2: ' + s)
+ok(A.count('el opuesto de cualquier tope') == 2 and E.count("'\\\\text{baja bajo }{-K}\\\\text{, el opuesto}' + Q + '\\\\text{de todo tope }K:'") == 1 and E.count("'\\\\text{sube sobre todo tope }K:'") == 1, '2: «por debajo de −K» en las dos frases de la hoja y en la lectura del paso 6 de ind-idea')
+for K in (Fr(1, 2), Fr(10), Fr(30), Fr(977, 3)):
+    dl = min(Fr(3, 2), Fr(3)/(2*K), Fr(1))
+    for i in range(1, 200): ok(f(2 - dl*Fr(i, 200)) < -K and f(2 + dl*Fr(i, 200)) > K, '2: con K = %s, a la izquierda f no queda bajo −K o a la derecha no queda sobre K' % K)
+# 3: sentido lógico (cada línea vale exactamente cuando vale la anterior), en el ejemplo 4 y en los ejercicios A d) y C d)
+for s in (r'Cada línea vale exactamente cuando vale la anterior (sumar \(6\) se deshace restando \(6\), y dividir por \(2\) se deshace multiplicando por \(2\)): el denominador es positivo exactamente cuando \(x\gt 3\)',
+          r'Cada línea vale exactamente cuando vale la anterior: el denominador es negativo exactamente cuando \(x\lt 3\)',
+          r'Cada línea vale exactamente cuando vale la anterior (restar \(1\) se deshace sumando \(1\), y dividir por \(2\) se deshace multiplicando por \(2\)): el numerador es positivo exactamente cuando \(x\gt -0{,}5\)',
+          r'Por eso la conclusión vale en los dos sentidos: dentro del modelo, el llenado tarda más de \(1000\) minutos exactamente cuando \(x\gt 11{,}4\)', r'multiplicar por \(12-x\), con dividir por \(12-x\); dividir por \(1000\), con multiplicar por \(1000\); sumar \(x\), con restar \(x\); restar \(0{,}6\), con sumar \(0{,}6\)'): esta(s, '2ª revisión, 3: ' + s)
+ok(A.count('vale exactamente cuando vale la anterior') == 6, '3: «cada línea vale exactamente cuando vale la anterior» en los seis despejes de desigualdades (ejemplo 3, ejemplo 4 dos veces, A d), C d) y C e))')
+for x in [Fr(i, 16) for i in range(0, 192)]:   # el modelo: 0 ≤ x < 12
+    ok(len(set([T(x) > 1000, 600 > 1000*(12 - x), Fr(6, 10) > 12 - x, x + Fr(6, 10) > 12, x > Fr(114, 10)])) == 1, '3: C d), las cinco líneas no valen a la vez en x = %s' % x)
+for x in [Fr(i, 8) for i in range(-80, 81)]:
+    ok(len(set([2*x - 6 < 0, 2*x < 6, x < 3])) == 1 and (2*x - 6 > 0) == (x > 3) and (2*x + 1 > 0) == (x > Fr(-1, 2)) and 2*x - 6 + 6 == 2*x and 2*x/2 == x, '3 y P7: despejes del ejemplo 4 y del ejercicio A, en x = %s' % x)
+# 4: la comprobación de «D(x) ≠ 0 cerca de 2» es el despeje, no las listas
+for s in (r'y cerca de \(2\) no vale \(0\), porque \(x-2=0\) solo si \(x=2\): se suma \(2\) a los dos lados de \(x-2=0\), queda \(x-2+2=0+2\)', r'a la izquierda, \(-2+2=0\) y queda \(x\); a la derecha, \(0+2=2\)', r'entonces todo \(x\) distinto de \(2\) da un denominador distinto de \(0\)',
+          r'(en los seis lugares de las listas dio \(0{,}1\); \(0{,}01\); \(0{,}001\); \(-0{,}1\); \(-0{,}01\) y \(-0{,}001\))'): esta(s, '2ª revisión, 4: ' + s)
+for x in [Fr(i, 40) for i in range(-200, 400)]: ok(len(set([x - 2 == 0, x - 2 + 2 == 0 + 2, x == 2])) == 1 and (f.den(x) != 0) == (x != 2), '4: x − 2 = 0 solo si x = 2, en x = %s' % x)
+ok([f.den(2 + d) for d in LD] + [f.den(2 - d) for d in LD] == LD + [-d for d in LD], '4: los seis denominadores de las listas')
+# 5: el signo del numerador vale a menos de δ₁; r se achica hasta δ₁ si hace falta
+for s in (r'El del numerador es el signo de \(b\) para todo \(x\) con \(0\lt |x-a|\lt \delta_{1}\), donde \(\delta_{1}\) es la distancia del paso 2 de la demostración anterior', r'si \(\delta_{1}\) es menor que \(r\), se achica \(r\): se usa como nuevo \(r\) el menor entre \(r\) y \(\delta_{1}\)',
+          r'porque todo \(x\) que está a menos del \(r\) nuevo de \(a\) está también a menos del \(r\) de antes', r'Con el \(r\) nuevo, el numerador tiene el signo de \(b\) en todos los \(x\) con \(0\lt |x-a|\lt r\)',
+          r'para todo \(x\) con \(0\lt |x-2|\lt 1{,}5\), el numerador queda entre \(3-1{,}5=1{,}5\) y \(3+1{,}5=4{,}5\), positivo; como \(r=1\) es menor que \(\delta_{1}=1{,}5\), no hace falta achicar \(r\)',
+          r'Además, como \(\delta\) es menor o igual que \(r\), ese \(x\) está también a menos de \(r\) de \(a\)', r'se multiplican los tres por \(-1\), que es negativo e invierte las desigualdades: \(\delta\gt -(x-a)\gt 0\)', r'Por los dos lados: se toma directamente un \(x\) con \(0\lt |x-a|\lt \delta\)'): esta(s, '2ª revisión, 5: ' + s)
+ok('El del numerador, cerca de \\(a\\), es el signo' not in A, '5: sigue «cerca de a» sin su distancia')
+for i in range(-299, 300):
+    if i: x = 2 + Fr(3, 2)*Fr(i, 300); ok(Fr(3, 2) < f.num(x) < Fr(9, 2) and abs(f.num(x) - 3) < Fr(3, 2), '5: a menos de δ₁ = 1,5 de 2 el numerador no queda entre 1,5 y 4,5 (x = %s)' % x)
+ok(min(Fr(1), Fr(3, 2)) == 1, '5: con r = 1 y δ₁ = 1,5 no hace falta achicar r')
+# un caso donde sí hace falta: N(x) = 3 − 4(x − 2), b = 3; con tolerancia |b|/2 = 1,5 sirve δ₁ = 0,375, menor que r = 1; entre δ₁ y r el numerador llega a cambiar de signo
+Nq = lambda x: 3 - 4*(x - 2)
+ok(all(abs(Nq(2 + Fr(3, 8)*Fr(i, 50)) - 3) < Fr(3, 2) and Nq(2 + Fr(3, 8)*Fr(i, 50)) > 0 for i in range(-49, 50)) and Nq(2 + Fr(9, 10)) < 0 and min(Fr(1), Fr(3, 8)) == Fr(3, 8), '5: ejemplo de control en que r tiene que achicarse hasta δ₁')
+for bb in (Fr(3), Fr(-3), Fr(5, 7), Fr(-11, 4)):
+    for i in range(-99, 100):
+        Nx = bb + abs(bb)/2*Fr(i, 100); ok(abs(Nx - bb) < abs(bb)/2 and (Nx > bb/2 > 0 if bb > 0 else Nx < bb/2 < 0) and bb + (-bb)/2 == bb - bb/2 == bb/2, '5: |N − b| < |b|/2 y el signo de N, con b = %s' % bb)
+# P4: lo que se agregó al aviso de rigor
+AV = A[A.index('Aviso de rigor'):A.index('</div>', A.index('Aviso de rigor'))]
+for s in (r'encadenar desigualdades, es decir, unir dos seguidas en una sola: si \(p\le q\) y \(q\lt s\), entonces \(p\lt s\); si \(p\lt q\) y \(q\lt s\), entonces \(p\lt s\); si \(p\gt q\) y \(q\gt s\), entonces \(p\gt s\)',
+          r'repartir un factor (propiedad distributiva): \(c\cdot(x-y)=c\cdot x-c\cdot y\), como en \(4\cdot(x-2)=4\cdot x-4\cdot 2\)', r'dividir es multiplicar por el inverso, \(\dfrac{u}{v}=u\cdot \dfrac{1}{v}\), con \(v\ne 0\)',
+          r'\(\left|\dfrac{u}{v}\right|=\dfrac{|u|}{|v|}\), con \(v\ne 0\)', r'\(\dfrac{p}{q}\cdot \dfrac{s}{t}=\dfrac{p\cdot s}{q\cdot t}\), con los denominadores \(q\ne 0\) y \(t\ne 0\)', r'\(\dfrac{p\cdot c}{q\cdot c}=\dfrac{p}{q}\), con \(q\ne 0\) y \(c\ne 0\)', r'\(\dfrac{p}{q}-\dfrac{s}{q}=\dfrac{p-s}{q}\), con \(q\ne 0\)',
+          'en una igualdad o en una desigualdad se puede reemplazar una expresión por otra que vale lo mismo', r'en una desigualdad doble, como \(p\lt q\lt s\), las reglas que siguen se aplican a los tres términos a la vez',
+          'en el producto (positivo por positivo y negativo por negativo dan positivo; positivo por negativo y negativo por positivo dan negativo)', '<b>Se usan sin demostrar reglas del valor absoluto:</b>', '<b>Se usan sin demostrar reglas de las fracciones:</b>',
+          r'(se lee «\(x\) es mayor que \(a\) menos \(c\) y menor que \(a\) más \(c\)»)'): ok(s in AV, '2ª revisión, P4: falta en el aviso de rigor: ' + s)
+ok(AV.count('<li><b>') == 10 and AV.rstrip().endswith('</ol>') and AV.index('exactamente cuando \\(a-c\\lt x\\lt a+c\\)') > AV.index('entonces \\(p\\cdot s\\gt q\\cdot t\\)'), 'P4: el aviso tiene diez ítems y la regla de |x − a| < c sigue siendo la última del orden')
+G = [Fr(i, 3) for i in range(-7, 8)]
+for p_ in G:
+    for q_ in G:
+        for s_ in G:
+            ok((not (p_ <= q_ and q_ < s_) or p_ < s_) and (not (p_ < q_ and q_ < s_) or p_ < s_) and (not (p_ > q_ and q_ > s_) or p_ > s_) and p_*(q_ - s_) == p_*q_ - p_*s_, 'P4: encadenar desigualdades o distributiva, en (%s, %s, %s)' % (p_, q_, s_))
+            if q_ != 0: ok(p_/q_ == p_*(1/q_) and abs(p_/q_) == abs(p_)/abs(q_) and p_/q_ - s_/q_ == (p_ - s_)/q_, 'P4: dividir es multiplicar por el inverso, |u/v| o resta de fracciones, en (%s, %s, %s)' % (p_, q_, s_))
+            if q_ != 0 and s_ != 0: ok((p_*s_)/(q_*s_) == p_/q_ and p_/q_*(s_/q_) == (p_*s_)/(q_*q_), 'P4: simplificar un factor o producto de fracciones')
+# P5: las dos restas del paso 10 del ejemplo 2
+for s in (r'denominador \(1{,}01-1=0{,}01\) y \(0{,}01\cdot 0{,}01=0{,}0001\)', r'denominador \(0{,}99-1=-0{,}01\) y \((-0{,}01)\cdot(-0{,}01)=0{,}0001\)'): esta(s, '2ª revisión, P5: ' + s)
+ok(Fr('1.01') - 1 == Fr('0.01') and Fr('0.99') - 1 == Fr('-0.01') and Fr('0.01')**2 == Fr('0.0001') == Fr('-0.01')**2 == F['g'].den(Fr('1.01')) == F['g'].den(Fr('0.99')) and Fr('1.01') - 4 == Fr('-2.99') and Fr('0.99') - 4 == Fr('-3.01'), 'P5: las cuentas del paso 10 del ejemplo 2')
+# P6: el paso 3 de la demostración, una operación por línea (ocho líneas)
+P3 = [r'\(|b|=|(b-N(x))+N(x)|\) — se resta y se suma \(N(x)\)', r'\(|b|\le |b-N(x)|+|N(x)|\) — desigualdad triangular', r'\(|b-N(x)|=|N(x)-b|\) — regla \(|-u|=|u|\), con \(u=N(x)-b\)', r'\(|b-N(x)|\lt \dfrac{|b|}{2}\) — paso 2, con el reemplazo de la línea anterior',
+      r'\(|b-N(x)|+|N(x)|\lt \dfrac{|b|}{2}+|N(x)|\) — se suma \(|N(x)|\) a los dos lados', r'\(|b|\lt \dfrac{|b|}{2}+|N(x)|\) — se encadenan las líneas segunda y quinta', r'\(|b|-\dfrac{|b|}{2}\lt |N(x)|\) — se resta \(\dfrac{|b|}{2}\) a los dos lados', r'\(\dfrac{|b|}{2}\lt |N(x)|\) — se hace la resta de la izquierda']
+esta(''.join('\n      <br>' + x for x in P3), '2ª revisión, P6: las ocho líneas del paso 3 de la demostración, seguidas')
+for s in (r'el opuesto de \(u=N(x)-b\) es \(-u=-(N(x)-b)\); al repartir el signo menos, \(-(N(x)-b)=-N(x)+b\); y \(-N(x)+b=b-N(x)\)', r'En la sexta se encadenan la segunda línea, \(|b|\le |b-N(x)|+|N(x)|\), y la quinta, \(|b-N(x)|+|N(x)|\lt \dfrac{|b|}{2}+|N(x)|\): si \(p\le q\) y \(q\lt s\), entonces \(p\lt s\)', 'En la séptima, a la derecha queda', 'En la octava, la resta es'): esta(s, '2ª revisión, P6: ' + s)
+for bb in (Fr(3), Fr(-3), Fr(5, 7), Fr(-11, 4)):
+    for i in range(-99, 100):
+        Nx = bb + abs(bb)/2*Fr(i, 100)   # todo N(x) con |N(x) − b| < |b|/2
+        ok(abs(bb) == abs((bb - Nx) + Nx) <= abs(bb - Nx) + abs(Nx) and abs(bb - Nx) == abs(Nx - bb) < abs(bb)/2 and abs(bb - Nx) + abs(Nx) < abs(bb)/2 + abs(Nx) and abs(bb) < abs(bb)/2 + abs(Nx) and abs(bb) - abs(bb)/2 < abs(Nx) and abs(bb)/2 < abs(Nx) and -(Nx - bb) == -Nx + bb == bb - Nx, 'P6: una de las ocho líneas del paso 3 falla con b = %s, N = %s' % (bb, Nx))
+# P7: lo que estaba comentado, escrito
+esta(r'<br>\(2x-6\lt 0\) — lo que se busca' + '\n      ' + r'<br>\(2x\lt 6\) — se suma \(6\) a los dos lados' + '\n      ' + r'<br>\(x\lt 3\) — se divide por \(2\), positivo', '2ª revisión, P7: el despeje de 2x − 6 < 0, línea por línea')
+ok(A.count(r'Las operaciones: a la izquierda, \(2x-6+6=2x\) y después \(\dfrac{2x}{2}=x\); a la derecha, \(0+6=6\) y después \(\dfrac{6}{2}=3\).') == 2, 'P7: las operaciones de los dos despejes del paso 5 del ejemplo 4')
+for s in (r'\(\lim_{x\to a^{-}}f(x)=+\infty\) quiere decir: para todo \(K\gt 0\) existe \(\delta\gt 0\) tal que, si \(a-\delta\lt x\lt a\), entonces \(f(x)\gt K\)', r'\(\lim_{x\to a^{-}}f(x)=-\infty\) quiere decir: para todo \(K\gt 0\) existe \(\delta\gt 0\) tal que, si \(a-\delta\lt x\lt a\), entonces \(f(x)\lt -K\)',
+          r'\(\lim_{x\to a}f(x)=+\infty\) quiere decir: para todo \(K\gt 0\) existe \(\delta\gt 0\) tal que, si \(0\lt |x-a|\lt \delta\), entonces \(f(x)\gt K\)', r'\(\lim_{x\to a}f(x)=-\infty\) quiere decir: para todo \(K\gt 0\) existe \(\delta\gt 0\) tal que, si \(0\lt |x-a|\lt \delta\), entonces \(f(x)\lt -K\)',
+          r'Por la izquierda: si \(f(x)\gt 0\) para todo \(x\) con \(a-r\lt x\lt a\), entonces \(\lim_{x\to a^{-}}f(x)=+\infty\); y si \(f(x)\lt 0\) para todos esos \(x\), entonces \(\lim_{x\to a^{-}}f(x)=-\infty\)',
+          r'Por los dos lados: si \(f(x)\gt 0\) para todo \(x\) con \(0\lt |x-a|\lt r\), entonces \(\lim_{x\to a}f(x)=+\infty\); y si \(f(x)\lt 0\) para todos esos \(x\), entonces \(\lim_{x\to a}f(x)=-\infty\)',
+          r'\(b+\dfrac{-b}{2}=b-\dfrac{b}{2}\). La resta, desarrollada otra vez: \(b-\dfrac{b}{2}=\dfrac{2b}{2}-\dfrac{b}{2}=\dfrac{2b-b}{2}=\dfrac{b}{2}\)', 'es lo que prueba, con letras, la segunda parte (pasos 1 a 6)'): esta(s, '2ª revisión, P7: ' + s)
+g_ = F['g']   # las definiciones por los dos lados y por la izquierda, en un caso: g en 1 (−∞ por los dos lados) y k en 3 por la izquierda (+∞)
+for K in (Fr(5), Fr(300)):
+    dg = min(Fr(1), Fr(3, 2), (Fr(3)/(2*K)))   # con |x − 1| < 1: |x − 4| > 2 ≥ 3/2 y (x − 1)² ≤ |x − 1|
+    for i in range(-99, 100):
+        if i: ok(g_(1 + dg*Fr(i, 100)) < -K, 'P7: g no queda bajo −K por los dos lados (K = %s)' % K)
+    dk = min(Fr(1), 1/(2*K))   # con 3 − 1 < x < 3: |x − 5| > 2 y |2x − 6| = 2(3 − x)
+    for i in range(1, 100): ok(F['k'](3 - dk*Fr(i, 100)) > K, 'P7: k no queda sobre K por la izquierda de 3 (K = %s)' % K)
+# P10: «cota» y las lecturas agregadas, cada una antes de su primer uso
+for s in (r'El producto que queda a la derecha del signo \(\gt\) en la tercera línea, con \(\dfrac{|b|}{2}=\dfrac{3}{2}=1{,}5\) y \(\dfrac{2K}{|b|}=\dfrac{2\cdot 10}{3}=\dfrac{20}{3}\): \(1{,}5\cdot \dfrac{20}{3}=\dfrac{30}{3}=10\) (arriba, \(1{,}5\cdot 20=30\)), que es el tope \(K\)',
+          'no hay que confundirlo con la «cota» de la animación de más abajo, que es una línea de medida del dibujo', 'En dibujo técnico, una <b>cota</b> es la línea que marca una medida sobre la figura, con el valor escrito a su lado',
+          r'\(\dfrac{6}{2}\) se lee «\(6\) partido por \(2\)»', r'El punto \(\cdot\) se lee «por»: es el signo de multiplicar', r'un número escrito pegado a una letra la multiplica: \(3x\) quiere decir \(3\cdot x\)', r'\(2K\) quiere decir \(2\cdot K\)',
+          r'\(a\lt x\lt a+\delta\) se lee «\(x\) es mayor que \(a\) y menor que \(a\) más delta»', 'Eso es lo que en esta hoja se llama «bajar sin tope»'): esta(s, '2ª revisión, P10: ' + s)
+ok(Fr(3, 2)*Fr(20, 3) == Fr(30, 3) == 10 and Fr(3, 2)*20 == 30 and Fr(2*10, 3) == Fr(20, 3), 'P10: el producto del paso 8 con números')
+ok(len(re.findall(r'\bcotas?\b', SINT)) == 4 and SINT.index('«cota» de la animación') < SINT.index('la cota naranja (una línea fina') < SINT.index('una cota es la línea que marca una medida') < SINT.index('la cota de la distancia'), 'P10: «cota» solo nombra la línea de medida de la animación, y queda explicada donde aparece')
+antes('El <b>tamaño</b> de un número es el número sin su signo', 'de tamaño muy chico', 'tamaño'); antes('se lee «\\(6\\) partido por \\(2\\)»', r'\(\dfrac{3}{0}\) habría', 'fracción'); antes('se lee «por»', r'\(c\cdot 0=3\)', '·')
+antes('el opuesto de un número es ese número con el signo cambiado', 'El <b>opuesto</b> de un número \\(u\\) es \\(-u\\) (el opuesto de \\(29\\)', 'opuesto'); antes(r'\(3x\) quiere decir \(3\cdot x\)', r'\(u(x)=\dfrac{4x-8}{x-2}\)', 'número pegado a una letra'); antes(r'\(2K\) quiere decir \(2\cdot K\)', r'menor que \(\dfrac{|b|}{2K}\). Dividir', '2K')
+antes('un tope cualquiera se nombra con la letra \\(K\\)', 'el opuesto de cualquier tope \\(K\\)', 'K')
+# observación: «Palabras que se usan» va en lista (once ítems, con las mismas doce definiciones)
+PQ = A[A.index('<p><b>Palabras que se usan.</b></p>'):A.index('<p><b>Cómo se escribe y cómo se lee.</b>')]
+ok(PQ.count('<li>') == 11 == PQ.count('</li>') and all(PQ.count(z) == 1 for z in ('<b>cociente</b>', '<b>numerador</b>', '<b>denominador</b>', '<b>tiende</b>', '<b>indefinida</b>', '<b>límite lateral</b>', '<b>tope</b>', '<b>superan cualquier tope</b>', '<b>acotada</b>', '<b>factor</b>', '<b>inverso</b>', '<b>opuesto</b>', '<b>Simplificar</b>')), 'observación: «Palabras que se usan» en lista, sin perder definiciones')
 
 print('%d comprobaciones (%d igualdades numéricas del texto con verificar_tex; %d valores de función; %d límites escritos)' % (N[0], nv, nval, nl))
 print('Lote 30 H10: sin errores' if not err else 'ERRORES (%d): ' % len(set(err)) + '; '.join(sorted(set(err)))); sys.exit(1 if err else 0)

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Lote 30 · H11 «Límites de funciones trigonométricas» (v002): comprobación de las cuentas de la hoja. Autocontenido.
+"""Lote 30 · H11 «Límites de funciones trigonométricas» (v002, con las correcciones del segundo revisor: sección 2 ter): comprobación de las cuentas de la hoja. Autocontenido.
 
 EXACTO (sin decimales de máquina):
   · racionales con fractions.Fraction;
@@ -335,7 +335,7 @@ for patron, lectura in ((r'\\lim_', 'se lee «límite cuando \\(x\\) tiende a \\
     primero(patron, lectura, 900 if 'distinto' in lectura else 700)
 ok(A.index('<b>límite</b> de una función') < A.index('\\[\\lim_{x\\to a}') and A.index('<b>abscisa</b>') < A.index('class="stage"') and A.index('(el cuarto de arriba a la derecha)') < A.index('class="stage"') and A.index('(los <b>catetos</b>)') < A.index('<b>Caso 1:') and A.index('(la <b>hipotenusa</b>)') < A.index('<b>Caso 1:'), 'términos explicados en su primera aparición: límite, abscisa, cuadrante, catetos, hipotenusa')
 # imprecisión 1: sen² + cos² = 1 también cuando P está sobre un eje (los cuatro puntos, con su cuenta)
-dice2('<b>Si \\(P\\) no está sobre un eje,</b>', '<b>Si \\(P\\) está sobre un eje,</b>', 'En \\((1,\\ 0)\\): \\(1^{2}+0^{2}=1\\).', 'En \\((-1,\\ 0)\\): \\((-1)^{2}+0^{2}=1\\).', 'En \\((0,\\ 1)\\): \\(0^{2}+1^{2}=1\\).', 'En \\((0,\\ -1)\\): \\(0^{2}+(-1)^{2}=1\\).', '|\\cos x|^{2}+|\\operatorname{sen}x|^{2}&=1^{2}', 'para todo ángulo \\(x\\)')
+dice2('<b>Si \\(P\\) no está en un eje,</b>', '<b>Si \\(P\\) está en un eje,</b>', 'En \\((1,\\ 0)\\): \\(1^{2}+0^{2}=1\\).', 'En \\((-1,\\ 0)\\): \\((-1)^{2}+0^{2}=1\\).', 'En \\((0,\\ 1)\\): \\(0^{2}+1^{2}=1\\).', 'En \\((0,\\ -1)\\): \\(0^{2}+(-1)^{2}=1\\).', '|\\cos x|^{2}+|\\operatorname{sen}x|^{2}&=1^{2}', 'para todo ángulo \\(x\\)')
 ok([(cosK(k), senK(k)) for k in (0, 12, 6, 18)] == [(UNO, CERO), (-UNO, CERO), (CERO, UNO), (CERO, -UNO)] and all((cosK(k) == CERO or senK(k) == CERO) == (k % 6 == 0) for k in range(0, 24) if k % 2 == 0 or k % 3 == 0), 'los puntos del círculo que están sobre un eje son esos cuatro (tabla exacta)')
 for i in range(0, 6284):
     x = i/1000.0
@@ -351,7 +351,7 @@ dice2('\\operatorname{sen}^{2}\\dfrac{\\pi}{3}+\\cos^{2}\\dfrac{\\pi}{3}&=1&&\\t
 ok(A.count('se toma el valor positivo') >= 3 and 'su seno es positivo (se toma de la figura)' in A and 'su coseno es positivo (se toma de la figura)' in A, 'el porqué del signo positivo de cada raíz')
 # pregunta 4: lo tomado de la figura, en el aviso de rigor
 AV = A[A.index('Aviso de rigor'):A.index('<h2>De dónde sale, con números</h2>')]
-for z in ('su punto \\(P\\) está sobre el eje horizontal y \\(\\operatorname{sen}x\\) es positivo', 'a la derecha del eje vertical y su coseno es positivo', 'Cómo se leen los símbolos de este aviso', 'constante, suma, resta, múltiplo constante, producto y cociente'):
+for z in ('su punto \\(P\\) está por encima del eje horizontal y \\(\\operatorname{sen}x\\) es positivo', 'a la derecha del eje vertical y su coseno es positivo', 'Cómo se leen los símbolos de este aviso', 'constante, suma, resta, múltiplo constante, producto y cociente'):
     ok(z in AV, 'aviso de rigor (v002): falta «%s»' % z)
 ok(AV.index('se lee «valor absoluto de') < AV.index('|\\operatorname{sen}x|\\le |x|') and AV.index('se lee «épsilon»') < AV.index('para todo \\(\\varepsilon\\)'), 'aviso de rigor: las lecturas van antes del primer uso')
 # pregunta 6: una operación o propiedad por línea, nombrada (las líneas que el revisor marcó y las demás que se separaron)
@@ -365,14 +365,93 @@ for a in [i/7.0 for i in range(-30, 31)]:
         co_ = [abs(math.cos(a + h) - math.cos(a)), abs(math.cos(a)*(math.cos(h) - 1) - math.sin(a)*math.sin(h)), abs(math.cos(a)*(math.cos(h) - 1)) + abs(-math.sin(a)*math.sin(h)), abs(math.cos(a))*abs(math.cos(h) - 1) + abs(math.sin(a))*abs(math.sin(h)), abs(math.cos(h) - 1) + abs(math.sin(h)), abs(1 - math.cos(h)) + abs(math.sin(h)), abs(h) + abs(h), 2*abs(h)]
         ok(abs(co_[0] - co_[1]) < 1e-12 and co_[1] <= co_[2] + 1e-12 and abs(co_[2] - co_[3]) < 1e-12 and co_[3] <= co_[4] + 1e-12 and abs(co_[4] - co_[5]) < 1e-12 and co_[5] <= co_[6] + 1e-12 and co_[6] == co_[7], 'cadena del coseno, línea por línea, en a = %s, h = %s' % (a, h))
 # preguntas 7 y 8: el modelo del ejercicio C, despejado, y el origen de la inclinación
-dice2('\\operatorname{sen}x&=\\dfrac{y}{r}&&\\text{definición}\\\\ r\\cdot\\operatorname{sen}x&=y&&\\text{se multiplica por }r\\\\ y&=10\\operatorname{sen}x&&\\text{se reemplaza }r=10', '\\cos x&=\\dfrac{w}{r}&&\\text{definición}\\\\ r\\cdot\\cos x&=w&&\\text{se multiplica por }r\\\\ w&=10\\cos x&&\\text{se reemplaza }r=10',
-     '\\(h(x)=12+y=12+10\\operatorname{sen}x\\)', 'p(x)&=\\dfrac{10\\operatorname{sen}x}{10\\cos x}&&\\text{sube / avanza}\\\\ &=\\dfrac{\\operatorname{sen}x}{\\cos x}&&\\text{se simplifica el }10\\\\ &=\\tan x&&\\text{definición de tangente}', 'Condición: \\(\\cos x\\ne 0\\).', 'lo que sube dividido por lo que avanza')
+dice2('\\operatorname{sen}x&=\\dfrac{v}{r}&&\\text{definición}\\\\ r\\cdot\\operatorname{sen}x&=v&&\\text{se multiplica por }r\\\\ v&=10\\operatorname{sen}x&&\\text{se reemplaza }r=10', '\\cos x&=\\dfrac{w}{r}&&\\text{definición}\\\\ r\\cdot\\cos x&=w&&\\text{se multiplica por }r\\\\ w&=10\\cos x&&\\text{se reemplaza }r=10',
+     '\\(h(x)=12+v=12+10\\operatorname{sen}x\\)', 'p(x)&=\\dfrac{10\\operatorname{sen}x}{10\\cos x}&&\\text{sube / avanza}\\\\ &=\\dfrac{\\operatorname{sen}x}{\\cos x}&&\\text{se simplifica el }10\\\\ &=\\tan x&&\\text{definición de tangente}', 'Condición: \\(\\cos x\\ne 0\\).', 'lo que sube dividido por lo que avanza')
 for i in range(-300, 301):
     x = i/37.0
     if abs(math.cos(x)) > 1e-6: ok(abs((10*math.sin(x))/(10*math.cos(x)) - math.tan(x)) < 1e-9*max(1, abs(math.tan(x))), 'inclinación del brazo: 10 sen x / (10 cos x) = tan x en x = %s' % x)
 # nota de redondeo: los valores «con más decimales»
 ok(red(math.cos(3.1)/math.sin(3.1), 2) == '-24{,}03' and red(math.cos(3.2)/math.sin(3.2), 2) == '17{,}10' and red(2*math.sin(1.56) + 3*math.cos(1.56), 4) == '2{,}0323' and red(math.sin(1.04)*math.cos(1.04), 4) == '0{,}4366' and red(1/math.sin(0.1), 2) == '10{,}02', 'nota de redondeo: cot 3,1 ≈ −24,03; cot 3,2 ≈ 17,10; 2,0323; 0,4366; cosec 0,1 ≈ 10,02')
 dice2('\\(\\cot 3{,}1\\approx -24{,}03\\)', '\\(\\cot 3{,}2\\approx 17{,}10\\)', 'las cuentas con datos redondeados', '\\(\\dfrac{-1{,}00}{0{,}04}=-25\\)', '\\(\\operatorname{cosec}0{,}1\\approx 10{,}02\\)')
+
+# ───────── 2 ter) v002, segundo revisor independiente: imprecisiones 1 a 5 y preguntas 4, 5, 6, 9 y 10 ─────────
+# imprecisión 1: «en un eje» para pertenecer al eje; «por encima del eje horizontal» / «a la derecha del eje vertical» para la posición
+for z in ('sobre el eje', 'sobre un eje', 'sobre ese eje', 'sobre los ejes', 'Sobre los ejes', 'sobre la punta del eje'):
+    ok(z not in A and z not in E, '«%s»: debe decir «en el eje» (pertenecer) o «por encima del eje» (posición)' % z)
+dice('<li><b>En los ejes.</b>', '<li>Valor en los ejes:', 'porque \\(P\\) no está en el eje vertical', 'así que \\(P\\) está por encima del eje horizontal y su seno es positivo (se toma de la figura)', '\\(P\\) está por encima del eje horizontal (se toma de la figura), y \\(\\operatorname{sen}x\\) es positivo', 'así que \\(P\\) está a la derecha del eje vertical y su coseno es positivo', 'el asiento pasa justo por encima del eje de la rueda')
+ok(A.count('por encima del eje horizontal') >= 6 and 'en el eje' in E and 'por encima de la punta del eje' in E, 'imprecisión 1: la posición se dice «por encima del eje horizontal»')
+# imprecisión 2: antes de la resta de π/6 se dice que P es el punto de arriba (sen π/6 > 0, tomado de la figura y avisado)
+_i2 = 'El ángulo \\(\\dfrac{\\pi}{6}\\) está entre \\(0\\) y \\(\\pi\\), así que \\(P\\) está por encima del eje horizontal y \\(\\operatorname{sen}\\dfrac{\\pi}{6}\\) es positivo (se toma de la figura; está avisado en el aviso de rigor). Entonces \\(P\\) es el punto de arriba y \\(P\'\\), el de abajo'
+dice(_i2); ok(_i2 in A and A.index(_i2) < A.index('\\text{arriba menos abajo}') and 0 < math.pi/6 < math.pi and senK(2) == K(Fr(1, 2)) and float(senK(2)) > 0 and senK(-2) == -senK(2), 'imprecisión 2: sen π/6 > 0 dicho antes de «arriba menos abajo»')
+# imprecisión 3: el 0 en el denominador impide el límite cuando el numerador tiene límite distinto de 0; sen x / x sí tiene límite
+dice('sino que esté en el denominador con numerador de límite distinto de \\(0\\)', 'Si el numerador y el denominador tienen los dos límite \\(0\\), nada de esto decide: es el caso del error frecuente 5.', 'Eso no quiere decir que no haya límite: ese límite sí existe.', 'con el teorema del sándwich, y ahí se estudia')
+for h in (0.1, 0.01, 0.001, -0.1, -0.01, -0.001): ok(abs(math.sin(h)/h - 1) < abs(h), 'sen x / x cerca de 0 se acerca a un número (solo numérico: la hoja no lo desarrolla), x = %s' % h)
+# imprecisión 4: seno = ordenada / r y coseno = abscisa / r; x e y son distancias (regla J2); los cuatro puntos en un eje
+dice('\\[\\operatorname{sen}\\theta=\\dfrac{\\text{ordenada de }P}{r}\\]', '\\[\\cos\\theta=\\dfrac{\\text{abscisa de }P}{r}\\]', '\\(x\\) es la distancia de \\(P\\) al eje vertical (se mide en horizontal) e \\(y\\) es la distancia de \\(P\\) al eje horizontal (se mide en vertical)',
+     'La abscisa de \\(P\\) es \\(x\\) a la derecha del eje vertical (I y IV cuadrante) y \\(-x\\) a su izquierda (II y III cuadrante); la ordenada de \\(P\\) es \\(y\\) por encima del eje horizontal (I y II cuadrante) y \\(-y\\) por debajo (III y IV cuadrante).', '<b>Cuando \\(P\\) está en un eje,</b>', 'sus distancias a los ejes son \\(x=3\\) e \\(y=4\\), su abscisa es \\(-x=-3\\) y su ordenada es \\(y=4\\)')
+ok('Sean \\(x\\) e \\(y\\) las distancias' not in A and 'es la \\(y\\) u ordenada de \\(P\\) dividida' not in A and '\\dfrac{y}{r}&&' not in A and A.count('\\dfrac{y}{r}') == 2 and A.count('\\dfrac{-y}{r}') == 2, 'imprecisión 4: la letra y nombra solo la distancia (tabla de cuadrantes); el ejercicio C usa v y w')
+EJE = re.findall(r'<li>Ángulo \\\((.*?)\\\), punto \\\(P=\((-?[0r]),\\ (-?[0r])\)\\\): \\\(\\operatorname\{sen\}(.*?)=\\dfrac\{(-?[0r])\}\{r\}=(-?\d)\\\) y \\\(\\cos ?(.*?)=\\dfrac\{(-?[0r])\}\{r\}=(-?\d)\\\)\.</li>', A)
+ok(len(EJE) == 4 and all(z[0] == z[3] == z[6] for z in EJE), 'imprecisión 4: lista de los cuatro puntos en un eje (4 líneas, con el mismo ángulo en el seno y en el coseno)')
+EJE = [(z[0], z[1], z[2], z[4], z[5], z[7], z[8]) for z in EJE]
+for (an, px, py, ns, vs, nc, vc), k in zip(EJE, (0, 6, 12, 18)):
+    co = {'r': 1, '-r': -1, '0': 0}
+    ok((valor(an).pim or Fr(0)) == Fr(k, 12) and K(co[px]) == cosK(k) and K(co[py]) == senK(k) and ns == py and nc == px and K(int(vs)) == senK(k) and K(int(vc)) == cosK(k), 'imprecisión 4: punto en un eje, ángulo %s: %s' % (an, (px, py, vs, vc)))
+    for rr in (Fr(1), Fr(5), Fr(7, 3)): ok(Fr(co[py])*rr/rr == int(vs) and Fr(co[px])*rr/rr == int(vc) and (co[px]*rr)**2 + (co[py]*rr)**2 == rr**2, 'imprecisión 4: los cocientes con radio %s' % rr)
+# imprecisión 5 (escena trig-cota): la figura muestra un caso; la hoja demuestra las cotas para todo x
+dice('La figura muestra un caso, el de \\(0\\lt x\\lt 2\\) (con \\(x=0{,}9\\)); la demostración vale para todos: la hoja demuestra las dos cotas, con valor absoluto, para todo \\(x\\) (casos 1 a 4).')
+ok(0 < 0.9 < 2 and "['N1', '\\\\text{figura: caso }0\\\\lt x\\\\lt 2'" in E and "['N2', '\\\\text{hoja: para todo }x'" in E and "T.L('N1'" in E and "T.L('N2'" in E and '(un caso; vale si' not in E, 'imprecisión 5: las dos notas del lienzo de trig-cota, como rótulos TeX')
+# pregunta 4: la proporcionalidad de la recta por O, avisada donde se usa y en el aviso de rigor
+dice('lo que sube es <b>proporcional</b> a lo que avanza: si lo que avanza se divide por un número, lo que sube se divide por ese mismo número. Esto se usa sin demostrar (sale de la semejanza de triángulos; está en el aviso de rigor).')
+ok('en una recta que pasa por el centro \\(O\\) lo que sube es <b>proporcional</b> a lo que avanza' in AV and '<b>se usa sin demostrar,</b>' in AV, 'pregunta 4: la proporcionalidad está en el aviso de rigor')
+for i in range(-60, 61):
+    a_ = i/19.0
+    if abs(math.cos(a_)) > 1e-3: ok(abs((math.cos(a_)/math.cos(a_)) - 1) < 1e-12 and abs(math.sin(a_)/math.cos(a_) - math.tan(a_)) < 1e-9*max(1, abs(math.tan(a_))), 'T = (1, tan a): al dividir avance y subida por cos a, a = %s' % a_)
+# pregunta 5: cada decimal con su cuenta
+P4 = Fr('3.1416'); ok(red(math.pi, 4) == '3{,}1416' and red(math.sqrt(2), 4) == '1{,}4142' and red(math.sqrt(3), 4) == '1{,}7321' and red(math.sqrt(3), 2) == '1{,}73' and red(math.sqrt(2), 2) == '1{,}41', 'pregunta 5: π ≈ 3,1416; √2 ≈ 1,4142; √3 ≈ 1,7321')
+for d, ex, ap in ((2, '1{,}5708', '1{,}57'), (3, '1{,}0472', '1{,}05'), (4, '0{,}7854', '0{,}79'), (6, '0{,}5236', '0{,}52')):
+    ok(P4/d == Fr(ex.replace('{,}', '.')) and red(float(P4/d), 2) == ap == red(math.pi/d, 2), 'pregunta 5: 3,1416/%d' % d); dice('\\(\\dfrac{3{,}1416}{%d}=%s\\approx %s\\)' % (d, ex, ap))
+ok(2 - Fr('1.73') == Fr('0.27') and red(2 - math.sqrt(3), 2) == '0{,}27' and Fr('0.5') + Fr('0.87') == Fr('1.37') and red(0.5 + math.sqrt(3)/2, 2) == '1{,}37' and Fr('1.73')/4 == Fr('0.4325') and red(math.sqrt(3)/4, 2) == '0{,}43' == red(0.4325, 2)
+   and Fr('1.4142')/2 == Fr('0.7071') and red(math.sqrt(2)/2, 2) == '0{,}71' and red(1.7321/2, 2) == '0{,}87' == red(math.sqrt(3)/2, 2) and red(1.7321/3, 2) == '0{,}58' == red(math.sqrt(3)/3, 2), 'pregunta 5: las cuentas de los decimales (con datos redondeados y con el valor verdadero dan el mismo redondeo)')
+dice('Resta: \\(2-\\sqrt{3}\\approx 0{,}27\\), porque \\(\\sqrt{3}\\approx 1{,}73\\) y \\(2-1{,}73=0{,}27\\) (con datos redondeados).', '\\(\\dfrac{1}{2}+\\dfrac{\\sqrt{3}}{2}\\approx 1{,}37\\), porque \\(\\dfrac{1}{2}=0{,}5\\), \\(\\dfrac{\\sqrt{3}}{2}\\approx 0{,}87\\) y \\(0{,}5+0{,}87=1{,}37\\) (con datos redondeados).',
+     '\\(\\sqrt{2}\\approx 1{,}4142\\) (de calculadora) y \\(\\dfrac{1{,}4142}{2}=0{,}7071\\approx 0{,}71\\)', '\\(\\dfrac{1{,}7321}{2}\\approx 0{,}87\\)', '\\(\\dfrac{1{,}7321}{3}\\approx 0{,}58\\)', '\\(\\dfrac{1{,}73}{4}=0{,}4325\\approx 0{,}43\\) (con datos redondeados)', '(con más decimales, \\(\\pi\\approx 3{,}1416\\))', '(la cuenta: \\(\\dfrac{3{,}1416}{4}=0{,}7854\\))', 'Los decimales de los ángulos')
+# pregunta 6: la cosecante y la cotangente, escritas con sus cuatro pasos
+dice2('&\\lim_{x\\to a}\\operatorname{cosec}x\\\\ &=\\lim_{x\\to a}\\dfrac{1}{\\operatorname{sen}x}\\\\ &\\qquad\\text{definición de cosecante}\\\\ &=\\dfrac{\\lim_{x\\to a}1}{\\lim_{x\\to a}\\operatorname{sen}x}\\\\ &\\qquad\\text{propiedad del cociente}\\\\ &=\\dfrac{1}{\\lim_{x\\to a}\\operatorname{sen}x}\\\\ &\\qquad\\text{límite de la constante}\\\\ &=\\dfrac{1}{\\operatorname{sen}a}\\\\ &\\qquad\\text{límite del seno}',
+      '&\\lim_{x\\to a}\\cot x\\\\ &=\\lim_{x\\to a}\\dfrac{\\cos x}{\\operatorname{sen}x}\\\\ &\\qquad\\text{definición de cotangente}\\\\ &=\\dfrac{\\lim_{x\\to a}\\cos x}{\\lim_{x\\to a}\\operatorname{sen}x}\\\\ &\\qquad\\text{propiedad del cociente}\\\\ &=\\dfrac{\\cos a}{\\operatorname{sen}a}\\\\ &\\qquad\\text{límites del coseno y del seno}\\\\ &=\\cot a\\\\ &\\qquad\\text{definición; vale si }\\operatorname{sen}a\\ne 0',
+      'La cosecante sigue el patrón de la secante', 'La cotangente sigue el patrón de la tangente')
+for i in range(-60, 61):
+    a_ = i/17.0
+    if abs(math.sin(a_)) > 1e-3:
+        for h in (1e-5, -1e-5): ok(abs(1/math.sin(a_ + h) - 1/math.sin(a_)) < 1e-2*max(1, 1/math.sin(a_)**2) and abs(math.cos(a_ + h)/math.sin(a_ + h) - math.cos(a_)/math.sin(a_)) < 1e-2*max(1, 1/math.sin(a_)**2), 'cosec y cot: llegada numérica al valor en a = %s' % a_)
+# pregunta 9: antes de cada deducción, «Qué se va a obtener» y «Cómo»
+QO = [m.start() for m in re.finditer(r'<b>Qué se va a obtener:</b>', A)]
+ok(len(QO) == 9 and all(0 < A.find('<b>Cómo:</b>', q) - q < 420 for q in QO) and A.count('<b>Cómo:</b>') == 9, 'pregunta 9: nueve deducciones con «Qué se va a obtener» y «Cómo» (hay %d)' % len(QO))
+for tit in ('<b>La vuelta completa.</b>', '<b>La relación entre seno y coseno.</b>', '<b>El ángulo \\(\\dfrac{\\pi}{4}\\).</b>', '<b>El ángulo \\(\\dfrac{\\pi}{3}\\).</b>', '<b>El ángulo \\(\\dfrac{\\pi}{6}\\).</b>', '<b>El límite donde están definidas.</b>', '<b>La tangente, en el círculo.</b>', '<b>De dónde sale el modelo.</b>'):
+    ok(A[A.index(tit) + len(tit):].lstrip().startswith('<b>Qué se va a obtener:</b>'), 'pregunta 9: falta «Qué se va a obtener» justo después de %s' % tit)
+ok(0 < A.index('<b>Qué se va a obtener:</b>', A.index('<b>Tres tangentes notables,</b>')) - A.index('<b>Tres tangentes notables,</b>') < 120, 'pregunta 9: tangentes notables')
+# pregunta 10: términos explicados en su primera aparición
+def antes(expl, *usos):
+    j = A.find(expl); ok(j >= 0, 'pregunta 10: falta la explicación «%s»' % expl)
+    for u in usos:
+        m = re.search(u, A); ok(bool(m) and j >= 0 and j <= m.start() + 400, 'pregunta 10: «%s» se usa antes de explicarse (uso en %s, explicación en %s)' % (u, m.start() if m else None, j))
+antes('un <b>ángulo recto</b>, que es el ángulo de un cuarto de vuelta: \\(90\\) grados', r'ángulo recto')
+antes('un <b>grado</b> es una de las \\(360\\) partes iguales en que se divide la vuelta completa', r'grados?\b')
+antes('Dos rectas son <b>perpendiculares</b> cuando se cortan formando un ángulo recto (un cuarto de vuelta: \\(\\dfrac{\\pi}{2}\\) radianes, que son \\(90\\) grados)', r'perpendicular')
+antes('el punto del eje donde llega se llama <b>pie de la perpendicular</b>', r'pie de la perpendicular', r'\bel pie\b')
+antes('(el <b>radio</b> es la distancia del centro al borde)', r'\bradio\b')
+antes('su <b>arco</b>, el pedazo de borde que abarca', r'\barco\b')
+antes('(divisiones; el denominador es el número que divide)', r'denominador', r'cocientes?\b')
+antes('si el numerador (lo que se divide; va arriba)', r'numerador')
+antes('Los dos <b>ejes</b> son las dos rectas, una horizontal y otra vertical, que se cruzan en \\(O\\)', r'eje vertical')
+antes('(su imagen de espejo: está a la misma distancia del eje, al otro lado)', r'reflejo')
+antes('lo que sube es <b>proporcional</b> a lo que avanza: si lo que avanza se divide por un número', r'proporcional')
+antes('de un triángulo rectángulo (el que tiene un ángulo recto)', r'triángulo rectángulo')
+antes('(<b>despejar</b> una letra es dejarla sola a un lado de la igualdad)', r'\bdespej')
+antes('(el opuesto de \\(u\\) es \\(-u\\))', r'su opuesto')
+antes('(un polinomio es una suma de potencias de \\(x\\) multiplicadas por números', r'polinomio')
+antes('(una constante es un número fijo, que no cambia con \\(x\\)', r'la constante')
+antes('Dos factores escritos juntos, como \\(2\\pi r\\), se multiplican', r'2\\pi r')
+antes('(el punto donde se cruzan los dos ejes)', r'el origen')
+ok(math.isclose(math.pi/2, 2*math.pi/4) and Fr(360, 4) == 90, 'el ángulo recto: un cuarto de vuelta, π/2 radianes, 90 grados')
 
 # ───────── 3) cuentas señaladas, una por una (segundo camino: con la tabla exacta y con math) ─────────
 # radianes
@@ -540,6 +619,16 @@ if not SIN_NODO:
     ok(Cc['D1'] == SENX + 'x\\le c\\le x' and Cc['D2'] == '1-\\cos x\\le c\\le x' and Cc['R6'] == Cc['D1'] + ';\\ \\ ' + Cc['D2'] and Cc['SX'] == SENX + 'x' and Cc['CX'] == '1-\\cos x' and Cc['CC'] == 'c' and Cc['AR'] == '\\text{arco: }x' and Cc['PA'] == 'A(1,\\ 0)' and Cc['PP'] == 'P(\\cos x,\\ ' + SENX + 'x)' and Cc['R3'] == 'PH=' + SENX + 'x' and Cc['R4'] == 'HA=1-\\cos x' and Cc['R5'].startswith('c^{2}=PH^{2}+HA^{2}') and Cc['RR'] == 'r=1' and '0\\lt x\\lt 2' in Cc['F'], 'trig-cota: rótulos y registro')
     lc = ' '.join(R['trig-cota']['lect']['x'])
     ok(all(z in lc for z in ('x=0{,}9', '0{,}9\\cdot 1=0{,}9', SENX + '0{,}9\\approx 0{,}78', '\\cos 0{,}9\\approx 0{,}62', '1-0{,}62=0{,}38', '0{,}78^{2}=0{,}6084', '0{,}38^{2}=0{,}1444', '0{,}6084+0{,}1444=0{,}7528', 'c=\\sqrt{0{,}7528}\\approx 0{,}87', '0{,}78\\le 0{,}87\\le 0{,}9', '0{,}38\\le 0{,}87\\le 0{,}9')), 'trig-cota, lectura: la cadena completa con x = 0,9')
+    ok(Cc.get('N1') == '\\text{figura: caso }0\\lt x\\lt 2' and Cc.get('N2') == '\\text{hoja: para todo }x' and all(z in lc for z in ('\\text{figura: el caso }0\\lt x\\lt 2', '\\text{la hoja demuestra, para todo }x:', '|' + SENX + 'x|\\le |x|', '|1-\\cos x|\\le |x|', '\\text{(casos 1 a 4 de la hoja)}')) and 'entre 0 y 2' in R['trig-cota']['aria'] and 'para todo x' in R['trig-cota']['aria'], 'trig-cota (imprecisión 5): la figura es un caso y la hoja demuestra para todo x, en rótulos, lectura y descripción')
+    # trig-vivo (pregunta 5): el decimal de cada ángulo, con su cuenta hecha con π ≈ 3,1416 (cada operación exacta y el redondeo correcto)
+    for i, k in enumerate(KS):
+        l1 = R['trig-vivo']['lect'][str(i)][0]; p12 = Fr(k, 12); et = 'trig-vivo, posición %d: cuenta del decimal del ángulo' % i
+        if k == 0: ok('3{,}1416' not in l1, et); continue
+        prod = P4*p12.numerator; coc = prod/p12.denominator; f = lambda q: str(float(q)).replace('.', '{,}') if q != int(q) else str(int(q)); esp = []
+        if p12.numerator != 1: esp.append('%d\\cdot 3{,}1416=%s' % (p12.numerator, f(prod)))
+        if p12.denominator != 1: esp.append('\\dfrac{%s}{%d}=%s' % (f(prod), p12.denominator, f(coc)))
+        ap_ = red(float(coc), 2); esp.append('%s\\approx %s' % (f(coc), ap_))
+        ok(ap_ == red(math.pi*float(p12), 2) and '\\text{la cuenta, con }\\pi\\approx 3{,}1416:' in l1 and all(z in l1 for z in esp) and ('\\approx ' + ap_) in l1.split('\\\\')[0], et + ': se esperaba %s en «%s»' % (esp, l1[:160]))
     # trig-vivo: en cada posición, ángulo, seno, coseno y tangente contra la tabla exacta
     ok(R['trig-vivo']['sl'][1] == {'id': 'pos', 'tex': 'a', 'min': 0, 'max': 8, 'step': 1, 'value': 3} and R['trig-vivo']['sindato'] == R['trig-vivo']['lect']['3'], 'trig-vivo: deslizador a con nueve posiciones; parte en π/3')
     for i, k in enumerate(KS):

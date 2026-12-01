@@ -13,7 +13,7 @@ function tgPt(S, x, y, col, r, hueco){ lmPunto(S, TG0, x, y, col, hueco, r); }
 function tgEtq(S, T, id, x, y, ax, dx, dy){ lmFondo(S, TG0, id, x, y, ax, dx, dy); T.L(id, x, y, ax, dx, dy); }
 /* ejes finos con punta de flecha, que se cruzan en (ox, oy) */
 function tgEjes(S, ox, oy, xa, xb, ya, yb){ dtFlecha(S, xa, oy, xb, oy, S.C.ink, 1); dtFlecha(S, ox, ya, ox, yb, S.C.ink, 1); }
-/* marca corta sobre un eje: v = 1 si el eje es vertical */
+/* marca corta en un eje: v = 1 si el eje es vertical */
 function tgMarca(S, x, y, col, v){ var c = S.ctx; c.strokeStyle = col; c.lineWidth = 1.4; c.setLineDash([]); c.beginPath(); if (v){ c.moveTo(S.X(x) - 4, S.Y(y)); c.lineTo(S.X(x) + 4, S.Y(y)); } else { c.moveTo(S.X(x), S.Y(y) - 4); c.lineTo(S.X(x), S.Y(y) + 4); } c.stroke(); }
 
 /* línea guía fina de un rótulo: va del punto (x, y) del mundo, corrido (ax, ay) píxeles, hasta ese mismo punto corrido (bx, by) píxeles (y hacia abajo) */
@@ -45,15 +45,15 @@ OA.scene('trig-idea', (function(){
     ['R6', '\\lim_{x\\to \\pi/6}' + SEN + 'x=' + SEN + '\\tfrac{\\pi}{6}=\\tfrac{1}{2}', 'lím x→π/6 sen x = sen π/6 = 1/2', 'diff'],
     ['R7', '\\lim_{x\\to a}' + SEN + 'x=' + SEN + 'a;\\ \\ \\lim_{x\\to a}\\cos x=\\cos a', 'lím x→a sen x = sen a; lím x→a cos x = cos a', 'diff']];
   var TXT = [['Un cuarto de círculo de radio 1. El arco naranjo', 'con flecha marca el ángulo, desde el eje.'],
-    ['El trazo naranjo es la altura del punto: el seno.', 'El trazo burdeo, sobre el eje, es el coseno.'],
-    ['Abajo, la gráfica del seno: sobre cada ángulo,', 'su altura. El trazo naranjo mide lo mismo.'],
+    ['El trazo naranjo es la altura del punto: el seno.', 'El trazo burdeo, en el eje, es el coseno.'],
+    ['Abajo, la gráfica del seno: encima de cada ángulo,', 'su altura. El trazo naranjo mide lo mismo.'],
     ['Un ángulo mayor (verde) baja hacia el naranjo:', 'su altura baja hacia la altura naranja.'],
     ['Un ángulo menor (azul) sube hacia el naranjo:', 'su altura sube hacia la altura naranja.'],
     ['Por los dos lados, la altura se acerca a la', 'del punto naranjo: ese es el límite del seno.'],
     ['Pasa en todo ángulo, y también con la abscisa:', 'el límite se calcula reemplazando el ángulo.']];
   return {
     world:{x0:-1.3, x1:5.3, y0:-5.95, y1:9.2}, aspect:15.15/6.6,
-    aria:'Arriba, una franja dice qué muestra: cuando un ángulo se acerca a otro, la altura de su punto en el círculo se acerca a la del otro. Animación en siete pasos con dos figuras. Uno: el primer cuadrante de un círculo de radio 1 con centro O; un arco naranjo con flecha marca el ángulo a igual a pi sextos, y un radio llega al punto A. Dos: un trazo naranjo vertical es la altura de A, seno de a igual a un medio; un trazo burdeo sobre el eje es su abscisa, coseno de a igual a raíz de 3 partido por 2; el punto A tiene coordenadas raíz de 3 partido por 2 coma un medio. Tres: abajo, la gráfica de y igual a seno de x; sobre pi sextos está el punto pi sextos coma un medio, con un trazo naranjo de la misma altura. Cuatro: un ángulo verde, mayor que a, baja hasta 0 coma 72; su punto se desliza por el círculo y por la gráfica, y su altura, seno de x, baja hacia un medio. Cinco: un ángulo azul, menor que a, sube hasta 0 coma 22; su altura sube hacia un medio. Seis: el límite del seno de x cuando x tiende a pi sextos es un medio. Siete: la regla general: el límite del seno de x cuando x tiende a a es el seno de a, y el límite del coseno de x es el coseno de a. Bajo la figura, un registro numerado guarda lo obtenido en cada paso, sin borrar lo anterior.',
+    aria:'Arriba, una franja dice qué muestra: cuando un ángulo se acerca a otro, la altura de su punto en el círculo se acerca a la del otro. Animación en siete pasos con dos figuras. Uno: el primer cuadrante de un círculo de radio 1 con centro O; un arco naranjo con flecha marca el ángulo a igual a pi sextos, y un radio llega al punto A. Dos: un trazo naranjo vertical es la altura de A, seno de a igual a un medio; un trazo burdeo en el eje es su abscisa, coseno de a igual a raíz de 3 partido por 2; el punto A tiene coordenadas raíz de 3 partido por 2 coma un medio. Tres: abajo, la gráfica de y igual a seno de x; encima de pi sextos está el punto pi sextos coma un medio, con un trazo naranjo de la misma altura. Cuatro: un ángulo verde, mayor que a, baja hasta 0 coma 72; su punto se desliza por el círculo y por la gráfica, y su altura, seno de x, baja hacia un medio. Cinco: un ángulo azul, menor que a, sube hasta 0 coma 22; su altura sube hacia un medio. Seis: el límite del seno de x cuando x tiende a pi sextos es un medio. Siete: la regla general: el límite del seno de x cuando x tiende a a es el seno de a, y el límite del coseno de x es el coseno de a. Bajo la figura, un registro numerado guarda lo obtenido en cada paso, sin borrar lo anterior.',
     labels:PZ,
     sliders:[{id:'paso', tex:'\\text{paso}', min:1, max:N, step:1, value:1}],
     legend:'<span><i class="sw rise"></i> el ángulo \\(a\\), su altura \\(\\operatorname{sen}a\\) y el límite</span><span><i class="sw alt"></i> \\(x\\) mayor que \\(a\\)</span><span><i class="sw sec"></i> \\(x\\) menor que \\(a\\)</span><span><i class="sw tan"></i> la abscisa \\(\\cos a\\)</span>',
@@ -92,7 +92,7 @@ OA.scene('trig-idea', (function(){
       if (ap(4) > 0){ angulo(xd, C.alt, 0.9, ['XD', 'SD', 'PD', 'GXD', 'GSD', 'GPD'], -13, true, t >= 1); if (ap(4) >= 1) tgArco(S, OX, OY, R + 0.16, xd + 0.5, xd + 0.1, C.alt, 1.4, true, [4, 3]); }
       t = tr(5, 0.1, 0.85); xi = XI0 + (XI - XI0)*t;
       if (ap(5) > 0){ angulo(xi, C.sec, 2.2, ['XI', 'SI', 'PI', 'GXI', 'GSI', 'GPI'], 0, false, t >= 1); if (ap(5) >= 1) tgArco(S, OX, OY, R + 0.16, XI + 0.02, AA - 0.13, C.sec, 1.4, true, [4, 3]); }
-      /* paso 2: el punto A con sus coordenadas: altura sen a (trazo naranjo, llevada al eje vertical) y abscisa cos a (trazo burdeo sobre el eje) */
+      /* paso 2: el punto A con sus coordenadas: altura sen a (trazo naranjo, llevada al eje vertical) y abscisa cos a (trazo burdeo en el eje) */
       a = tr(2, 0, 0.5);
       if (a > 0){ tgSeg(S, cx(AA), OY, cx(AA), OY + R*Math.sin(AA)*a, C.rise, 2.4, 0); }
       if (ap(2) > 0.5){ tgSeg(S, cx(AA), cy(AA), OX, cy(AA), mu, 1); T.L('SA', OX, cy(AA), -100, -7, 0); T.L('PA', cx(AA), cy(AA), 0, 9, -9); }
@@ -103,7 +103,7 @@ OA.scene('trig-idea', (function(){
       /* paso 3: en la gráfica, el punto (π/6, 1/2) con su altura (el mismo trazo naranjo) y sus guías */
       a = tr(3, 0.6, 1);
       if (a > 0){ lmSeg(S, M, AA, 0, AA, 0.5*a, C.rise, 2.4, 0); tgMarca(S, M.gx(AA), M.gy(0), C.rise); lmEtq(T, M, 'TA', AA, 0, -50, 0, 15); }
-      if (ap(3) >= 1){ lmSeg(S, M, AA, 0.5, 0, 0.5, mu, 1); lmEtq(T, M, 'G12', 0, 0.5, -100, -7, 0); lmPunto(S, M, AA, 0.5, C.rise, false, 3.4); tgGuia(S, M.gx(AA), M.gy(0.5), 1, -9, 4, -30, C.rise); lmEtq(T, M, 'GA', AA, 0.5, 0, -6, -41); }   /* sobre la curva, con línea guía: bajo el punto pasan las alturas de los otros dos */
+      if (ap(3) >= 1){ lmSeg(S, M, AA, 0.5, 0, 0.5, mu, 1); lmEtq(T, M, 'G12', 0, 0.5, -100, -7, 0); lmPunto(S, M, AA, 0.5, C.rise, false, 3.4); tgGuia(S, M.gx(AA), M.gy(0.5), 1, -9, 4, -30, C.rise); lmEtq(T, M, 'GA', AA, 0.5, 0, -6, -41); }   /* por encima de la curva, con línea guía: bajo el punto pasan las alturas de los otros dos */
       /* paso 6: el límite en a; paso 7: la regla general, para el seno y para el coseno */
       a = ap(6);
       if (a > 0.2){ prAnillo(S, TG0, cx(AA), cy(AA), C.rise, 7); prAnillo(S, M, AA, 0.5, C.rise, 7); }
@@ -120,7 +120,7 @@ OA.scene('trig-idea', (function(){
     readout:function(v){ var k = Math.round(v.paso || 1), R = [
       '\\text{dato: }a=\\dfrac{\\pi}{6}\\text{, con }\\pi\\approx 3{,}14' + Q + '\\dfrac{\\pi}{6}\\approx\\dfrac{3{,}14}{6}\\approx 0{,}52' + Q + '\\text{radio del círculo: }r=1' + Q + '\\text{¿a qué se acerca }' + SEN + 'x\\text{?}',
       '\\text{punto: }A=(\\cos a,\\ ' + SEN + 'a)' + Q + '\\text{altura de }A:\\ ' + SEN + '\\dfrac{\\pi}{6}=\\dfrac{1}{2}=0{,}5' + Q + '\\text{abscisa: }\\cos\\dfrac{\\pi}{6}=\\dfrac{\\sqrt{3}}{2}\\approx 0{,}87' + Q + '\\text{(valores del recuadro del radián)}',
-      '\\text{gráfica de }y=' + SEN + 'x:' + Q + '\\text{sobre cada ángulo, su altura}' + Q + '\\text{sobre }\\dfrac{\\pi}{6}\\text{, el punto }\\left(\\dfrac{\\pi}{6},\\ \\dfrac{1}{2}\\right)' + Q + '\\text{su altura es la de }A:\\ 0{,}5',
+      '\\text{gráfica de }y=' + SEN + 'x:' + Q + '\\text{encima de cada ángulo, su altura}' + Q + '\\text{encima de }\\dfrac{\\pi}{6}\\text{, el punto }\\left(\\dfrac{\\pi}{6},\\ \\dfrac{1}{2}\\right)' + Q + '\\text{su altura es la de }A:\\ 0{,}5',
       '\\text{ángulo mayor (verde): }x=0{,}72' + Q + SEN + '0{,}72\\approx 0{,}66' + Q + '\\text{distancia a }0{,}5:\\ 0{,}66-0{,}5=0{,}16' + Q + '\\text{más cerca: }x=0{,}62' + Q + SEN + '0{,}62\\approx 0{,}58' + Q + '\\text{distancia a }0{,}5:\\ 0{,}58-0{,}5=0{,}08' + Q + '\\text{más cerca: }x=0{,}53' + Q + SEN + '0{,}53\\approx 0{,}51' + Q + '\\text{distancia a }0{,}5:\\ 0{,}51-0{,}5=0{,}01',
       '\\text{ángulo menor (azul): }x=0{,}22' + Q + SEN + '0{,}22\\approx 0{,}22' + Q + '\\text{distancia a }0{,}5:\\ 0{,}5-0{,}22=0{,}28' + Q + '\\text{más cerca: }x=0{,}42' + Q + SEN + '0{,}42\\approx 0{,}41' + Q + '\\text{distancia a }0{,}5:\\ 0{,}5-0{,}41=0{,}09' + Q + '\\text{más cerca: }x=0{,}51' + Q + SEN + '0{,}51\\approx 0{,}49' + Q + '\\text{distancia a }0{,}5:\\ 0{,}5-0{,}49=0{,}01',
       '\\text{por la derecha: }0{,}66;\\ 0{,}58;\\ 0{,}51' + Q + '\\text{por la izquierda: }0{,}22;\\ 0{,}41;\\ 0{,}49' + Q + '\\text{las dos listas se acercan a }0{,}5' + Q + '\\lim_{x\\to \\pi/6}' + SEN + 'x=' + SEN + '\\dfrac{\\pi}{6}=\\dfrac{1}{2}' + Q + '\\text{(los valores solo lo sugieren)}',
@@ -137,6 +137,7 @@ OA.scene('trig-cota', (function(){
     ['PA', 'A(1,\\ 0)', 'A(1, 0)', ''], ['PP', 'P(\\cos x,\\ ' + SEN + 'x)', 'P(cos x, sen x)', ''], ['PH', 'H', 'H', ''],
     ['AR', '\\text{arco: }x', 'arco: x', 'c-tan'], ['SX', SEN + 'x', 'sen x', 'c-sec'], ['CX', '1-\\cos x', '1 − cos x', 'c-alt'], ['CC', 'c', 'c', 'diff'],
     ['D1', SEN + 'x\\le c\\le x', 'sen x ≤ c ≤ x', 'diff'], ['D2', '1-\\cos x\\le c\\le x', '1 − cos x ≤ c ≤ x', 'diff'],
+    ['N1', '\\text{figura: caso }0\\lt x\\lt 2', 'figura: caso 0 < x < 2', 'diff'], ['N2', '\\text{hoja: para todo }x', 'hoja: para todo x', 'diff'],
     ['R1', 'r=1;\\ \\ A=(1,\\ 0);\\ \\ P=(\\cos x,\\ ' + SEN + 'x)', 'r = 1; A = (1, 0); P = (cos x, sen x)', ''],
     ['R2', '\\text{arco de }A\\text{ a }P:\\ x\\cdot r=x\\cdot 1=x', 'arco de A a P: x · r = x · 1 = x', 'c-tan'],
     ['R3', 'PH=' + SEN + 'x', 'PH = sen x', 'c-sec'],
@@ -146,12 +147,12 @@ OA.scene('trig-cota', (function(){
   var TXT = [['Un ángulo en el círculo de radio 1: su arco gris', 'con flecha, su radio y los tres puntos.'],
     ['El arco burdeo va de un punto al otro por el', 'borde: mide lo mismo que el ángulo.'],
     ['El trazo azul baja del punto al eje: es la altura,', 'el seno del ángulo. Hay ángulo recto en el pie.'],
-    ['El trazo verde, sobre el eje, va del pie al punto', 'de la derecha: lo que le falta al coseno.'],
+    ['El trazo verde, en el eje, va del pie al punto', 'de la derecha: lo que le falta al coseno.'],
     ['La cuerda naranja une los dos puntos en línea', 'recta: es más larga que el azul y que el verde.'],
     ['La cuerda va por dentro del arco: es más corta.', 'Entonces azul y verde no superan al arco.']];
   return {
     world:{x0:-1.3, x1:5.3, y0:-5.4, y1:6.55}, aspect:11.95/6.6,
-    aria:'Arriba, una franja dice qué muestra: el seno de un ángulo y lo que le falta a su coseno para llegar a 1 no superan al ángulo. Animación en seis pasos sobre el primer cuadrante de un círculo de radio 1 con centro O. Uno: un arco gris con flecha marca el ángulo x; el radio llega al punto P, de coordenadas coseno de x coma seno de x; están marcados el punto A, 1 coma 0, y el pie H de la perpendicular bajada desde P al eje. Dos: el arco burdeo del borde, de A a P, mide x. Tres: el trazo azul de P a H mide seno de x; un cuadradito marca el ángulo recto en H. Cuatro: el trazo verde de H a A mide 1 menos coseno de x. Cinco: la cuerda naranja de P a A mide c; es la hipotenusa del triángulo P H A. Seis: seno de x es menor o igual que c, que es menor o igual que x; y 1 menos coseno de x es menor o igual que c, que es menor o igual que x. Bajo la figura, un registro numerado guarda lo obtenido en cada paso, sin borrar lo anterior.',
+    aria:'Arriba, una franja dice qué muestra: el seno de un ángulo y lo que le falta a su coseno para llegar a 1 no superan al ángulo. Animación en seis pasos en el primer cuadrante de un círculo de radio 1 con centro O. Uno: un arco gris con flecha marca el ángulo x; el radio llega al punto P, de coordenadas coseno de x coma seno de x; están marcados el punto A, 1 coma 0, y el pie H de la perpendicular bajada desde P al eje. Dos: el arco burdeo del borde, de A a P, mide x. Tres: el trazo azul de P a H mide seno de x; un cuadradito marca el ángulo recto en H. Cuatro: el trazo verde de H a A mide 1 menos coseno de x. Cinco: la cuerda naranja de P a A mide c; es la hipotenusa del triángulo P H A. Seis: seno de x es menor o igual que c, que es menor o igual que x; y 1 menos coseno de x es menor o igual que c, que es menor o igual que x. Dos notas: la figura muestra el caso de x entre 0 y 2; la hoja demuestra las cotas para todo x. Bajo la figura, un registro numerado guarda lo obtenido en cada paso, sin borrar lo anterior.',
     labels:PZ,
     sliders:[{id:'paso', tex:'\\text{paso}', min:1, max:N, step:1, value:1}],
     legend:'<span><i class="sw tan"></i> el arco, de largo \\(x\\)</span><span><i class="sw sec"></i> \\(\\operatorname{sen}x\\)</span><span><i class="sw alt"></i> \\(1-\\cos x\\)</span><span><i class="sw rise"></i> la cuerda, de largo \\(c\\)</span>',
@@ -190,6 +191,7 @@ OA.scene('trig-cota', (function(){
       /* paso 6: las dos cadenas */
       if (ap(6) > 0.3) T.L('D1', 5.2, OY + 3.25, -100);
       if (ap(6) > 0.6) T.L('D2', 5.2, OY + 2.83, -100);
+      if (ap(6) > 0.8){ T.L('N1', 5.2, OY + 1.95, -100); T.L('N2', 5.2, OY + 1.55, -100); }   /* la figura es un caso; la hoja demuestra las cotas para todo x (con valor absoluto) */
       /* pregunta arriba; al final, a su lado, la respuesta */
       T.L('Q', -1.2, 5.2, 0); if (k >= 6 && ap(6) > 0.6) T.L('F', 5.2, 5.2, -100);
       prPie(S, k, N, TXT, 0.45, -1.1);
@@ -203,11 +205,11 @@ OA.scene('trig-cota', (function(){
       '\\text{altura de }P:\\ PH=' + SEN + 'x' + Q + SEN + '0{,}9\\approx 0{,}78',
       '\\text{abscisa de }P:\\ \\cos 0{,}9\\approx 0{,}62' + Q + '\\text{de }H\\text{ a }A:\\ HA=1-\\cos x' + Q + '1-0{,}62=0{,}38',
       '\\text{Pitágoras en }PHA:' + Q + 'c^{2}=PH^{2}+HA^{2}' + Q + '0{,}78^{2}=0{,}6084' + Q + '0{,}38^{2}=0{,}1444' + Q + '0{,}6084+0{,}1444=0{,}7528' + Q + 'c=\\sqrt{0{,}7528}\\approx 0{,}87' + Q + '\\text{cada cateto, a lo más la cuerda:}' + Q + '0{,}78\\le 0{,}87\\text{ y }0{,}38\\le 0{,}87',
-      '\\text{la cuerda, a lo más el arco:}' + Q + '0{,}87\\le 0{,}9' + Q + '\\text{en cadena: }0{,}78\\le 0{,}87\\le 0{,}9' + Q + '\\text{y también: }0{,}38\\le 0{,}87\\le 0{,}9' + Q + '\\text{(un caso; vale si }0\\lt x\\lt 2)']; return dtPasos(R.slice(0, k)); }
+      '\\text{la cuerda, a lo más el arco:}' + Q + '0{,}87\\le 0{,}9' + Q + '\\text{en cadena: }0{,}78\\le 0{,}87\\le 0{,}9' + Q + '\\text{y también: }0{,}38\\le 0{,}87\\le 0{,}9' + Q + '\\text{figura: el caso }0\\lt x\\lt 2' + Q + '\\text{la hoja demuestra, para todo }x:' + Q + '|' + SEN + 'x|\\le |x|' + Q + '|1-\\cos x|\\le |x|' + Q + '\\text{(casos 1 a 4 de la hoja)}']; return dtPasos(R.slice(0, k)); }
   };
 })());
 
-/* Escena 3 (trig-vivo, número ↔ figura): el círculo goniométrico completo. Deslizador a (nueve ángulos notables, de 0 a π): sen a sobre el eje vertical (azul), cos a sobre el eje horizontal (verde) y tan a como altura del punto T, donde la recta por O y A corta a la vertical de abscisa 1 (burdeo). Caso límite: a = π/2, sin punto T y sin límite de la tangente (por pasos) */
+/* Escena 3 (trig-vivo, número ↔ figura): el círculo goniométrico completo. Deslizador a (nueve ángulos notables, de 0 a π): sen a en el eje vertical (azul), cos a en el eje horizontal (verde) y tan a como altura del punto T, donde la recta por O y A corta a la vertical de abscisa 1 (burdeo). Caso límite: a = π/2, sin punto T y sin límite de la tangente (por pasos) */
 OA.scene('trig-vivo', (function(){
   var N = 5, Q = '\\\\&\\qquad ', SEN = '\\operatorname{sen}', PI = Math.PI;
   var CX = 1.3, CY = 4.45, R = 1.7;
@@ -224,6 +226,9 @@ OA.scene('trig-vivo', (function(){
     {t:3*PI/4, a:fr('3\\pi', 4), ad:'2{,}36', s:fr(R2, 2), sd:'0{,}71', c:'-' + fr(R2, 2), cd:'-0{,}71', tn:'-1', td:null, ref:fr('\\pi', 4), div:['\\dfrac{\\frac{' + R2 + '}{2}}{-\\frac{' + R2 + '}{2}}=-1']},
     {t:5*PI/6, a:fr('5\\pi', 6), ad:'2{,}62', s:fr(1, 2), sd:null, c:'-' + fr(R3, 2), cd:'-0{,}87', tn:'-' + fr(R3, 3), td:'-0{,}58', ref:fr('\\pi', 6), div:['\\dfrac{\\frac{1}{2}}{-\\frac{' + R3 + '}{2}}=' + fr(1, 2) + '\\cdot' + fr(2, '-' + R3), fr(1, 2) + '\\cdot' + fr(2, '-' + R3) + '=' + fr('1\\cdot 2', '2\\cdot(-' + R3 + ')'), fr('1\\cdot 2', '2\\cdot(-' + R3 + ')') + '=-' + fr(1, R3), '-' + fr(1, R3) + '=-' + fr('1\\cdot' + R3, R3 + '\\cdot' + R3), '-' + fr('1\\cdot' + R3, R3 + '\\cdot' + R3) + '=-' + fr(R3, 3), '-' + fr(R3, 3) + '\\approx -0{,}58']},
     {t:PI, a:'\\pi', ad:'3{,}14', s:'0', sd:null, c:'-1', cd:null, tn:'0', td:null, div:['\\dfrac{0}{-1}=0']}];
+  /* la cuenta del decimal de cada ángulo, con π ≈ 3,1416 (una operación por línea); el verificador recalcula cada una */
+  var CU = [null, ['\\dfrac{3{,}1416}{6}=0{,}5236', '0{,}5236\\approx 0{,}52'], ['\\dfrac{3{,}1416}{4}=0{,}7854', '0{,}7854\\approx 0{,}79'], ['\\dfrac{3{,}1416}{3}=1{,}0472', '1{,}0472\\approx 1{,}05'], ['\\dfrac{3{,}1416}{2}=1{,}5708', '1{,}5708\\approx 1{,}57'],
+    ['2\\cdot 3{,}1416=6{,}2832', '\\dfrac{6{,}2832}{3}=2{,}0944', '2{,}0944\\approx 2{,}09'], ['3\\cdot 3{,}1416=9{,}4248', '\\dfrac{9{,}4248}{4}=2{,}3562', '2{,}3562\\approx 2{,}36'], ['5\\cdot 3{,}1416=15{,}708', '\\dfrac{15{,}708}{6}=2{,}618', '2{,}618\\approx 2{,}62'], ['3{,}1416\\approx 3{,}14']];
   function tf(z){ return z.replace(/\\dfrac/g, '\\tfrac'); }                       /* fracción chica, para los rótulos del lienzo */
   function pl(z){ return z.replace(/\\[a-z]?frac\{([^{}]*(?:\{[^{}]*\})?)\}\{(\d)\}/g, '$1/$2').replace(/\\sqrt\{(\d)\}/g, '√$1').replace(/\\pi/g, 'π').replace(/-/g, '−').replace(/\{,\}/g, ','); }   /* texto de respaldo */
   var PZ = [['F', '\\Longrightarrow\\ ' + SEN + 'a,\\ \\cos a\\text{ y }\\tan a', '⟹ sen a, cos a y tan a', 'diff'], ['FN', '\\Longrightarrow\\ \\tan\\text{: no existe}', '⟹ tan: no existe', 'diff'],
@@ -241,7 +246,7 @@ OA.scene('trig-vivo', (function(){
     if (A.tn !== null) PZ.push(['TA' + i, '\\tan a=' + tf(A.tn), 'tan a = ' + pl(A.tn), 'c-tan']); });
   var TXT = [['El arco gris con flecha marca el ángulo elegido.', 'El radio, de largo 1, llega al punto del círculo.'],
     ['La altura del punto, llevada al eje vertical', '(trazo azul), es el seno: ahí está su límite.'],
-    ['La abscisa del punto, sobre el eje horizontal', '(trazo verde), es el coseno: ahí está su límite.'],
+    ['La abscisa del punto, en el eje horizontal', '(trazo verde), es el coseno: ahí está su límite.'],
     ['La recta por el centro y el punto corta a la', 'vertical de la derecha: esa altura es la tangente.'],
     ['Los tres límites se calculan reemplazando,', 'salvo la tangente cuando el coseno vale 0.']];
   var TXN = ['La recta por el centro y el punto es vertical:', 'no corta a la otra. No hay tangente ni límite.'];
@@ -259,7 +264,7 @@ OA.scene('trig-vivo', (function(){
   function idx(v){ return Math.max(0, Math.min(8, Math.round(v.pos == null ? 3 : v.pos))); }
   return {
     world:{x0:-1.3, x1:5.3, y0:-5.0, y1:9.5}, aspect:14.5/6.6,
-    aria:'Arriba, una franja dice qué muestra: el seno, el coseno y la tangente de un ángulo, vistos en el círculo de radio 1, son los límites en ese ángulo. Animación en cinco pasos con un deslizador que elige el ángulo a entre nueve ángulos notables, de 0 a pi. Uno: el círculo de radio 1 con centro O; un arco gris con flecha marca el ángulo a y el radio llega al punto A. Dos: una línea punteada lleva la altura de A hasta el eje vertical; el trazo azul sobre ese eje mide seno de a, y su valor va escrito sobre la punta del eje; cuando el seno vale 0, un anillo azul marca el punto O. Tres: otra punteada baja de A al eje horizontal; el trazo verde sobre ese eje, desde O, marca coseno de a, hacia la izquierda si es negativo; cuando el coseno vale 0, un anillo verde marca el punto O. Cuatro: la recta segmentada que pasa por O y A corta a la recta vertical de abscisa 1 en el punto T; el trazo burdeo del eje a T es tangente de a. Cuando a es pi medios, la recta por O y A es vertical, no hay punto T y la tangente no está definida. Cinco: la respuesta: los límites del seno, el coseno y la tangente en a son sus valores en a; en pi medios la tangente no tiene límite. Bajo la figura, un registro numerado guarda lo obtenido en cada paso, sin borrar lo anterior.',
+    aria:'Arriba, una franja dice qué muestra: el seno, el coseno y la tangente de un ángulo, vistos en el círculo de radio 1, son los límites en ese ángulo. Animación en cinco pasos con un deslizador que elige el ángulo a entre nueve ángulos notables, de 0 a pi. Uno: el círculo de radio 1 con centro O; un arco gris con flecha marca el ángulo a y el radio llega al punto A. Dos: una línea punteada lleva la altura de A hasta el eje vertical; el trazo azul en ese eje mide seno de a, y su valor va escrito por encima de la punta del eje; cuando el seno vale 0, un anillo azul marca el punto O. Tres: otra punteada baja de A al eje horizontal; el trazo verde en ese eje, desde O, marca coseno de a, hacia la izquierda si es negativo; cuando el coseno vale 0, un anillo verde marca el punto O. Cuatro: la recta segmentada que pasa por O y A corta a la recta vertical de abscisa 1 en el punto T; el trazo burdeo del eje a T es tangente de a. Cuando a es pi medios, la recta por O y A es vertical, no hay punto T y la tangente no está definida. Cinco: la respuesta: los límites del seno, el coseno y la tangente en a son sus valores en a; en pi medios la tangente no tiene límite. Bajo la figura, un registro numerado guarda lo obtenido en cada paso, sin borrar lo anterior.',
     labels:PZ,
     sliders:[{id:'paso', tex:'\\text{paso}', min:1, max:N, step:1, value:1}, {id:'pos', tex:'a', min:0, max:8, step:1, value:3}],
     legend:'<span><i class="sw sec"></i> \\(\\operatorname{sen}a\\): la ordenada de \\(A\\)</span><span><i class="sw alt"></i> \\(\\cos a\\): la abscisa de \\(A\\)</span><span><i class="sw tan"></i> \\(\\tan a\\): la altura de \\(T\\)</span><span><i class="sw rise"></i> la respuesta</span>',
@@ -289,13 +294,13 @@ OA.scene('trig-vivo', (function(){
       t = tr(1, 0.35, 0.9);
       if (t > 0){ tgSeg(S, CX, CY, CX + R*Math.cos(z*t), CY + R*Math.sin(z*t), C.ink, 1.3, 0); tgArco(S, CX, CY, 0.4, 0, z*t, mu, 1.5, true); }
       if (ap(1) > 0.9){ pon('AL', 'AL', CX + 0.4*Math.cos(z/2), CY + 0.4*Math.sin(z/2)); pon('PA', 'PA', Ax, Ay); pon('RU', 'RU', CX + 0.5*R*co, CY + 0.5*R*si); }
-      /* paso 2: el seno: la altura de A llevada al eje vertical (punteada) y el trazo azul sobre ese eje */
+      /* paso 2: el seno: la altura de A llevada al eje vertical (punteada) y el trazo azul en ese eje */
       a = tr(2, 0, 0.5);
       if (a > 0 && co !== 0) tgSeg(S, Ax, Ay, Ax + (CX - Ax)*a, Ay, mu, 1);
       a = tr(2, 0.4, 1);
       if (a > 0){ tgSeg(S, CX, CY, CX, CY + R*si*a, C.sec, 3, 0); tgMarca(S, CX, CY + R*si*a, C.sec, 1); if (si === 0) prAnillo(S, TG0, CX, CY, C.sec, 6); }   /* si el seno vale 0, el trazo azul se reduce a un punto: lo marca un anillo azul en O (pregunta 12) */
-      if (ap(2) >= 1) pon('SA' + i, 'SA', CX, si === 0 ? CY : CY + R + 0.45, C.sec);   /* sobre la punta del eje vertical, que es el eje donde está el trazo azul: junto al trazo, dentro del círculo, el rótulo no cabe sin tapar algo */
-      /* paso 3: el coseno: la punteada de A al eje horizontal y el trazo verde sobre ese eje, desde O */
+      if (ap(2) >= 1) pon('SA' + i, 'SA', CX, si === 0 ? CY : CY + R + 0.45, C.sec);   /* por encima de la punta del eje vertical, que es el eje donde está el trazo azul: junto al trazo, dentro del círculo, el rótulo no cabe sin tapar algo */
+      /* paso 3: el coseno: la punteada de A al eje horizontal y el trazo verde en ese eje, desde O */
       a = tr(3, 0, 0.5);
       if (a > 0 && si !== 0) tgSeg(S, Ax, Ay, Ax, Ay + (CY - Ay)*a, mu, 1);
       a = tr(3, 0.4, 1);
@@ -316,11 +321,11 @@ OA.scene('trig-vivo', (function(){
     readout:function(v){ var k = Math.round(v.paso || 1), i = idx(v), A = AS[i], R;
       function ap2(tx, d){ return d === null ? tx : tx + '\\approx ' + d; }
       R = [
-        '\\text{dato: }a=' + ap2(A.a, A.ad) + (A.ref ? Q + '\\text{II cuadrante: }\\pi-' + A.ref + '=' + A.a + Q + '\\text{reflejo de }' + A.ref + '\\text{ (eje vertical):}' + Q + '\\text{misma ordenada;}' + Q + '\\text{abscisa con el signo cambiado}' : '') + Q + '\\text{punto del círculo de radio }1:' + Q + 'A=(\\cos a,\\ ' + SEN + 'a)' + Q + 'A=\\left(' + A.c + ',\\ ' + A.s + '\\right)' + Q + '\\text{¿qué límites hay en }a\\text{?}',
-        '\\text{ordenada de }A:' + Q + SEN + A.a + '=' + ap2(A.s, A.sd) + Q + '\\text{el seno tiene límite siempre:}' + Q + '\\lim_{x\\to a}' + SEN + 'x=' + SEN + 'a=' + A.s,
-        '\\text{abscisa de }A:' + Q + '\\cos ' + A.a + '=' + ap2(A.c, A.cd) + Q + '\\text{el coseno tiene límite siempre:}' + Q + '\\lim_{x\\to a}\\cos x=\\cos a=' + A.c,
-        A.tn === null ? '\\text{denominador: }\\cos\\dfrac{\\pi}{2}=0' + Q + '\\text{no se divide por }0:' + Q + '\\text{la tangente no está definida}' + Q + '\\text{recta por }O\\text{ y }A\\text{: vertical}' + Q + '\\text{no hay punto }T' + Q + '\\text{cerca de }1{,}57:' + Q + '\\tan 1{,}56\\approx 92{,}62' + Q + '\\tan 1{,}58\\approx -108{,}65' + Q + '\\text{no se acercan a ningún número}'
-          : '\\text{denominador: }\\cos a=' + A.c + Q + '\\text{no es }0\\text{: se puede dividir}' + Q + '\\tan a=\\dfrac{' + SEN + 'a}{\\cos a}' + Q + '\\text{una operación por línea:}' + Q + A.div.join(Q) + Q + '\\text{es la altura de }T=(1,\\ \\tan a)',
+        '\\text{dato: }a=' + ap2(A.a, A.ad) + (CU[i] ? Q + '\\text{la cuenta, con }\\pi\\approx 3{,}1416:' + Q + CU[i].join(Q) : '') + (A.ref ? Q + '\\text{II cuadrante: }\\pi-' + A.ref + '=' + A.a + Q + '\\text{reflejo de }' + A.ref + '\\text{ (eje vertical):}' + Q + '\\text{misma ordenada;}' + Q + '\\text{abscisa con el signo cambiado}' : '') + Q + '\\text{punto del círculo de radio }1:' + Q + 'A=(\\cos a,\\ ' + SEN + 'a)' + Q + 'A=\\left(' + A.c + ',\\ ' + A.s + '\\right)' + Q + '\\text{¿qué límites hay en }a\\text{?}',
+        '\\text{ordenada de }A:' + Q + SEN + A.a + '=' + ap2(A.s, A.sd) + (A.sd ? Q + '\\text{(decimal: recuadro del radián)}' : '') + Q + '\\text{el seno tiene límite siempre:}' + Q + '\\lim_{x\\to a}' + SEN + 'x=' + SEN + 'a=' + A.s,
+        '\\text{abscisa de }A:' + Q + '\\cos ' + A.a + '=' + ap2(A.c, A.cd) + (A.cd ? Q + '\\text{(decimal: recuadro del radián)}' : '') + Q + '\\text{el coseno tiene límite siempre:}' + Q + '\\lim_{x\\to a}\\cos x=\\cos a=' + A.c,
+        A.tn === null ? '\\text{denominador: }\\cos\\dfrac{\\pi}{2}=0' + Q + '\\text{no se divide por }0:' + Q + '\\text{la tangente no está definida}' + Q + '\\text{recta por }O\\text{ y }A\\text{: vertical}' + Q + '\\text{no hay punto }T' + Q + '\\text{cerca de }\\dfrac{\\pi}{2}\\approx 1{,}57:' + Q + '\\tan 1{,}56\\approx 92{,}62' + Q + '\\tan 1{,}58\\approx -108{,}65' + Q + '\\text{no se acercan a ningún número}'
+          : '\\text{denominador: }\\cos a=' + A.c + Q + '\\text{no es }0\\text{: se puede dividir}' + Q + '\\tan a=\\dfrac{' + SEN + 'a}{\\cos a}' + Q + '\\text{una operación por línea:}' + Q + A.div.join(Q) + (A.td ? Q + '\\text{(decimal: tangentes notables)}' : '') + Q + '\\text{es la altura de }T=(1,\\ \\tan a)',
         A.tn === null ? '\\lim_{x\\to a}' + SEN + 'x=1' + Q + '\\lim_{x\\to a}\\cos x=0' + Q + '\\text{arriba, límite }1\\text{; abajo, límite }0' + Q + '\\lim_{x\\to \\pi/2}\\tan x\\text{ no existe}' + Q + '\\text{ahí no se puede reemplazar}'
           : '\\text{propiedad del cociente:}' + Q + '\\lim_{x\\to a}\\tan x=\\tan a=' + A.tn + Q + '\\text{los tres límites en }a=' + A.a + ':' + Q + SEN + 'a=' + A.s + ',\\ \\ \\cos a=' + A.c + Q + '\\tan a=' + A.tn];
       return dtPasos(R.slice(0, k)); }

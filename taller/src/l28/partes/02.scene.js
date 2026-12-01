@@ -209,6 +209,8 @@ OA.scene('det3-vol', (function(){
         L('volumen, valor absoluto del determinante', '\\left|' + n(D) + '\\right|=' + n(Math.abs(D))),
         L('altura: valor absoluto de la coordenada', '|h|=\\left|' + n(h) + '\\right|'), L(hc < 0 ? 'el número sin su signo menos' : 'el número no es negativo: queda igual', '=' + n(Math.abs(h))),
         L('área de la base por altura', '4\\cdot ' + n(Math.abs(h)) + '=' + n(Math.abs(D)) + '\\ ✓'),
-        hc === 0 ? L('vale con las columnas en cualquier orden', '\\text{determinante }0\\text{: el cuerpo no tiene volumen}') : L('con }\\vec u\\text{ primero y }\\vec v\\text{ después; al revés, cambia', h > 0 ? '\\text{signo }+\\text{: el cuerpo queda sobre el suelo}' : '\\text{signo }-\\text{: el cuerpo queda bajo el suelo}')]); }
+        hc === 0 ? L('vale con las columnas en cualquier orden', '\\text{determinante }0\\text{: el cuerpo no tiene volumen}') : L('con las columnas en el orden }\\vec u,\\ \\vec v,\\ \\vec w\\text{', h > 0 ? '\\text{signo }+\\text{: el cuerpo queda sobre el suelo}' : '\\text{signo }-\\text{: el cuerpo queda bajo el suelo}'),
+        /* el signo cambia al cambiar de lugar dos columnas entre sí, no con cualquier reordenamiento (recuadro «Para tener en cuenta») */
+        hc === 0 ? L('el opuesto de cero es cero', '\\text{con dos columnas cambiadas de lugar: }0') : L('el signo cambia al cambiar de lugar dos columnas', '\\text{con dos columnas cambiadas de lugar: }' + n(-D))]); }
   };
 })());
