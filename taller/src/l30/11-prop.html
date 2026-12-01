@@ -1,0 +1,795 @@
+<!--file:H11_limites_de_funciones_trigonometricas.html-->
+<!--title:Límites de funciones trigonométricas-->
+<!--id:lim-trig-->
+<!--tab:H11 Límites de funciones trigonométricas-->
+<article class="sheet" id="lim-trig" data-hoja="L30 H11">
+<header>
+  <section>
+    <ol class="route" aria-label="Ruta de selección en oscaracademy.org">
+      <li>Cursos</li>
+      <li>Cálculo diferencial 1ª parte</li>
+      <li>Límites por sustitución directa</li>
+      <li><b>Límites de funciones trigonométricas</b></li>
+    </ol>
+    <h1>Límites de funciones trigonométricas</h1>
+    <p class="lede">Las <b>funciones trigonométricas</b> (seno, coseno, tangente y otras tres) describen un punto que gira en un círculo. El ángulo \(x\) se mide en <b>radianes</b>. El seno y el coseno tienen límite en todo lugar \(a\), y se calcula reemplazando \(x\) por \(a\) (<b>sustitución directa</b>):
+    \[\lim_{x\to a}\operatorname{sen}x=\operatorname{sen}a\qquad \lim_{x\to a}\cos x=\cos a\]
+    La tangente, la secante, la cosecante y la cotangente son cocientes: en ellas la sustitución directa vale donde el denominador no es \(0\). De dónde sale todo esto, con números y paso a paso, está en los recuadros que siguen a la animación.</p>
+  </section>
+</header>
+
+<section>
+  <h2>La idea, en una animación</h2>
+  <p>En un círculo de radio \(1\), cada ángulo señala un punto del borde. La <b>altura</b> de ese punto (su ordenada) es el <b>seno</b> del ángulo, que se escribe \(\operatorname{sen}x\) y se lee «seno de \(x\)». La animación toma el ángulo \(a=\dfrac{\pi}{6}\) (se lee «pi sextos»; es el ángulo de \(30\) grados, y todo esto se explica en el recuadro del radián) y muestra qué pasa con la altura cuando otro ángulo \(x\) se acerca a \(a\).</p>
+  <p><b>Cómo leerla:</b></p>
+  <ol class="steps">
+    <li><b>Mira primero el círculo de arriba (pasos 1 y 2):</b> es el I cuadrante de un círculo de radio \(r=1\) con centro \(O\), que es el pivote del giro. El arco naranjo con flecha marca el ángulo \(a\), medido desde el lado positivo del eje horizontal, en sentido contrario a los punteros del reloj. El radio llega al punto \(A\). El trazo naranjo vertical es la altura de \(A\): mide \(\operatorname{sen}a=\dfrac{1}{2}\). El trazo burdeo sobre el eje es su abscisa, \(\cos a\).</li>
+    <li><b>Paso 3, la gráfica de abajo:</b> en el eje horizontal va el ángulo \(x\) y en el vertical, la altura \(\operatorname{sen}x\). Sobre \(x=\dfrac{\pi}{6}\) está el punto \(\left(\dfrac{\pi}{6},\ \dfrac{1}{2}\right)\): su trazo naranjo mide lo mismo que el del círculo.</li>
+    <li><b>Pasos 4 y 5, dos ángulos que se acercan:</b> el ángulo verde es mayor que \(a\) y baja hacia él; el azul es menor y sube hacia él. Cada uno tiene su arco con flecha, su radio, su punto en el círculo y su punto en la gráfica. Las líneas punteadas llevan cada altura hasta el eje vertical.</li>
+    <li><b>Avanza con el deslizador «paso» o con «Reproducir»:</b> nada se borra, y bajo la figura un registro numerado guarda lo obtenido en cada paso.</li>
+    <li><b>Lee la cuenta de abajo, línea por línea:</b> trae la altura para tres ángulos mayores que \(a\) y tres menores, con su distancia a \(0{,}5\). Conclusión: cuando \(x\) se acerca a \(a\), la altura \(\operatorname{sen}x\) se acerca a \(\operatorname{sen}a\), y la abscisa \(\cos x\) se acerca a \(\cos a\).</li>
+  </ol>
+  <div class="stage" data-scene="trig-idea"></div>
+  <ul class="keys">
+    <li><b>Naranjo:</b> el ángulo \(a=\dfrac{\pi}{6}\), el punto \(A\) y su altura \(\operatorname{sen}a=\dfrac{1}{2}\); también el límite.</li>
+    <li><b>Verde:</b> un ángulo \(x\) mayor que \(a\) (se acerca por la derecha), con su punto y su altura \(\operatorname{sen}x\).</li>
+    <li><b>Azul:</b> un ángulo \(x\) menor que \(a\) (se acerca por la izquierda), con su punto y su altura \(\operatorname{sen}x\).</li>
+    <li><b>Burdeo:</b> la abscisa de \(A\), que es \(\cos a=\dfrac{\sqrt{3}}{2}\).</li>
+    <li><b>Punteadas grises:</b> guías desde cada punto hasta los ejes, para leer su altura.</li>
+  </ul>
+  <div class="why">
+    <p><b>Aviso de rigor: qué se demuestra en esta hoja y qué no.</b> Las animaciones y las tablas muestran una figura y unos pocos valores: sugieren el resultado, no lo demuestran. El desarrollo está escrito en los recuadros que siguen.</p>
+    <ol class="steps">
+      <li><b>Se demuestra aquí</b> que \(|\operatorname{sen}x|\le |x|\) y que \(|1-\cos x|\le |x|\) para todo número \(x\) (primer recuadro de demostración), y con eso que \(\lim_{x\to a}\operatorname{sen}x=\operatorname{sen}a\) y \(\lim_{x\to a}\cos x=\cos a\) para todo número \(a\) (segundo recuadro de demostración).</li>
+      <li><b>Se usan sin demostrar cuatro hechos de geometría:</b> el borde de un círculo de radio \(r\) mide \(2\pi r\); el teorema de Pitágoras; en un triángulo los tres ángulos suman \(180\) grados, a lados iguales se oponen ángulos iguales y, si los tres ángulos son iguales, los tres lados son iguales; y la <b>cuerda</b> (el trazo recto entre dos puntos de un círculo) no es más larga que el arco que une esos dos puntos, porque el trazo recto es el camino más corto entre dos puntos.</li>
+      <li><b>Se usa sin demostrar</b> que la medida de un ángulo en radianes y los cocientes que definen el seno y el coseno no dependen del radio del círculo (sale de la semejanza de figuras).</li>
+      <li><b>Se toman de la figura del círculo, sin demostración formal:</b> que el punto del ángulo \(-x\) es el reflejo, respecto del eje horizontal, del punto del ángulo \(x\), y que el del ángulo \(\pi-x\) es su reflejo respecto del eje vertical; que el punto del ángulo \(\dfrac{\pi}{4}\) tiene la abscisa igual a la ordenada; y en qué ángulos el punto del círculo tiene abscisa \(0\) u ordenada \(0\).</li>
+      <li><b>Se usan sin demostrar las fórmulas de la suma de ángulos,</b> una para el seno y otra para el coseno:
+      \[\begin{aligned}\operatorname{sen}(a+h)&=\operatorname{sen}a\cdot\cos h\\ &\quad +\cos a\cdot\operatorname{sen}h\end{aligned}\]
+      \[\begin{aligned}\cos(a+h)&=\cos a\cdot\cos h\\ &\quad -\operatorname{sen}a\cdot\operatorname{sen}h\end{aligned}\]</li>
+      <li><b>Se usan sin demostrar</b> la desigualdad triangular, \(|p+q|\le |p|+|q|\); que \(|p\cdot q|=|p|\cdot |q|\) y \(|{-p}|=|p|\); las reglas del orden de los números; y que, si \(p\) y \(q\) no son negativos y \(p^{2}\le q^{2}\), entonces \(p\le q\).</li>
+      <li><b>Se usan sin demostrar las propiedades de límites</b> de la hoja «Propiedades de límites» (constante, suma, múltiplo constante, producto y cociente con denominador de límite distinto de \(0\)) y un resultado de la hoja «Límites de combinaciones de funciones»: si el numerador tiene límite distinto de \(0\), el denominador tiene límite \(0\) y no vale \(0\) cerca del lugar, el cociente no tiene límite.</li>
+      <li><b>No se comprueba con números</b> la frase «para todo \(\varepsilon\)» ni «para todo \(x\)»: eso lo cubren las demostraciones con letras. Los decimales de senos, cosenos y tangentes son aproximados: por eso llevan el signo \(\approx\), que se lee «aproximadamente igual a».</li>
+    </ol>
+  </div>
+</section>
+
+<section>
+  <h2>De dónde sale, con números</h2>
+  <div class="prop p5">
+  <h3>De dónde sale, con números: una tabla cerca de \(\dfrac{\pi}{6}\)</h3>
+  <div class="body">
+  <p>El número \(\pi\) se lee «pi» y vale \(\pi\approx 3{,}14\). El ángulo \(\dfrac{\pi}{6}\) vale \(\dfrac{\pi}{6}\approx\dfrac{3{,}14}{6}\approx 0{,}52\) radianes, y su seno es exactamente \(\operatorname{sen}\dfrac{\pi}{6}=\dfrac{1}{2}=0{,}5\) (se obtiene en el recuadro del radián). Con una calculadora puesta en radianes (modo RAD) se calcula \(\operatorname{sen}x\) en dos ángulos menores que \(0{,}52\) y en dos mayores. Los resultados van con dos decimales; al lado, su distancia a \(0{,}5\):</p>
+  <div class="tblwrap"><table class="tbl">
+    <tr><th>\(x\)</th><th>\(\operatorname{sen}x\)</th><th>distancia</th></tr>
+    <tr><td>\(0{,}42\)</td><td>\(\approx 0{,}41\)</td><td>\(0{,}5-0{,}41=0{,}09\)</td></tr>
+    <tr><td>\(0{,}51\)</td><td>\(\approx 0{,}49\)</td><td>\(0{,}5-0{,}49=0{,}01\)</td></tr>
+    <tr><td>\(0{,}53\)</td><td>\(\approx 0{,}51\)</td><td>\(0{,}51-0{,}5=0{,}01\)</td></tr>
+    <tr><td>\(0{,}62\)</td><td>\(\approx 0{,}58\)</td><td>\(0{,}58-0{,}5=0{,}08\)</td></tr>
+  </table></div>
+  </div>
+  </div>
+
+  <div class="prop p6">
+  <h3>La regularidad, y qué es un límite</h3>
+  <div class="body">
+  <p>Mientras más cerca de \(0{,}52\) está \(x\), más cerca de \(0{,}5\) está \(\operatorname{sen}x\), y eso pasa a los dos lados. El número al que se acercan los valores de una función cuando \(x\) se acerca a un lugar \(a\), sin llegar a él, se llama <b>límite</b> de la función en \(a\). Se escribe \(\lim_{x\to a}\) y se lee «límite cuando \(x\) tiende a \(a\)». La tabla sugiere que \(\lim_{x\to \pi/6}\operatorname{sen}x=\dfrac{1}{2}\). Y \(\dfrac{1}{2}\) es justamente \(\operatorname{sen}\dfrac{\pi}{6}\): salió lo mismo que reemplazar \(x\) por \(\dfrac{\pi}{6}\).</p>
+  </div>
+  </div>
+
+  <div class="prop p7">
+  <h3>La regla</h3>
+  <div class="body">
+  <p>Lo mismo pasa en todo lugar \(a\), con el seno y con el coseno:
+    \[\lim_{x\to a}\operatorname{sen}x=\operatorname{sen}a\qquad \lim_{x\to a}\cos x=\cos a\]
+    Se lee: «el límite del seno de \(x\), cuando \(x\) tiende a \(a\), es igual al seno de \(a\)», y lo mismo con el coseno. No se excluye ningún \(a\). Calcular un límite reemplazando \(x\) por \(a\) se llama <b>sustitución directa</b>. No toda función lo permite; el seno y el coseno sí, y la demostración está más abajo.</p>
+  </div>
+  </div>
+
+  <div class="prop p8">
+  <h3>Cuidado: la tangente no tiene límite en \(\dfrac{\pi}{2}\)</h3>
+  <div class="body">
+  <p>La tangente es un cociente: \(\tan x=\dfrac{\operatorname{sen}x}{\cos x}\). En \(x=\dfrac{\pi}{2}\approx 1{,}57\) el denominador es \(\cos\dfrac{\pi}{2}=0\), y no se divide por \(0\): ahí la tangente no está definida. Cerca de ese lugar, a su izquierda y a su derecha, con la calculadora en radianes:
+    \[\begin{aligned}\tan 1{,}5&\approx 14{,}10&&\text{izquierda}\\ \tan 1{,}56&\approx 92{,}62&&\text{izquierda}\\ \tan 1{,}58&\approx -108{,}65&&\text{derecha}\\ \tan 1{,}6&\approx -34{,}23&&\text{derecha}\end{aligned}\]
+    Los valores no se acercan a ningún número: a un lado crecen sin tope y al otro son negativos, cada vez más lejos del \(0\). Ese límite <b>no existe</b>. La sustitución directa daría \(\dfrac{1}{0}\), que no es un número. Está hecho paso a paso en el recuadro de la tangente y en el ejemplo 4.</p>
+  </div>
+  </div>
+</section>
+
+<section>
+  <div class="card k1">
+    <h3>El radián y el círculo goniométrico</h3>
+    <p><b>Medir un ángulo con un arco.</b> Se dibuja un círculo de radio \(r\) con centro en el origen \(O\). Un ángulo tiene su vértice en \(O\), se mide desde el lado positivo del eje \(x\), en sentido contrario a los punteros del reloj, y se nombra con la letra griega \(\theta\), que se lee «theta». Los dos lados del ángulo encierran un <b>arco</b>: un pedazo del borde del círculo, de largo \(s\). La medida del ángulo en <b>radianes</b> es el largo del arco dividido por el radio:
+    \[\theta=\dfrac{s}{r}\]
+    Un ángulo mide <b>un radián</b> cuando su arco es tan largo como el radio: si \(s=r\), entonces \(\theta=\dfrac{r}{r}=1\). Con números: en un círculo de radio \(r=2\), un arco de largo \(s=3\) corresponde al ángulo \(\theta=\dfrac{3}{2}=1{,}5\) radianes.</p>
+    <p><b>La vuelta completa.</b> El borde completo de un círculo de radio \(r\) mide \(2\pi r\) (se usa sin demostrar). El número \(\pi\), «pi», es fijo y vale \(\pi\approx 3{,}14\); sus decimales no terminan, por eso se escribe \(\approx\). El ángulo de la vuelta completa, que en grados es \(360\), en radianes es
+    \[\theta=\dfrac{2\pi r}{r}=2\pi\]
+    Media vuelta, \(180\) grados, es la mitad: \(\dfrac{2\pi}{2}=\pi\) radianes. De ahí salen los ángulos más usados, una división por línea; a la derecha, su medida en radianes:
+    \[\begin{aligned}\dfrac{180}{2}&=90\text{ grados}&&\text{son }\dfrac{\pi}{2}\approx 1{,}57\\ \dfrac{180}{3}&=60\text{ grados}&&\text{son }\dfrac{\pi}{3}\approx 1{,}05\\ \dfrac{180}{4}&=45\text{ grados}&&\text{son }\dfrac{\pi}{4}\approx 0{,}79\\ \dfrac{180}{6}&=30\text{ grados}&&\text{son }\dfrac{\pi}{6}\approx 0{,}52\end{aligned}\]
+    Los ángulos mayores que la vuelta siguen girando, y los negativos giran en el sentido de los punteros del reloj. En esta hoja todo ángulo va en radianes.</p>
+    <p><b>Seno y coseno, primero con radio \(r\).</b> El lado del ángulo \(\theta\) corta al círculo de radio \(r\) en un punto \(P\). Sean \(x\) e \(y\) las distancias de \(P\) a los ejes (no son negativas). Los ejes parten el plano en cuatro <b>cuadrantes</b>, y en cada uno las coordenadas de \(P\) llevan su signo. El <b>seno</b> de \(\theta\) es la \(y\) u ordenada de \(P\) dividida por el radio, y el <b>coseno</b> de \(\theta\), que se escribe \(\cos\theta\), es la \(x\) o abscisa de \(P\) dividida por el radio. En la tabla, la primera columna es el cuadrante y la segunda, el punto \(P\):</p>
+    <div class="tblwrap"><table class="tbl">
+      <tr><th></th><th>\(P\)</th><th>\(\operatorname{sen}\theta\)</th><th>\(\cos\theta\)</th></tr>
+      <tr><td>I</td><td>\((x,\ y)\)</td><td>\(\dfrac{y}{r}\)</td><td>\(\dfrac{x}{r}\)</td></tr>
+      <tr><td>II</td><td>\((-x,\ y)\)</td><td>\(\dfrac{y}{r}\)</td><td>\(\dfrac{-x}{r}\)</td></tr>
+      <tr><td>III</td><td>\((-x,\ -y)\)</td><td>\(\dfrac{-y}{r}\)</td><td>\(\dfrac{-x}{r}\)</td></tr>
+      <tr><td>IV</td><td>\((x,\ -y)\)</td><td>\(\dfrac{-y}{r}\)</td><td>\(\dfrac{x}{r}\)</td></tr>
+    </table></div>
+    <p>Se usa sin demostrar que estos cocientes no dependen del radio elegido. Con números: en un círculo de radio \(r=5\), el punto \(P=(-3,\ 4)\) está en el II cuadrante, y su ángulo tiene seno \(\dfrac{4}{5}=0{,}8\) y coseno \(\dfrac{-3}{5}=-0{,}6\).</p>
+    <p><b>Después, el caso \(r=1\).</b> El círculo de radio \(1\) se llama <b>círculo goniométrico</b> o unitario. Ahí dividir por el radio no cambia nada: el seno es la ordenada de \(P\) y el coseno es su abscisa, y el ángulo mide lo mismo que su arco, porque \(\theta=\dfrac{s}{1}=s\). En los límites, la variable es el ángulo y se llama \(x\); desde aquí \(x\) es el ángulo, no una coordenada, y el punto del círculo goniométrico se escribe
+    \[P=(\cos x,\ \operatorname{sen}x)\]</p>
+    <p><b>La relación entre seno y coseno.</b> La distancia de \(P\) al origen es el radio, \(1\). Con el teorema de Pitágoras (se usa sin demostrar) en el triángulo que forman el origen, \(P\) y el pie de la perpendicular bajada desde \(P\) al eje horizontal:
+    \[\operatorname{sen}^{2}x+\cos^{2}x=1\]
+    \(\operatorname{sen}^{2}x\) se lee «seno al cuadrado de \(x\)» y significa \((\operatorname{sen}x)^{2}\). Como un cuadrado no es negativo, de ahí sale que \(\operatorname{sen}^{2}x\le 1\) y \(\cos^{2}x\le 1\), es decir, \(|\operatorname{sen}x|\le 1\) y \(|\cos x|\le 1\): las coordenadas de un punto del círculo goniométrico están entre \(-1\) y \(1\). \(|u|\) se lee «valor absoluto de \(u\)» y es la distancia de \(u\) al \(0\); \(\le\) se lee «menor o igual que».</p>
+    <p><b>Valores notables, con su origen en el círculo.</b></p>
+    <ol class="steps">
+      <li><b>Sobre los ejes.</b> El ángulo \(0\) señala el punto \((1,\ 0)\): \(\cos 0=1\) y \(\operatorname{sen}0=0\). El ángulo \(\dfrac{\pi}{2}\) (un cuarto de vuelta) señala \((0,\ 1)\): \(\cos\dfrac{\pi}{2}=0\) y \(\operatorname{sen}\dfrac{\pi}{2}=1\). El ángulo \(\pi\) (media vuelta) señala \((-1,\ 0)\): \(\cos\pi=-1\) y \(\operatorname{sen}\pi=0\). El ángulo \(\dfrac{3\pi}{2}\) señala \((0,\ -1)\): \(\cos\dfrac{3\pi}{2}=0\) y \(\operatorname{sen}\dfrac{3\pi}{2}=-1\).</li>
+      <li><b>El ángulo \(\dfrac{\pi}{4}\).</b> Es la mitad del ángulo recto: su punto está a la misma distancia de los dos ejes (se toma de la figura). Si esa distancia es \(t\), el punto es \((t,\ t)\), y con la relación de arriba:
+      \[\begin{aligned}t^{2}+t^{2}&=1&&\text{la relación}\\ 2t^{2}&=1&&\text{se suman}\\ t^{2}&=\dfrac{1}{2}&&\text{se divide por }2\\ t&=\dfrac{1}{\sqrt{2}}&&\text{raíz cuadrada}\\ t&=\dfrac{\sqrt{2}}{2}&&\text{por }\sqrt{2}\end{aligned}\]
+      Entonces \(\operatorname{sen}\dfrac{\pi}{4}=\cos\dfrac{\pi}{4}=\dfrac{\sqrt{2}}{2}\approx 0{,}71\). En la raíz se toma el valor positivo, porque \(t\) es una distancia. El último paso multiplica arriba y abajo por \(\sqrt{2}\), y usa que \(\sqrt{2}\cdot\sqrt{2}=2\).</li>
+      <li><b>El ángulo \(\dfrac{\pi}{3}\).</b> Sean \(A=(1,\ 0)\) y \(P\) el punto del ángulo \(\dfrac{\pi}{3}\), que son \(60\) grados. En el triángulo \(OAP\), los lados \(OA\) y \(OP\) son radios: miden \(1\). A lados iguales se oponen ángulos iguales, y esos dos ángulos suman \(180-60=120\) grados: cada uno mide \(\dfrac{120}{2}=60\). Los tres ángulos son iguales, así que los tres lados miden \(1\). Sea \(H\) el pie de la perpendicular bajada desde \(P\) al eje. Por Pitágoras, \(OH^{2}=1-PH^{2}\) y también \(HA^{2}=1-PH^{2}\): entonces \(OH=HA\), y como \(OH+HA=1\), cada uno mide \(\dfrac{1}{2}\). La abscisa de \(P\) es \(OH\): \(\cos\dfrac{\pi}{3}=\dfrac{1}{2}\). Y la ordenada, con la relación entre seno y coseno:
+      \[\begin{aligned}\operatorname{sen}^{2}\dfrac{\pi}{3}&=1-\left(\dfrac{1}{2}\right)^{2}\\ &=1-\dfrac{1}{4}&&\text{cuadrado}\\ &=\dfrac{3}{4}&&\text{resta}\end{aligned}\]
+      Como \(P\) está sobre el eje, su seno es positivo: \(\operatorname{sen}\dfrac{\pi}{3}=\sqrt{\dfrac{3}{4}}=\dfrac{\sqrt{3}}{2}\approx 0{,}87\).</li>
+      <li><b>El ángulo \(\dfrac{\pi}{6}\).</b> Sean \(P\) el punto del ángulo \(\dfrac{\pi}{6}\) y \(P'\) su reflejo respecto del eje horizontal (el punto del ángulo \(-\dfrac{\pi}{6}\)). En el triángulo \(OPP'\) los lados \(OP\) y \(OP'\) miden \(1\) y el ángulo en \(O\) es \(\dfrac{\pi}{6}+\dfrac{\pi}{6}=\dfrac{2\pi}{6}=\dfrac{\pi}{3}\), que son \(60\) grados. Igual que en el paso anterior, los tres lados miden \(1\): \(PP'=1\). El eje corta al trazo \(PP'\) por la mitad, así que la altura de \(P\) es \(\dfrac{1}{2}\): \(\operatorname{sen}\dfrac{\pi}{6}=\dfrac{1}{2}\). Y la abscisa: \(\cos^{2}\dfrac{\pi}{6}=1-\left(\dfrac{1}{2}\right)^{2}=1-\dfrac{1}{4}=\dfrac{3}{4}\), con coseno positivo: \(\cos\dfrac{\pi}{6}=\dfrac{\sqrt{3}}{2}\approx 0{,}87\).</li>
+    </ol>
+    <div class="tblwrap"><table class="tbl">
+      <tr><th>ángulo \(x\)</th><th>en grados</th><th>\(\operatorname{sen}x\)</th><th>\(\cos x\)</th></tr>
+      <tr><td>\(0\)</td><td>\(0\)</td><td>\(0\)</td><td>\(1\)</td></tr>
+      <tr><td>\(\dfrac{\pi}{6}\)</td><td>\(30\)</td><td>\(\dfrac{1}{2}\)</td><td>\(\dfrac{\sqrt{3}}{2}\)</td></tr>
+      <tr><td>\(\dfrac{\pi}{4}\)</td><td>\(45\)</td><td>\(\dfrac{\sqrt{2}}{2}\)</td><td>\(\dfrac{\sqrt{2}}{2}\)</td></tr>
+      <tr><td>\(\dfrac{\pi}{3}\)</td><td>\(60\)</td><td>\(\dfrac{\sqrt{3}}{2}\)</td><td>\(\dfrac{1}{2}\)</td></tr>
+      <tr><td>\(\dfrac{\pi}{2}\)</td><td>\(90\)</td><td>\(1\)</td><td>\(0\)</td></tr>
+      <tr><td>\(\pi\)</td><td>\(180\)</td><td>\(0\)</td><td>\(-1\)</td></tr>
+    </table></div>
+  </div>
+
+  <div class="card k2">
+    <h3>Demostración paso a paso: dos cotas, \(|\operatorname{sen}x|\le |x|\) y \(|1-\cos x|\le |x|\)</h3>
+    <p><b>Qué se demuestra.</b> Para todo número \(x\) (el ángulo, en radianes): \(|\operatorname{sen}x|\le |x|\) y \(|1-\cos x|\le |x|\). Una <b>cota</b> es un número que otro no puede superar: aquí, ni el seno de un ángulo ni lo que le falta a su coseno para llegar a \(1\) superan al ángulo.</p>
+    <p><b>Cómo funciona el método.</b> Se separan cuatro casos según el valor de \(x\). El caso principal, \(0\lt x\lt 2\), se lee en una figura: el seno y lo que le falta al coseno son los dos <b>catetos</b> (los lados que forman el ángulo recto) de un triángulo rectángulo; su <b>hipotenusa</b> (el lado opuesto al ángulo recto) es una cuerda del círculo; y la cuerda no es más larga que el arco, que mide \(x\). Los otros casos salen de ese con cuentas cortas. \(\lt\) se lee «menor que» y \(\ge\), «mayor o igual que».</p>
+    <p><b>Caso 1: \(0\lt x\lt 2\).</b> Los números que acompañan: \(x=0{,}9\), con \(\operatorname{sen}0{,}9\approx 0{,}78\) y \(\cos 0{,}9\approx 0{,}62\).</p>
+    <ol class="steps">
+      <li>En el círculo goniométrico se marcan \(A=(1,\ 0)\), el punto \(P=(\cos x,\ \operatorname{sen}x)\) del ángulo \(x\) y el pie \(H=(\cos x,\ 0)\) de la perpendicular bajada desde \(P\) al eje. Como \(x\) es menor que \(2\) y \(2\lt \pi\), el ángulo no llega a la media vuelta: \(P\) está sobre el eje, y \(\operatorname{sen}x\) es positivo.</li>
+      <li>El trazo \(PH\) es la altura de \(P\): \(PH=\operatorname{sen}x\). <b>Con números:</b> \(PH\approx 0{,}78\).</li>
+      <li>El trazo \(HA\) va de la abscisa \(\cos x\) a la abscisa \(1\): \(HA=1-\cos x\), que no es negativo porque \(\cos x\le 1\). <b>Con números:</b> \(1-0{,}62=0{,}38\).</li>
+      <li>El triángulo \(PHA\) tiene ángulo recto en \(H\). Sea \(c\) el largo de la cuerda \(PA\), su hipotenusa. Por Pitágoras, \(c^{2}=PH^{2}+HA^{2}\). <b>Con números:</b> \(0{,}78^{2}=0{,}6084\); \(0{,}38^{2}=0{,}1444\); \(0{,}6084+0{,}1444=0{,}7528\); y \(c=\sqrt{0{,}7528}\approx 0{,}87\).</li>
+      <li>Como \(HA^{2}\) no es negativo, \(PH^{2}\le c^{2}\); y como \(PH\) y \(c\) no son negativos, \(PH\le c\). Del mismo modo, \(HA\le c\). <b>Con números:</b> \(0{,}78\le 0{,}87\) y \(0{,}38\le 0{,}87\).</li>
+      <li>El arco que va de \(A\) a \(P\) mide \(x\), porque el radio es \(1\). La cuerda no es más larga que el arco (geometría, se usa sin demostrar): \(c\le x\). <b>Con números:</b> \(0{,}87\le 0{,}9\).</li>
+      <li>Se encadenan: \(\operatorname{sen}x\le c\le x\) y \(1-\cos x\le c\le x\). Aquí \(\operatorname{sen}x\), \(1-\cos x\) y \(x\) no son negativos, así que son iguales a sus valores absolutos: \(|\operatorname{sen}x|\le |x|\) y \(|1-\cos x|\le |x|\). <b>Con números:</b> \(0{,}78\le 0{,}9\) y \(0{,}38\le 0{,}9\).</li>
+    </ol>
+    <p><b>Las dos cotas, en una figura.</b> La animación dibuja el triángulo del caso 1 con \(x=0{,}9\).</p>
+    <p><b>Cómo leerla:</b></p>
+    <ol class="steps">
+      <li><b>Mira primero el ángulo (paso 1):</b> el arco gris con flecha marca el ángulo \(x\), con pivote en el centro \(O\). El radio \(OP\) mide \(r=1\). Están rotulados los puntos \(A\), \(P\) y \(H\).</li>
+      <li><b>Paso 2, el arco burdeo:</b> es el pedazo del borde que va de \(A\) a \(P\). Mide \(x\).</li>
+      <li><b>Pasos 3 y 4, los dos catetos:</b> el trazo azul \(PH\) mide \(\operatorname{sen}x\); el trazo verde \(HA\) mide \(1-\cos x\). El cuadradito en \(H\) marca el ángulo recto.</li>
+      <li><b>Paso 5, la cuerda naranja:</b> une \(P\) con \(A\) en línea recta y mide \(c\). Es la hipotenusa: es más larga que cada cateto.</li>
+      <li><b>Paso 6 y la cuenta de abajo:</b> la cuerda va por dentro del arco y es más corta que él. La cuenta trae cada largo con sus números. Conclusión: \(\operatorname{sen}x\le c\le x\) y \(1-\cos x\le c\le x\). La figura muestra un caso; la demostración vale para todos.</li>
+    </ol>
+    <div class="stage" data-scene="trig-cota"></div>
+    <ul class="keys">
+      <li><b>Burdeo:</b> el arco de \(A\) a \(P\), de largo \(x\) (el ángulo, en radianes).</li>
+      <li><b>Azul:</b> el cateto \(PH\), de largo \(\operatorname{sen}x\).</li>
+      <li><b>Verde:</b> el cateto \(HA\), de largo \(1-\cos x\).</li>
+      <li><b>Naranjo:</b> la cuerda \(PA\), de largo \(c\): hipotenusa del triángulo \(PHA\).</li>
+    </ul>
+    <p><b>Caso 2: \(x\ge 2\).</b> El seno nunca supera \(1\): \(|\operatorname{sen}x|\le 1\), y \(1\lt 2\le x\). El coseno nunca baja de \(-1\): entonces \(1-\cos x\le 1-(-1)=1+1=2\), y \(2\le x\). Además \(1-\cos x\) no es negativo. Las dos cotas se cumplen. <b>Con números,</b> \(x=3\): \(\operatorname{sen}3\approx 0{,}14\) y \(0{,}14\le 3\); \(\cos 3\approx -0{,}99\), \(1-(-0{,}99)=1{,}99\) y \(1{,}99\le 3\).</p>
+    <p><b>Caso 3: \(x=0\).</b> \(\operatorname{sen}0=0\) y \(1-\cos 0=1-1=0\). Las dos cotas dicen \(0\le 0\), que es cierto.</p>
+    <p><b>Caso 4: \(x\lt 0\).</b> Entonces \(-x\) es positivo y cumple las cotas por los casos 1 y 2: \(|\operatorname{sen}(-x)|\le |{-x}|\) y \(|1-\cos(-x)|\le |{-x}|\). El punto del ángulo \(-x\) es el reflejo, respecto del eje horizontal, del punto del ángulo \(x\) (se toma de la figura): tiene la misma abscisa y la ordenada con el signo cambiado, es decir, \(\cos(-x)=\cos x\) y \(\operatorname{sen}(-x)=-\operatorname{sen}x\). Se reemplaza, y se usa que un número y su opuesto tienen el mismo valor absoluto:
+    \[\begin{aligned}|\operatorname{sen}x|&=|{-\operatorname{sen}x}|=|\operatorname{sen}(-x)|\\ &\le |{-x}|=|x|\\ |1-\cos x|&=|1-\cos(-x)|\\ &\le |{-x}|=|x|\end{aligned}\]
+    <b>Con números,</b> \(x=-0{,}9\): \(\operatorname{sen}(-0{,}9)\approx -0{,}78\), \(|{-0{,}78}|=0{,}78\), \(|{-0{,}9}|=0{,}9\) y \(0{,}78\le 0{,}9\).</p>
+    <p><b>Conclusión.</b> En los cuatro casos, que cubren todos los números: \(|\operatorname{sen}x|\le |x|\) y \(|1-\cos x|\le |x|\).</p>
+  </div>
+
+  <div class="card k3">
+    <h3>Demostración paso a paso: los límites del seno y del coseno</h3>
+    <p><b>Qué se demuestra.</b> Para todo número \(a\): \(\lim_{x\to a}\operatorname{sen}x=\operatorname{sen}a\) y \(\lim_{x\to a}\cos x=\cos a\).</p>
+    <p><b>Cómo se leen los símbolos.</b> \(\lim_{x\to a}f(x)=L\) significa, por definición: para todo \(\varepsilon\gt 0\) existe \(\delta\gt 0\) tal que, si \(0\lt |x-a|\lt \delta\), entonces \(|f(x)-L|\lt \varepsilon\). \(\varepsilon\) se lee «épsilon» y es la <b>tolerancia</b>: la distancia máxima que se acepta entre \(f(x)\) y \(L\). \(\delta\) se lee «delta» y dice qué tan cerca de \(a\) tiene que estar \(x\). \(|x-a|\) es la distancia entre \(x\) y \(a\). \(\gt\) se lee «mayor que».</p>
+    <p><b>Cómo funciona el método.</b> Tiene dos partes. En la primera se prueba que la distancia entre \(\operatorname{sen}x\) y \(\operatorname{sen}a\) no supera el doble de la distancia entre \(x\) y \(a\): \(|\operatorname{sen}x-\operatorname{sen}a|\le 2\cdot |x-a|\). Para eso se escribe \(x\) como \(a\) más un pedazo \(h\), se usa la fórmula de la suma de ángulos (sin demostrar) y las dos cotas del recuadro anterior. En la segunda parte, con esa desigualdad, basta tomar \(\delta=\dfrac{\varepsilon}{2}\).</p>
+    <p><b>Primera parte, para el seno.</b> Los números que acompañan: \(a=1\) y \(x=1{,}1\), con \(\operatorname{sen}1\approx 0{,}84\) y \(\operatorname{sen}1{,}1\approx 0{,}89\).</p>
+    <ol class="steps">
+      <li>Se llama \(h=x-a\); entonces \(x=a+h\). <b>Con números:</b> \(h=1{,}1-1=0{,}1\).</li>
+      <li>Fórmula de la suma (se usa sin demostrar):
+      \[\begin{aligned}\operatorname{sen}(a+h)&=\operatorname{sen}a\cdot\cos h\\ &\quad +\cos a\cdot\operatorname{sen}h\end{aligned}\]</li>
+      <li>Se resta \(\operatorname{sen}a\) y se ordena, una operación por línea:
+      \[\begin{aligned}&\operatorname{sen}x-\operatorname{sen}a\\ &=\operatorname{sen}(a+h)-\operatorname{sen}a\\ &\qquad\text{porque }x=a+h\\ &=\operatorname{sen}a\cdot\cos h+\cos a\cdot\operatorname{sen}h-\operatorname{sen}a\\ &\qquad\text{fórmula de la suma}\\ &=\operatorname{sen}a\cdot\cos h-\operatorname{sen}a+\cos a\cdot\operatorname{sen}h\\ &\qquad\text{se cambia el orden}\\ &=\operatorname{sen}a\cdot(\cos h-1)+\cos a\cdot\operatorname{sen}h\\ &\qquad\text{factor común }\operatorname{sen}a\end{aligned}\]</li>
+      <li>Se toma valor absoluto y se usa la desigualdad triangular, con \(p=\operatorname{sen}a\cdot(\cos h-1)\) y \(q=\cos a\cdot\operatorname{sen}h\):
+      \[\begin{aligned}|\operatorname{sen}x-\operatorname{sen}a|&\le |\operatorname{sen}a\cdot(\cos h-1)|\\ &\quad +|\cos a\cdot\operatorname{sen}h|\end{aligned}\]</li>
+      <li>El valor absoluto de un producto es el producto de los valores absolutos:
+      \[\begin{aligned}|\operatorname{sen}x-\operatorname{sen}a|&\le |\operatorname{sen}a|\cdot |\cos h-1|\\ &\quad +|\cos a|\cdot |\operatorname{sen}h|\end{aligned}\]</li>
+      <li>Como \(|\operatorname{sen}a|\le 1\) y \(|\cos a|\le 1\), cada producto no supera a su segundo factor:
+      \[\begin{aligned}|\operatorname{sen}x-\operatorname{sen}a|&\le |\cos h-1|\\ &\quad +|\operatorname{sen}h|\end{aligned}\]</li>
+      <li>Las dos cotas, con \(h\) en el lugar de \(x\): \(|\cos h-1|=|1-\cos h|\le |h|\) (un número y su opuesto tienen el mismo valor absoluto) y \(|\operatorname{sen}h|\le |h|\). Entonces
+      \[\begin{aligned}|\operatorname{sen}x-\operatorname{sen}a|&\le |h|+|h|\\ &=2\cdot |h|\\ &=2\cdot |x-a|\end{aligned}\]
+      <b>Con números:</b> a la izquierda, \(0{,}89-0{,}84=0{,}05\); a la derecha, \(2\cdot 0{,}1=0{,}2\); y \(0{,}05\le 0{,}2\).</li>
+    </ol>
+    <p><b>Segunda parte, para el seno.</b></p>
+    <ol class="steps">
+      <li>Se fija una tolerancia cualquiera \(\varepsilon\gt 0\). <b>Con números:</b> \(\varepsilon=0{,}1\).</li>
+      <li>Se elige \(\delta=\dfrac{\varepsilon}{2}\), que es positivo. <b>Con números:</b> \(\delta=\dfrac{0{,}1}{2}=0{,}05\).</li>
+      <li>Se toma un \(x\) cualquiera con \(0\lt |x-a|\lt \delta\). <b>Con números:</b> \(x=1{,}04\), que cumple \(|1{,}04-1|=0{,}04\) y \(0{,}04\lt 0{,}05\).</li>
+      <li>Por la primera parte, y porque \(|x-a|\lt \delta\):
+      \[\begin{aligned}|\operatorname{sen}x-\operatorname{sen}a|&\le 2\cdot |x-a|\\ &\lt 2\cdot \delta\\ &=2\cdot \dfrac{\varepsilon}{2}=\varepsilon\end{aligned}\]
+      <b>Con números:</b> \(\operatorname{sen}1{,}04\approx 0{,}86\); \(0{,}86-0{,}84=0{,}02\); y \(0{,}02\lt 0{,}1\).</li>
+      <li>Como \(\varepsilon\) era cualquiera y el \(x\) también, se cumple la definición: \(\lim_{x\to a}\operatorname{sen}x=\operatorname{sen}a\). (El caso \(\varepsilon=0{,}1\) solo acompaña a las letras; la demostración es la de las letras.)</li>
+    </ol>
+    <p><b>Para el coseno,</b> los mismos pasos con la otra fórmula de la suma (también sin demostrar):
+    \[\begin{aligned}\cos(a+h)&=\cos a\cdot\cos h\\ &\quad -\operatorname{sen}a\cdot\operatorname{sen}h\end{aligned}\]
+    Se resta \(\cos a\) y se ordena:
+    \[\begin{aligned}&\cos x-\cos a\\ &=\cos(a+h)-\cos a\\ &\qquad\text{porque }x=a+h\\ &=\cos a\cdot\cos h-\operatorname{sen}a\cdot\operatorname{sen}h-\cos a\\ &\qquad\text{fórmula de la suma}\\ &=\cos a\cdot\cos h-\cos a-\operatorname{sen}a\cdot\operatorname{sen}h\\ &\qquad\text{se cambia el orden}\\ &=\cos a\cdot(\cos h-1)-\operatorname{sen}a\cdot\operatorname{sen}h\\ &\qquad\text{factor común }\cos a\end{aligned}\]
+    Restar \(\operatorname{sen}a\cdot\operatorname{sen}h\) es sumar su opuesto, que tiene el mismo valor absoluto. Con la desigualdad triangular, el valor absoluto del producto y las dos cotas, igual que en los pasos 4 a 7:
+    \[\begin{aligned}&|\cos x-\cos a|\\ &\le |\cos a|\cdot |\cos h-1|+|\operatorname{sen}a|\cdot |\operatorname{sen}h|\\ &\qquad\text{triangular y producto}\\ &\le |\cos h-1|+|\operatorname{sen}h|\\ &\qquad\text{porque }|\cos a|\le 1\text{ y }|\operatorname{sen}a|\le 1\\ &\le |h|+|h|\\ &\qquad\text{las dos cotas}\\ &=2\cdot |x-a|\\ &\qquad\text{porque }h=x-a\end{aligned}\]
+    La segunda parte es la misma, con \(\delta=\dfrac{\varepsilon}{2}\): \(\lim_{x\to a}\cos x=\cos a\). <b>Con números,</b> \(a=1\) y \(x=1{,}1\): \(\cos 1\approx 0{,}54\), \(\cos 1{,}1\approx 0{,}45\), \(0{,}54-0{,}45=0{,}09\) y \(0{,}09\le 0{,}2\).</p>
+    <p><b>Dos casos que se usan mucho,</b> con \(a=0\): \(\lim_{x\to 0}\operatorname{sen}x=\operatorname{sen}0=0\) y \(\lim_{x\to 0}\cos x=\cos 0=1\).</p>
+  </div>
+
+  <div class="card k1">
+    <h3>La tangente y las otras tres: cocientes</h3>
+    <p><b>Definiciones.</b> Con el seno y el coseno se arman cuatro funciones más. Cada una es un cociente, y un cociente no existe cuando su denominador es \(0\). Bajo cada símbolo va cómo se lee (por ejemplo, \(\tan x\) se lee «tangente de \(x\)»):</p>
+    <div class="tblwrap"><table class="tbl">
+      <tr><th>función</th><th>definición</th><th>definida si</th></tr>
+      <tr><td>\(\tan x\)<br>tangente</td><td>\(\dfrac{\operatorname{sen}x}{\cos x}\)</td><td>\(\cos x\ne 0\)</td></tr>
+      <tr><td>\(\sec x\)<br>secante</td><td>\(\dfrac{1}{\cos x}\)</td><td>\(\cos x\ne 0\)</td></tr>
+      <tr><td>\(\operatorname{cosec}x\)<br>cosecante</td><td>\(\dfrac{1}{\operatorname{sen}x}\)</td><td>\(\operatorname{sen}x\ne 0\)</td></tr>
+      <tr><td>\(\cot x\)<br>cotangente</td><td>\(\dfrac{\cos x}{\operatorname{sen}x}\)</td><td>\(\operatorname{sen}x\ne 0\)</td></tr>
+    </table></div>
+    <p>\(\ne\) se lee «distinto de». <b>Restricciones exactas</b> (se leen en el círculo goniométrico):</p>
+    <ol class="steps">
+      <li><b>\(\cos x=0\)</b> cuando el punto del círculo tiene abscisa \(0\): es el punto de arriba, \((0,\ 1)\), o el de abajo, \((0,\ -1)\). Eso pasa en \(x=\dfrac{\pi}{2}\), y cada media vuelta más o menos: \(x=\dfrac{\pi}{2}+k\pi\), con \(k\) entero (un entero es un número sin decimales: \(\ldots,-2,-1,0,1,2,\ldots\)). Son los ángulos \(\ldots,-\dfrac{\pi}{2},\ \dfrac{\pi}{2},\ \dfrac{3\pi}{2},\ldots\) La tangente y la secante están definidas en todos los demás números.</li>
+      <li><b>\(\operatorname{sen}x=0\)</b> cuando el punto tiene ordenada \(0\): es \((1,\ 0)\) o \((-1,\ 0)\). Eso pasa en \(x=k\pi\), con \(k\) entero: los ángulos \(\ldots,-\pi,\ 0,\ \pi,\ 2\pi,\ldots\) La cosecante y la cotangente están definidas en todos los demás números.</li>
+    </ol>
+    <p><b>El límite donde están definidas.</b> Si \(\cos a\ne 0\), la tangente está definida en \(a\) y en todos los ángulos cercanos (los lugares donde el coseno vale \(0\) están separados entre sí por media vuelta). Por el recuadro anterior, \(\lim_{x\to a}\operatorname{sen}x=\operatorname{sen}a\) y \(\lim_{x\to a}\cos x=\cos a\), que no es \(0\). La propiedad del cociente (hoja «Propiedades de límites», se usa sin demostrar) dice que el límite de un cociente es el cociente de los límites cuando el límite del denominador no es \(0\):
+    \[\begin{aligned}\lim_{x\to a}\tan x&=\lim_{x\to a}\dfrac{\operatorname{sen}x}{\cos x}\\ &=\dfrac{\operatorname{sen}a}{\cos a}=\tan a\\ &\qquad\text{si }\cos a\ne 0\end{aligned}\]
+    Del mismo modo, con el límite de la constante \(1\) en el numerador:
+    \[\begin{aligned}\lim_{x\to a}\sec x&=\dfrac{1}{\cos a}&&\text{si }\cos a\ne 0\\ \lim_{x\to a}\operatorname{cosec}x&=\dfrac{1}{\operatorname{sen}a}&&\text{si }\operatorname{sen}a\ne 0\\ \lim_{x\to a}\cot x&=\dfrac{\cos a}{\operatorname{sen}a}&&\text{si }\operatorname{sen}a\ne 0\end{aligned}\]
+    Y esos tres cocientes son \(\sec a\), \(\operatorname{cosec}a\) y \(\cot a\). En palabras: las seis funciones trigonométricas se calculan por sustitución directa en todo lugar donde están definidas.</p>
+    <p><b>Tres tangentes notables,</b> con los valores de la tabla del radián. Dividir por una fracción es multiplicar por la fracción invertida:
+    \[\begin{aligned}\tan\dfrac{\pi}{6}&=\dfrac{\frac{1}{2}}{\frac{\sqrt{3}}{2}}=\dfrac{1}{2}\cdot\dfrac{2}{\sqrt{3}}=\dfrac{1}{\sqrt{3}}\\ &=\dfrac{\sqrt{3}}{3}\approx 0{,}58\\ \tan\dfrac{\pi}{4}&=\dfrac{\frac{\sqrt{2}}{2}}{\frac{\sqrt{2}}{2}}=1\\ \tan\dfrac{\pi}{3}&=\dfrac{\frac{\sqrt{3}}{2}}{\frac{1}{2}}=\dfrac{\sqrt{3}}{2}\cdot\dfrac{2}{1}=\sqrt{3}\approx 1{,}73\end{aligned}\]
+    En la segunda línea, el paso multiplica arriba y abajo por \(\sqrt{3}\), y usa que \(\sqrt{3}\cdot\sqrt{3}=3\).</p>
+    <p><b>Donde no están definidas, no hay límite.</b> En \(a=\dfrac{\pi}{2}\) el numerador de la tangente tiene límite \(\operatorname{sen}\dfrac{\pi}{2}=1\), que no es \(0\); el denominador tiene límite \(\cos\dfrac{\pi}{2}=0\); y cerca de \(\dfrac{\pi}{2}\) (sin contar ese lugar) el coseno no vale \(0\). Por el resultado de la hoja «Límites de combinaciones de funciones» (se usa sin demostrar), el cociente no tiene límite: \(\lim_{x\to \pi/2}\tan x\) <b>no existe</b>. Lo mismo pasa con las cuatro funciones en cada lugar donde su denominador vale \(0\), porque ahí el numerador tiene límite \(1\) o \(-1\). La sustitución directa daría una división por \(0\): esos casos se estudian en la hoja «Límites indefinidos por sustitución directa».</p>
+    <p><b>La tangente, en el círculo.</b> La recta que pasa por el centro \(O\) y por el punto \(A=(\cos a,\ \operatorname{sen}a)\) sube \(\operatorname{sen}a\) cuando avanza \(\cos a\). Como pasa por \(O\), lo que sube es proporcional a lo que avanza: al dividir las dos cantidades por \(\cos a\) (se puede cuando \(\cos a\ne 0\)), si avanza \(1\), sube \(\dfrac{\operatorname{sen}a}{\cos a}\). Por eso esa recta corta a la recta vertical de abscisa \(1\) en el punto \(T=(1,\ \tan a)\): la altura de \(T\) es la tangente. Cuando \(\cos a=0\), la recta por \(O\) y \(A\) es vertical: no corta a la otra, y no hay \(T\).</p>
+    <p><b>Ángulos del II cuadrante.</b> El punto del ángulo \(\pi-t\) es el reflejo, respecto del eje vertical, del punto del ángulo \(t\) (se toma de la figura): tiene la misma ordenada y la abscisa con el signo cambiado, es decir, \(\operatorname{sen}(\pi-t)=\operatorname{sen}t\) y \(\cos(\pi-t)=-\cos t\). Por ejemplo, \(\pi-\dfrac{\pi}{3}=\dfrac{3\pi}{3}-\dfrac{\pi}{3}=\dfrac{2\pi}{3}\): entonces \(\operatorname{sen}\dfrac{2\pi}{3}=\dfrac{\sqrt{3}}{2}\) y \(\cos\dfrac{2\pi}{3}=-\dfrac{1}{2}\).</p>
+    <p>En la animación, el ángulo \(a\) se elige con un deslizador que recorre nueve ángulos notables, de \(0\) a \(\pi\).</p>
+    <p><b>Cómo leerla:</b></p>
+    <ol class="steps">
+      <li><b>Mira primero el ángulo (paso 1):</b> el arco gris con flecha marca el ángulo \(a\), con pivote en \(O\); arriba está escrito su valor. El radio \(OA\) mide \(r=1\).</li>
+      <li><b>Paso 2, el seno (azul):</b> la punteada lleva la altura de \(A\) hasta el eje vertical; el trazo azul sobre ese eje mide \(\operatorname{sen}a\).</li>
+      <li><b>Paso 3, el coseno (verde):</b> la otra punteada baja hasta el eje horizontal; el trazo verde va de \(O\) al pie de la punteada y marca la abscisa de \(A\), que es \(\cos a\). En el II cuadrante queda a la izquierda de \(O\): la abscisa es negativa.</li>
+      <li><b>Paso 4, la tangente (burdeo):</b> la recta segmentada pasa por \(O\) y \(A\) y corta a la vertical de abscisa \(1\) en \(T\). El trazo burdeo, del eje a \(T\), es \(\tan a\).</li>
+      <li><b>Lleva el deslizador «paso» hasta 5 y mueve \(a\).</b> Lee la cuenta de abajo: para cada ángulo trae el seno, el coseno y la división que da la tangente. Caso límite: en \(a=\dfrac{\pi}{2}\) la recta por \(O\) y \(A\) queda vertical, no hay punto \(T\), y la tangente no tiene límite. Conclusión: donde la función está definida, su límite es su valor.</li>
+    </ol>
+    <div class="stage" data-scene="trig-vivo"></div>
+    <ul class="keys">
+      <li><b>Azul:</b> \(\operatorname{sen}a\), la ordenada de \(A\), marcada sobre el eje vertical.</li>
+      <li><b>Verde:</b> \(\cos a\), la abscisa de \(A\), marcada sobre el eje horizontal.</li>
+      <li><b>Burdeo:</b> \(\tan a\), la altura del punto \(T\) sobre la recta vertical de abscisa \(1\).</li>
+      <li><b>Naranjo:</b> la respuesta, junto a la pregunta.</li>
+      <li><b>Segmentada gris:</b> la recta que pasa por \(O\) y por \(A\). <b>Punteadas grises:</b> guías desde \(A\) hasta los ejes.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <h2>Paso a paso</h2>
+  <p>En cada ejemplo se dice qué resultado se usa y por qué se puede usar; después se hace cada operación por separado y se comprueba con valores cercanos, calculados con dos o tres decimales.</p>
+
+  <div class="prop p1">
+  <h3>Ejemplo 1: sustitución directa en el seno y en el coseno</h3>
+  <div class="body">
+  <p>Se piden \(\lim_{x\to \pi/3}\operatorname{sen}x\) y \(\lim_{x\to \pi}\cos x\).</p>
+  <ol class="steps">
+    <li>El seno tiene límite en todo lugar y se calcula reemplazando: \(\lim_{x\to \pi/3}\operatorname{sen}x=\operatorname{sen}\dfrac{\pi}{3}\).</li>
+    <li>Valor notable (tabla del radián): \(\operatorname{sen}\dfrac{\pi}{3}=\dfrac{\sqrt{3}}{2}\approx 0{,}87\). Entonces \(\lim_{x\to \pi/3}\operatorname{sen}x=\dfrac{\sqrt{3}}{2}\).</li>
+    <li>Comprobación con valores. El lugar es \(\dfrac{\pi}{3}\approx 1{,}05\). A la izquierda, \(\operatorname{sen}1{,}04\approx 0{,}86\), a distancia \(0{,}87-0{,}86=0{,}01\) de \(0{,}87\). A la derecha, \(\operatorname{sen}1{,}06\approx 0{,}87\), a distancia \(0{,}87-0{,}87=0\) con dos decimales.</li>
+    <li>El coseno también: \(\lim_{x\to \pi}\cos x=\cos\pi\).</li>
+    <li>Valor sobre los ejes: el ángulo \(\pi\) señala el punto \((-1,\ 0)\), así que \(\cos\pi=-1\). Entonces \(\lim_{x\to \pi}\cos x=-1\).</li>
+    <li>Comprobación con valores, con tres decimales. El lugar es \(\pi\approx 3{,}14\). A la izquierda, \(\cos 3{,}1\approx -0{,}999\); a la derecha, \(\cos 3{,}2\approx -0{,}998\). Los dos están cerca de \(-1\).</li>
+    <li>Interpretación: cerca del ángulo \(\dfrac{\pi}{3}\) la altura del punto del círculo está cerca de \(0{,}87\); cerca de la media vuelta, la abscisa está cerca de \(-1\).</li>
+  </ol>
+  </div>
+  </div>
+
+  <div class="prop p2">
+  <h3>Ejemplo 2: sumas y productos con senos y cosenos</h3>
+  <div class="body">
+  <p>Se piden \(\lim_{x\to \pi/2}(2\operatorname{sen}x+3\cos x)\) y \(\lim_{x\to \pi/3}(\operatorname{sen}x\cdot\cos x)\).</p>
+  <ol class="steps">
+    <li>Los dos límites de adentro existen: \(\lim_{x\to \pi/2}\operatorname{sen}x=\operatorname{sen}\dfrac{\pi}{2}=1\) y \(\lim_{x\to \pi/2}\cos x=\cos\dfrac{\pi}{2}=0\).</li>
+    <li>Propiedades del múltiplo constante y de la suma (hoja «Propiedades de límites»): el límite es \(2\cdot 1+3\cdot 0\).</li>
+    <li>Productos: \(2\cdot 1=2\) y \(3\cdot 0=0\). Suma: \(2+0=2\). Entonces \(\lim_{x\to \pi/2}(2\operatorname{sen}x+3\cos x)=2\).</li>
+    <li>Comprobación en \(x=1{,}56\) (el lugar es \(\dfrac{\pi}{2}\approx 1{,}57\)): \(\operatorname{sen}1{,}56\approx 1{,}00\) y \(\cos 1{,}56\approx 0{,}01\). Productos: \(2\cdot 1{,}00=2\) y \(3\cdot 0{,}01=0{,}03\). Suma: \(2+0{,}03=2{,}03\), cerca de \(2\).</li>
+    <li>Segundo límite. Los de adentro existen: \(\lim_{x\to \pi/3}\operatorname{sen}x=\dfrac{\sqrt{3}}{2}\) y \(\lim_{x\to \pi/3}\cos x=\dfrac{1}{2}\).</li>
+    <li>Propiedad del producto: el límite es \(\dfrac{\sqrt{3}}{2}\cdot\dfrac{1}{2}\). Se multiplican numeradores y denominadores: \(\dfrac{\sqrt{3}\cdot 1}{2\cdot 2}=\dfrac{\sqrt{3}}{4}\approx 0{,}43\).</li>
+    <li>Comprobación en \(x=1{,}04\): \(\operatorname{sen}1{,}04\approx 0{,}86\) y \(\cos 1{,}04\approx 0{,}51\). Producto: \(0{,}86\cdot 0{,}51=0{,}4386\), cerca de \(0{,}43\).</li>
+    <li>Interpretación: las propiedades de límites se usan igual que con polinomios; lo nuevo es que cada seno y cada coseno se reemplaza por su valor en el lugar.</li>
+  </ol>
+  </div>
+  </div>
+
+  <div class="prop p3">
+  <h3>Ejemplo 3: tangente, secante, cosecante y cotangente donde están definidas</h3>
+  <div class="body">
+  <p>Se piden \(\lim_{x\to \pi/4}\tan x\), \(\lim_{x\to \pi/3}\sec x\), \(\lim_{x\to \pi/6}\operatorname{cosec}x\) y \(\lim_{x\to \pi/3}\cot x\).</p>
+  <ol class="steps">
+    <li>Tangente en \(\dfrac{\pi}{4}\). Primero el denominador: \(\cos\dfrac{\pi}{4}=\dfrac{\sqrt{2}}{2}\), que no es \(0\). Vale la sustitución directa.</li>
+    <li>\(\lim_{x\to \pi/4}\tan x=\dfrac{\operatorname{sen}\frac{\pi}{4}}{\cos\frac{\pi}{4}}=\dfrac{\frac{\sqrt{2}}{2}}{\frac{\sqrt{2}}{2}}=1\): un número distinto de \(0\) dividido por sí mismo da \(1\).</li>
+    <li>Secante en \(\dfrac{\pi}{3}\). El denominador: \(\cos\dfrac{\pi}{3}=\dfrac{1}{2}\), que no es \(0\).</li>
+    <li>\(\lim_{x\to \pi/3}\sec x=\dfrac{1}{\frac{1}{2}}=1\cdot\dfrac{2}{1}=2\).</li>
+    <li>Cosecante en \(\dfrac{\pi}{6}\). El denominador: \(\operatorname{sen}\dfrac{\pi}{6}=\dfrac{1}{2}\), que no es \(0\).</li>
+    <li>\(\lim_{x\to \pi/6}\operatorname{cosec}x=\dfrac{1}{\frac{1}{2}}=1\cdot\dfrac{2}{1}=2\).</li>
+    <li>Cotangente en \(\dfrac{\pi}{3}\). El denominador: \(\operatorname{sen}\dfrac{\pi}{3}=\dfrac{\sqrt{3}}{2}\), que no es \(0\).</li>
+    <li>\(\lim_{x\to \pi/3}\cot x=\dfrac{\frac{1}{2}}{\frac{\sqrt{3}}{2}}\). Dividir por una fracción es multiplicar por la invertida: \(\dfrac{1}{2}\cdot\dfrac{2}{\sqrt{3}}=\dfrac{1}{\sqrt{3}}\). Por \(\sqrt{3}\) arriba y abajo: \(\dfrac{1}{\sqrt{3}}=\dfrac{\sqrt{3}}{3}\approx 0{,}58\).</li>
+    <li>Comprobación de la tangente en \(x=0{,}8\) (el lugar es \(\dfrac{\pi}{4}\approx 0{,}79\)): \(\tan 0{,}8\approx 1{,}03\), cerca de \(1\).</li>
+    <li>Interpretación: en los cuatro casos el denominador no vale \(0\) en el lugar, y el límite es el valor de la función ahí.</li>
+  </ol>
+  </div>
+  </div>
+
+  <div class="prop p4">
+  <h3>Ejemplo 4: donde el denominador vale \(0\)</h3>
+  <div class="body">
+  <p>Se estudian \(\lim_{x\to \pi/2}\tan x\), \(\lim_{x\to 0}\operatorname{cosec}x\) y \(\lim_{x\to 0}\tan x\).</p>
+  <ol class="steps">
+    <li>Tangente en \(\dfrac{\pi}{2}\). El denominador: \(\cos\dfrac{\pi}{2}=0\). La tangente no está definida ahí y la propiedad del cociente no se puede usar.</li>
+    <li>El numerador tiene límite \(\operatorname{sen}\dfrac{\pi}{2}=1\), que no es \(0\); el denominador tiene límite \(0\) y no vale \(0\) cerca de \(\dfrac{\pi}{2}\). Por el resultado de la hoja «Límites de combinaciones de funciones», \(\lim_{x\to \pi/2}\tan x\) no existe.</li>
+    <li>Con valores (tabla del recuadro «Cuidado»): \(\tan 1{,}56\approx 92{,}62\) a la izquierda y \(\tan 1{,}58\approx -108{,}65\) a la derecha. No se acercan a ningún número.</li>
+    <li>Cosecante en \(0\). El denominador: \(\operatorname{sen}0=0\). No está definida ahí. El numerador es la constante \(1\), con límite \(1\), que no es \(0\); el denominador tiene límite \(0\) y no vale \(0\) cerca de \(0\). Por el mismo resultado, \(\lim_{x\to 0}\operatorname{cosec}x\) no existe.</li>
+    <li>Con valores: \(\operatorname{sen}0{,}1\approx 0{,}10\), y \(\dfrac{1}{0{,}10}=10\). Más cerca: \(\operatorname{sen}0{,}01\approx 0{,}01\), y \(\dfrac{1}{0{,}01}=100\). Al otro lado: \(\operatorname{sen}(-0{,}1)\approx -0{,}10\), y \(\dfrac{1}{-0{,}10}=-10\).</li>
+    <li>Tangente en \(0\). El denominador: \(\cos 0=1\), que no es \(0\). Aquí sí vale la sustitución directa: \(\lim_{x\to 0}\tan x=\dfrac{\operatorname{sen}0}{\cos 0}=\dfrac{0}{1}=0\).</li>
+    <li>Interpretación: lo que impide el límite no es que aparezca un \(0\), sino que esté en el denominador. Un \(0\) en el numerador, con denominador distinto de \(0\), da límite \(0\).</li>
+  </ol>
+  </div>
+  </div>
+
+  <div class="why">
+    <p><b>Cinco errores frecuentes.</b></p>
+    <ol class="steps">
+      <li><b>Dejar la calculadora en grados.</b> En radianes, \(\operatorname{sen}30\approx -0{,}99\); el valor \(\dfrac{1}{2}\) es el seno de \(30\) grados, que en radianes es \(\operatorname{sen}\dfrac{\pi}{6}\). En cálculo los ángulos van en radianes.</li>
+      <li><b>Escribir \(\tan\dfrac{\pi}{2}\) como si fuera un número.</b> No está definida: su denominador es \(\cos\dfrac{\pi}{2}=0\). Y el límite ahí no existe.</li>
+      <li><b>Repartir el seno en una suma:</b> \(\operatorname{sen}(a+h)\) no es \(\operatorname{sen}a+\operatorname{sen}h\). Con \(a=\dfrac{\pi}{6}\) y \(h=\dfrac{\pi}{3}\): \(\dfrac{\pi}{6}+\dfrac{\pi}{3}=\dfrac{\pi}{6}+\dfrac{2\pi}{6}=\dfrac{3\pi}{6}=\dfrac{\pi}{2}\) y \(\operatorname{sen}\dfrac{\pi}{2}=1\); en cambio \(\dfrac{1}{2}+\dfrac{\sqrt{3}}{2}\approx 1{,}37\).</li>
+      <li><b>Confundir \(\operatorname{sen}^{2}x\) con \(\operatorname{sen}(x^{2})\).</b> El primero es el cuadrado del seno: \(\operatorname{sen}^{2}\dfrac{\pi}{6}=\left(\dfrac{1}{2}\right)^{2}=\dfrac{1}{4}\).</li>
+      <li><b>Usar la sustitución directa en \(\dfrac{\operatorname{sen}x}{x}\) cuando \(x\) tiende a \(0\).</b> Daría \(\dfrac{0}{0}\), que no es un número. Ese límite no se resuelve por sustitución directa: tiene su propia hoja, con el teorema del sándwich.</li>
+    </ol>
+  </div>
+</section>
+
+<section>
+  <h2>Ahora tú</h2>
+  <div class="ex">
+    <p><span class="n">A</span>Calcula: a) \(\lim_{x\to \pi/4}\operatorname{sen}x\). b) \(\lim_{x\to \pi/2}\cos x\). c) \(\lim_{x\to \pi/6}(4\operatorname{sen}x-2\cos x)\). d) Comprueba a) calculando \(\operatorname{sen}x\) en \(x=0{,}78\) y en \(x=0{,}79\).</p>
+    <details><summary>Pista</summary><div><p>El seno y el coseno se calculan por sustitución directa en todo lugar. Los valores están en la tabla del recuadro del radián. En c), usa las propiedades del múltiplo constante y de la resta.</p></div></details>
+    <details><summary>Solución paso a paso</summary><div>
+      <ol class="steps">
+        <li>a) Sustitución directa: \(\lim_{x\to \pi/4}\operatorname{sen}x=\operatorname{sen}\dfrac{\pi}{4}\). Valor notable: \(\operatorname{sen}\dfrac{\pi}{4}=\dfrac{\sqrt{2}}{2}\approx 0{,}71\).</li>
+        <li>b) Sustitución directa: \(\lim_{x\to \pi/2}\cos x=\cos\dfrac{\pi}{2}\). El ángulo \(\dfrac{\pi}{2}\) señala el punto \((0,\ 1)\), de abscisa \(0\): \(\cos\dfrac{\pi}{2}=0\).</li>
+        <li>c) Los límites de adentro: \(\lim_{x\to \pi/6}\operatorname{sen}x=\dfrac{1}{2}\) y \(\lim_{x\to \pi/6}\cos x=\dfrac{\sqrt{3}}{2}\).</li>
+        <li>Múltiplo constante y resta: el límite es \(4\cdot\dfrac{1}{2}-2\cdot\dfrac{\sqrt{3}}{2}\). Productos: \(4\cdot\dfrac{1}{2}=2\) y \(2\cdot\dfrac{\sqrt{3}}{2}=\sqrt{3}\). Resta: \(2-\sqrt{3}\approx 0{,}27\).</li>
+        <li>d) El lugar es \(\dfrac{\pi}{4}\approx 0{,}79\); con más decimales, \(\dfrac{\pi}{4}\approx 0{,}7854\), que está entre \(0{,}78\) y \(0{,}79\). A la izquierda: \(\operatorname{sen}0{,}78\approx 0{,}70\). A la derecha: \(\operatorname{sen}0{,}79\approx 0{,}71\).</li>
+        <li>Interpretación: los dos valores están a \(0{,}01\) o menos de \(0{,}71\): \(0{,}71-0{,}70=0{,}01\) y \(0{,}71-0{,}71=0\).</li>
+      </ol>
+    </div></details>
+  </div>
+  <div class="ex">
+    <p><span class="n">B</span>a) Calcula \(\lim_{x\to \pi/6}\tan x\). b) Calcula \(\lim_{x\to \pi/4}\sec x\). c) ¿Existe \(\lim_{x\to \pi}\cot x\)? Acompaña tu respuesta con los valores en \(x=3{,}1\) y \(x=3{,}2\). d) De los ángulos \(\dfrac{\pi}{6}\), \(\dfrac{\pi}{2}\), \(\pi\) y \(\dfrac{3\pi}{2}\), ¿en cuáles está definida la tangente y en cuáles la cosecante?</p>
+    <details><summary>Pista</summary><div><p>Antes de reemplazar, mira el denominador: el de la tangente y la secante es \(\cos x\); el de la cosecante y la cotangente es \(\operatorname{sen}x\). Si no vale \(0\) en el lugar, sustitución directa.</p></div></details>
+    <details><summary>Solución paso a paso</summary><div>
+      <ol class="steps">
+        <li>a) Denominador: \(\cos\dfrac{\pi}{6}=\dfrac{\sqrt{3}}{2}\), que no es \(0\). Sustitución directa: \(\lim_{x\to \pi/6}\tan x=\dfrac{\frac{1}{2}}{\frac{\sqrt{3}}{2}}\).</li>
+        <li>Dividir por una fracción es multiplicar por la invertida: \(\dfrac{1}{2}\cdot\dfrac{2}{\sqrt{3}}=\dfrac{1}{\sqrt{3}}\). Se multiplica arriba y abajo por \(\sqrt{3}\): \(\dfrac{1}{\sqrt{3}}=\dfrac{\sqrt{3}}{3}\approx 0{,}58\).</li>
+        <li>b) Denominador: \(\cos\dfrac{\pi}{4}=\dfrac{\sqrt{2}}{2}\), que no es \(0\). Sustitución directa: \(\lim_{x\to \pi/4}\sec x=\dfrac{1}{\frac{\sqrt{2}}{2}}\). Se multiplica por la fracción invertida: \(1\cdot\dfrac{2}{\sqrt{2}}=\dfrac{2}{\sqrt{2}}\).</li>
+        <li>Se multiplica arriba y abajo por \(\sqrt{2}\): \(\dfrac{2}{\sqrt{2}}=\dfrac{2\cdot\sqrt{2}}{2}=\sqrt{2}\approx 1{,}41\).</li>
+        <li>c) Denominador: \(\operatorname{sen}\pi=0\). La cotangente no está definida en \(\pi\). El numerador tiene límite \(\cos\pi=-1\), que no es \(0\); el denominador tiene límite \(0\) y no vale \(0\) cerca de \(\pi\). El límite no existe.</li>
+        <li>Con valores de dos decimales: \(\cos 3{,}1\approx -1{,}00\) y \(\operatorname{sen}3{,}1\approx 0{,}04\); el cociente es \(\dfrac{-1{,}00}{0{,}04}=-25\). Al otro lado: \(\cos 3{,}2\approx -1{,}00\) y \(\operatorname{sen}3{,}2\approx -0{,}06\); el cociente es \(\dfrac{-1{,}00}{-0{,}06}\approx 16{,}67\). Uno negativo y otro positivo, los dos lejos del \(0\).</li>
+        <li>d) La tangente está definida si el coseno no vale \(0\): \(\cos\dfrac{\pi}{6}=\dfrac{\sqrt{3}}{2}\) (sí), \(\cos\dfrac{\pi}{2}=0\) (no), \(\cos\pi=-1\) (sí) y \(\cos\dfrac{3\pi}{2}=0\) (no).</li>
+        <li>La cosecante está definida si el seno no vale \(0\): \(\operatorname{sen}\dfrac{\pi}{6}=\dfrac{1}{2}\) (sí), \(\operatorname{sen}\dfrac{\pi}{2}=1\) (sí), \(\operatorname{sen}\pi=0\) (no) y \(\operatorname{sen}\dfrac{3\pi}{2}=-1\) (sí).</li>
+        <li>Interpretación: en \(\dfrac{\pi}{6}\) están definidas las dos; en \(\dfrac{\pi}{2}\) y en \(\dfrac{3\pi}{2}\), solo la cosecante; en \(\pi\), solo la tangente. Donde una función está definida, su límite es su valor.</li>
+      </ol>
+    </div></details>
+  </div>
+  <div class="ex">
+    <p><span class="n">C</span><b>De la vida cotidiana.</b> Matilde sube a una rueda de la fortuna. <b>Modelo:</b> (números inventados para el ejercicio) la rueda tiene radio \(10\) metros y su eje está a \(12\) metros del suelo; el asiento se toma como un punto del borde. El ángulo \(x\), en radianes, se mide en el eje de la rueda, desde la horizontal que sale hacia la derecha y en sentido contrario a los punteros del reloj. Con la definición del seno para radio \(r=10\), la altura del asiento sobre el eje es \(10\operatorname{sen}x\), y su distancia horizontal al eje es \(10\cos x\). Entonces la altura sobre el suelo es \(h(x)=12+10\operatorname{sen}x\) metros y la distancia horizontal es \(d(x)=10\cos x\) metros. a) Calcula \(h(0)\), \(h\!\left(\dfrac{\pi}{6}\right)\) y \(h\!\left(\dfrac{\pi}{2}\right)\). b) Calcula \(\lim_{x\to \pi/6}h(x)\) y compruébalo con \(h(0{,}5)\) y \(h(0{,}55)\). c) Calcula \(\lim_{x\to \pi/2}d(x)\). d) La inclinación del brazo que sostiene el asiento es \(p(x)=\tan x\). Calcula \(\lim_{x\to \pi/4}p(x)\). ¿Existe \(\lim_{x\to \pi/2}p(x)\)?</p>
+    <details><summary>Pista</summary><div><p>En a), reemplaza y usa los valores notables. En b) y c), el seno y el coseno se calculan por sustitución directa; después se usan las propiedades de la constante, del múltiplo constante y de la suma. En d), mira primero el denominador de la tangente.</p></div></details>
+    <details><summary>Solución paso a paso</summary><div>
+      <ol class="steps">
+        <li>a) Con \(x=0\): \(\operatorname{sen}0=0\); producto \(10\cdot 0=0\); suma \(12+0=12\). Entonces \(h(0)=12\) metros: el asiento está a la altura del eje.</li>
+        <li>Con \(x=\dfrac{\pi}{6}\): \(\operatorname{sen}\dfrac{\pi}{6}=\dfrac{1}{2}\); producto \(10\cdot\dfrac{1}{2}=5\); suma \(12+5=17\). Entonces \(h\!\left(\dfrac{\pi}{6}\right)=17\) metros.</li>
+        <li>Con \(x=\dfrac{\pi}{2}\): \(\operatorname{sen}\dfrac{\pi}{2}=1\); producto \(10\cdot 1=10\); suma \(12+10=22\). Entonces \(h\!\left(\dfrac{\pi}{2}\right)=22\) metros: es el punto más alto.</li>
+        <li>b) Límite del seno: \(\lim_{x\to \pi/6}\operatorname{sen}x=\dfrac{1}{2}\). Constante, múltiplo constante y suma: el límite de \(h\) en \(\dfrac{\pi}{6}\) es \(12+10\cdot\dfrac{1}{2}=12+5=17\) metros.</li>
+        <li>Comprobación (el lugar es \(\dfrac{\pi}{6}\approx 0{,}52\)). A la izquierda: \(\operatorname{sen}0{,}5\approx 0{,}48\); \(10\cdot 0{,}48=4{,}8\); \(12+4{,}8=16{,}8\). A la derecha: \(\operatorname{sen}0{,}55\approx 0{,}52\); \(10\cdot 0{,}52=5{,}2\); \(12+5{,}2=17{,}2\). Los dos están cerca de \(17\).</li>
+        <li>c) Límite del coseno: \(\lim_{x\to \pi/2}\cos x=\cos\dfrac{\pi}{2}=0\). Múltiplo constante: \(\lim_{x\to \pi/2}d(x)=10\cdot 0=0\) metros: el asiento pasa justo sobre el eje.</li>
+        <li>d) En \(\dfrac{\pi}{4}\) el denominador es \(\cos\dfrac{\pi}{4}=\dfrac{\sqrt{2}}{2}\), que no es \(0\): \(\lim_{x\to \pi/4}p(x)=\tan\dfrac{\pi}{4}=1\). El brazo sube \(1\) metro por cada metro que avanza.</li>
+        <li>En \(\dfrac{\pi}{2}\) el denominador es \(\cos\dfrac{\pi}{2}=0\) y el numerador tiene límite \(\operatorname{sen}\dfrac{\pi}{2}=1\): \(\lim_{x\to \pi/2}p(x)\) no existe. El brazo queda vertical: sube sin avanzar.</li>
+        <li>Interpretación: la altura y la distancia horizontal del asiento cambian sin saltos, y sus límites se calculan reemplazando. La inclinación del brazo, en cambio, no tiene límite cuando el asiento pasa por arriba.</li>
+      </ol>
+    </div></details>
+  </div>
+</section>
+
+<footer>
+  <span class="status">CD-L30-H11 · v001 · Pendiente de APR</span>
+</footer>
+</article>
+<!--SCENE-->
+/* utilidades comunes del lote 23 */
+function oaTxt(S){ var c = S.ctx, C = S.C; return function(tx, px, py, al, cc){ c.font = '600 12px "Source Sans 3", system-ui, sans-serif'; var w = c.measureText(tx).width + 8, xb = al === 'left' ? px - 4 : al === 'right' ? px - w + 4 : px - w/2; c.fillStyle = 'rgba(255,255,255,0.88)'; c.fillRect(xb, py - 9, w, 18); c.fillStyle = cc || C.ink; c.textAlign = al || 'center'; c.textBaseline = 'middle'; c.fillText(tx, px, py); }; }
+function oaDec(x, d){ return x.toFixed(d).replace('.', ',').replace('-', '−'); }
+function oaPar(S, fx, fy, a, b, col, w){ var c = S.ctx, i, t, n = 240; c.strokeStyle = col; c.lineWidth = w || 2.6; c.setLineDash([]); c.beginPath(); for (i = 0; i <= n; i++){ t = a + (b - a)*i/n; if (i) c.lineTo(S.X(fx(t)), S.Y(fy(t))); else c.moveTo(S.X(fx(t)), S.Y(fy(t))); } c.stroke(); }
+/* utilidades del lote 28 (determinantes) */
+function dtSuave(t){ t = Math.max(0, Math.min(1, t)); return t*t*(3 - 2*t); }
+function dtFlecha(S, x0, y0, x1, y1, col, w){ var c = S.ctx, ax = S.X(x0), ay = S.Y(y0), bx = S.X(x1), by = S.Y(y1), d = Math.hypot(bx - ax, by - ay), ux, uy; if (d < 2) return; ux = (bx - ax)/d; uy = (by - ay)/d;
+  c.strokeStyle = col; c.lineWidth = w || 2; c.setLineDash([]); c.beginPath(); c.moveTo(ax, ay); c.lineTo(bx - ux*6, by - uy*6); c.stroke();
+  c.fillStyle = col; c.beginPath(); c.moveTo(bx, by); c.lineTo(bx - ux*9 - uy*4, by - uy*9 + ux*4); c.lineTo(bx - ux*9 + uy*4, by - uy*9 - ux*4); c.closePath(); c.fill(); }
+function dtEtq(S, PZ){ var on = {}; return { L:function(id, x, y, ax, dx, dy){ on[id] = 1; S.lab(id, S.X(x) + (dx || 0), S.Y(y) + (dy || 0), ax == null ? -50 : ax, -50, true); }, fin:function(){ PZ.forEach(function(e){ if (!on[e[0]]) S.lab(e[0], 0, 0, 0, 0, false); }); } }; }
+/* registro acumulado: la expresión de cada paso queda escrita, numerada, y se acumula hacia abajo */
+function oaReg(S, k, n, xw, yw, FILA){ var c = S.ctx, C = S.C, x0 = S.X(xw), y0 = S.Y(yw), i, act;
+  c.font = '600 11.5px "Source Sans 3", system-ui, sans-serif'; c.fillStyle = C.muted || '#6b6b6b'; c.textAlign = 'left'; c.textBaseline = 'middle'; c.fillText('Paso a paso, lo que se va obteniendo:', x0, y0 - 26);
+  for (i = 0; i < n; i++){ if (i >= k){ S.lab('R' + (i + 1), 0, 0, 0, 0, false); continue; } act = i === k - 1;
+    c.beginPath(); c.arc(x0 + 9, y0 + FILA[i], 9, 0, 6.2832); c.fillStyle = act ? C.rise : 'rgba(0,0,0,0.08)'; c.fill();
+    c.font = '700 11px "Source Sans 3", system-ui, sans-serif'; c.fillStyle = act ? '#fff' : C.ink; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('' + (i + 1), x0 + 9, y0 + FILA[i] + 0.5);
+    S.lab('R' + (i + 1), x0 + 25, y0 + FILA[i], 0, -50, true); } }
+/* lectura con todos los pasos, uno bajo el otro, en un solo bloque (no se reparte en columnas) */
+function dtPasos(ls){ return [['', '\\begin{aligned}' + ls.map(function(l, i){ return '&\\textbf{' + (i + 1) + '.}\\ \\ ' + l; }).join('\\\\[5pt]') + '\\end{aligned}']]; }
+/* franja superior «Qué muestra»: toda animación dice, arriba, qué quiere mostrar (ley de Óscar, 22-nov) */
+function dtQue(S, l1, l2){ var c = S.ctx, C = S.C, x = S.X(S.world ? S.world.x0 : 0), F = '"Source Sans 3", system-ui, sans-serif', x0 = 8, y0 = 6, w = c.canvas.clientWidth ? c.canvas.clientWidth - 16 : 324, h = l2 ? 44 : 26;
+  c.fillStyle = 'rgba(31,93,134,0.08)'; c.fillRect(x0, y0, w, h); c.fillStyle = C.sec; c.fillRect(x0, y0, 3, h);
+  c.textAlign = 'left'; c.textBaseline = 'middle'; c.font = '700 12px ' + F; c.fillStyle = C.sec; c.fillText('Qué muestra:', x0 + 9, y0 + 13); var tw = c.measureText('Qué muestra: ').width;
+  c.font = '600 12px ' + F; c.fillStyle = C.ink; c.fillText(l1, x0 + 9 + tw, y0 + 13); if (l2) c.fillText(l2, x0 + 9, y0 + 31); }
+/* utilidades del lote 29 (límites): gráficas de funciones dentro de un marco del lienzo */
+/* marco: el rectángulo del mundo [wx, wx+ww] × [wy, wy+wh] muestra la ventana matemática [x0, x1] × [y0, y1] */
+function lmMarco(wx, wy, ww, wh, x0, x1, y0, y1){ return { x0:x0, x1:x1, y0:y0, y1:y1, gx:function(x){ return wx + (x - x0)*ww/(x1 - x0); }, gy:function(y){ return wy + (y - y0)*wh/(y1 - y0); } }; }
+/* redondeo a 2 decimales (los datos de una lectura numérica se redondean primero y se calcula con esos) */
+function lmR2(z){ return Math.round(z*100)/100; }
+/* número en TeX con coma decimal y sin ceros de relleno (hasta d decimales); lmP lo pone entre paréntesis si es negativo */
+function lmN(z, d){ var s = (Math.round(z*Math.pow(10, d == null ? 2 : d))/Math.pow(10, d == null ? 2 : d)).toFixed(d == null ? 2 : d); if (s.indexOf('.') >= 0) s = s.replace(/0+$/, '').replace(/\.$/, ''); if (Number(s) === 0) s = '0'; return s.replace('.', '{,}'); }
+function lmP(z, d){ var s = lmN(z, d); return s.charAt(0) === '-' ? '(' + s + ')' : s; }
+/* el mismo número como texto plano para el lienzo (coma decimal, signo menos tipográfico) */
+function lmT(z, d){ return lmN(z, d).replace('{,}', ',').replace('-', '−'); }
+/* frase en el lienzo (solo frases y números; las expresiones van como etiquetas TeX) */
+function lmTxt(S, t, xw, yw, col, al, peso){ var c = S.ctx; c.font = (peso || '600') + ' 12.5px "Source Sans 3", system-ui, sans-serif'; c.fillStyle = col || S.C.ink; c.textAlign = al || 'left'; c.textBaseline = 'middle'; c.fillText(t, S.X(xw), S.Y(yw)); }
+/* número chico junto a un eje, en coordenadas del marco, corrido (dx, dy) píxeles */
+function lmNum(S, M, t, x, y, dx, dy, col, al){ var c = S.ctx; c.font = '600 10.5px "Source Sans 3", system-ui, sans-serif'; c.fillStyle = col || S.C.muted || '#6b6b6b'; c.textAlign = al || 'center'; c.textBaseline = 'middle'; c.fillText(t, S.X(M.gx(x)) + (dx || 0), S.Y(M.gy(y)) + (dy || 0)); }
+/* ejes finos con marcas y números; o = {dx, dy: paso de las marcas (1 por defecto), sx, sy: listas de valores que NO se numeran} */
+function lmEjes(S, M, o){ o = o || {}; var c = S.ctx, C = S.C, dx = o.dx || 1, dy = o.dy || 1, i, sx = o.sx || [], sy = o.sy || [], X0 = S.X(M.gx(M.x0)), X1 = S.X(M.gx(M.x1)), Y0 = S.Y(M.gy(M.y0)), Y1 = S.Y(M.gy(M.y1)), ox = S.X(M.gx(0)), oy = S.Y(M.gy(0));
+  c.setLineDash([]); c.strokeStyle = C.ink; c.lineWidth = 1; c.beginPath(); c.moveTo(X0, oy); c.lineTo(X1, oy); c.moveTo(ox, Y0); c.lineTo(ox, Y1); c.stroke();
+  c.fillStyle = C.ink; c.beginPath(); c.moveTo(X1 + 5, oy); c.lineTo(X1 - 2, oy - 3); c.lineTo(X1 - 2, oy + 3); c.closePath(); c.fill(); c.beginPath(); c.moveTo(ox, Y1 - 5); c.lineTo(ox - 3, Y1 + 2); c.lineTo(ox + 3, Y1 + 2); c.closePath(); c.fill();
+  for (i = Math.ceil(M.x0/dx - 1e-9); i*dx <= M.x1 - dx*0.2; i++) if (i){ c.beginPath(); c.moveTo(S.X(M.gx(i*dx)), oy - 3); c.lineTo(S.X(M.gx(i*dx)), oy + 3); c.stroke(); if (sx.indexOf(i*dx) < 0) lmNum(S, M, lmT(i*dx, 2), i*dx, 0, 0, 11); }
+  for (i = Math.ceil(M.y0/dy - 1e-9); i*dy <= M.y1 - dy*0.2; i++) if (i){ c.beginPath(); c.moveTo(ox - 3, S.Y(M.gy(i*dy))); c.lineTo(ox + 3, S.Y(M.gy(i*dy))); c.stroke(); if (sy.indexOf(i*dy) < 0) lmNum(S, M, lmT(i*dy, 2), 0, i*dy, -7, 0, null, 'right'); } }
+/* curva y = f(x) entre a y b, recortada al marco; dash opcional */
+function lmCurva(S, M, f, a, b, col, w, dash){ var c = S.ctx, i, n = 200, x, y, pen = false; if (b <= a) return; c.strokeStyle = col; c.lineWidth = w || 2; c.setLineDash(dash || []); c.beginPath();
+  for (i = 0; i <= n; i++){ x = a + (b - a)*i/n; y = f(x); if (!isFinite(y) || y < M.y0 - 1e-9 || y > M.y1 + 1e-9){ pen = false; continue; } if (pen) c.lineTo(S.X(M.gx(x)), S.Y(M.gy(y))); else { c.moveTo(S.X(M.gx(x)), S.Y(M.gy(y))); pen = true; } }
+  c.stroke(); c.setLineDash([]); }
+/* punto de la gráfica: lleno (la función vale eso) o hueco (ahí la gráfica no tiene punto); r en píxeles */
+function lmPunto(S, M, x, y, col, hueco, r){ var c = S.ctx; c.setLineDash([]); c.beginPath(); c.arc(S.X(M.gx(x)), S.Y(M.gy(y)), r || 3.2, 0, 6.2832); if (hueco){ c.fillStyle = S.C.bg || '#fff'; c.fill(); c.lineWidth = 1.6; c.strokeStyle = col; c.stroke(); } else { c.fillStyle = col; c.fill(); } }
+/* segmento punteado en coordenadas del marco (guías hacia los ejes, rectas x = a, y = L) */
+function lmSeg(S, M, xa, ya, xb, yb, col, w, dash){ var c = S.ctx; c.strokeStyle = col; c.lineWidth = w || 1; c.setLineDash(dash === 0 ? [] : (dash || [3, 3])); c.beginPath(); c.moveTo(S.X(M.gx(xa)), S.Y(M.gy(ya))); c.lineTo(S.X(M.gx(xb)), S.Y(M.gy(yb))); c.stroke(); c.setLineDash([]); }
+/* guías punteadas de un punto (x, y) a los dos ejes; al = cuánto han aparecido (0 a 1) */
+function lmGuia(S, M, x, y, col, al){ al = al == null ? 1 : al; if (al <= 0) return; lmSeg(S, M, x, 0, x, y*al, col, 1); if (al >= 1) lmSeg(S, M, x, y, 0, y, col, 1); }
+/* flecha en coordenadas del marco, corrida (dx, dy) píxeles (para «acercarse» a lo largo de un eje) */
+function lmFlecha(S, M, xa, ya, xb, yb, col, w, dx, dy){ var kx = (S.W.x1 - S.W.x0)/S.w, ky = (S.W.y1 - S.W.y0)/S.h; dx = (dx || 0)*kx; dy = -(dy || 0)*ky; dtFlecha(S, M.gx(xa) + dx, M.gy(ya) + dy, M.gx(xb) + dx, M.gy(yb) + dy, col, w || 1.6); }
+/* etiqueta TeX en coordenadas del marco (T = dtEtq(S, PZ)) */
+function lmEtq(T, M, id, x, y, ax, dx, dy){ T.L(id, M.gx(x), M.gy(y), ax, dx, dy); }
+/* fondo bajo una etiqueta TeX (tapa las guías que le pasen por detrás); mismos argumentos que lmEtq, se llama antes */
+function lmFondo(S, M, id, x, y, ax, dx, dy){ var c = S.ctx, w = S.labW(id), px = S.X(M.gx(x)) + (dx || 0), py = S.Y(M.gy(y)) + (dy || 0), l = px + (ax == null ? -50 : ax)/100*w; if (!w) return; c.globalAlpha = 0.88; c.fillStyle = S.C.bg || '#fff'; c.fillRect(l - 3, py - 9, w + 6, 18); c.globalAlpha = 1; }
+/* utilidades del lote 30 (propiedades de límites): dos marcos lado a lado, frases con fondo y notas bajo los marcos */
+/* frase corta con fondo, en coordenadas del marco M, corrida (dx, dy) píxeles */
+function prFr(S, M, t, x, y, dx, dy, col, al){ var c = S.ctx; c.font = '600 11px "Source Sans 3", system-ui, sans-serif'; c.textBaseline = 'middle'; c.textAlign = al || 'left'; var w = c.measureText(t).width, px = S.X(M.gx(x)) + (dx || 0), py = S.Y(M.gy(y)) + (dy || 0), l = al === 'right' ? px - w : (al === 'center' ? px - w/2 : px); c.globalAlpha = 0.9; c.fillStyle = S.C.bg || '#fff'; c.fillRect(l - 2, py - 7, w + 4, 14); c.globalAlpha = 1; c.fillStyle = col; c.fillText(t, px, py); }
+/* nota bajo los marcos, en coordenadas del mundo; devuelve su ancho en píxeles (para poner una etiqueta TeX a continuación) */
+function prNota(S, t, xw, yw, col){ var c = S.ctx; c.font = '600 12px "Source Sans 3", system-ui, sans-serif'; c.textBaseline = 'middle'; c.textAlign = 'left'; c.fillStyle = col; c.fillText(t, S.X(xw), S.Y(yw)); return c.measureText(t).width; }
+/* anillo alrededor de un punto del marco (para destacar un punto sin taparlo) */
+function prAnillo(S, M, x, y, col, r){ var c = S.ctx; c.setLineDash([]); c.strokeStyle = col; c.lineWidth = 1.4; c.beginPath(); c.arc(S.X(M.gx(x)), S.Y(M.gy(y)), r || 7, 0, 6.2832); c.stroke(); }
+/* las dos líneas de texto del paso y el contador «paso k de N», sobre el registro */
+function prPie(S, k, N, TXT, yT, yR){ var c = S.ctx; lmTxt(S, TXT[k - 1][0], -1.2, yT); lmTxt(S, TXT[k - 1][1], -1.2, yT - 21/(S.X(1) - S.X(0))); c.font = '600 11px "Source Sans 3", system-ui, sans-serif'; c.fillStyle = S.C.muted || '#6b6b6b'; c.textAlign = 'right'; c.textBaseline = 'middle'; c.fillText('paso ' + k + ' de ' + N, S.X(5.2), S.Y(yR) - 26); }
+/* L30 H11 · límites de funciones trigonométricas. Ayudantes propios (prefijo tg): círculo goniométrico en coordenadas del mundo */
+var TG0 = lmMarco(0, 0, 1, 1, 0, 1, 0, 1);   /* marco identidad: las coordenadas del marco son las del mundo */
+/* arco de círculo: centro (cx, cy), radio Rw en unidades del mundo, del ángulo a0 al a1 (radianes; positivo = contrario a los punteros del reloj); con punta de flecha si se pide (regla H11) */
+function tgArco(S, cx, cy, Rw, a0, a1, col, w, flecha, dash){ var c = S.ctx, px = S.X(cx), py = S.Y(cy), rp = Rw*(S.X(1) - S.X(0)), s = a1 > a0 ? 1 : -1, ex, ey, tx, ty, af; if (Math.abs(a1 - a0) < 1e-4) return;
+  af = flecha && Math.abs(a1 - a0)*rp > 12 ? a1 - s*6/rp : a1;
+  c.strokeStyle = col; c.lineWidth = w || 1.4; c.setLineDash(dash || []); c.beginPath(); c.arc(px, py, rp, -a0, -af, a1 > a0); c.stroke(); c.setLineDash([]);
+  if (flecha && Math.abs(a1 - a0)*rp > 12){ ex = px + rp*Math.cos(a1); ey = py - rp*Math.sin(a1); tx = -Math.sin(a1)*s; ty = -Math.cos(a1)*s;
+    c.fillStyle = col; c.beginPath(); c.moveTo(ex, ey); c.lineTo(ex - tx*8 - ty*3.5, ey - ty*8 + tx*3.5); c.lineTo(ex - tx*8 + ty*3.5, ey - ty*8 - tx*3.5); c.closePath(); c.fill(); } }
+/* trazo en coordenadas del mundo (dash: 0 = continuo; sin dato = punteado) y punto */
+function tgSeg(S, x1, y1, x2, y2, col, w, dash){ lmSeg(S, TG0, x1, y1, x2, y2, col, w, dash); }
+function tgPt(S, x, y, col, r, hueco){ lmPunto(S, TG0, x, y, col, hueco, r); }
+/* etiqueta TeX con fondo, en coordenadas del mundo */
+function tgEtq(S, T, id, x, y, ax, dx, dy){ lmFondo(S, TG0, id, x, y, ax, dx, dy); T.L(id, x, y, ax, dx, dy); }
+/* ejes finos con punta de flecha, que se cruzan en (ox, oy) */
+function tgEjes(S, ox, oy, xa, xb, ya, yb){ dtFlecha(S, xa, oy, xb, oy, S.C.ink, 1); dtFlecha(S, ox, ya, ox, yb, S.C.ink, 1); }
+/* marca corta sobre un eje: v = 1 si el eje es vertical */
+function tgMarca(S, x, y, col, v){ var c = S.ctx; c.strokeStyle = col; c.lineWidth = 1.4; c.setLineDash([]); c.beginPath(); if (v){ c.moveTo(S.X(x) - 4, S.Y(y)); c.lineTo(S.X(x) + 4, S.Y(y)); } else { c.moveTo(S.X(x), S.Y(y) - 4); c.lineTo(S.X(x), S.Y(y) + 4); } c.stroke(); }
+
+/* Escena 1 (trig-idea): arriba, el I cuadrante del círculo goniométrico con el ángulo a = π/6 y su punto A; abajo, la gráfica de y = sen x. Un ángulo mayor (verde) y uno menor (azul) se acercan a a: sus alturas se acercan a sen a = 1/2 (por pasos) */
+OA.scene('trig-idea', (function(){
+  var N = 7, Q = '\\\\&\\qquad ', SEN = '\\operatorname{sen}', AA = Math.PI/6;
+  var OX = 0.2, OY = 4.7, R = 2.4;                  /* círculo: centro y radio, en unidades del mundo */
+  var XD = 0.72, XD0 = 1.25, XI = 0.22, XI0 = 0.03; /* ángulo mayor que a (verde: parte en XD0 y baja a XD) y menor que a (azul: parte en XI0 y sube a XI) */
+  var M = lmMarco(OX, 1.45, 4.8, 1.05*R, 0, 1.7, 0, 1.05);   /* gráfica de y = sen x, con la misma escala vertical que el círculo */
+  var PZ = [['Q', '\\text{¿a qué se acerca }' + SEN + 'x\\text{ si }x\\to\\tfrac{\\pi}{6}\\text{?}', '¿a qué se acerca sen x si x → π/6?', 'pt'], ['F', '\\Longrightarrow\\ \\tfrac{1}{2}', '⟹ 1/2', 'diff'],
+    ['OO', 'O', 'O', ''], ['RR', 'r=1', 'r = 1', ''], ['AL', 'a', 'a', 'diff'],
+    ['SA', SEN + 'a=\\tfrac{1}{2}', 'sen a = 1/2', 'diff'], ['CA', '\\cos a=\\tfrac{\\sqrt{3}}{2}', 'cos a = √3/2', 'c-tan'],
+    ['PA', 'A\\left(\\tfrac{\\sqrt{3}}{2},\\ \\tfrac{1}{2}\\right)', 'A(√3/2, 1/2)', 'diff'],
+    ['EX', 'x', 'x', ''], ['EY', 'y', 'y', ''], ['CU', 'y=' + SEN + 'x', 'y = sen x', ''],
+    ['TA', '\\tfrac{\\pi}{6}', 'π/6', 'diff'], ['G12', '\\tfrac{1}{2}', '1/2', 'diff'], ['GA', '\\left(\\tfrac{\\pi}{6},\\ \\tfrac{1}{2}\\right)', '(π/6, 1/2)', 'diff'],
+    ['XD', 'x', 'x', 'c-alt'], ['SD', SEN + 'x', 'sen x', 'c-alt'], ['PD', '(\\cos x,\\ ' + SEN + 'x)', '(cos x, sen x)', 'c-alt'],
+    ['GXD', 'x', 'x', 'c-alt'], ['GSD', SEN + 'x', 'sen x', 'c-alt'], ['GPD', '(x,\\ ' + SEN + 'x)', '(x, sen x)', 'c-alt'],
+    ['XI', 'x', 'x', 'c-sec'], ['SI', SEN + 'x', 'sen x', 'c-sec'], ['PI', '(\\cos x,\\ ' + SEN + 'x)', '(cos x, sen x)', 'c-sec'],
+    ['GXI', 'x', 'x', 'c-sec'], ['GSI', SEN + 'x', 'sen x', 'c-sec'], ['GPI', '(x,\\ ' + SEN + 'x)', '(x, sen x)', 'c-sec'],
+    ['LM', '\\lim_{x\\to \\pi/6}' + SEN + 'x=\\tfrac{1}{2}', 'lím x→π/6 sen x = 1/2', 'diff'],
+    ['LS', '\\lim_{x\\to a}' + SEN + 'x=' + SEN + 'a', 'lím x→a sen x = sen a', 'diff'], ['LC', '\\lim_{x\\to a}\\cos x=\\cos a', 'lím x→a cos x = cos a', 'diff'],
+    ['R1', 'a=\\tfrac{\\pi}{6}\\text{, en un círculo de radio }r=1', 'a = π/6, en un círculo de radio r = 1', ''],
+    ['R2', 'A=(\\cos a,\\ ' + SEN + 'a)=\\left(\\tfrac{\\sqrt{3}}{2},\\ \\tfrac{1}{2}\\right)', 'A = (cos a, sen a) = (√3/2, 1/2)', 'diff'],
+    ['R3', '\\text{en la gráfica de }y=' + SEN + 'x:\\ \\left(\\tfrac{\\pi}{6},\\ \\tfrac{1}{2}\\right)', 'en la gráfica de y = sen x: (π/6, 1/2)', 'diff'],
+    ['R4', 'x=0{,}72:\\ \\ ' + SEN + '0{,}72\\approx 0{,}66', 'x = 0,72: sen 0,72 ≈ 0,66', 'c-alt'],
+    ['R5', 'x=0{,}22:\\ \\ ' + SEN + '0{,}22\\approx 0{,}22', 'x = 0,22: sen 0,22 ≈ 0,22', 'c-sec'],
+    ['R6', '\\lim_{x\\to \\pi/6}' + SEN + 'x=' + SEN + '\\tfrac{\\pi}{6}=\\tfrac{1}{2}', 'lím x→π/6 sen x = sen π/6 = 1/2', 'diff'],
+    ['R7', '\\lim_{x\\to a}' + SEN + 'x=' + SEN + 'a;\\ \\ \\lim_{x\\to a}\\cos x=\\cos a', 'lím x→a sen x = sen a; lím x→a cos x = cos a', 'diff']];
+  var TXT = [['Un cuarto de círculo de radio 1. El arco naranjo', 'con flecha marca el ángulo, desde el eje.'],
+    ['El trazo naranjo es la altura del punto: el seno.', 'El trazo burdeo, sobre el eje, es el coseno.'],
+    ['Abajo, la gráfica del seno: sobre cada ángulo,', 'su altura. El trazo naranjo mide lo mismo.'],
+    ['Un ángulo mayor (verde) baja hacia el naranjo:', 'su altura baja hacia la altura naranja.'],
+    ['Un ángulo menor (azul) sube hacia el naranjo:', 'su altura sube hacia la altura naranja.'],
+    ['Por los dos lados, la altura se acerca a la', 'del punto naranjo: ese es el límite del seno.'],
+    ['Pasa en todo ángulo, y también con la abscisa:', 'el límite se calcula reemplazando el ángulo.']];
+  return {
+    world:{x0:-1.3, x1:5.3, y0:-5.95, y1:9.2}, aspect:15.15/6.6,
+    aria:'Arriba, una franja dice qué muestra: cuando un ángulo se acerca a otro, la altura de su punto en el círculo se acerca a la del otro. Animación en siete pasos con dos figuras. Uno: el primer cuadrante de un círculo de radio 1 con centro O; un arco naranjo con flecha marca el ángulo a igual a pi sextos, y un radio llega al punto A. Dos: un trazo naranjo vertical es la altura de A, seno de a igual a un medio; un trazo burdeo sobre el eje es su abscisa, coseno de a igual a raíz de 3 partido por 2; el punto A tiene coordenadas raíz de 3 partido por 2 coma un medio. Tres: abajo, la gráfica de y igual a seno de x; sobre pi sextos está el punto pi sextos coma un medio, con un trazo naranjo de la misma altura. Cuatro: un ángulo verde, mayor que a, baja hasta 0 coma 72; su punto se desliza por el círculo y por la gráfica, y su altura, seno de x, baja hacia un medio. Cinco: un ángulo azul, menor que a, sube hasta 0 coma 22; su altura sube hacia un medio. Seis: el límite del seno de x cuando x tiende a pi sextos es un medio. Siete: la regla general: el límite del seno de x cuando x tiende a a es el seno de a, y el límite del coseno de x es el coseno de a. Bajo la figura, un registro numerado guarda lo obtenido en cada paso, sin borrar lo anterior.',
+    labels:PZ,
+    sliders:[{id:'paso', tex:'\\text{paso}', min:1, max:N, step:1, value:1}],
+    legend:'<span><i class="sw rise"></i> el ángulo \\(a\\), su altura \\(\\operatorname{sen}a\\) y el límite</span><span><i class="sw alt"></i> \\(x\\) mayor que \\(a\\)</span><span><i class="sw sec"></i> \\(x\\) menor que \\(a\\)</span><span><i class="sw tan"></i> la abscisa \\(\\cos a\\)</span>',
+    anim:{run:49000, hold:3000, still:1, apply:function(p, v){ var t = Math.min(N - 1e-6, p*N); v.q = p; v.paso = 1 + Math.floor(t); v.u = dtSuave((t - Math.floor(t))*1.4); }},
+    onInput:function(v){ v.q = null; v.u = 1; },
+    draw:function(S, v){
+      var k = Math.round(v.paso || 1), u = v.u == null ? 1 : v.u, C = S.C, T = dtEtq(S, PZ), c = S.ctx, mu = C.muted || '#6b6b6b', a, t, xd, xi;
+      function ap(n){ return k > n ? 1 : (k === n ? u : 0); } /* cuánto ha aparecido lo del paso n; nada se borra después */
+      function tr(n, lo, hi){ var z = ap(n); return z <= lo ? 0 : (z >= hi ? 1 : (z - lo)/(hi - lo)); }
+      function cx(z){ return OX + R*Math.cos(z); } function cy(z){ return OY + R*Math.sin(z); }
+      /* un ángulo que se mueve: en el círculo (arco con flecha a radio ra, radio, punto, altura y guía) y en la gráfica (punto, altura y guías) */
+      function angulo(z, col, ra, ids, dyp, arr, fin){ var s = Math.sin(z);
+        tgSeg(S, cx(z), cy(z), OX, cy(z), mu, 1); tgSeg(S, OX, OY, cx(z), cy(z), col, 1.2, 0); tgArco(S, OX, OY, ra, 0, z, col, 1.5, true);
+        tgSeg(S, cx(z), OY, cx(z), cy(z), col, 2.2, 0); tgPt(S, cx(z), cy(z), col, 3.2);
+        T.L(ids[0], OX + (ra + 0.2)*Math.cos(z*arr), OY + (ra + 0.2)*Math.sin(z*arr)); T.L(ids[1], OX, cy(z), -100, -7, 0); T.L(ids[2], cx(z), cy(z), 0, 9, dyp);
+        if (ap(3) > 0){ lmSeg(S, M, z, s, 0, s, mu, 1); lmSeg(S, M, z, 0, z, s, col, 2.2, 0); lmPunto(S, M, z, s, col, false, 3.2); tgMarca(S, M.gx(z), M.gy(0), col);
+          lmEtq(T, M, ids[3], z, 0, -50, 0, 13); lmEtq(T, M, ids[4], 0, s, -100, -7, 0); if (fin){ lmFondo(S, M, ids[5], z, s, 0, 8, 15); lmEtq(T, M, ids[5], z, s, 0, 8, 15); } } }
+      dtQue(S, 'cuando un ángulo se acerca a otro,', 'la altura de su punto se acerca a la del otro.');
+      /* paso 1: el cuarto de círculo de radio 1, su centro O (pivote), el ángulo a con su arco y su flecha, y el radio OA */
+      tgEjes(S, OX, OY, OX - 0.25, OX + R + 0.45, OY - 0.2, OY + R + 0.3);
+      tgArco(S, OX, OY, R, 0, Math.PI/2*Math.max(0.02, tr(1, 0, 0.45)), C.ink, 1.8);
+      tgMarca(S, OX + R, OY, C.ink); tgMarca(S, OX, OY + R, C.ink, 1); T.L('RR', OX + R, OY, -50, 0, 14); lmNum(S, TG0, '1', OX, OY + R, -8, 0, null, 'right'); T.L('OO', OX, OY, -100, -5, 11);
+      t = tr(1, 0.35, 0.9);
+      if (t > 0){ tgSeg(S, OX, OY, cx(AA*t), cy(AA*t), C.ink, 1.3, 0); tgArco(S, OX, OY, 0.8, 0, AA*t, C.rise, 1.6, true); }
+      if (ap(1) > 0.9) T.L('AL', OX + 1.02*Math.cos(0.36), OY + 1.02*Math.sin(0.36));
+      /* paso 3 (se dibuja antes, debajo de lo demás): la gráfica de y = sen x */
+      a = tr(3, 0, 0.3);
+      if (a > 0){ c.globalAlpha = a; lmEjes(S, M, {dx:0.5, dy:0.5, sx:[0.5], sy:[0.5]}); c.globalAlpha = 1; lmEtq(T, M, 'EX', 1.7, 0, -100, 6, 13); lmEtq(T, M, 'EY', 0, 1.05, 0, 7, 2); lmCurva(S, M, Math.sin, 0, 1.7*tr(3, 0.1, 0.7), C.ink, 2); }
+      if (ap(3) > 0.7) lmEtq(T, M, 'CU', 1.66, Math.sin(1.66), -100, -6, 19);
+      /* pasos 4 y 5: los dos ángulos que se acercan a a (cada uno con su arco, a su propio radio; regla H12) */
+      t = tr(4, 0.1, 0.85); xd = XD0 + (XD - XD0)*t;
+      if (ap(4) > 0){ angulo(xd, C.alt, 1.3, ['XD', 'SD', 'PD', 'GXD', 'GSD', 'GPD'], -7, 0.86, t >= 1); if (ap(4) >= 1) tgArco(S, OX, OY, R + 0.16, xd + 0.5, xd + 0.1, C.alt, 1.4, true, [4, 3]); }
+      t = tr(5, 0.1, 0.85); xi = XI0 + (XI - XI0)*t;
+      if (ap(5) > 0){ angulo(xi, C.sec, 2.05, ['XI', 'SI', 'PI', 'GXI', 'GSI', 'GPI'], 0, 0.5, t >= 1); if (ap(5) >= 1) tgArco(S, OX, OY, R + 0.16, XI + 0.02, AA - 0.08, C.sec, 1.4, true, [4, 3]); }
+      /* paso 2: el punto A con sus coordenadas: altura sen a (trazo naranjo, llevada al eje vertical) y abscisa cos a (trazo burdeo sobre el eje) */
+      a = tr(2, 0, 0.5);
+      if (a > 0){ tgSeg(S, cx(AA), OY, cx(AA), OY + R*Math.sin(AA)*a, C.rise, 2.4, 0); }
+      if (ap(2) > 0.5){ tgSeg(S, cx(AA), cy(AA), OX, cy(AA), mu, 1); T.L('SA', OX, cy(AA), -100, -7, 0); T.L('PA', cx(AA), cy(AA), 0, 9, 2); }
+      a = tr(2, 0.5, 1);
+      if (a > 0){ tgSeg(S, OX, OY, OX + R*Math.cos(AA)*a, OY, C.tan, 3, 0); }
+      if (ap(2) >= 1) T.L('CA', OX + R*Math.cos(AA)/2, OY, -50, 0, 15);
+      if (ap(1) > 0.9){ tgPt(S, cx(AA), cy(AA), C.rise, 3.4); tgPt(S, OX, OY, C.ink, 2.6); }
+      /* paso 3: en la gráfica, el punto (π/6, 1/2) con su altura (el mismo trazo naranjo) y sus guías */
+      a = tr(3, 0.6, 1);
+      if (a > 0){ lmSeg(S, M, AA, 0, AA, 0.5*a, C.rise, 2.4, 0); tgMarca(S, M.gx(AA), M.gy(0), C.rise); lmEtq(T, M, 'TA', AA, 0, -50, 0, 15); }
+      if (ap(3) >= 1){ lmSeg(S, M, AA, 0.5, 0, 0.5, mu, 1); lmEtq(T, M, 'G12', 0, 0.5, -100, -7, 0); lmPunto(S, M, AA, 0.5, C.rise, false, 3.4); lmFondo(S, M, 'GA', AA, 0.5, 0, 8, 17); lmEtq(T, M, 'GA', AA, 0.5, 0, 8, 17); }
+      /* paso 6: el límite en a; paso 7: la regla general, para el seno y para el coseno */
+      a = ap(6);
+      if (a > 0.2){ prAnillo(S, TG0, cx(AA), cy(AA), C.rise, 7); prAnillo(S, M, AA, 0.5, C.rise, 7); }
+      if (a > 0.5) T.L('LM', 5.2, OY + R + 0.25, -100);
+      if (ap(7) > 0.4) T.L('LS', 5.2, OY + R - 0.2, -100);
+      if (ap(7) > 0.7) T.L('LC', 5.2, 1.8, -100);
+      /* pregunta arriba; al final, a su lado, la respuesta */
+      T.L('Q', -1.2, 7.85, 0); if (k >= 6 && ap(6) > 0.5) T.L('F', 5.2, 7.85, -100);
+      prPie(S, k, N, TXT, 0.45, -1.1);
+      T.fin();
+      oaReg(S, k, N, -1.2, -1.1, [0, 34, 68, 102, 136, 170, 204]);
+    },
+    caption:function(v){ var k = Math.round(v.paso || 1); return 'Paso ' + k + '. ' + TXT[k - 1][0] + ' ' + TXT[k - 1][1]; },
+    readout:function(v){ var k = Math.round(v.paso || 1), R = [
+      '\\text{dato: }a=\\dfrac{\\pi}{6}\\text{, con }\\pi\\approx 3{,}14' + Q + '\\dfrac{\\pi}{6}\\approx\\dfrac{3{,}14}{6}\\approx 0{,}52' + Q + '\\text{radio del círculo: }r=1' + Q + '\\text{¿a qué se acerca }' + SEN + 'x\\text{?}',
+      '\\text{punto: }A=(\\cos a,\\ ' + SEN + 'a)' + Q + '\\text{altura de }A:\\ ' + SEN + '\\dfrac{\\pi}{6}=\\dfrac{1}{2}=0{,}5' + Q + '\\text{abscisa: }\\cos\\dfrac{\\pi}{6}=\\dfrac{\\sqrt{3}}{2}\\approx 0{,}87' + Q + '\\text{(valores del recuadro del radián)}',
+      '\\text{gráfica de }y=' + SEN + 'x:' + Q + '\\text{sobre cada ángulo, su altura}' + Q + '\\text{sobre }\\dfrac{\\pi}{6}\\text{, el punto }\\left(\\dfrac{\\pi}{6},\\ \\dfrac{1}{2}\\right)' + Q + '\\text{su altura es la de }A:\\ 0{,}5',
+      '\\text{ángulo mayor (verde): }x=0{,}72' + Q + SEN + '0{,}72\\approx 0{,}66' + Q + '\\text{distancia a }0{,}5:\\ 0{,}66-0{,}5=0{,}16' + Q + '\\text{más cerca: }x=0{,}62' + Q + SEN + '0{,}62\\approx 0{,}58' + Q + '\\text{distancia a }0{,}5:\\ 0{,}58-0{,}5=0{,}08' + Q + '\\text{más cerca: }x=0{,}53' + Q + SEN + '0{,}53\\approx 0{,}51' + Q + '\\text{distancia a }0{,}5:\\ 0{,}51-0{,}5=0{,}01',
+      '\\text{ángulo menor (azul): }x=0{,}22' + Q + SEN + '0{,}22\\approx 0{,}22' + Q + '\\text{distancia a }0{,}5:\\ 0{,}5-0{,}22=0{,}28' + Q + '\\text{más cerca: }x=0{,}42' + Q + SEN + '0{,}42\\approx 0{,}41' + Q + '\\text{distancia a }0{,}5:\\ 0{,}5-0{,}41=0{,}09' + Q + '\\text{más cerca: }x=0{,}51' + Q + SEN + '0{,}51\\approx 0{,}49' + Q + '\\text{distancia a }0{,}5:\\ 0{,}5-0{,}49=0{,}01',
+      '\\text{por la derecha: }0{,}66;\\ 0{,}58;\\ 0{,}51' + Q + '\\text{por la izquierda: }0{,}22;\\ 0{,}41;\\ 0{,}49' + Q + '\\text{las dos listas se acercan a }0{,}5' + Q + '\\lim_{x\\to \\pi/6}' + SEN + 'x=' + SEN + '\\dfrac{\\pi}{6}=\\dfrac{1}{2}' + Q + '\\text{(los valores solo lo sugieren)}',
+      '\\text{lo mismo en todo ángulo }a:' + Q + '\\lim_{x\\to a}' + SEN + 'x=' + SEN + 'a' + Q + '\\text{las abscisas también:}' + Q + '\\cos 0{,}53\\approx 0{,}86' + Q + '\\cos 0{,}51\\approx 0{,}87' + Q + '\\cos\\dfrac{\\pi}{6}\\approx 0{,}87\\text{ (abscisa de }A)' + Q + '\\lim_{x\\to a}\\cos x=\\cos a' + Q + '\\text{se reemplaza }x\\text{ por }a']; return dtPasos(R.slice(0, k)); }
+  };
+})());
+
+/* Escena 2 (trig-cota): las dos cotas en una figura, con x = 0,9. En el círculo de radio 1: arco AP = x (burdeo), cateto PH = sen x (azul), cateto HA = 1 − cos x (verde) y cuerda PA = c (naranja), hipotenusa del triángulo PHA. Cada cateto ≤ cuerda ≤ arco (por pasos) */
+OA.scene('trig-cota', (function(){
+  var N = 6, Q = '\\\\&\\qquad ', SEN = '\\operatorname{sen}', XX = 0.9;
+  var OX = 0, OY = 1.55, R = 2.9;
+  var PZ = [['Q', '\\text{¿}' + SEN + 'x\\le x\\text{ y }1-\\cos x\\le x\\text{?}', '¿sen x ≤ x y 1 − cos x ≤ x?', 'pt'], ['F', '\\Longrightarrow\\ \\text{sí, si }0\\lt x\\lt 2', '⟹ sí, si 0 < x < 2', 'diff'],
+    ['OO', 'O', 'O', ''], ['RR', 'r=1', 'r = 1', ''], ['AX', 'x', 'x', ''],
+    ['PA', 'A(1,\\ 0)', 'A(1, 0)', ''], ['PP', 'P(\\cos x,\\ ' + SEN + 'x)', 'P(cos x, sen x)', ''], ['PH', 'H', 'H', ''],
+    ['AR', '\\text{arco: }x', 'arco: x', 'c-tan'], ['SX', SEN + 'x', 'sen x', 'c-sec'], ['CX', '1-\\cos x', '1 − cos x', 'c-alt'], ['CC', 'c', 'c', 'diff'],
+    ['D1', SEN + 'x\\le c\\le x', 'sen x ≤ c ≤ x', 'diff'], ['D2', '1-\\cos x\\le c\\le x', '1 − cos x ≤ c ≤ x', 'diff'],
+    ['R1', 'r=1;\\ \\ A=(1,\\ 0);\\ \\ P=(\\cos x,\\ ' + SEN + 'x)', 'r = 1; A = (1, 0); P = (cos x, sen x)', ''],
+    ['R2', '\\text{arco de }A\\text{ a }P:\\ x\\cdot r=x\\cdot 1=x', 'arco de A a P: x · r = x · 1 = x', 'c-tan'],
+    ['R3', 'PH=' + SEN + 'x', 'PH = sen x', 'c-sec'],
+    ['R4', 'HA=1-\\cos x', 'HA = 1 − cos x', 'c-alt'],
+    ['R5', 'c^{2}=PH^{2}+HA^{2}:\\ \\ PH\\le c\\text{ y }HA\\le c', 'c² = PH² + HA²: PH ≤ c y HA ≤ c', 'diff'],
+    ['R6', SEN + 'x\\le c\\le x;\\ \\ 1-\\cos x\\le c\\le x', 'sen x ≤ c ≤ x; 1 − cos x ≤ c ≤ x', 'diff']];
+  var TXT = [['Un ángulo en el círculo de radio 1: su arco gris', 'con flecha, su radio y los tres puntos.'],
+    ['El arco burdeo va de un punto al otro por el', 'borde: mide lo mismo que el ángulo.'],
+    ['El trazo azul baja del punto al eje: es la altura,', 'el seno del ángulo. Hay ángulo recto en el pie.'],
+    ['El trazo verde, sobre el eje, va del pie al punto', 'de la derecha: lo que le falta al coseno.'],
+    ['La cuerda naranja une los dos puntos en línea', 'recta: es más larga que el azul y que el verde.'],
+    ['La cuerda va por dentro del arco: es más corta.', 'Entonces azul y verde no superan al arco.']];
+  return {
+    world:{x0:-1.3, x1:5.3, y0:-5.4, y1:6.55}, aspect:11.95/6.6,
+    aria:'Arriba, una franja dice qué muestra: el seno de un ángulo y lo que le falta a su coseno para llegar a 1 no superan al ángulo. Animación en seis pasos sobre el primer cuadrante de un círculo de radio 1 con centro O. Uno: un arco gris con flecha marca el ángulo x; el radio llega al punto P, de coordenadas coseno de x coma seno de x; están marcados el punto A, 1 coma 0, y el pie H de la perpendicular bajada desde P al eje. Dos: el arco burdeo del borde, de A a P, mide x. Tres: el trazo azul de P a H mide seno de x; un cuadradito marca el ángulo recto en H. Cuatro: el trazo verde de H a A mide 1 menos coseno de x. Cinco: la cuerda naranja de P a A mide c; es la hipotenusa del triángulo P H A. Seis: seno de x es menor o igual que c, que es menor o igual que x; y 1 menos coseno de x es menor o igual que c, que es menor o igual que x. Bajo la figura, un registro numerado guarda lo obtenido en cada paso, sin borrar lo anterior.',
+    labels:PZ,
+    sliders:[{id:'paso', tex:'\\text{paso}', min:1, max:N, step:1, value:1}],
+    legend:'<span><i class="sw tan"></i> el arco, de largo \\(x\\)</span><span><i class="sw sec"></i> \\(\\operatorname{sen}x\\)</span><span><i class="sw alt"></i> \\(1-\\cos x\\)</span><span><i class="sw rise"></i> la cuerda, de largo \\(c\\)</span>',
+    anim:{run:42000, hold:3000, still:1, apply:function(p, v){ var t = Math.min(N - 1e-6, p*N); v.q = p; v.paso = 1 + Math.floor(t); v.u = dtSuave((t - Math.floor(t))*1.4); }},
+    onInput:function(v){ v.q = null; v.u = 1; },
+    draw:function(S, v){
+      var k = Math.round(v.paso || 1), u = v.u == null ? 1 : v.u, C = S.C, T = dtEtq(S, PZ), c = S.ctx, mu = C.muted || '#6b6b6b', a, t;
+      var Px = OX + R*Math.cos(XX), Py = OY + R*Math.sin(XX), Ax = OX + R;
+      function ap(n){ return k > n ? 1 : (k === n ? u : 0); } /* cuánto ha aparecido lo del paso n; nada se borra después */
+      function tr(n, lo, hi){ var z = ap(n); return z <= lo ? 0 : (z >= hi ? 1 : (z - lo)/(hi - lo)); }
+      dtQue(S, 'ni el seno ni lo que le falta al', 'coseno para llegar a 1 superan al ángulo.');
+      /* paso 1: el cuarto de círculo, el ángulo x (arco gris con flecha, pivote O), el radio OP y los puntos A, P y H */
+      tgEjes(S, OX, OY, OX - 0.3, OX + R + 0.5, OY - 0.25, OY + R + 0.3);
+      tgArco(S, OX, OY, R, 0, Math.PI/2*Math.max(0.02, tr(1, 0, 0.4)), C.ink, 1.4);
+      t = tr(1, 0.3, 0.85);
+      if (t > 0){ tgSeg(S, OX, OY, OX + R*Math.cos(XX*t), OY + R*Math.sin(XX*t), C.ink, 1.3, 0); tgArco(S, OX, OY, 0.7, 0, XX*t, mu, 1.5, true); }
+      T.L('OO', OX, OY, -100, -5, 11);
+      if (ap(1) > 0.85){ T.L('AX', OX + 0.95*Math.cos(0.45), OY + 0.95*Math.sin(0.45)); T.L('RR', OX + 0.7*R*Math.cos(XX), OY + 0.7*R*Math.sin(XX), -100, -7, -8); T.L('PP', Px, Py, 0, 9, 0); T.L('PA', Ax, OY, 0, 8, -12); tgSeg(S, Px, Py, Px, OY, mu, 1); T.L('PH', Px, OY, -100, -3, 12); }
+      /* paso 2: el arco de A a P (burdeo), de largo x */
+      tgArco(S, OX, OY, R, 0, XX*tr(2, 0, 0.7), C.tan, 3.2);
+      if (ap(2) > 0.7) T.L('AR', OX + R*Math.cos(0.42), OY + R*Math.sin(0.42), 0, 9, 0);
+      /* paso 3: el cateto PH (azul), de largo sen x, y el ángulo recto en H */
+      a = tr(3, 0, 0.6);
+      if (a > 0) tgSeg(S, Px, Py, Px, Py - (Py - OY)*a, C.sec, 2.6, 0);
+      if (ap(3) > 0.6){ T.L('SX', Px, (Py + OY)/2, -100, -7, 0); c.strokeStyle = mu; c.lineWidth = 1; c.setLineDash([]); c.strokeRect(S.X(Px), S.Y(OY) - 8, 8, 8); }
+      /* paso 4: el cateto HA (verde), de largo 1 − cos x */
+      a = tr(4, 0, 0.6);
+      if (a > 0) tgSeg(S, Px, OY, Px + (Ax - Px)*a, OY, C.alt, 3.2, 0);
+      if (ap(4) > 0.6) T.L('CX', (Px + Ax)/2, OY, -50, 3, 13);
+      /* paso 5: la cuerda PA (naranja), de largo c: hipotenusa del triángulo PHA */
+      a = tr(5, 0, 0.6);
+      if (a > 0) tgSeg(S, Px, Py, Px + (Ax - Px)*a, Py + (OY - Py)*a, C.rise, 2.2, 0);
+      if (ap(5) > 0.6) tgEtq(S, T, 'CC', (Px + Ax)/2, (Py + OY)/2, -100, -7, 6);
+      /* puntos, encima de los trazos */
+      if (ap(1) > 0.85){ tgPt(S, Px, Py, C.ink, 3.2); tgPt(S, Ax, OY, C.ink, 3.2); tgPt(S, Px, OY, C.ink, 2.8); } tgPt(S, OX, OY, C.ink, 2.6);
+      /* paso 6: las dos cadenas */
+      if (ap(6) > 0.3) T.L('D1', 5.2, OY + 3.25, -100);
+      if (ap(6) > 0.6) T.L('D2', 5.2, OY + 2.83, -100);
+      /* pregunta arriba; al final, a su lado, la respuesta */
+      T.L('Q', -1.2, 5.2, 0); if (k >= 6 && ap(6) > 0.6) T.L('F', 5.2, 5.2, -100);
+      prPie(S, k, N, TXT, 0.45, -1.1);
+      T.fin();
+      oaReg(S, k, N, -1.2, -1.1, [0, 34, 68, 102, 136, 170]);
+    },
+    caption:function(v){ var k = Math.round(v.paso || 1); return 'Paso ' + k + '. ' + TXT[k - 1][0] + ' ' + TXT[k - 1][1]; },
+    readout:function(v){ var k = Math.round(v.paso || 1), R = [
+      '\\text{dato: ángulo }x=0{,}9\\text{; radio }r=1' + Q + 'A=(1,\\ 0);\\ \\ P=(\\cos x,\\ ' + SEN + 'x)' + Q + 'H=(\\cos x,\\ 0)\\text{: pie de la altura}' + Q + '\\text{¿}' + SEN + 'x\\le x\\text{ y }1-\\cos x\\le x\\text{?}',
+      '\\text{arco: ángulo por radio}' + Q + '\\text{de }A\\text{ a }P:\\ 0{,}9\\cdot 1=0{,}9',
+      '\\text{altura de }P:\\ PH=' + SEN + 'x' + Q + SEN + '0{,}9\\approx 0{,}78',
+      '\\text{abscisa de }P:\\ \\cos 0{,}9\\approx 0{,}62' + Q + '\\text{de }H\\text{ a }A:\\ HA=1-\\cos x' + Q + '1-0{,}62=0{,}38',
+      '\\text{Pitágoras en }PHA:' + Q + 'c^{2}=PH^{2}+HA^{2}' + Q + '0{,}78^{2}=0{,}6084' + Q + '0{,}38^{2}=0{,}1444' + Q + '0{,}6084+0{,}1444=0{,}7528' + Q + 'c=\\sqrt{0{,}7528}\\approx 0{,}87' + Q + '\\text{cada cateto, a lo más la cuerda:}' + Q + '0{,}78\\le 0{,}87\\text{ y }0{,}38\\le 0{,}87',
+      '\\text{la cuerda, a lo más el arco:}' + Q + '0{,}87\\le 0{,}9' + Q + '\\text{en cadena: }0{,}78\\le 0{,}87\\le 0{,}9' + Q + '\\text{y también: }0{,}38\\le 0{,}87\\le 0{,}9' + Q + '\\text{(un caso; vale si }0\\lt x\\lt 2)']; return dtPasos(R.slice(0, k)); }
+  };
+})());
+
+/* Escena 3 (trig-vivo, número ↔ figura): el círculo goniométrico completo. Deslizador a (nueve ángulos notables, de 0 a π): sen a sobre el eje vertical (azul), cos a sobre el eje horizontal (verde) y tan a como altura del punto T, donde la recta por O y A corta a la vertical de abscisa 1 (burdeo). Caso límite: a = π/2, sin punto T y sin límite de la tangente (por pasos) */
+OA.scene('trig-vivo', (function(){
+  var N = 5, Q = '\\\\&\\qquad ', SEN = '\\operatorname{sen}', PI = Math.PI;
+  var CX = 1.3, CY = 4.45, R = 1.7;
+  function fr(n, d){ return '\\dfrac{' + n + '}{' + d + '}'; }
+  var R2 = '\\sqrt{2}', R3 = '\\sqrt{3}';
+  /* los nueve ángulos: valor, TeX del ángulo, decimal del ángulo, seno, coseno, tangente (TeX exacto) y sus decimales; ref = ángulo del I cuadrante del que es reflejo */
+  var AS = [
+    {t:0, a:'0', ad:null, s:'0', sd:null, c:'1', cd:null, tn:'0', td:null, div:['\\dfrac{0}{1}=0']},
+    {t:PI/6, a:fr('\\pi', 6), ad:'0{,}52', s:fr(1, 2), sd:null, c:fr(R3, 2), cd:'0{,}87', tn:fr(R3, 3), td:'0{,}58', div:['\\dfrac{\\frac{1}{2}}{\\frac{' + R3 + '}{2}}=' + fr(1, 2) + '\\cdot' + fr(2, R3) + '=' + fr(1, R3), fr(1, R3) + '=' + fr(R3, 3) + '\\approx 0{,}58']},
+    {t:PI/4, a:fr('\\pi', 4), ad:'0{,}79', s:fr(R2, 2), sd:'0{,}71', c:fr(R2, 2), cd:'0{,}71', tn:'1', td:null, div:['\\dfrac{\\frac{' + R2 + '}{2}}{\\frac{' + R2 + '}{2}}=1']},
+    {t:PI/3, a:fr('\\pi', 3), ad:'1{,}05', s:fr(R3, 2), sd:'0{,}87', c:fr(1, 2), cd:null, tn:R3, td:'1{,}73', div:['\\dfrac{\\frac{' + R3 + '}{2}}{\\frac{1}{2}}=' + fr(R3, 2) + '\\cdot' + fr(2, 1) + '=' + R3, R3 + '\\approx 1{,}73']},
+    {t:PI/2, a:fr('\\pi', 2), ad:'1{,}57', s:'1', sd:null, c:'0', cd:null, tn:null, td:null, div:null},
+    {t:2*PI/3, a:fr('2\\pi', 3), ad:'2{,}09', s:fr(R3, 2), sd:'0{,}87', c:'-' + fr(1, 2), cd:null, tn:'-' + R3, td:'-1{,}73', ref:fr('\\pi', 3), div:['\\dfrac{\\frac{' + R3 + '}{2}}{-\\frac{1}{2}}=' + fr(R3, 2) + '\\cdot' + fr(2, -1) + '=-' + R3, '-' + R3 + '\\approx -1{,}73']},
+    {t:3*PI/4, a:fr('3\\pi', 4), ad:'2{,}36', s:fr(R2, 2), sd:'0{,}71', c:'-' + fr(R2, 2), cd:'-0{,}71', tn:'-1', td:null, ref:fr('\\pi', 4), div:['\\dfrac{\\frac{' + R2 + '}{2}}{-\\frac{' + R2 + '}{2}}=-1']},
+    {t:5*PI/6, a:fr('5\\pi', 6), ad:'2{,}62', s:fr(1, 2), sd:null, c:'-' + fr(R3, 2), cd:'-0{,}87', tn:'-' + fr(R3, 3), td:'-0{,}58', ref:fr('\\pi', 6), div:['\\dfrac{\\frac{1}{2}}{-\\frac{' + R3 + '}{2}}=' + fr(1, 2) + '\\cdot' + fr(2, '-' + R3) + '=-' + fr(1, R3), '-' + fr(1, R3) + '=-' + fr(R3, 3) + '\\approx -0{,}58']},
+    {t:PI, a:'\\pi', ad:'3{,}14', s:'0', sd:null, c:'-1', cd:null, tn:'0', td:null, div:['\\dfrac{0}{-1}=0']}];
+  function tf(z){ return z.replace(/\\dfrac/g, '\\tfrac'); }                       /* fracción chica, para los rótulos del lienzo */
+  function pl(z){ return z.replace(/\\[a-z]?frac\{([^{}]*(?:\{[^{}]*\})?)\}\{(\d)\}/g, '$1/$2').replace(/\\sqrt\{(\d)\}/g, '√$1').replace(/\\pi/g, 'π').replace(/-/g, '−').replace(/\{,\}/g, ','); }   /* texto de respaldo */
+  var PZ = [['F', '\\Longrightarrow\\ ' + SEN + 'a,\\ \\cos a\\text{ y }\\tan a', '⟹ sen a, cos a y tan a', 'diff'], ['FN', '\\Longrightarrow\\ \\tan\\text{: no existe}', '⟹ tan: no existe', 'diff'],
+    ['OO', 'O', 'O', ''], ['PA', 'A', 'A', ''], ['PT', 'T', 'T', 'c-tan'], ['RU', '1', '1', ''], ['AL', 'a', 'a', ''],
+    ['TN', '\\text{no hay punto }T', 'no hay punto T', 'c-tan'],
+    ['R1', 'A=(\\cos a,\\ ' + SEN + 'a)\\text{, en el círculo de radio }r=1', 'A = (cos a, sen a), en el círculo de radio r = 1', ''],
+    ['R2', '\\lim_{x\\to a}' + SEN + 'x=' + SEN + 'a\\text{: la ordenada de }A', 'lím x→a sen x = sen a: la ordenada de A', 'c-sec'],
+    ['R3', '\\lim_{x\\to a}\\cos x=\\cos a\\text{: la abscisa de }A', 'lím x→a cos x = cos a: la abscisa de A', 'c-alt'],
+    ['R4', '\\tan a=\\dfrac{' + SEN + 'a}{\\cos a}\\text{: la altura de }T\\text{, si }\\cos a\\ne 0', 'tan a = sen a / cos a: la altura de T, si cos a ≠ 0', 'c-tan'],
+    ['R5', '\\lim_{x\\to a}\\tan x=\\tan a\\text{, si }\\cos a\\ne 0', 'lím x→a tan x = tan a, si cos a ≠ 0', 'diff']];
+  AS.forEach(function(A, i){
+    PZ.push(['Q' + i, '\\text{¿límites en }a=' + tf(A.a) + '\\text{?}', '¿límites en a = ' + pl(A.a) + '?', 'pt']);
+    PZ.push(['SA' + i, SEN + 'a=' + tf(A.s), 'sen a = ' + pl(A.s), 'c-sec']);
+    PZ.push(['CA' + i, '\\cos a=' + tf(A.c), 'cos a = ' + pl(A.c), 'c-alt']);
+    if (A.tn !== null) PZ.push(['TA' + i, '\\tan a=' + tf(A.tn), 'tan a = ' + pl(A.tn), 'c-tan']); });
+  var TXT = [['El arco gris con flecha marca el ángulo elegido.', 'El radio, de largo 1, llega al punto del círculo.'],
+    ['La altura del punto, llevada al eje vertical', '(trazo azul), es el seno: ahí está su límite.'],
+    ['La abscisa del punto, sobre el eje horizontal', '(trazo verde), es el coseno: ahí está su límite.'],
+    ['La recta por el centro y el punto corta a la', 'vertical de la derecha: esa altura es la tangente.'],
+    ['Los tres límites se calculan reemplazando,', 'salvo la tangente cuando el coseno vale 0.']];
+  var TXN = ['La recta por el centro y el punto es vertical:', 'no corta a la otra. No hay tangente ni límite.'];
+  function idx(v){ return Math.max(0, Math.min(8, Math.round(v.pos == null ? 3 : v.pos))); }
+  return {
+    world:{x0:-1.3, x1:5.3, y0:-5.0, y1:9.5}, aspect:14.5/6.6,
+    aria:'Arriba, una franja dice qué muestra: el seno, el coseno y la tangente de un ángulo, vistos en el círculo de radio 1, son los límites en ese ángulo. Animación en cinco pasos con un deslizador que elige el ángulo a entre nueve ángulos notables, de 0 a pi. Uno: el círculo de radio 1 con centro O; un arco gris con flecha marca el ángulo a y el radio llega al punto A. Dos: una línea punteada lleva la altura de A hasta el eje vertical; el trazo azul sobre ese eje mide seno de a. Tres: otra punteada baja de A al eje horizontal; el trazo verde sobre ese eje, desde O, marca coseno de a, hacia la izquierda si es negativo. Cuatro: la recta segmentada que pasa por O y A corta a la recta vertical de abscisa 1 en el punto T; el trazo burdeo del eje a T es tangente de a. Cuando a es pi medios, la recta por O y A es vertical, no hay punto T y la tangente no está definida. Cinco: la respuesta: los límites del seno, el coseno y la tangente en a son sus valores en a; en pi medios la tangente no tiene límite. Bajo la figura, un registro numerado guarda lo obtenido en cada paso, sin borrar lo anterior.',
+    labels:PZ,
+    sliders:[{id:'paso', tex:'\\text{paso}', min:1, max:N, step:1, value:1}, {id:'pos', tex:'a', min:0, max:8, step:1, value:3}],
+    legend:'<span><i class="sw sec"></i> \\(\\operatorname{sen}a\\): la ordenada de \\(A\\)</span><span><i class="sw alt"></i> \\(\\cos a\\): la abscisa de \\(A\\)</span><span><i class="sw tan"></i> \\(\\tan a\\): la altura de \\(T\\)</span><span><i class="sw rise"></i> la respuesta</span>',
+    anim:{run:35000, hold:3000, still:1, apply:function(p, v){ var t = Math.min(N - 1e-6, p*N); v.q = p; v.paso = 1 + Math.floor(t); v.u = dtSuave((t - Math.floor(t))*1.4); }},
+    onInput:function(v){ v.q = null; v.u = 1; },
+    draw:function(S, v){
+      var k = Math.round(v.paso || 1), u = v.u == null ? 1 : v.u, C = S.C, T = dtEtq(S, PZ), c = S.ctx, mu = C.muted || '#6b6b6b', i = idx(v), A = AS[i], z = A.t, a, t, w;
+      var co = Math.abs(Math.cos(z)) < 1e-9 ? 0 : Math.cos(z), si = Math.abs(Math.sin(z)) < 1e-9 ? 0 : Math.sin(z), Ax = CX + R*co, Ay = CY + R*si, tn = co === 0 ? null : si/co, ii = co < 0, nx, ny, hs, xc, la;
+      function ap(n){ return k > n ? 1 : (k === n ? u : 0); } /* cuánto ha aparecido lo del paso n; nada se borra después */
+      function tr(n, lo, hi){ var q = ap(n); return q <= lo ? 0 : (q >= hi ? 1 : (q - lo)/(hi - lo)); }
+      dtQue(S, 'seno, coseno y tangente, vistos en', 'el círculo, son los límites en ese ángulo.');
+      /* paso 1: el círculo de radio 1, su centro O (pivote), el ángulo a con su arco y su flecha, el radio OA y el punto A */
+      tgEjes(S, CX, CY, CX - R - 0.45, CX + R + 0.6, CY - R - 0.35, CY + R + 0.45);
+      tgArco(S, CX, CY, R, 0, 2*PI*Math.max(0.01, tr(1, 0, 0.45)), C.ink, 1.5);
+      [[R, 0, 0], [-R, 0, 0], [0, R, 1], [0, -R, 1]].forEach(function(m){ tgMarca(S, CX + m[0], CY + m[1], C.ink, m[2]); });
+      /* paso 4 (debajo de lo demás): la recta vertical de abscisa 1, la recta por O y A, el punto T y el trazo burdeo de la tangente */
+      a = tr(4, 0, 0.3);
+      if (a > 0){ tgSeg(S, CX + R, CY - 3.08*a, CX + R, CY + 3.08*a, mu, 1, 0); }
+      if (ap(4) > 0.3) prFr(S, TG0, 'recta vertical de abscisa 1', CX + R, CY - 3.08, 0, 13, mu, 'center');
+      a = tr(4, 0.3, 0.7);
+      if (a > 0){ if (tn === null) tgSeg(S, CX, CY - 2.9*a, CX, CY + 2.9*a, mu, 1.4, [5, 4]); else if (ii) tgSeg(S, Ax, Ay, Ax + (CX + R - Ax)*a, Ay + (CY + R*tn - Ay)*a, mu, 1.4, [5, 4]); else tgSeg(S, CX, CY, CX + R*a, CY + R*tn*a, mu, 1.4, [5, 4]); }
+      a = tr(4, 0.7, 1);
+      if (a > 0 && tn !== null) tgSeg(S, CX + R, CY, CX + R, CY + R*tn*a, C.tan, 3, 0);
+      if (ap(4) >= 1){ if (tn === null) tgEtq(S, T, 'TN', CX + R, CY + 1.1, 0, 9, 0); else { T.L('PT', CX + R, CY + R*tn, 0, 8, tn === 0 ? -14 : 0); T.L('TA' + i, CX + R, CY + (tn === 0 ? 0 : R*tn/2), 0, 9, tn === 0 ? 15 : 0); } }
+      /* el ángulo y el radio */
+      t = tr(1, 0.35, 0.9);
+      if (t > 0){ tgSeg(S, CX, CY, CX + R*Math.cos(z*t), CY + R*Math.sin(z*t), C.ink, 1.3, 0); tgArco(S, CX, CY, 0.4, 0, z*t, mu, 1.5, true); }
+      if (ap(1) > 0.9){ la = Math.min(z/2, 0.35); if (z === 0) T.L('AL', CX + 0.25, CY, -50, 0, -12); else T.L('AL', CX + 0.62*Math.cos(la), CY + 0.62*Math.sin(la));
+        if (z === 0) T.L('PA', CX + R - 0.22, CY, -50, 0, -14); else T.L('PA', CX + (R + 0.24)*Math.cos(z + 0.22), CY + (R + 0.24)*Math.sin(z + 0.22));
+        nx = ii ? si : -si; ny = ii ? -co : co; if (z === 0 || i === 8){ nx = 0; ny = 1; } if (i === 4){ nx = 1; ny = 0; }
+        T.L('RU', CX + 0.55*R*co, CY + 0.55*R*si, nx < -0.01 ? -100 : (nx > 0.01 ? 0 : -50), nx*8, -ny*11); }
+      /* paso 2: el seno: la altura de A llevada al eje vertical (punteada) y el trazo azul sobre ese eje */
+      a = tr(2, 0, 0.5);
+      if (a > 0 && co !== 0) tgSeg(S, Ax, Ay, Ax + (CX - Ax)*a, Ay, mu, 1);
+      a = tr(2, 0.4, 1);
+      if (a > 0){ tgSeg(S, CX, CY, CX, CY + R*si*a, C.sec, 3, 0); tgMarca(S, CX, CY + R*si*a, C.sec, 1); }
+      hs = 0.6;
+      if (ap(2) >= 1) tgEtq(S, T, 'SA' + i, CX, CY + hs, ii ? 0 : -100, ii ? 7 : -7, 0);
+      /* paso 3: el coseno: la punteada de A al eje horizontal y el trazo verde sobre ese eje, desde O */
+      a = tr(3, 0, 0.5);
+      if (a > 0 && si !== 0) tgSeg(S, Ax, Ay, Ax, Ay + (CY - Ay)*a, mu, 1);
+      a = tr(3, 0.4, 1);
+      if (a > 0){ tgSeg(S, CX, CY, CX + R*co*a, CY, C.alt, 3, 0); tgMarca(S, CX + R*co*a, CY, C.alt); }
+      xc = ii ? -Math.max(Math.abs(co)*R/2, 0.72) : Math.max(co*R/2, 0.85);
+      if (ap(3) >= 1) tgEtq(S, T, 'CA' + i, CX + xc, CY, -50, 0, 15);
+      /* puntos, encima de los trazos */
+      tgPt(S, CX, CY, C.ink, 2.6); tgEtq(S, T, 'OO', CX, CY, ii ? 0 : -100, ii ? 5 : -5, 11);
+      if (ap(1) > 0.9) tgPt(S, Ax, Ay, C.ink, 3.2);
+      if (ap(4) >= 1 && tn !== null) tgPt(S, CX + R, CY + R*tn, C.tan, 3.2);
+      /* pregunta arriba; al final, a su lado, la respuesta */
+      T.L('Q' + i, -1.2, 8.15, 0); if (k >= 5 && ap(5) > 0.5) T.L(tn === null ? 'FN' : 'F', 5.2, 8.15, -100);
+      w = k === 4 && tn === null ? TXN : TXT[k - 1];
+      lmTxt(S, w[0], -1.2, 0.45); lmTxt(S, w[1], -1.2, 0.45 - 21/(S.X(1) - S.X(0))); c.font = '600 11px "Source Sans 3", system-ui, sans-serif'; c.fillStyle = mu; c.textAlign = 'right'; c.textBaseline = 'middle'; c.fillText('paso ' + k + ' de ' + N, S.X(5.2), S.Y(-1.1) - 26);
+      T.fin();
+      oaReg(S, k, N, -1.2, -1.1, [0, 34, 68, 106, 146]);
+    },
+    caption:function(v){ var k = Math.round(v.paso || 1), w = k === 4 && AS[idx(v)].tn === null ? TXN : TXT[k - 1]; return 'Paso ' + k + '. ' + w[0] + ' ' + w[1]; },
+    readout:function(v){ var k = Math.round(v.paso || 1), i = idx(v), A = AS[i], R;
+      function ap2(tx, d){ return d === null ? tx : tx + '\\approx ' + d; }
+      R = [
+        '\\text{dato: }a=' + ap2(A.a, A.ad) + (A.ref ? Q + '\\text{II cuadrante: }\\pi-' + A.ref + '=' + A.a + Q + '\\text{reflejo de }' + A.ref + '\\text{ (eje vertical):}' + Q + '\\text{misma ordenada;}' + Q + '\\text{abscisa con el signo cambiado}' : '') + Q + '\\text{punto del círculo de radio }1:' + Q + 'A=(\\cos a,\\ ' + SEN + 'a)' + Q + 'A=\\left(' + A.c + ',\\ ' + A.s + '\\right)' + Q + '\\text{¿qué límites hay en }a\\text{?}',
+        '\\text{ordenada de }A:' + Q + SEN + A.a + '=' + ap2(A.s, A.sd) + Q + '\\text{el seno tiene límite siempre:}' + Q + '\\lim_{x\\to a}' + SEN + 'x=' + SEN + 'a=' + A.s,
+        '\\text{abscisa de }A:' + Q + '\\cos ' + A.a + '=' + ap2(A.c, A.cd) + Q + '\\text{el coseno tiene límite siempre:}' + Q + '\\lim_{x\\to a}\\cos x=\\cos a=' + A.c,
+        A.tn === null ? '\\text{denominador: }\\cos\\dfrac{\\pi}{2}=0' + Q + '\\text{no se divide por }0:' + Q + '\\text{la tangente no está definida}' + Q + '\\text{recta por }O\\text{ y }A\\text{: vertical}' + Q + '\\text{no hay punto }T' + Q + '\\text{cerca de }1{,}57:' + Q + '\\tan 1{,}56\\approx 92{,}62' + Q + '\\tan 1{,}58\\approx -108{,}65' + Q + '\\text{no se acercan a ningún número}'
+          : '\\text{denominador: }\\cos a=' + A.c + Q + '\\text{no es }0\\text{: se puede dividir}' + Q + '\\tan a=\\dfrac{' + SEN + 'a}{\\cos a}' + Q + A.div.join(Q) + Q + '\\text{es la altura de }T=(1,\\ \\tan a)',
+        A.tn === null ? '\\lim_{x\\to a}' + SEN + 'x=1' + Q + '\\lim_{x\\to a}\\cos x=0' + Q + '\\text{arriba, límite }1\\text{; abajo, límite }0' + Q + '\\lim_{x\\to \\pi/2}\\tan x\\text{ no existe}' + Q + '\\text{ahí no se puede reemplazar}'
+          : '\\text{propiedad del cociente:}' + Q + '\\lim_{x\\to a}\\tan x=\\tan a=' + A.tn + Q + '\\text{los tres límites en }a=' + A.a + ':' + Q + SEN + 'a=' + A.s + ',\\ \\ \\cos a=' + A.c + Q + '\\tan a=' + A.tn];
+      return dtPasos(R.slice(0, k)); }
+  };
+})());
