@@ -16,6 +16,9 @@ function tgEjes(S, ox, oy, xa, xb, ya, yb){ dtFlecha(S, xa, oy, xb, oy, S.C.ink,
 /* marca corta sobre un eje: v = 1 si el eje es vertical */
 function tgMarca(S, x, y, col, v){ var c = S.ctx; c.strokeStyle = col; c.lineWidth = 1.4; c.setLineDash([]); c.beginPath(); if (v){ c.moveTo(S.X(x) - 4, S.Y(y)); c.lineTo(S.X(x) + 4, S.Y(y)); } else { c.moveTo(S.X(x), S.Y(y) - 4); c.lineTo(S.X(x), S.Y(y) + 4); } c.stroke(); }
 
+/* línea guía fina de un rótulo: va del punto (x, y) del mundo, corrido (ax, ay) píxeles, hasta ese mismo punto corrido (bx, by) píxeles (y hacia abajo) */
+function tgGuia(S, x, y, ax, ay, bx, by, col){ var c = S.ctx; c.strokeStyle = col; c.lineWidth = 0.9; c.setLineDash([]); c.beginPath(); c.moveTo(S.X(x) + ax, S.Y(y) + ay); c.lineTo(S.X(x) + bx, S.Y(y) + by); c.stroke(); }
+
 /* Escena 1 (trig-idea): arriba, el I cuadrante del círculo goniométrico con el ángulo a = π/6 y su punto A; abajo, la gráfica de y = sen x. Un ángulo mayor (verde) y uno menor (azul) se acercan a a: sus alturas se acercan a sen a = 1/2 (por pasos) */
 OA.scene('trig-idea', (function(){
   var N = 7, Q = '\\\\&\\qquad ', SEN = '\\operatorname{sen}', AA = Math.PI/6;
@@ -62,41 +65,45 @@ OA.scene('trig-idea', (function(){
       function tr(n, lo, hi){ var z = ap(n); return z <= lo ? 0 : (z >= hi ? 1 : (z - lo)/(hi - lo)); }
       function cx(z){ return OX + R*Math.cos(z); } function cy(z){ return OY + R*Math.sin(z); }
       /* un ángulo que se mueve: en el círculo (arco con flecha a radio ra, radio, punto, altura y guía) y en la gráfica (punto, altura y guías) */
-      function angulo(z, col, ra, ids, dyp, arr, fin){ var s = Math.sin(z);
+      function angulo(z, col, ra, ids, dyp, may, fin){ var s = Math.sin(z), zr;
         tgSeg(S, cx(z), cy(z), OX, cy(z), mu, 1); tgSeg(S, OX, OY, cx(z), cy(z), col, 1.2, 0); tgArco(S, OX, OY, ra, 0, z, col, 1.5, true);
         tgSeg(S, cx(z), OY, cx(z), cy(z), col, 2.2, 0); tgPt(S, cx(z), cy(z), col, 3.2);
-        T.L(ids[0], OX + (ra + 0.2)*Math.cos(z*arr), OY + (ra + 0.2)*Math.sin(z*arr)); T.L(ids[1], OX, cy(z), -100, -7, 0); T.L(ids[2], cx(z), cy(z), 0, 9, dyp);
+        /* el rótulo del ángulo: el del mayor (verde), pasada la punta de su flecha, donde no hay otros trazos; el del menor (azul), bajo el arranque de su arco, con una línea guía corta */
+        if (may){ zr = Math.min(z + 0.36, 1.36); T.L(ids[0], OX + (ra + 0.02)*Math.cos(zr), OY + (ra + 0.02)*Math.sin(zr)); }
+        else { tgGuia(S, OX + ra, OY, 0, 2.5, 0, 6, col); T.L(ids[0], OX + ra, OY, -50, 0, 15); }
+        T.L(ids[1], OX, cy(z), -100, -7, 0); T.L(ids[2], cx(z), cy(z), 0, 9, dyp);
         if (ap(3) > 0){ lmSeg(S, M, z, s, 0, s, mu, 1); lmSeg(S, M, z, 0, z, s, col, 2.2, 0); lmPunto(S, M, z, s, col, false, 3.2); tgMarca(S, M.gx(z), M.gy(0), col);
-          lmEtq(T, M, ids[3], z, 0, -50, 0, 13); lmEtq(T, M, ids[4], 0, s, -100, -7, 0); if (fin){ lmFondo(S, M, ids[5], z, s, 0, 8, 15); lmEtq(T, M, ids[5], z, s, 0, 8, 15); } } }
+          lmEtq(T, M, ids[3], z, 0, -50, 0, 13); lmEtq(T, M, ids[4], 0, s, -100, -7, 0);
+          if (fin){ if (may) lmEtq(T, M, ids[5], z, s, 0, 8, 15); else { tgGuia(S, M.gx(z), M.gy(s), -1, -5, -4, -54, col); lmEtq(T, M, ids[5], 0, s, 0, 3, -65); } } } }
       dtQue(S, 'cuando un ángulo se acerca a otro,', 'la altura de su punto se acerca a la del otro.');
       /* paso 1: el cuarto de círculo de radio 1, su centro O (pivote), el ángulo a con su arco y su flecha, y el radio OA */
       tgEjes(S, OX, OY, OX - 0.25, OX + R + 0.45, OY - 0.2, OY + R + 0.3);
       tgArco(S, OX, OY, R, 0, Math.PI/2*Math.max(0.02, tr(1, 0, 0.45)), C.ink, 1.8);
-      tgMarca(S, OX + R, OY, C.ink); tgMarca(S, OX, OY + R, C.ink, 1); T.L('RR', OX + R, OY, -50, 0, 14); lmNum(S, TG0, '1', OX, OY + R, -8, 0, null, 'right'); T.L('OO', OX, OY, -100, -5, 11);
+      tgMarca(S, OX + R, OY, C.ink); tgMarca(S, OX, OY + R, C.ink, 1); T.L('RR', OX + R, OY, 0, 7, 14); lmNum(S, TG0, '1', OX, OY + R, -8, 0, null, 'right'); T.L('OO', OX, OY, -100, -5, 11);
       t = tr(1, 0.35, 0.9);
       if (t > 0){ tgSeg(S, OX, OY, cx(AA*t), cy(AA*t), C.ink, 1.3, 0); tgArco(S, OX, OY, 0.8, 0, AA*t, C.rise, 1.6, true); }
-      if (ap(1) > 0.9) T.L('AL', OX + 1.02*Math.cos(0.36), OY + 1.02*Math.sin(0.36));
+      if (ap(1) > 0.9){ tgGuia(S, OX + 0.8, OY, 0, 2.5, 0, 6, C.rise); T.L('AL', OX + 0.8, OY, -50, 0, 15); }   /* la letra del ángulo, bajo el arranque de su arco y unida a él por una línea guía corta: dentro del ángulo pasan los otros radios */
       /* paso 3 (se dibuja antes, debajo de lo demás): la gráfica de y = sen x */
       a = tr(3, 0, 0.3);
       if (a > 0){ c.globalAlpha = a; lmEjes(S, M, {dx:0.5, dy:0.5, sx:[0.5], sy:[0.5]}); c.globalAlpha = 1; lmEtq(T, M, 'EX', 1.7, 0, -100, 6, 13); lmEtq(T, M, 'EY', 0, 1.05, 0, 7, 2); lmCurva(S, M, Math.sin, 0, 1.7*tr(3, 0.1, 0.7), C.ink, 2); }
       if (ap(3) > 0.7) lmEtq(T, M, 'CU', 1.66, Math.sin(1.66), -100, -6, 19);
       /* pasos 4 y 5: los dos ángulos que se acercan a a (cada uno con su arco, a su propio radio; regla H12) */
       t = tr(4, 0.1, 0.85); xd = XD0 + (XD - XD0)*t;
-      if (ap(4) > 0){ angulo(xd, C.alt, 1.3, ['XD', 'SD', 'PD', 'GXD', 'GSD', 'GPD'], -7, 0.86, t >= 1); if (ap(4) >= 1) tgArco(S, OX, OY, R + 0.16, xd + 0.5, xd + 0.1, C.alt, 1.4, true, [4, 3]); }
+      if (ap(4) > 0){ angulo(xd, C.alt, 0.9, ['XD', 'SD', 'PD', 'GXD', 'GSD', 'GPD'], -13, true, t >= 1); if (ap(4) >= 1) tgArco(S, OX, OY, R + 0.16, xd + 0.5, xd + 0.1, C.alt, 1.4, true, [4, 3]); }
       t = tr(5, 0.1, 0.85); xi = XI0 + (XI - XI0)*t;
-      if (ap(5) > 0){ angulo(xi, C.sec, 2.05, ['XI', 'SI', 'PI', 'GXI', 'GSI', 'GPI'], 0, 0.5, t >= 1); if (ap(5) >= 1) tgArco(S, OX, OY, R + 0.16, XI + 0.02, AA - 0.08, C.sec, 1.4, true, [4, 3]); }
+      if (ap(5) > 0){ angulo(xi, C.sec, 2.2, ['XI', 'SI', 'PI', 'GXI', 'GSI', 'GPI'], 0, false, t >= 1); if (ap(5) >= 1) tgArco(S, OX, OY, R + 0.16, XI + 0.02, AA - 0.13, C.sec, 1.4, true, [4, 3]); }
       /* paso 2: el punto A con sus coordenadas: altura sen a (trazo naranjo, llevada al eje vertical) y abscisa cos a (trazo burdeo sobre el eje) */
       a = tr(2, 0, 0.5);
       if (a > 0){ tgSeg(S, cx(AA), OY, cx(AA), OY + R*Math.sin(AA)*a, C.rise, 2.4, 0); }
-      if (ap(2) > 0.5){ tgSeg(S, cx(AA), cy(AA), OX, cy(AA), mu, 1); T.L('SA', OX, cy(AA), -100, -7, 0); T.L('PA', cx(AA), cy(AA), 0, 9, 2); }
+      if (ap(2) > 0.5){ tgSeg(S, cx(AA), cy(AA), OX, cy(AA), mu, 1); T.L('SA', OX, cy(AA), -100, -7, 0); T.L('PA', cx(AA), cy(AA), 0, 9, -9); }
       a = tr(2, 0.5, 1);
       if (a > 0){ tgSeg(S, OX, OY, OX + R*Math.cos(AA)*a, OY, C.tan, 3, 0); }
-      if (ap(2) >= 1) T.L('CA', OX + R*Math.cos(AA)/2, OY, -50, 0, 15);
+      if (ap(2) >= 1){ tgGuia(S, OX + 0.76*R*Math.cos(AA), OY, 0, 2.5, 0, 22, C.tan); T.L('CA', OX + 0.76*R*Math.cos(AA), OY, -50, 0, 34); }   /* en una segunda fila, con línea guía hasta el trazo burdeo: la primera fila es de las letras de los ángulos */
       if (ap(1) > 0.9){ tgPt(S, cx(AA), cy(AA), C.rise, 3.4); tgPt(S, OX, OY, C.ink, 2.6); }
       /* paso 3: en la gráfica, el punto (π/6, 1/2) con su altura (el mismo trazo naranjo) y sus guías */
       a = tr(3, 0.6, 1);
       if (a > 0){ lmSeg(S, M, AA, 0, AA, 0.5*a, C.rise, 2.4, 0); tgMarca(S, M.gx(AA), M.gy(0), C.rise); lmEtq(T, M, 'TA', AA, 0, -50, 0, 15); }
-      if (ap(3) >= 1){ lmSeg(S, M, AA, 0.5, 0, 0.5, mu, 1); lmEtq(T, M, 'G12', 0, 0.5, -100, -7, 0); lmPunto(S, M, AA, 0.5, C.rise, false, 3.4); lmFondo(S, M, 'GA', AA, 0.5, 0, 8, 17); lmEtq(T, M, 'GA', AA, 0.5, 0, 8, 17); }
+      if (ap(3) >= 1){ lmSeg(S, M, AA, 0.5, 0, 0.5, mu, 1); lmEtq(T, M, 'G12', 0, 0.5, -100, -7, 0); lmPunto(S, M, AA, 0.5, C.rise, false, 3.4); tgGuia(S, M.gx(AA), M.gy(0.5), 1, -9, 4, -30, C.rise); lmEtq(T, M, 'GA', AA, 0.5, 0, -6, -41); }   /* sobre la curva, con línea guía: bajo el punto pasan las alturas de los otros dos */
       /* paso 6: el límite en a; paso 7: la regla general, para el seno y para el coseno */
       a = ap(6);
       if (a > 0.2){ prAnillo(S, TG0, cx(AA), cy(AA), C.rise, 7); prAnillo(S, M, AA, 0.5, C.rise, 7); }
@@ -162,14 +169,14 @@ OA.scene('trig-cota', (function(){
       t = tr(1, 0.3, 0.85);
       if (t > 0){ tgSeg(S, OX, OY, OX + R*Math.cos(XX*t), OY + R*Math.sin(XX*t), C.ink, 1.3, 0); tgArco(S, OX, OY, 0.7, 0, XX*t, mu, 1.5, true); }
       T.L('OO', OX, OY, -100, -5, 11);
-      if (ap(1) > 0.85){ T.L('AX', OX + 0.95*Math.cos(0.45), OY + 0.95*Math.sin(0.45)); T.L('RR', OX + 0.7*R*Math.cos(XX), OY + 0.7*R*Math.sin(XX), -100, -7, -8); T.L('PP', Px, Py, 0, 9, 0); T.L('PA', Ax, OY, 0, 8, -12); tgSeg(S, Px, Py, Px, OY, mu, 1); T.L('PH', Px, OY, -100, -3, 12); }
+      if (ap(1) > 0.85){ T.L('AX', OX + 0.95*Math.cos(0.28), OY + 0.95*Math.sin(0.28)); T.L('RR', OX + 0.7*R*Math.cos(XX), OY + 0.7*R*Math.sin(XX), -100, -7, -8); T.L('PP', Px, Py, 0, 9, -7); T.L('PA', Ax, OY, 0, 8, -12); tgSeg(S, Px, Py, Px, OY, mu, 1); T.L('PH', Px, OY, -100, -3, 12); }
       /* paso 2: el arco de A a P (burdeo), de largo x */
       tgArco(S, OX, OY, R, 0, XX*tr(2, 0, 0.7), C.tan, 3.2);
       if (ap(2) > 0.7) T.L('AR', OX + R*Math.cos(0.42), OY + R*Math.sin(0.42), 0, 9, 0);
       /* paso 3: el cateto PH (azul), de largo sen x, y el ángulo recto en H */
       a = tr(3, 0, 0.6);
       if (a > 0) tgSeg(S, Px, Py, Px, Py - (Py - OY)*a, C.sec, 2.6, 0);
-      if (ap(3) > 0.6){ T.L('SX', Px, (Py + OY)/2, -100, -7, 0); c.strokeStyle = mu; c.lineWidth = 1; c.setLineDash([]); c.strokeRect(S.X(Px), S.Y(OY) - 8, 8, 8); }
+      if (ap(3) > 0.6){ T.L('SX', Px, OY + 0.3*(Py - OY), -100, -5, 0);   /* a la izquierda del trazo azul y abajo, donde no pasa el radio */ c.strokeStyle = mu; c.lineWidth = 1; c.setLineDash([]); c.strokeRect(S.X(Px), S.Y(OY) - 8, 8, 8); }
       /* paso 4: el cateto HA (verde), de largo 1 − cos x */
       a = tr(4, 0, 0.6);
       if (a > 0) tgSeg(S, Px, OY, Px + (Ax - Px)*a, OY, C.alt, 3.2, 0);
@@ -177,7 +184,7 @@ OA.scene('trig-cota', (function(){
       /* paso 5: la cuerda PA (naranja), de largo c: hipotenusa del triángulo PHA */
       a = tr(5, 0, 0.6);
       if (a > 0) tgSeg(S, Px, Py, Px + (Ax - Px)*a, Py + (OY - Py)*a, C.rise, 2.2, 0);
-      if (ap(5) > 0.6) tgEtq(S, T, 'CC', (Px + Ax)/2, (Py + OY)/2, -100, -7, 6);
+      if (ap(5) > 0.6) T.L('CC', (Px + Ax)/2, (Py + OY)/2, -100, -6, 6);
       /* puntos, encima de los trazos */
       if (ap(1) > 0.85){ tgPt(S, Px, Py, C.ink, 3.2); tgPt(S, Ax, OY, C.ink, 3.2); tgPt(S, Px, OY, C.ink, 2.8); } tgPt(S, OX, OY, C.ink, 2.6);
       /* paso 6: las dos cadenas */
@@ -209,13 +216,13 @@ OA.scene('trig-vivo', (function(){
   /* los nueve ángulos: valor, TeX del ángulo, decimal del ángulo, seno, coseno, tangente (TeX exacto) y sus decimales; ref = ángulo del I cuadrante del que es reflejo */
   var AS = [
     {t:0, a:'0', ad:null, s:'0', sd:null, c:'1', cd:null, tn:'0', td:null, div:['\\dfrac{0}{1}=0']},
-    {t:PI/6, a:fr('\\pi', 6), ad:'0{,}52', s:fr(1, 2), sd:null, c:fr(R3, 2), cd:'0{,}87', tn:fr(R3, 3), td:'0{,}58', div:['\\dfrac{\\frac{1}{2}}{\\frac{' + R3 + '}{2}}=' + fr(1, 2) + '\\cdot' + fr(2, R3) + '=' + fr(1, R3), fr(1, R3) + '=' + fr(R3, 3) + '\\approx 0{,}58']},
+    {t:PI/6, a:fr('\\pi', 6), ad:'0{,}52', s:fr(1, 2), sd:null, c:fr(R3, 2), cd:'0{,}87', tn:fr(R3, 3), td:'0{,}58', div:['\\dfrac{\\frac{1}{2}}{\\frac{' + R3 + '}{2}}=' + fr(1, 2) + '\\cdot' + fr(2, R3), fr(1, 2) + '\\cdot' + fr(2, R3) + '=' + fr('1\\cdot 2', '2\\cdot' + R3), fr('1\\cdot 2', '2\\cdot' + R3) + '=' + fr(1, R3), fr(1, R3) + '=' + fr('1\\cdot' + R3, R3 + '\\cdot' + R3), fr('1\\cdot' + R3, R3 + '\\cdot' + R3) + '=' + fr(R3, 3), fr(R3, 3) + '\\approx 0{,}58']},
     {t:PI/4, a:fr('\\pi', 4), ad:'0{,}79', s:fr(R2, 2), sd:'0{,}71', c:fr(R2, 2), cd:'0{,}71', tn:'1', td:null, div:['\\dfrac{\\frac{' + R2 + '}{2}}{\\frac{' + R2 + '}{2}}=1']},
-    {t:PI/3, a:fr('\\pi', 3), ad:'1{,}05', s:fr(R3, 2), sd:'0{,}87', c:fr(1, 2), cd:null, tn:R3, td:'1{,}73', div:['\\dfrac{\\frac{' + R3 + '}{2}}{\\frac{1}{2}}=' + fr(R3, 2) + '\\cdot' + fr(2, 1) + '=' + R3, R3 + '\\approx 1{,}73']},
+    {t:PI/3, a:fr('\\pi', 3), ad:'1{,}05', s:fr(R3, 2), sd:'0{,}87', c:fr(1, 2), cd:null, tn:R3, td:'1{,}73', div:['\\dfrac{\\frac{' + R3 + '}{2}}{\\frac{1}{2}}=' + fr(R3, 2) + '\\cdot' + fr(2, 1), fr(R3, 2) + '\\cdot' + fr(2, 1) + '=' + fr(R3 + '\\cdot 2', '2\\cdot 1'), fr(R3 + '\\cdot 2', '2\\cdot 1') + '=' + R3, R3 + '\\approx 1{,}73']},
     {t:PI/2, a:fr('\\pi', 2), ad:'1{,}57', s:'1', sd:null, c:'0', cd:null, tn:null, td:null, div:null},
-    {t:2*PI/3, a:fr('2\\pi', 3), ad:'2{,}09', s:fr(R3, 2), sd:'0{,}87', c:'-' + fr(1, 2), cd:null, tn:'-' + R3, td:'-1{,}73', ref:fr('\\pi', 3), div:['\\dfrac{\\frac{' + R3 + '}{2}}{-\\frac{1}{2}}=' + fr(R3, 2) + '\\cdot' + fr(2, -1) + '=-' + R3, '-' + R3 + '\\approx -1{,}73']},
+    {t:2*PI/3, a:fr('2\\pi', 3), ad:'2{,}09', s:fr(R3, 2), sd:'0{,}87', c:'-' + fr(1, 2), cd:null, tn:'-' + R3, td:'-1{,}73', ref:fr('\\pi', 3), div:['\\dfrac{\\frac{' + R3 + '}{2}}{-\\frac{1}{2}}=' + fr(R3, 2) + '\\cdot' + fr(2, -1), fr(R3, 2) + '\\cdot' + fr(2, -1) + '=' + fr(R3 + '\\cdot 2', '2\\cdot(-1)'), fr(R3 + '\\cdot 2', '2\\cdot(-1)') + '=-' + R3, '-' + R3 + '\\approx -1{,}73']},
     {t:3*PI/4, a:fr('3\\pi', 4), ad:'2{,}36', s:fr(R2, 2), sd:'0{,}71', c:'-' + fr(R2, 2), cd:'-0{,}71', tn:'-1', td:null, ref:fr('\\pi', 4), div:['\\dfrac{\\frac{' + R2 + '}{2}}{-\\frac{' + R2 + '}{2}}=-1']},
-    {t:5*PI/6, a:fr('5\\pi', 6), ad:'2{,}62', s:fr(1, 2), sd:null, c:'-' + fr(R3, 2), cd:'-0{,}87', tn:'-' + fr(R3, 3), td:'-0{,}58', ref:fr('\\pi', 6), div:['\\dfrac{\\frac{1}{2}}{-\\frac{' + R3 + '}{2}}=' + fr(1, 2) + '\\cdot' + fr(2, '-' + R3) + '=-' + fr(1, R3), '-' + fr(1, R3) + '=-' + fr(R3, 3) + '\\approx -0{,}58']},
+    {t:5*PI/6, a:fr('5\\pi', 6), ad:'2{,}62', s:fr(1, 2), sd:null, c:'-' + fr(R3, 2), cd:'-0{,}87', tn:'-' + fr(R3, 3), td:'-0{,}58', ref:fr('\\pi', 6), div:['\\dfrac{\\frac{1}{2}}{-\\frac{' + R3 + '}{2}}=' + fr(1, 2) + '\\cdot' + fr(2, '-' + R3), fr(1, 2) + '\\cdot' + fr(2, '-' + R3) + '=' + fr('1\\cdot 2', '2\\cdot(-' + R3 + ')'), fr('1\\cdot 2', '2\\cdot(-' + R3 + ')') + '=-' + fr(1, R3), '-' + fr(1, R3) + '=-' + fr('1\\cdot' + R3, R3 + '\\cdot' + R3), '-' + fr('1\\cdot' + R3, R3 + '\\cdot' + R3) + '=-' + fr(R3, 3), '-' + fr(R3, 3) + '\\approx -0{,}58']},
     {t:PI, a:'\\pi', ad:'3{,}14', s:'0', sd:null, c:'-1', cd:null, tn:'0', td:null, div:['\\dfrac{0}{-1}=0']}];
   function tf(z){ return z.replace(/\\dfrac/g, '\\tfrac'); }                       /* fracción chica, para los rótulos del lienzo */
   function pl(z){ return z.replace(/\\[a-z]?frac\{([^{}]*(?:\{[^{}]*\})?)\}\{(\d)\}/g, '$1/$2').replace(/\\sqrt\{(\d)\}/g, '√$1').replace(/\\pi/g, 'π').replace(/-/g, '−').replace(/\{,\}/g, ','); }   /* texto de respaldo */
@@ -230,7 +237,7 @@ OA.scene('trig-vivo', (function(){
   AS.forEach(function(A, i){
     PZ.push(['Q' + i, '\\text{¿límites en }a=' + tf(A.a) + '\\text{?}', '¿límites en a = ' + pl(A.a) + '?', 'pt']);
     PZ.push(['SA' + i, SEN + 'a=' + tf(A.s), 'sen a = ' + pl(A.s), 'c-sec']);
-    PZ.push(['CA' + i, '\\cos a=' + tf(A.c), 'cos a = ' + pl(A.c), 'c-alt']);
+    PZ.push(['CA' + i, '\\cos a{=}' + tf(A.c).replace(/^-\\tfrac\{/, '\\tfrac{-').replace(/^-/, '{-}'), 'cos a = ' + pl(A.c), 'c-alt']);   /* el signo igual sin aire a los lados y el signo menos en el numerador: así el rótulo cabe bajo el trazo verde, entre el eje vertical y el círculo */
     if (A.tn !== null) PZ.push(['TA' + i, '\\tan a=' + tf(A.tn), 'tan a = ' + pl(A.tn), 'c-tan']); });
   var TXT = [['El arco gris con flecha marca el ángulo elegido.', 'El radio, de largo 1, llega al punto del círculo.'],
     ['La altura del punto, llevada al eje vertical', '(trazo azul), es el seno: ahí está su límite.'],
@@ -238,10 +245,21 @@ OA.scene('trig-vivo', (function(){
     ['La recta por el centro y el punto corta a la', 'vertical de la derecha: esa altura es la tangente.'],
     ['Los tres límites se calculan reemplazando,', 'salvo la tangente cuando el coseno vale 0.']];
   var TXN = ['La recta por el centro y el punto es vertical:', 'no corta a la otra. No hay tangente ni límite.'];
+  /* dónde va cada rótulo en cada uno de los nueve ángulos: [dx, dy] es el corrimiento en píxeles del centro del rótulo respecto de lo que nombra; si sigue [ax, ay, bx, by], es su línea guía. Se eligieron para que ningún rótulo tape un trazo ni se encime con otro (pregunta 18), y se midieron con el lienzo a 298 y a 340 píxeles de ancho */
+  var POS = [
+    {SA:[-38, -20, -5.6, -5.6, -10.5, -11], CA:[2, 13], TA:[32, -14], PT:[11, 14], PA:[-15, -13], AL:[0, -13], RU:[0, -13], OO:[-13, 14]},
+    {SA:[-33, -10], CA:[0, 13], TA:[39, 0], PT:[14, 0], PA:[-5, -29, 0, -5, -1.5, -19.5], AL:[33, -7, 3, -0.5, 24, -4.5], RU:[-17, -33, -1.1, -2.8, -9.4, -24], OO:[-12, 12]},
+    {SA:[0, -13], CA:[5, 16], TA:[33, 0], PT:[12, -12], PA:[-1, -20, 0, -5, 0, -10.9], AL:[15, -5], RU:[-10, -10], OO:[-12, 12]},
+    {SA:[0, -13], CA:[9, 14], TA:[38, 0], PT:[-12, -12], PA:[-5, -18, 0, -5, 0, -8.9], AL:[11, -8], RU:[-8, -13], OO:[-12, 12]},
+    {SA:[31, -10], CA:[-28, -15], TN:[49, 0], PA:[-12, 14], AL:[10, -10], RU:[-11, 0], OO:[12, 16]},
+    {SA:[0, -13], CA:[-13, 14], TA:[43, 0], PT:[12, -12], PA:[-6, -13], AL:[10, -10], RU:[-10, 9], OO:[24, 12, 4.3, 1.2, 14, 3.8]},
+    {SA:[0, -13], CA:[-8, 16], TA:[38, 0], PT:[12, -12], PA:[-8, -13], AL:[8, -11], RU:[-10, 10], OO:[36, 15, 4.4, 1.1, 26, 6.8]},
+    {SA:[-33, -10], CA:[-2, 15], TA:[44, 0], PT:[14, 0], PA:[-14, -5], AL:[9, -11], RU:[12, -9], OO:[13, 24, 1.1, 4.4, 3.9, 14.9]},
+    {SA:[32, 16], CA:[0, 11], TA:[32, -14], PT:[-14, -11], PA:[-13, -12], AL:[-10, -10], RU:[0, -12], OO:[-12, 30, -1.1, 7.9, -3, 20.9]}];
   function idx(v){ return Math.max(0, Math.min(8, Math.round(v.pos == null ? 3 : v.pos))); }
   return {
     world:{x0:-1.3, x1:5.3, y0:-5.0, y1:9.5}, aspect:14.5/6.6,
-    aria:'Arriba, una franja dice qué muestra: el seno, el coseno y la tangente de un ángulo, vistos en el círculo de radio 1, son los límites en ese ángulo. Animación en cinco pasos con un deslizador que elige el ángulo a entre nueve ángulos notables, de 0 a pi. Uno: el círculo de radio 1 con centro O; un arco gris con flecha marca el ángulo a y el radio llega al punto A. Dos: una línea punteada lleva la altura de A hasta el eje vertical; el trazo azul sobre ese eje mide seno de a. Tres: otra punteada baja de A al eje horizontal; el trazo verde sobre ese eje, desde O, marca coseno de a, hacia la izquierda si es negativo. Cuatro: la recta segmentada que pasa por O y A corta a la recta vertical de abscisa 1 en el punto T; el trazo burdeo del eje a T es tangente de a. Cuando a es pi medios, la recta por O y A es vertical, no hay punto T y la tangente no está definida. Cinco: la respuesta: los límites del seno, el coseno y la tangente en a son sus valores en a; en pi medios la tangente no tiene límite. Bajo la figura, un registro numerado guarda lo obtenido en cada paso, sin borrar lo anterior.',
+    aria:'Arriba, una franja dice qué muestra: el seno, el coseno y la tangente de un ángulo, vistos en el círculo de radio 1, son los límites en ese ángulo. Animación en cinco pasos con un deslizador que elige el ángulo a entre nueve ángulos notables, de 0 a pi. Uno: el círculo de radio 1 con centro O; un arco gris con flecha marca el ángulo a y el radio llega al punto A. Dos: una línea punteada lleva la altura de A hasta el eje vertical; el trazo azul sobre ese eje mide seno de a, y su valor va escrito sobre la punta del eje; cuando el seno vale 0, un anillo azul marca el punto O. Tres: otra punteada baja de A al eje horizontal; el trazo verde sobre ese eje, desde O, marca coseno de a, hacia la izquierda si es negativo; cuando el coseno vale 0, un anillo verde marca el punto O. Cuatro: la recta segmentada que pasa por O y A corta a la recta vertical de abscisa 1 en el punto T; el trazo burdeo del eje a T es tangente de a. Cuando a es pi medios, la recta por O y A es vertical, no hay punto T y la tangente no está definida. Cinco: la respuesta: los límites del seno, el coseno y la tangente en a son sus valores en a; en pi medios la tangente no tiene límite. Bajo la figura, un registro numerado guarda lo obtenido en cada paso, sin borrar lo anterior.',
     labels:PZ,
     sliders:[{id:'paso', tex:'\\text{paso}', min:1, max:N, step:1, value:1}, {id:'pos', tex:'a', min:0, max:8, step:1, value:3}],
     legend:'<span><i class="sw sec"></i> \\(\\operatorname{sen}a\\): la ordenada de \\(A\\)</span><span><i class="sw alt"></i> \\(\\cos a\\): la abscisa de \\(A\\)</span><span><i class="sw tan"></i> \\(\\tan a\\): la altura de \\(T\\)</span><span><i class="sw rise"></i> la respuesta</span>',
@@ -249,9 +267,10 @@ OA.scene('trig-vivo', (function(){
     onInput:function(v){ v.q = null; v.u = 1; },
     draw:function(S, v){
       var k = Math.round(v.paso || 1), u = v.u == null ? 1 : v.u, C = S.C, T = dtEtq(S, PZ), c = S.ctx, mu = C.muted || '#6b6b6b', i = idx(v), A = AS[i], z = A.t, a, t, w;
-      var co = Math.abs(Math.cos(z)) < 1e-9 ? 0 : Math.cos(z), si = Math.abs(Math.sin(z)) < 1e-9 ? 0 : Math.sin(z), Ax = CX + R*co, Ay = CY + R*si, tn = co === 0 ? null : si/co, ii = co < 0, nx, ny, hs, xc, la;
+      var co = Math.abs(Math.cos(z)) < 1e-9 ? 0 : Math.cos(z), si = Math.abs(Math.sin(z)) < 1e-9 ? 0 : Math.sin(z), Ax = CX + R*co, Ay = CY + R*si, tn = co === 0 ? null : si/co, ii = co < 0;
       function ap(n){ return k > n ? 1 : (k === n ? u : 0); } /* cuánto ha aparecido lo del paso n; nada se borra después */
       function tr(n, lo, hi){ var q = ap(n); return q <= lo ? 0 : (q >= hi ? 1 : (q - lo)/(hi - lo)); }
+      function pon(id, cl, x, y, col){ var p = POS[i][cl] || [0, -14]; if (p.length > 2) tgGuia(S, x, y, p[2], p[3], p[4], p[5], col || mu); T.L(id, x, y, -50, p[0], p[1]); }   /* un rótulo, en su lugar de la tabla, con su línea guía si la tiene */
       dtQue(S, 'seno, coseno y tangente, vistos en', 'el círculo, son los límites en ese ángulo.');
       /* paso 1: el círculo de radio 1, su centro O (pivote), el ángulo a con su arco y su flecha, el radio OA y el punto A */
       tgEjes(S, CX, CY, CX - R - 0.45, CX + R + 0.6, CY - R - 0.35, CY + R + 0.45);
@@ -265,30 +284,25 @@ OA.scene('trig-vivo', (function(){
       if (a > 0){ if (tn === null) tgSeg(S, CX, CY - 2.9*a, CX, CY + 2.9*a, mu, 1.4, [5, 4]); else if (ii) tgSeg(S, Ax, Ay, Ax + (CX + R - Ax)*a, Ay + (CY + R*tn - Ay)*a, mu, 1.4, [5, 4]); else tgSeg(S, CX, CY, CX + R*a, CY + R*tn*a, mu, 1.4, [5, 4]); }
       a = tr(4, 0.7, 1);
       if (a > 0 && tn !== null) tgSeg(S, CX + R, CY, CX + R, CY + R*tn*a, C.tan, 3, 0);
-      if (ap(4) >= 1){ if (tn === null) tgEtq(S, T, 'TN', CX + R, CY + 1.1, 0, 9, 0); else { T.L('PT', CX + R, CY + R*tn, 0, 8, tn === 0 ? -14 : 0); T.L('TA' + i, CX + R, CY + (tn === 0 ? 0 : R*tn/2), 0, 9, tn === 0 ? 15 : 0); } }
+      if (ap(4) >= 1){ if (tn === null) pon('TN', 'TN', CX + R, CY + 1.1, C.tan); else { pon('PT', 'PT', CX + R, CY + R*tn, C.tan); pon('TA' + i, 'TA', CX + R, CY + R*tn/2, C.tan); } }
       /* el ángulo y el radio */
       t = tr(1, 0.35, 0.9);
       if (t > 0){ tgSeg(S, CX, CY, CX + R*Math.cos(z*t), CY + R*Math.sin(z*t), C.ink, 1.3, 0); tgArco(S, CX, CY, 0.4, 0, z*t, mu, 1.5, true); }
-      if (ap(1) > 0.9){ la = Math.min(z/2, 0.35); if (z === 0) T.L('AL', CX + 0.25, CY, -50, 0, -12); else T.L('AL', CX + 0.62*Math.cos(la), CY + 0.62*Math.sin(la));
-        if (z === 0) T.L('PA', CX + R - 0.22, CY, -50, 0, -14); else T.L('PA', CX + (R + 0.24)*Math.cos(z + 0.22), CY + (R + 0.24)*Math.sin(z + 0.22));
-        nx = ii ? si : -si; ny = ii ? -co : co; if (z === 0 || i === 8){ nx = 0; ny = 1; } if (i === 4){ nx = 1; ny = 0; }
-        T.L('RU', CX + 0.55*R*co, CY + 0.55*R*si, nx < -0.01 ? -100 : (nx > 0.01 ? 0 : -50), nx*8, -ny*11); }
+      if (ap(1) > 0.9){ pon('AL', 'AL', CX + 0.4*Math.cos(z/2), CY + 0.4*Math.sin(z/2)); pon('PA', 'PA', Ax, Ay); pon('RU', 'RU', CX + 0.5*R*co, CY + 0.5*R*si); }
       /* paso 2: el seno: la altura de A llevada al eje vertical (punteada) y el trazo azul sobre ese eje */
       a = tr(2, 0, 0.5);
       if (a > 0 && co !== 0) tgSeg(S, Ax, Ay, Ax + (CX - Ax)*a, Ay, mu, 1);
       a = tr(2, 0.4, 1);
-      if (a > 0){ tgSeg(S, CX, CY, CX, CY + R*si*a, C.sec, 3, 0); tgMarca(S, CX, CY + R*si*a, C.sec, 1); }
-      hs = 0.6;
-      if (ap(2) >= 1) tgEtq(S, T, 'SA' + i, CX, CY + hs, ii ? 0 : -100, ii ? 7 : -7, 0);
+      if (a > 0){ tgSeg(S, CX, CY, CX, CY + R*si*a, C.sec, 3, 0); tgMarca(S, CX, CY + R*si*a, C.sec, 1); if (si === 0) prAnillo(S, TG0, CX, CY, C.sec, 6); }   /* si el seno vale 0, el trazo azul se reduce a un punto: lo marca un anillo azul en O (pregunta 12) */
+      if (ap(2) >= 1) pon('SA' + i, 'SA', CX, si === 0 ? CY : CY + R + 0.45, C.sec);   /* sobre la punta del eje vertical, que es el eje donde está el trazo azul: junto al trazo, dentro del círculo, el rótulo no cabe sin tapar algo */
       /* paso 3: el coseno: la punteada de A al eje horizontal y el trazo verde sobre ese eje, desde O */
       a = tr(3, 0, 0.5);
       if (a > 0 && si !== 0) tgSeg(S, Ax, Ay, Ax, Ay + (CY - Ay)*a, mu, 1);
       a = tr(3, 0.4, 1);
-      if (a > 0){ tgSeg(S, CX, CY, CX + R*co*a, CY, C.alt, 3, 0); tgMarca(S, CX + R*co*a, CY, C.alt); }
-      xc = ii ? -Math.max(Math.abs(co)*R/2, 0.72) : Math.max(co*R/2, 0.85);
-      if (ap(3) >= 1) tgEtq(S, T, 'CA' + i, CX + xc, CY, -50, 0, 15);
+      if (a > 0){ tgSeg(S, CX, CY, CX + R*co*a, CY, C.alt, 3, 0); tgMarca(S, CX + R*co*a, CY, C.alt); if (co === 0) prAnillo(S, TG0, CX, CY, C.alt, 6); }   /* si el coseno vale 0, el trazo verde se reduce a un punto: anillo verde en O */
+      if (ap(3) >= 1) pon('CA' + i, 'CA', CX + R*co/2, CY, C.alt);
       /* puntos, encima de los trazos */
-      tgPt(S, CX, CY, C.ink, 2.6); tgEtq(S, T, 'OO', CX, CY, ii ? 0 : -100, ii ? 5 : -5, 11);
+      tgPt(S, CX, CY, C.ink, 2.6); pon('OO', 'OO', CX, CY);
       if (ap(1) > 0.9) tgPt(S, Ax, Ay, C.ink, 3.2);
       if (ap(4) >= 1 && tn !== null) tgPt(S, CX + R, CY + R*tn, C.tan, 3.2);
       /* pregunta arriba; al final, a su lado, la respuesta */
@@ -306,7 +320,7 @@ OA.scene('trig-vivo', (function(){
         '\\text{ordenada de }A:' + Q + SEN + A.a + '=' + ap2(A.s, A.sd) + Q + '\\text{el seno tiene límite siempre:}' + Q + '\\lim_{x\\to a}' + SEN + 'x=' + SEN + 'a=' + A.s,
         '\\text{abscisa de }A:' + Q + '\\cos ' + A.a + '=' + ap2(A.c, A.cd) + Q + '\\text{el coseno tiene límite siempre:}' + Q + '\\lim_{x\\to a}\\cos x=\\cos a=' + A.c,
         A.tn === null ? '\\text{denominador: }\\cos\\dfrac{\\pi}{2}=0' + Q + '\\text{no se divide por }0:' + Q + '\\text{la tangente no está definida}' + Q + '\\text{recta por }O\\text{ y }A\\text{: vertical}' + Q + '\\text{no hay punto }T' + Q + '\\text{cerca de }1{,}57:' + Q + '\\tan 1{,}56\\approx 92{,}62' + Q + '\\tan 1{,}58\\approx -108{,}65' + Q + '\\text{no se acercan a ningún número}'
-          : '\\text{denominador: }\\cos a=' + A.c + Q + '\\text{no es }0\\text{: se puede dividir}' + Q + '\\tan a=\\dfrac{' + SEN + 'a}{\\cos a}' + Q + A.div.join(Q) + Q + '\\text{es la altura de }T=(1,\\ \\tan a)',
+          : '\\text{denominador: }\\cos a=' + A.c + Q + '\\text{no es }0\\text{: se puede dividir}' + Q + '\\tan a=\\dfrac{' + SEN + 'a}{\\cos a}' + Q + '\\text{una operación por línea:}' + Q + A.div.join(Q) + Q + '\\text{es la altura de }T=(1,\\ \\tan a)',
         A.tn === null ? '\\lim_{x\\to a}' + SEN + 'x=1' + Q + '\\lim_{x\\to a}\\cos x=0' + Q + '\\text{arriba, límite }1\\text{; abajo, límite }0' + Q + '\\lim_{x\\to \\pi/2}\\tan x\\text{ no existe}' + Q + '\\text{ahí no se puede reemplazar}'
           : '\\text{propiedad del cociente:}' + Q + '\\lim_{x\\to a}\\tan x=\\tan a=' + A.tn + Q + '\\text{los tres límites en }a=' + A.a + ':' + Q + SEN + 'a=' + A.s + ',\\ \\ \\cos a=' + A.c + Q + '\\tan a=' + A.tn];
       return dtPasos(R.slice(0, k)); }

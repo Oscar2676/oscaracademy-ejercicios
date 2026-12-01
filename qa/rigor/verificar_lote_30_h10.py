@@ -5,6 +5,9 @@ las sustituciones, el caso (1: denominador ≠ 0; 2: número ≠ 0 partido por 0
 comparan con lo que dice la hoja. Todas las igualdades numéricas del texto se recalculan con verificar_tex.py. Lo que escriben las
 tres escenas se obtiene de su código real (node) y se compara, carácter por carácter, con lo que este programa arma por su cuenta
 con fracciones: los 7 pasos de «ind-idea», los 5 topes de «ind-tope» y las 15 posiciones de «ind-vivo» (más posiciones intermedias).
+Versión v002 de la hoja: se agregan las comprobaciones de lo que corrigió la revisión independiente (frases imprecisas que ya no pueden estar,
+lo avisado en el aviso de rigor, cada despeje línea por línea en una rejilla, el ejercicio C y, con un lienzo simulado sobre el código real
+de las escenas, que los rótulos con números solo quedan a la vista cuando la figura está detenida en el valor que dicen).
 No se comprueba por código: la demostración con letras («para todo K», «para todo ε»; solo su caso numérico y rejillas), los
 argumentos de signo escritos en palabras (se revisa el signo en una rejilla), la redacción, y que cada animación se entienda.
 Para sembrar errores: la variable de entorno H10_PARTES apunta a una copia de la carpeta de partes."""
@@ -67,8 +70,8 @@ for s in (r'\(f(x)=\dfrac{x+1}{x-2}\)', r'\(u(x)=\dfrac{4x-8}{x-2}\)', r'\(w(x)=
 # ───────── molde de la hoja ─────────
 TIT = 'Límites indefinidos por sustitución directa'
 ok(A.startswith('<!--file:H10_limites_indefinidos_por_sustitucion_directa.html-->\n<!--title:%s-->\n<!--id:lim-indef-->\n<!--tab:H10 %s-->\n<article class="sheet" id="lim-indef" data-hoja="L30 H10">' % (TIT, TIT)), 'encabezado')
-ok('<h1>%s</h1>' % TIT in A and A.count('<span class="status">CD-L30-H10 · v001 · Pendiente de APR</span>') == 1 and '<li>Cursos</li>\n      <li>Cálculo diferencial 1ª parte</li>\n      <li>Límites por sustitución directa</li>\n      <li><b>%s</b></li>' % TIT in A, 'título, ruta y pie')
-ok(A.rstrip().endswith('<footer>\n  <span class="status">CD-L30-H10 · v001 · Pendiente de APR</span>\n</footer>\n</article>'), 'pie al final de la hoja')
+ok('<h1>%s</h1>' % TIT in A and A.count('<span class="status">CD-L30-H10 · v002 · Pendiente de APR</span>') == 1 and '<li>Cursos</li>\n      <li>Cálculo diferencial 1ª parte</li>\n      <li>Límites por sustitución directa</li>\n      <li><b>%s</b></li>' % TIT in A, 'título, ruta y pie')
+ok(A.rstrip().endswith('<footer>\n  <span class="status">CD-L30-H10 · v002 · Pendiente de APR</span>\n</footer>\n</article>'), 'pie al final de la hoja')
 ESC = ['ind-idea', 'ind-tope', 'ind-vivo']
 ok(re.findall(r'data-scene="([^"]+)"', A) == ESC and re.findall(r"OA\.scene\('([^']+)'", E) == ESC, 'escenas')
 for m_ in re.finditer(r'<div class="stage"', A): ok(A[:m_.start()].rstrip().endswith('</ol>'), 'falta «cómo leerla» justo antes de una animación')
@@ -76,10 +79,10 @@ ok(A.count('<p><b>Cómo leerla:</b></p>') == 3 and A.count('<ul class="keys">') 
 ok(E.count('hold:3000') == 3 and E.count('dtQue(S,') == 3 and E.count('dtPasos(') == 4 and E.count('oaReg(S, k, N') == 1, 'hold, franja «Qué muestra», lectura con dtPasos y registro')
 ok(A.count('card k1') == 2 and A.count('card k2') == 1 and A.count('card k3') == 1 and all(A.count(z) == 1 for z in ('prop p1', 'prop p2', 'prop p3', 'prop p4')) and A.count('<div class="ex">') == 3 and A.count('<summary>Pista</summary>') == 3 and A.count('<summary>Solución paso a paso</summary>') == 3 and 'De la vida cotidiana' in A and '<b>Modelo:</b>' in A and A.count('class="why"') == 2 and 'Aviso de rigor' in A and 'errores frecuentes' in A and A.count('Para tener en cuenta') == 2, 'recuadros, ejemplos, ejercicios, avisos')
 ok(re.findall(r'<span class="n">(\w)</span>', A) == ['A', 'B', 'C'], 'ejercicios A, B y C')
-ok(A.count('<div class="props">') == 3 and A.count('<p class="lede">') == 1 and len(re.sub(r'<[^>]+>', '', A[A.index('<p class="lede">'):A.index('</p>', A.index('<p class="lede">'))])) < 700, 'entradilla corta y tres recuadros de color')
+ok(A.count('<div class="props">') == 3 and A.count('<p class="lede">') == 1 and len(re.sub(r'<[^>]+>', '', A[A.index('<p class="lede">'):A.index('</p>', A.index('<p class="lede">'))])) < 800, 'entradilla corta y tres recuadros de color')
 FRL = [x for pr in re.findall(r"\['([^'\\]*)', '([^'\\]*)'\](?=[,\]])", E[E.index('var TXT'):E.index('return {', E.index('var TXT'))]) for x in pr] + re.findall(r"frase\('([^']*)'", E) + re.findall(r"inNota\(S, T, '([^']*)'", E)
 ok(len(FRL) >= 30 and all(len(x) <= 50 for x in FRL), 'frases del lienzo de 50 caracteres o menos: ' + ', '.join(x for x in FRL if len(x) > 50))
-ok(not any(re.search(r'[=<>+/]|\d\s*[-−]\s*\d', x) for x in FRL), 'una frase del lienzo lleva una expresión como texto plano: ' + ', '.join(x for x in FRL if re.search(r'[=<>+/]|\d\s*[-−]\s*\d', x)))
+ok(not any(re.search(r'[=<>+/]|\d\s*[-−]\s*\d|[-−]\d|^tope \d', x) for x in FRL), 'una frase del lienzo lleva una expresión como texto plano: ' + ', '.join(x for x in FRL if re.search(r'[=<>+/]|\d\s*[-−]\s*\d', x)))
 ok('lmTxt(S, \'' not in E, 'no hay frases sueltas con lmTxt en las escenas')
 QUE = re.findall(r"dtQue\(S, '([^']*)', '([^']*)'\)", E)
 ok(len(QUE) == 3 and all(len(a) <= 45 and len(b) <= 50 for a, b in QUE), 'franjas «Qué muestra»')
@@ -102,7 +105,7 @@ for mt in MATES:
     ok(not re.search(r'(?<![\\a-zA-Z])\\(?:frac|tfrac)\b', mt) and not re.search(r'\d,\d', mt.replace('{,}', '')), 'fracción chica o coma decimal sin llaves en: ' + mt[:60])
 ok('\\\\(' not in A and '\\\\|' not in A, 'salto de línea pegado a un paréntesis o a una barra en un aligned')
 ok(not re.search(r'\|-\d', A) and not re.search(r';\\ -\d', A), 'número negativo sin llaves después de una barra o de un punto y coma (queda con espacio de resta)')
-for av in ('Se demuestra aquí', 'Se usa sin demostrar el límite de un polinomio', 'Se usa sin demostrar la propiedad del cociente', r'Se usan sin demostrar, solo en los ejemplos de la forma \(\dfrac{0}{0}\)', 'Se usan sin demostrar reglas de los números', 'Se usan sin demostrar reglas del orden', 'Alcance'):
+for av in ('Se demuestra aquí', 'Se usa sin demostrar el límite de un polinomio', 'Se usa sin demostrar la propiedad del cociente', r'Se usan sin demostrar, solo en los ejemplos de la forma \(\dfrac{0}{0}\)', 'Se usan sin demostrar reglas de los números', 'Se usan sin demostrar reglas del orden', 'Se usan sin demostrar reglas de las igualdades', 'Alcance'):
     esta('<b>%s' % av, 'aviso de rigor: ' + av)
 for s_ in ('todo número por \\(0\\) da \\(0\\)', 'un producto vale \\(0\\) solo si alguno de sus factores vale \\(0\\)', 'el cuadrado de un número distinto de \\(0\\) es positivo', 'la desigualdad triangular', 'el menor tiene el inverso mayor', 'exactamente cuando \\(a-c\\lt x\\lt a+c\\)',
            'se lee «infinito» y no es un número', 'se leen «más infinito» y «menos infinito»; no son números', 'se leen «entonces»', 'se lee «épsilon»', 'se lee «delta»', 'se lee «delta prima»', 'se lee «\\(x\\) sub cero»', 'se lee «valor absoluto de \\(u\\)»', '<b>forma indeterminada</b>', '<b>indefinida</b>', '<b>asíntota vertical</b>', '<b>por contradicción</b>',
@@ -204,8 +207,8 @@ for x in rej('0.5', '3.5'): ok(abs(x - 2) < Fr(3, 2) and x + 1 > Fr(3, 2) and ab
 for s in (r'\(K=10\)', r'La tolerancia es \(\dfrac{3}{2}=1{,}5\)'.replace('La', 'la'), r'\(|(x+1)-3|=|x-2|\), porque \(1-3=-2\)', r'Sirve \(\delta_{1}=1{,}5\)', r'\(x\gt 2-1{,}5\), es decir, \(x\gt 0{,}5\)', r'\(x+1\gt 1{,}5\)', r'producto \(2\cdot 10=20\); la tolerancia es \(\dfrac{3}{20}=0{,}15\)', r'Sirve \(\delta_{2}=0{,}15\)',
           r'\(\delta=\min\{1{,}5;\ 0{,}15;\ 1\}=0{,}15\)', r'Su distancia a \(2\) es \(2{,}1-2=0{,}1\), menor que \(0{,}15\)', r'Numerador: \(2{,}1+1=3{,}1\), mayor que \(1{,}5\)', r'Denominador: \(2{,}1-2=0{,}1\), menor que \(0{,}15\) y distinto de \(0\)',
           r'\(\dfrac{1}{0{,}1}=10\) y \(\dfrac{2\cdot 10}{3}=\dfrac{20}{3}\); como \(10=\dfrac{30}{3}\), se cumple \(10\gt \dfrac{20}{3}\)', r'\(f(2{,}1)=\dfrac{3{,}1}{0{,}1}=31\), y \(31\gt 10\)', r'\(1{,}5\cdot \dfrac{20}{3}=\dfrac{30}{3}=10\)',
-          r'|b|&=|(b-N(x))+N(x)|', r'|b|&\le |b-N(x)|+|N(x)|', r'|b|&\lt \dfrac{|b|}{2}+|N(x)|', r'\dfrac{|b|}{2}&\lt |N(x)|', r'|f(x)|&=\dfrac{|N(x)|}{|D(x)|}', r'&=|N(x)|\cdot \dfrac{1}{|D(x)|}', r'&\gt \dfrac{|b|}{2}\cdot \dfrac{2K}{|b|}', r'&=K&&',
-          r'|f(x)|&=|(f(x)-L)+L|', r'&\le |f(x)-L|+|L|', r'&\lt 1+|L|', r'\(\delta=\min\{\delta_{1},\ \delta_{2},\ r\}\)', r'\(x_{0}=a+\dfrac{m}{2}\)', r'\(K=1+|L|\)'): esta(s)
+          r'<br>\(|b|=|(b-N(x))+N(x)|\) — se resta y se suma \(N(x)\)', r'<br>\(|b|\le |b-N(x)|+|N(x)|\) — desigualdad triangular', r'<br>\(|b|\lt \dfrac{|b|}{2}+|N(x)|\) — por el paso 2', r'<br>\(\dfrac{|b|}{2}\lt |N(x)|\) — se hace la resta de la izquierda', r'<br>\(|f(x)|=\dfrac{|N(x)|}{|D(x)|}\) — valor absoluto de un cociente', r'<br>\({}=|N(x)|\cdot \dfrac{1}{|D(x)|}\) — dividir es multiplicar por el inverso', r'<br>\({}\gt \dfrac{|b|}{2}\cdot \dfrac{2K}{|b|}\) — pasos 6 y 7', r'<br>\({}=K\) — se simplifica el \(2\)',
+          r'<br>\(|f(x)|=|(f(x)-L)+L|\) — se resta y se suma \(L\)', r'<br>\({}\le |f(x)-L|+|L|\) — desigualdad triangular', r'<br>\({}\lt 1+|L|\) — por el paso 1</li>', r'\(\delta=\min\{\delta_{1},\ \delta_{2},\ r\}\)', r'\(x_{0}=a+\dfrac{m}{2}\)', r'\(K=1+|L|\)'): esta(s)
 # las identidades con letras de la demostración, en una rejilla de valores (b ≠ 0, K > 0, N cerca de b, D chico y no nulo)
 for bb in (Fr(3), Fr(-3), Fr(1, 2), Fr(-7, 3)):
     for KK in (Fr(1, 3), Fr(10), Fr(250)):
@@ -224,9 +227,9 @@ for s in (r'entre \(14-1=13\) y \(14+1=15\)', r'\(K=1+14=15\)', r'\(\delta_{2}=\
 def tope(K):
     d = Fr(3, 2*K); e = Fr(6, 5*K); return dict(K=K, d=d, lo=2 - d, hi=2 + d, e=e, xr=2 + e, xl=2 - e, nr=3 + e, nl=3 - e, yr=f(2 + e), yl=f(2 - e))
 for K in (10, 30):
-    o = tope(K); t = tex
-    esta(r'\(K=%d\). Producto: \(2\cdot %d=%d\). División: \(\dfrac{3}{%d}=%s\). Entonces \(\delta=%s\) y la banda va de \(2-%s=%s\) a \(2+%s=%s\). Prueba en \(%s\): numerador \(%s+1=%s\); denominador \(%s-2=%s\); cociente \(\dfrac{%s}{%s}=%s\), y \(%s\gt %d\). Prueba en \(%s\): numerador \(%s+1=%s\); denominador \(%s-2=%s\); cociente \(\dfrac{%s}{%s}=%s\); \(|{%s}|=%s\), y \(%s\gt %d\).'
-         % (K, K, 2*K, 2*K, t(o['d']), t(o['d']), t(o['d']), t(o['lo']), t(o['d']), t(o['hi']), t(o['xr']), t(o['xr']), t(o['nr']), t(o['xr']), t(o['e']), t(o['nr']), t(o['e']), t(o['yr']), t(o['yr']), K, t(o['xl']), t(o['xl']), t(o['nl']), t(o['xl']), t(-o['e']), t(o['nl']), t(-o['e']), t(o['yl']), t(o['yl']), t(-o['yl']), t(-o['yl']), K), 'los dos topes con su cuenta: K = %d' % K)
+    o = tope(K); t = tex; ok(0 < abs(o['xr'] - 2) < o['d'] and 0 < abs(o['xl'] - 2) < o['d'] and abs(o['xr'] - 2) == o['e'] == abs(o['xl'] - 2), 'los dos topes: las pruebas no quedan dentro de la banda, K = %d' % K)
+    esta(r'\(K=%d\). Producto: \(2\cdot %d=%d\). División: \(\dfrac{3}{%d}=%s\). Entonces \(\delta=%s\) y la banda va de \(2-%s=%s\) a \(2+%s=%s\). Prueba en \(%s\): está dentro de la banda, porque \(|%s-2|=|%s|=%s\) y \(%s\lt %s\); numerador \(%s+1=%s\); denominador \(%s-2=%s\); cociente \(\dfrac{%s}{%s}=%s\), y \(%s\gt %d\). Prueba en \(%s\): está dentro de la banda, porque \(|%s-2|=|{%s}|=%s\) y \(%s\lt %s\); numerador \(%s+1=%s\); denominador \(%s-2=%s\); cociente \(\dfrac{%s}{%s}=%s\); \(|{%s}|=%s\), y \(%s\gt %d\).'
+         % (K, K, 2*K, 2*K, t(o['d']), t(o['d']), t(o['d']), t(o['lo']), t(o['d']), t(o['hi']), t(o['xr']), t(o['xr']), t(o['xr'] - 2), t(abs(o['xr'] - 2)), t(abs(o['xr'] - 2)), t(o['d']), t(o['xr']), t(o['nr']), t(o['xr']), t(o['e']), t(o['nr']), t(o['e']), t(o['yr']), t(o['yr']), K, t(o['xl']), t(o['xl']), t(o['xl'] - 2), t(abs(o['xl'] - 2)), t(abs(o['xl'] - 2)), t(o['d']), t(o['xl']), t(o['nl']), t(o['xl']), t(-o['e']), t(o['nl']), t(-o['e']), t(o['yl']), t(o['yl']), t(-o['yl']), t(-o['yl']), K), 'los dos topes con su cuenta: K = %d' % K)
 # recuadro de los laterales: caso con números y regla de signos
 ok(f(Fr('2.1')) == 31 > 10 and f(Fr('1.9')) == -29 < -10 and 3 - Fr('1.5') == Fr('1.5') and 3 + Fr('1.5') == Fr('4.5'), 'laterales con números')
 for s in (r'\(f(2{,}1)=31\), positivo, y \(31\gt 10\)', r'\(f(1{,}9)=-29\), negativo, y \(-29\lt -10\)', r'entre \(3-1{,}5=1{,}5\) y \(3+1{,}5=4{,}5\)', r'si \(a\lt x\lt a+\delta\), entonces \(f(x)\gt K\)', r'si \(a\lt x\lt a+\delta\), entonces \(f(x)\lt -K\)', r'\(a-\delta\lt x\lt a\)', r'\(0\lt |x-a|\lt \delta\)'): esta(s)
@@ -283,13 +286,13 @@ CU = [  # (lo que debe ser cierto, la cuenta tal como está escrita)
  (T(X('11.99')) == 60000, r'Denominador: \(12-11{,}99=0{,}01\). Cociente: \(T(11{,}99)=\dfrac{600}{0{,}01}=60000\) minutos. Comprobación: \(60000\cdot 0{,}01=600\)'),
  (X(600, 1000) == X('0.6') and 12 - X('0.6') == X('11.4'), r'Las cuentas: \(\dfrac{600}{1000}=0{,}6\) y \(12-0{,}6=11{,}4\)'),
  (T(X('11.4')) == 1000 and T(X('11.5')) == 1200 > 1000 > T(11), r'\(12-11{,}4=0{,}6\) y \(T(11{,}4)=\dfrac{600}{0{,}6}=1000\), justo \(1000\). Con una fuga mayor: \(12-11{,}5=0{,}5\) y \(T(11{,}5)=\dfrac{600}{0{,}5}=1200\), más de \(1000\). Con una menor: \(T(11)=600\), menos de \(1000\)'),
- (True, r'\dfrac{600}{12-x}&\gt 1000&&\text{lo que se pide}\\ 600&\gt 1000\cdot(12-x)&&\text{se multiplica por }12-x\text{, positivo}\\ 0{,}6&\gt 12-x&&\text{se divide por }1000\\ x+0{,}6&\gt 12&&\text{se suma }x\\ x&\gt 11{,}4&&\text{se resta }0{,}6'),
+ (True, r'<br>\(\dfrac{600}{12-x}\gt 1000\) — lo que se pide' + '\n      ' + r'<br>\(600\gt 1000\cdot(12-x)\) — se multiplica por \(12-x\), positivo' + '\n      ' + r'<br>\(0{,}6\gt 12-x\) — se divide por \(1000\), positivo' + '\n      ' + r'<br>\(x+0{,}6\gt 12\) — se suma \(x\)' + '\n      ' + r'<br>\(x\gt 11{,}4\) — se resta \(0{,}6\)'),
  (True, r'con \(0\le x\lt 12\)'), (True, r'con fugas de más de \(11{,}4\) y menos de \(12\) litros por minuto')]
 for vv, s in CU: ok(vv, 'cuenta falsa: ' + s); esta(s)
 # ejercicio C: la desigualdad, línea por línea, en una rejilla del dominio; y la versión con un tope K cualquiera
 for i in range(0, 1200):
     x = Fr(i, 100); c = [T(x) > 1000, 600 > 1000*(12 - x), Fr('0.6') > 12 - x, x + Fr('0.6') > 12, x > Fr('11.4')]; ok(len(set(c)) == 1, 'ejercicio C d): las líneas no son equivalentes en x = %s' % x)
-    for K in (Fr(60), Fr(1000), Fr(123456, 7)): ok(len(set([T(x) > K, 600 > K*(12 - x), 12 - x < 600/K, x > 12 - 600/K])) == 1, 'ejercicio C e): tope K = %s, x = %s' % (K, x))
+    for K in (Fr(60), Fr(1000), Fr(6000), Fr(123456, 7)): ok(len(set([T(x) > K, 600 > K*(12 - x), 600/K > 12 - x, 600/K + x > 12, x > 12 - 600/K])) == 1, 'ejercicio C e): tope K = %s, x = %s' % (K, x))
 
 # ───────── escenas: lo que escriben, con su código real (node), contra lo que arma este programa con fracciones ─────────
 Q = '\\\\&\\quad '
@@ -302,7 +305,7 @@ IDEA = [
  r'\text{sustitución directa:}' + Q + r'\text{se reemplaza }x\text{ por }2' + Q + r'\text{numerador: }2+1=%s' % t(f.num(2)) + Q + r'\text{denominador: }2-2=%s' % t(f.den(2)) + Q + r'\text{queda }\dfrac{%s}{%s}\text{: no es ningún número,}' % (t(f.num(2)), t(f.den(2))) + Q + r'\text{porque todo número por }0\text{ da }0' + Q + r'f(2)\text{ no existe:}' + Q + r'\text{la sustitución queda indefinida}',
  r'\text{a la derecha de }2\text{, en }2{,}2:' + Q + pt('2.2') + Q + r'\text{más cerca, en }2{,}1:' + Q + pt('2.1') + Q + r'\text{más cerca de }2\text{, más alto: sube}',
  r'\text{a la izquierda de }2\text{, en }1{,}8:' + Q + pt('1.8') + Q + r'\text{más cerca, en }1{,}9:' + Q + pt('1.9') + Q + r'\text{más cerca de }2\text{, más abajo: baja}',
- r'\text{se elige un tope: }K=10' + Q + r'\text{distancia de la demostración:}' + Q + r'\dfrac{3}{2\cdot 10}\text{; producto: }2\cdot 10=%d' % (2*10) + Q + r'\text{división: }\dfrac{3}{20}=%s' % t(delta(10)) + Q + r'\text{banda: }0\lt |x-2|\lt %s' % t(delta(10)) + Q + r'\text{desde }2-0{,}15=%s' % t(2 - delta(10)) + Q + r'\text{hasta }2+0{,}15=%s' % t(2 + delta(10)) + Q + r'\text{dentro de la banda: }|f(x)|\gt 10' + Q + r'\text{prueba: }f(2{,}1)=%s\text{ y }31\gt 10' % t(f(Fr('2.1'))) + Q + r'f(1{,}9)=%s\text{; }|{-29}|=%s' % (t(f(Fr('1.9'))), t(abs(f(Fr('1.9'))))) + Q + r'29\gt 10',
+ r'\text{se elige un tope: }K=10' + Q + r'\text{distancia de la demostración:}' + Q + r'\dfrac{3}{2\cdot 10}\text{; producto: }2\cdot 10=%d' % (2*10) + Q + r'\text{división: }\dfrac{3}{20}=%s' % t(delta(10)) + Q + r'\text{banda: }0\lt |x-2|\lt %s' % t(delta(10)) + Q + r'\text{desde }2-0{,}15=%s' % t(2 - delta(10)) + Q + r'\text{hasta }2+0{,}15=%s' % t(2 + delta(10)) + Q + r'\text{dentro de la banda: }|f(x)|\gt 10' + Q + r'\text{prueba en }2{,}1:\ 2{,}1-2=%s' % t(Fr('2.1') - 2) + Q + r'%s\lt %s\text{: dentro de la banda}' % (t(Fr('2.1') - 2), t(delta(10))) + Q + r'f(2{,}1)=%s\text{ y }31\gt 10' % t(f(Fr('2.1'))) + Q + r'\text{prueba en }1{,}9:\ 2-1{,}9=%s' % t(2 - Fr('1.9')) + Q + r'%s\lt %s\text{: dentro de la banda}' % (t(2 - Fr('1.9')), t(delta(10))) + Q + r'f(1{,}9)=%s\text{; }|{-29}|=%s' % (t(f(Fr('1.9'))), t(abs(f(Fr('1.9'))))) + Q + r'29\gt 10',
  r'\text{a la derecha de }2:' + Q + r'\text{denominador }x-2\gt 0\text{, positivo}' + Q + r'\text{numerador cerca de }3\text{, positivo}' + Q + r'\text{positivo entre positivo: }f(x)\gt 0' + Q + r'\text{sube sobre todo tope:}' + Q + r'\lim_{x\to 2^{+}}f(x)=+\infty' + Q + r'\text{a la izquierda de }2:' + Q + r'\text{denominador }x-2\lt 0\text{, negativo}' + Q + r'\text{positivo entre negativo: }f(x)\lt 0' + Q + r'\text{baja bajo todo tope:}' + Q + r'\lim_{x\to 2^{-}}f(x)=-\infty',
  r'{+\infty}\text{ y }{-\infty}\text{ no son números:}' + Q + r'\text{dicen cómo se comportan los valores}' + Q + r'\text{los valores no se acercan}' + Q + r'\text{a ningún número}' + Q + r'\text{respuesta: no hay límite en }2' + Q + r'\text{la señal: numerador }3\ne 0' + Q + r'\text{sobre denominador }0']
 ok(f.signo(2, 1) == (1, True) and f.signo(2, -1) == (-1, True) and 2 - delta(10) == Fr('1.85') and 2 + delta(10) == Fr('2.15') and 0 < abs(Fr('2.1') - 2) < delta(10) and 0 < abs(Fr('1.9') - 2) < delta(10), 'ind-idea: signos, banda y puntos de prueba dentro de la banda')
@@ -312,8 +315,8 @@ def ro_tope(K):
         r'f(x)=\dfrac{x+1}{x-2}' + Q + r'\text{lugar: }2' + Q + r'\text{numerador en }2:\ b=2+1=3' + Q + r'\text{tope elegido: }K=%d' % K,
         r'\text{distancia de la demostración:}' + Q + r'\dfrac{b}{2K}=\dfrac{3}{2\cdot %d}' % K + Q + r'\text{producto: }2\cdot %d=%d' % (K, 2*K) + Q + r'\text{división: }\dfrac{3}{%d}=%s' % (2*K, t(o['d'])) + Q + r'\delta=\min\{1{,}5;\ %s;\ 1\}=%s' % (t(o['d']), t(delta(K))),
         r'\text{banda: }0\lt |x-2|\lt %s' % t(o['d']) + Q + r'\text{desde }2-%s=%s' % (t(o['d']), t(o['lo'])) + Q + r'\text{hasta }2+%s=%s' % (t(o['d']), t(o['hi'])),
-        r'\text{prueba a la derecha, en }%s:' % t(o['xr']) + Q + r'\text{distancia a }2:\ %s-2=%s' % (t(o['xr']), t(o['xr'] - 2)) + Q + r'\text{numerador: }%s+1=%s' % (t(o['xr']), t(f.num(o['xr']))) + Q + r'\text{denominador: }%s-2=%s' % (t(o['xr']), t(f.den(o['xr']))) + Q + r'f(%s)=\dfrac{%s}{%s}=%s' % (t(o['xr']), t(f.num(o['xr'])), t(f.den(o['xr'])), t(o['yr'])) + Q + r'%s\gt %d\text{: supera el tope}' % (t(o['yr']), K),
-        r'\text{prueba a la izquierda, en }%s:' % t(o['xl']) + Q + r'\text{distancia a }2:\ 2-%s=%s' % (t(o['xl']), t(2 - o['xl'])) + Q + r'\text{numerador: }%s+1=%s' % (t(o['xl']), t(f.num(o['xl']))) + Q + r'\text{denominador: }%s-2=%s' % (t(o['xl']), t(f.den(o['xl']))) + Q + r'f(%s)=\dfrac{%s}{%s}=%s' % (t(o['xl']), t(f.num(o['xl'])), t(f.den(o['xl'])), t(o['yl'])) + Q + r'|{%s}|=%s' % (t(o['yl']), t(abs(o['yl']))) + Q + r'%s\gt %d\text{: supera el tope}' % (t(abs(o['yl'])), K),
+        r'\text{prueba a la derecha de }2:' + Q + r'\text{en }x=%s' % t(o['xr']) + Q + r'\text{distancia a }2:\ %s-2=%s' % (t(o['xr']), t(o['xr'] - 2)) + Q + r'%s\lt %s\text{: dentro de la banda}' % (t(o['xr'] - 2), t(delta(K))) + Q + r'\text{numerador: }%s+1=%s' % (t(o['xr']), t(f.num(o['xr']))) + Q + r'\text{denominador: }%s-2=%s' % (t(o['xr']), t(f.den(o['xr']))) + Q + r'f(%s)=\dfrac{%s}{%s}' % (t(o['xr']), t(f.num(o['xr'])), t(f.den(o['xr']))) + Q + r'\text{división: }\dfrac{%s}{%s}=%s' % (t(f.num(o['xr'])), t(f.den(o['xr'])), t(o['yr'])) + Q + r'%s\gt %d\text{: supera el tope}' % (t(o['yr']), K),
+        r'\text{prueba a la izquierda de }2:' + Q + r'\text{en }x=%s' % t(o['xl']) + Q + r'\text{distancia a }2:\ 2-%s=%s' % (t(o['xl']), t(2 - o['xl'])) + Q + r'%s\lt %s\text{: dentro de la banda}' % (t(2 - o['xl']), t(delta(K))) + Q + r'\text{numerador: }%s+1=%s' % (t(o['xl']), t(f.num(o['xl']))) + Q + r'\text{denominador: }%s-2=%s' % (t(o['xl']), t(f.den(o['xl']))) + Q + r'f(%s)=\dfrac{%s}{%s}' % (t(o['xl']), t(f.num(o['xl'])), t(f.den(o['xl']))) + Q + r'\text{división: }\dfrac{%s}{%s}=%s' % (t(f.num(o['xl'])), t(f.den(o['xl'])), t(o['yl'])) + Q + r'|{%s}|=%s' % (t(o['yl']), t(abs(o['yl']))) + Q + r'%s\gt %d\text{: supera el tope}' % (t(abs(o['yl'])), K),
         r'\text{qué significa:}' + Q + r'\text{a menos de }%s\text{ de }2\text{,}' % t(o['d']) + Q + r'\text{la gráfica queda fuera}' + Q + r'\text{de la franja del tope}' + Q + r'\text{con un tope mayor,}' + Q + r'\text{la banda se angosta,}' + Q + r'\text{pero siempre hay una banda:}' + Q + r'\text{ningún tope sirve}'])
 cap_tope = lambda K: 'Tope \\(K=%d\\): dentro de la banda \\(0\\lt |x-2|\\lt %s\\), todos los valores cumplen \\(|f(x)|\\gt %d\\).' % (K, t(tope(K)['d']), K)
 DV = [Fr(0), Fr('0.01'), Fr('0.02'), Fr('0.05'), Fr('0.1'), Fr('0.15'), Fr('0.2'), Fr('0.3')]
@@ -337,12 +340,12 @@ def cap_vivo(n_):
     return 'Con \\(x=%s\\), a \\(%s\\) de \\(2\\): numerador \\(%s\\), denominador \\(%s\\) y cociente \\(%s\\).' % (t(x), t(d), t(f.num(x)), t(f.den(x)), t(f(x))) if n_ else 'Con \\(x=2\\): numerador \\(3\\) y denominador \\(0\\). La división por \\(0\\) no está definida: \\(f(2)\\) no existe.'
 ETQ = {'Q': r'\text{¿}\lim_{x\to 2}\dfrac{x+1}{x-2}\text{?}', 'F': r'\Longrightarrow\ \text{no existe}', 'EX': 'x', 'EY': 'y', 'XA': 'x=2', 'CF': r'y=\dfrac{x+1}{x-2}',
        'N1': '2+1=%s' % t(f.num(2)), 'N2': '2-2=%s' % t(f.den(2)), 'N3': r'\dfrac{3}{0}\text{: indefinido}', 'PD1': r'(2{,}2;\ %s)' % t(f(Fr('2.2'))), 'PD2': r'(2{,}1;\ %s)' % t(f(Fr('2.1'))), 'PI1': r'(1{,}8;\ {%s})' % t(f(Fr('1.8'))), 'PI2': r'(1{,}9;\ {%s})' % t(f(Fr('1.9'))),
-       'BL': t(2 - delta(10)), 'BR': t(2 + delta(10)), 'N4': r'0\lt |x-2|\lt %s\ \Rightarrow\ |f(x)|\gt 10' % t(delta(10)), 'N5': r'\lim_{x\to 2^{+}}f(x)=+\infty', 'N6': r'\lim_{x\to 2^{-}}f(x)=-\infty', 'N7': r'\text{no hay límite en }2',
+       'BL': t(2 - delta(10)), 'BR': t(2 + delta(10)), 'T10': r'\text{tope }10', 'TM10': '-10', 'N4': r'0\lt |x-2|\lt %s\ \Rightarrow\ |f(x)|\gt 10' % t(delta(10)), 'N5': r'\lim_{x\to 2^{+}}f(x)=+\infty', 'N6': r'\lim_{x\to 2^{-}}f(x)=-\infty', 'N7': r'\text{no hay límite en }2',
        'R1': r'f(x)=\dfrac{x+1}{x-2};\ \ \text{lugar: }2', 'R2': r'2+1=%s;\ \ 2-2=%s;\ \ \dfrac{3}{0}\text{ indefinido}' % (t(f.num(2)), t(f.den(2))), 'R3': r'f(2{,}2)=%s;\ \ f(2{,}1)=%s:\ \text{sube}' % (t(f(Fr('2.2'))), t(f(Fr('2.1')))),
        'R4': r'f(1{,}8)=%s;\ \ f(1{,}9)=%s:\ \text{baja}' % (t(f(Fr('1.8'))), t(f(Fr('1.9')))), 'R5': r'0\lt |x-2|\lt %s\ \Rightarrow\ |f(x)|\gt 10' % t(delta(10)), 'R6': r'\lim_{x\to 2^{+}}f(x)=+\infty;\ \ \lim_{x\to 2^{-}}f(x)=-\infty', 'R7': r'\text{ningún número sirve: no hay límite en }2'}
 ETT = {'EX': 'x', 'EY': 'y', 'XA': 'x=2', 'CF': r'y=\dfrac{x+1}{x-2}'}
 for K in (10, 15, 20, 25, 30):
-    o = tope(K); ETT.update({'TK%d' % K: 'K=%d' % K, 'TM%d' % K: '-K=-%d' % K, 'BL%d' % K: r'2-\delta=' + t(o['lo']), 'BR%d' % K: r'2+\delta=' + t(o['hi']), 'PR%d' % K: r'(%s;\ %s)' % (t(o['xr']), t(o['yr'])), 'PL%d' % K: r'(%s;\ {%s})' % (t(o['xl']), t(o['yl'])), 'NB%d' % K: r'0\lt |x-2|\lt ' + t(o['d']), 'NF%d' % K: r'|f(x)|\gt %d' % K})
+    o = tope(K); ETT.update({'TK%d' % K: 'K=%d' % K, 'TM%d' % K: '-K=-%d' % K, 'BL%d' % K: r'2-\delta=' + t(o['lo']), 'BR%d' % K: r'2+\delta=' + t(o['hi']), 'PR%d' % K: r'(%s;\ %s)' % (t(o['xr']), t(o['yr'])), 'PL%d' % K: r'(%s;\ {%s})' % (t(o['xl']), t(o['yl'])), 'CD%d' % K: r'\delta=' + t(delta(K)), 'NB%d' % K: r'0\lt |x-2|\lt ' + t(o['d']), 'NF%d' % K: r'|f(x)|\gt %d' % K})
 ETV = {'EX': 'x', 'EY': 'y', 'CF': r'y=\dfrac{x+1}{x-2}'}
 for n_ in range(-7, 8):
     s, d, x = vdat(n_); j = n_ + 7
@@ -366,6 +369,15 @@ for (i = -7; i <= 7; i++) out.vivo.pos.push([i, V.readout({n:i})[0][1], V.captio
 [-6.6, -0.6, -0.4, 0.3, 0.6, 3.4, 6.51].forEach(function(z){ out.vivo.inter.push([z, V.readout({n:z})[0][1], V.caption({n:z})]); });
 for (i = 0; i <= 1000; i++){ v = {}; V.anim.apply(i/1000, v); out.vivo.anim.push(v.n); }
 out.vivo.def = [V.readout({})[0][1], V.caption({})];
+/* lienzo simulado: no dibuja nada; solo anota qué rótulos TeX quedan a la vista (S.lab con su último argumento en true) */
+function vis(def, v){ var on = [], nada = function(){ return 0; }, ctx = new Proxy({canvas:{clientWidth:340}, measureText:function(t){ return {width:6*String(t).length}; }}, {get:function(o, k){ return k in o ? o[k] : nada; }, set:function(){ return true; }}),
+  S = new Proxy({ctx:ctx, C:new Proxy({}, {get:function(){ return '#000'; }}), W:def.world, world:def.world, w:340, h:340*def.aspect, X:function(x){ return (x - def.world.x0)*340/(def.world.x1 - def.world.x0); }, Y:function(y){ return (def.world.y1 - y)*340/(def.world.x1 - def.world.x0); }, lab:function(id, x, y, ax, ay, ver){ if (ver) on.push(id); }}, {get:function(o, k){ return k in o ? o[k] : nada; }});
+  def.draw(S, v); return on.sort(); }
+out.vis = {idea:[], tope:[], vivo:[], tdes:[], vdes:[]};
+for (k = 1; k <= 7; k++) out.vis.idea.push(vis(I, {paso:k, u:1}));
+for (i = 0; i <= 1000; i++){ v = {}; P.anim.apply(i/1000, v); out.vis.tope.push([v.K, vis(P, v)]); v = {}; V.anim.apply(i/1000, v); out.vis.vivo.push([v.n, vis(V, v)]); }
+[10, 15, 20, 25, 30].forEach(function(K){ var w = {K:K}; P.onInput(w); out.vis.tdes.push([K, vis(P, w)]); });
+for (i = -7; i <= 7; i++){ v = {n:i}; V.onInput(v); out.vis.vdes.push([i, vis(V, v)]); }
 console.log(JSON.stringify(out));
 """
 if shutil.which('node') is None: ok(False, 'no hay node: las lecturas de las escenas no se pudieron evaluar con su código')
@@ -405,7 +417,8 @@ if shutil.which('node') is not None and R:
     for z, lect, cap in V['inter']:
         i = int(Fr(str(z)) + Fr(1, 2)) if z >= 0 else -int(-Fr(str(z)) + Fr(1, 2)); i = int(round(z)); ok(lect == ro_vivo(i) and cap == cap_vivo(i), 'ind-vivo: con posición %s no se calcula con la posición redondeada %d' % (z, i))
     ok(V['def'] == [ro_vivo(4), cap_vivo(4)], 'ind-vivo: valor inicial')
-    an = V['anim']; ok(all(-7 <= z <= 7 for z in an) and an[0] == 7 and an[-1] == 0 and an[340] == 1 and an[520] == -7 and an[850] == -1 and an[970] == 0 and max(abs(an[i + 1] - an[i]) for i in range(1000)) < 0.2, 'ind-vivo: la animación va de 7 a 1, cruza a −7, vuelve a −1 y termina en 0, sin saltos')
+    an = V['anim']; ok(all(-7 <= z <= 7 for z in an) and an[0] == 7 and an[-1] == 0 and an[350] == 1 and an[500] == -7 and an[860] == -1 and an[970] == 0 and max(abs(an[i + 1] - an[i]) for i in range(1000)) < 0.2, 'ind-vivo: la animación va de 7 a 1, cruza a −7, vuelve a −1 y termina en 0, sin saltos')
+    ok(all(sum(1 for z in an if z == q_) >= 25 for q_ in range(-7, 8)) and V['run'] >= 56000 and [z for i, z in enumerate(an[:331]) if z == int(z) and (i == 0 or an[i - 1] != z)] == [7, 6, 5, 4, 3, 2, 1] and [z for i, z in enumerate(an[510:841]) if z == int(z) and (i == 0 or an[510 + i - 1] != z)][-7:] == [-7, -6, -5, -4, -3, -2, -1], 'ind-vivo: la animación no se detiene en cada una de las quince posiciones (al menos 25 milésimas del recorrido en cada una)')
     # todas las líneas de todas las lecturas: largo (para que quepan en un teléfono), valores de función y cada igualdad numérica recalculada
     todas = [z for tx in [I['lect'][-1]] + [x[1] for x in P['pos']] + [x[1] for x in V['pos']] for l in tx[len('\\begin{aligned}'):-len('\\end{aligned}')].split('\\\\[5pt]') for z in l.split(Q)]
     largo = lambda z: len(re.sub(r'\\[a-zA-Z]+|[{}&^_]', '', re.sub(r'&\\textbf\{\d+\.\}\\ \\ ', '', z)).replace('  ', ' '))
@@ -420,6 +433,91 @@ if shutil.which('node') is not None and R:
         tp = pathlib.Path(td)/'lectura.html'; tp.write_text('\n'.join('<p>\\(%s\\)</p>' % w_ for w_ in tz), encoding='utf-8')
         if '--ver' in sys.argv: print(subprocess.run([sys.executable, str(VTEX), str(tp)], capture_output=True, text=True).stdout[-1500:])
         ok(vtex('lecturas de las escenas', tp, 230) >= 230, 'lecturas: pocas igualdades numéricas evaluadas')
+
+# ───────── v002: lo que corrigió la revisión independiente ─────────
+# imprecisiones: las cuatro frases observadas ya no están, y están las que las reemplazan
+for s in ('Lo que decide es el numerador', 'se pega a esa recta sin tocarla', 'En ese caso también se dice que la función no está', r'distinto de \(0\), el límite no existe. Si también da'): ok(s not in A, 'sigue en la hoja una frase imprecisa: ' + s)
+for s in (r'denominador \(0\) con numerador distinto de \(0\), no hay límite; denominador \(0\) con numerador \(0\), hay que transformar, y puede haber límite o no',
+          r'es el caso 3, la forma \(\dfrac{0}{0}\), y la sustitución no decide', 'Esa es la definición: la dan los laterales, no el dibujo', r'porque el denominador vale \(0\) en \(a\) y \(f(a)\) no existe; eso no vale para toda función',
+          r'y arriba y abajo hay polinomios (expresiones como \(x+1\) o \(3x-3\); se explican en el tercer recuadro), con el de abajo distinto de \(0\) en los lugares vecinos de \(a\), el límite no existe',
+          r'&\text{y }D(x)\ne 0\text{ cerca de }a\text{ (sin contar }a\text{)}\\', 'Pero las dos frases no dicen lo mismo: «no está acotada» pide menos', r'cumplen \(|f(x)|\le K\)', 'En esta hoja se demuestra esto último, que es más fuerte'): esta(s, 'v002, imprecisiones: ' + s)
+LED = A[A.index('<p class="lede">'):A.index('</p>', A.index('<p class="lede">'))]
+ok('el límite no existe' in LED and LED.index('polinomios') < LED.index('el límite no existe') and LED.index('lugares vecinos') < LED.index('el límite no existe'), 'entradilla: «el límite no existe» va con su condición en la misma frase')
+ok(not re.search(r'sin tocarla|nunca la toca|no la toca', A + E), 'asíntota: no se afirma que la gráfica no toca la recta')
+# P4: lo usado sin demostrar, avisado
+AV = A[A.index('Aviso de rigor'):A.index('</div>', A.index('Aviso de rigor'))]
+for s in ('un número positivo es igual a su valor absoluto y un número negativo es el opuesto de su valor absoluto', r'si \(u\gt 0\), \(|u|=u\); si \(u\lt 0\), \(|u|=-u\)', r'\(|u|\gt 0\) si \(u\ne 0\), y \(|L|\ge 0\) para todo número \(L\)',
+          'sumar o restar un mismo número a los dos lados de una igualdad la mantiene', r'multiplicar o dividir los dos lados de una igualdad por un mismo número distinto de \(0\) la mantiene', r'\(\dfrac{p}{q}\cdot \dfrac{s}{t}=\dfrac{p\cdot s}{q\cdot t}\)', 'la mitad de un número positivo es positiva y la mitad de un número negativo es negativa'):
+    ok(s in AV, 'v002, aviso de rigor: falta ' + s)
+for u_ in [Fr(i, 3) for i in range(-30, 31)]:
+    ok((abs(u_) == u_ if u_ > 0 else True) and (abs(u_) == -u_ if u_ < 0 else True) and (abs(u_) > 0 if u_ != 0 else abs(u_) == 0) and (u_/2 > 0) == (u_ > 0) and (u_/2 < 0) == (u_ < 0), 'reglas del valor absoluto y de la mitad, en u = %s' % u_)
+for p_, q_, s_, t_ in ((Fr(3), Fr(2), Fr(20), Fr(3)), (Fr(-7, 3), Fr(5), Fr(2, 9), Fr(-4))): ok(p_/q_*(s_/t_) == (p_*s_)/(q_*t_), 'producto de fracciones')
+# P5: cada prueba con la comparación que la pone dentro de la banda
+ok(Fr('2.05') - 2 == Fr('0.05') < delta(15) == Fr('0.1') and Fr('2.1') - 2 == Fr('0.1') == 2 - Fr('1.9') < delta(10), 'P5: comparaciones con la banda')
+for s in (r'en \(2{,}05\): su distancia a \(2\) es \(2{,}05-2=0{,}05\), y \(0{,}05\lt 0{,}1\), así que está a menos de \(0{,}1\) de \(2\)', r'los lugares \(2{,}1\) y \(1{,}9\) están a \(0{,}1\) de \(2\), y \(0{,}1\lt 0{,}15\)',
+          r'\(|2{,}12-2|=|0{,}12|=0{,}12\) y \(0{,}12\lt 0{,}15\)', r'\(|1{,}88-2|=|{-0{,}12}|=0{,}12\) y \(0{,}12\lt 0{,}15\)', r'\(|2{,}04-2|=|0{,}04|=0{,}04\) y \(0{,}04\lt 0{,}05\)', r'\(|1{,}96-2|=|{-0{,}04}|=0{,}04\) y \(0{,}04\lt 0{,}05\)'): esta(s, 'v002, P5: ' + s)
+# P6: una operación por línea
+for s in (r'<br>\({}=\dfrac{|b|\cdot 2K}{2\cdot |b|}\) — producto de fracciones' + '\n      ' + r'<br>\({}=\dfrac{2K}{2}\) — se simplifica \(|b|\), que no vale \(0\)' + '\n      ' + r'<br>\({}=K\) — se simplifica el \(2\)',
+          r'<br>\(|b|-\dfrac{|b|}{2}\lt |N(x)|\) — se resta \(\dfrac{|b|}{2}\) a los dos lados' + '\n      ' + r'<br>\(\dfrac{|b|}{2}\lt |N(x)|\) — se hace la resta de la izquierda',
+          r'\(|b|-\dfrac{|b|}{2}=\dfrac{2|b|}{2}-\dfrac{|b|}{2}\), y \(\dfrac{2|b|}{2}-\dfrac{|b|}{2}=\dfrac{2|b|-|b|}{2}=\dfrac{|b|}{2}\)', r'\(b-\dfrac{b}{2}=\dfrac{2b}{2}-\dfrac{b}{2}=\dfrac{2b-b}{2}=\dfrac{b}{2}\)', r'\(N(x)\lt b+\dfrac{-b}{2}\)',
+          r'\(\dfrac{2K}{|b|}\cdot \dfrac{|b|}{2K}=\dfrac{2K\cdot |b|}{|b|\cdot 2K}=1\)', r'\(x_{0}-a=a+\dfrac{m}{2}-a=\dfrac{m}{2}\)',
+          r'<br>\(2x-6=0\) — lo que se busca' + '\n      ' + r'<br>\(2x=6\) — se suma \(6\) a los dos lados' + '\n      ' + r'<br>\(x=3\) — se divide por \(2\) a los dos lados',
+          r'<br>\(3x-3\lt 0\) — lo que se busca' + '\n      ' + r'<br>\(3x\lt 3\) — se suma \(3\) a los dos lados' + '\n      ' + r'<br>\(x\lt 1\) — se divide por \(3\), positivo',
+          r'<br>\(2x-6\gt 0\) — lo que se busca' + '\n      ' + r'<br>\(2x\gt 6\) — se suma \(6\) a los dos lados' + '\n      ' + r'<br>\(x\gt 3\) — se divide por \(2\), positivo',
+          r'<br>\(2x+1\gt 0\) — lo que se busca' + '\n      ' + r'<br>\(2x\gt -1\) — se resta \(1\) a los dos lados' + '\n      ' + r'<br>\(x\gt -0{,}5\) — se divide por \(2\), positivo'): esta(s, 'v002, P6: ' + s)
+ok(A.count(r'<br>\(x-1=0\) — el factor vale \(0\)' + '\n      ' + r'<br>\(x-1+1=0+1\) — se suma \(1\) a los dos lados' + '\n      ' + r'<br>\(x=1\) — se hacen las dos sumas') == 2, 'v002, P6: el despeje de x − 1 = 0, línea por línea, en los ejemplos 2 y 3')
+ok('se simplifican el' not in A, 'v002, P6: queda una línea con dos simplificaciones')
+# cada desarrollo «línea por línea» va como líneas de texto (ecuación — lo que se hizo), que se acomodan al ancho de un teléfono; el único bloque alineado que queda es la regla del encabezado
+LIN = re.findall(r'<br>\\\((.*?)\\\) — ([^\n<]+)', A)
+ok(A.count('\\begin{aligned}') == 1 and '&&' not in A and len(LIN) == 42 and all(len(b_.strip()) >= 10 for a_, b_ in LIN), 'v002: líneas de desarrollo sin su operación nombrada, o queda un bloque alineado ancho (%d líneas)' % len(LIN))
+for x in [Fr(i, 8) for i in range(-80, 81)]:
+    ok(len(set([x - 1 == 0, x - 1 + 1 == 0 + 1, x == 1])) == 1 and len(set([2*x - 6 == 0, 2*x == 6, x == 3])) == 1 and len(set([3*x - 3 < 0, 3*x < 3, x < 1])) == 1 and len(set([2*x - 6 > 0, 2*x > 6, x > 3])) == 1 and len(set([2*x + 1 > 0, 2*x > -1, x > Fr(-1, 2)])) == 1 and len(set([x + 2 == 0, x + 2 - 2 == 0 - 2, x == -2])) == 1, 'P6: las líneas de un despeje no son equivalentes en x = %s' % x)
+for bb in (Fr(3), Fr(-3), Fr(1, 2), Fr(-7, 3)):
+    ok(bb - bb/2 == 2*bb/2 - bb/2 == (2*bb - bb)/2 == bb/2 and bb + (-bb)/2 == bb - bb/2 and abs(bb) - abs(bb)/2 == 2*abs(bb)/2 - abs(bb)/2 == (2*abs(bb) - abs(bb))/2 == abs(bb)/2, 'P6: la resta b − b/2 desarrollada, b = %s' % bb)
+    for KK in (Fr(1, 3), Fr(10), Fr(250)): ok(abs(bb)/2*(2*KK/abs(bb)) == (abs(bb)*2*KK)/(2*abs(bb)) == 2*KK/2 == KK and (2*KK/abs(bb))*(abs(bb)/(2*KK)) == (2*KK*abs(bb))/(abs(bb)*2*KK) == 1, 'P6: las simplificaciones del paso 8, una por una')
+    for mm in (Fr(1, 5), Fr(3)): ok((bb + mm/2) - bb == mm/2 and 0 < mm/2 < mm, 'P6: distancia de x₀ a a')
+# P7 y P8: ejercicio C
+for s in (r'<br>\(\dfrac{600}{12-x}\gt K\) — lo que se quiere' + '\n      ' + r'<br>\(600\gt K\cdot(12-x)\) — se multiplica por \(12-x\)' + '\n      ' + r'<br>\(\dfrac{600}{K}\gt 12-x\) — se divide por \(K\)' + '\n      ' + r'<br>\(\dfrac{600}{K}+x\gt 12\) — se suma \(x\)' + '\n      ' + r'<br>\(x\gt 12-\dfrac{600}{K}\) — se resta \(\dfrac{600}{K}\)',
+          r'se multiplican los dos lados por \(12-x\), que es positivo porque \(x\lt 12\)', r'se dividen los dos lados por \(K\), que es positivo', r'con \(\delta=\dfrac{600}{K}\)',
+          r'\(\dfrac{600}{6000}=0{,}1\) y \(12-0{,}1=11{,}9\)', r'\(12-11{,}95=0{,}05\) y \(T(11{,}95)=\dfrac{600}{0{,}05}=12000\), y \(12000\gt 6000\)', r'como \(x\lt 12\), se resta \(x\) a los dos lados y queda \(0\lt 12-x\)',
+          r'\(\dfrac{600}{12-x}\cdot(12-x)=600\)', 'es lo que cabe en el estanque dividido por lo que el agua aumenta cada minuto',
+          r'\(600\) son los litros que caben, \(12\) son los litros por minuto que entrega la manguera y \(x\) son los litros por minuto que se pierden por la fuga',
+          r'el agua aumenta en \(12-2=10\) litros por minuto y el estanque se llena en \(\dfrac{600}{10}=60\) minutos, es decir, \(T(2)=60\); comprobación: \(60\cdot 10=600\) litros'): esta(s, 'v002, ejercicio C: ' + s)
+ok(T(2) == 60 == Fr(600, 12 - 2) and 60*10 == 600 and Fr(600, 6000) == Fr('0.1') and 12 - Fr('0.1') == Fr('11.9') and T(Fr('11.95')) == 12000 > 6000 and Fr('11.9') < Fr('11.95') < 12, 'ejercicio C: el caso numérico del modelo y el del tope 6000')
+for K in (Fr(60), Fr(6000), Fr(123456, 7)):   # la definición de +∞ por la izquierda, con δ = 600/K, en una rejilla del modelo
+    for i in range(1, 400):
+        x = 12 - 600/K*Fr(i, 400)
+        if 0 <= x < 12: ok(T(x) > K, 'ejercicio C e): con δ = 600/K, T(%s) no supera %s' % (x, K))
+# P10: lecturas y términos en su primera aparición
+for s in (r'\(\delta_{1}\) y \(\delta_{2}\) se leen «delta sub uno» y «delta sub dos»', r'el <b>valor absoluto</b> de un número es su <b>tamaño</b>, el número sin su signo', 'Una <b>desigualdad</b> son dos expresiones unidas por un signo de comparación', 'Una <b>igualdad</b> son dos expresiones unidas por el signo igual',
+          'Una <b>función constante</b> es la que vale lo mismo en todos los lugares', r'\((2{,}2;\ 16)\) se lee «el punto de \(x\) igual a \(2{,}2\) e \(y\) igual a \(16\)»', 'se separan con punto y coma porque la coma ya se usa en los decimales',
+          r'\(x^{2}\) se lee «\(x\) al cuadrado» y es la potencia \(x\cdot x\)', r'\(f(x)\) se lee «\(f\) de \(x\)»', r'el signo \(\ne\) se lee «distinto de»', r'\(N(a)\) se lee «\(N\) de \(a\)»', r'\(\ge\), «mayor o igual que»',
+          r'\(\lim_{x\to 2^{+}}f(x)=+\infty\) se lee «el límite de \(f\) de \(x\), cuando \(x\) tiende a \(2\) por la derecha, es más infinito»', 'Las barras \\(|\\ \\ |\\) se leen «valor absoluto»', r'un <b>tope</b> es un número positivo que se elige como altura máxima'): esta(s, 'v002, P10: ' + s)
+def antes(x, y, m): ok(x in A and y in A and A.index(x) < A.index(y), 'P10: «%s» no queda explicado antes de usarse (%s)' % (m, y[:40]))
+antes('se lee «distinto de»', r'\(3\ne 0\); el denominador', '≠'); antes('se leen «valor absoluto»', 'la desigualdad triangular', '| |'); antes('Una <b>desigualdad</b>', 'la desigualdad triangular', 'desigualdad'); antes('Una <b>función constante</b>', 'el límite de una función constante', 'función constante')
+antes('se lee «el punto de', r'<li><b>Verde:</b>', 'punto (x; y)'); antes('al cuadrado', r'\(0^{2}=0\cdot 0=0\)', 'exponente 2'); antes('es su <b>tamaño</b>', 'se le pide que su tamaño', 'tamaño'); antes('«delta sub uno»', r'existe \(\delta_{1}\gt 0\)', 'δ₁')
+antes(r'\(\ge\) («mayor o igual que»)', r'\(|L|\ge 0\) para todo', '≥'); antes('El <b>inverso</b> de un número', 'el menor tiene el inverso mayor', 'inverso'); antes('El <b>opuesto</b> de un número', 'es el opuesto de su valor absoluto', 'opuesto'); antes('quiere decir «\\(x\\) se acerca a \\(a\\)»', 'si el numerador tiende a un número', 'tiende')
+# escenas: los rótulos con números van solo cuando la figura está detenida en el valor que dicen (lienzo simulado con el código real)
+if shutil.which('node') is not None and R:
+    Z = R['vis']; FIJ_T = {'EX', 'EY', 'XA', 'CF'}; FIJ_V = {'EX', 'EY', 'CF'}
+    ok({'T10', 'TM10'} <= set(Z['idea'][6]) and {'T10', 'TM10'} <= set(Z['idea'][4]) and not ({'T10', 'TM10'} & set(Z['idea'][3])), 'ind-idea: «tope 10» y «−10» son rótulos TeX y aparecen en el paso 5')
+    ok("frase('tope" not in E and "frase('−" not in E, 'ind-idea: «tope 10» o «−10» siguen como texto plano')
+    nt = 0
+    for K, on in Z['tope']:
+        if abs(K - round(K)) < 1e-9 and round(K) % 5 == 0: K = int(round(K)); ok(set(on) == FIJ_T | {x + str(K) for x in ('TK', 'TM', 'BL', 'BR', 'CD', 'PR', 'PL', 'NB', 'NF')}, 'ind-tope: detenido en K = %s, los rótulos a la vista no son los de ese tope: %s' % (K, on))
+        else: nt += 1; ok(set(on) == FIJ_T, 'ind-tope: en la transición (K = %s) queda a la vista un rótulo con números: %s' % (K, on))
+    ok(nt >= 150, 'ind-tope: no se probaron transiciones')
+    for K, on in Z['tdes']: ok(set(on) == FIJ_T | {x + str(K) for x in ('TK', 'TM', 'BL', 'BR', 'CD', 'PR', 'PL', 'NB', 'NF')}, 'ind-tope con el deslizador en %s: rótulos' % K)
+    nt = 0
+    def rot_vivo(i): return FIJ_V | {x + str(i + 7) for x in ('XV', 'DI', 'NU', 'DE', 'CO')} | ({'PP' + str(i + 7)} if i else set())
+    for n_, on in Z['vivo']:
+        if abs(n_ - round(n_)) < 1e-9: ok(set(on) == rot_vivo(int(round(n_))), 'ind-vivo: detenido en la posición %s, los rótulos a la vista no son los de esa posición: %s' % (n_, on))
+        else: nt += 1; ok(set(on) == FIJ_V, 'ind-vivo: en la transición (posición %s) queda a la vista un rótulo con números: %s' % (n_, on))
+    ok(nt >= 150, 'ind-vivo: no se probaron transiciones')
+    for i, on in Z['vdes']: ok(set(on) == rot_vivo(i), 'ind-vivo con el deslizador en %d: rótulos' % i)
+    ok("frase('punto fuera del dibujo:'" not in E and E.count("frase('punto fuera'") == 2 and E.count("frase('del dibujo:'") == 2 and "frase('sobre el 2 no hay" not in E, 'frases largas del lienzo partidas en dos líneas')
+    ok('inCota(S, M, A, A + dc' in E and "inNumF(S, M, lmT(i/10, 1)" in E, 'ind-tope: cota de δ y eje x numerado')
+for s in (r'la cota naranja (una línea fina con una punta de flecha en cada extremo) mide la distancia \(\delta\)', r'la cota de la distancia \(\delta\), bajo el eje \(x\)', 'los rótulos con números se quitan un momento'): esta(s, 'v002, animaciones: ' + s)
 
 print('%d comprobaciones (%d igualdades numéricas del texto con verificar_tex; %d valores de función; %d límites escritos)' % (N[0], nv, nval, nl))
 print('Lote 30 H10: sin errores' if not err else 'ERRORES (%d): ' % len(set(err)) + '; '.join(sorted(set(err)))); sys.exit(1 if err else 0)

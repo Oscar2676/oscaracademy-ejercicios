@@ -688,6 +688,16 @@ ok2(not _re2.search(r'aprobad|\bAPR de', _h02, _re2.I), 'la hoja no declara apro
 ok2('el signo dice de qué lado' not in _h02 and 'el signo dice de qué lado' not in _s02 and 'número mide el volumen' not in _h02 and '\\text{área}&=|1200|' in _h02 and '\\text{altura}&=|20|' in _h02 and 'Para tener en cuenta: el signo depende del orden de las columnas' in _h02 and 'Palabras de esta hoja y qué quieren decir' in _h02, 'v008: área y altura con valor absoluto; signo según el orden de las columnas; recuadro de palabras')
 ok2(all(t_ in _h02 for t_ in ('sumar un negativo es restar su opuesto', 'Que sumar \\(0\\) o restar \\(0\\) no cambia un número', '\\(x\\cdot 1=x\\)', 'Que una igualdad se mantiene', 'los dos puntos son el signo de dividir', 'los paréntesis grandes con una tabla dentro')), 'v008: lo usado sin demostrar está avisado y los símbolos tienen su lectura')
 ok2(all(('<b>%s' % t_) in _h02 or ('<b>%s' % t_.capitalize()) in _h02 for t_ in ('incógnita', 'ecuación', 'factor', 'sumando', 'término', 'opuesto', 'producto', 'plano', 'volumen', 'menor', 'aporte', 'paralelepípedo', 'origen', 'vector', 'coordenadas', 'cota', 'aristas', 'diagonal principal', 'matriz', 'entrada')), 'v008: cada término nuevo está en negrita con su explicación')
+# correcciones del revisor independiente (1-dic, sigue v008): puntos 1, 3, 4, 5 y 7
+ok2('En los tres casos de arriba se comprobó con números' not in _h02 and 'solo en dos de los tres casos' in _h02 and 'ahí no se comprobó el volumen ni ninguna propiedad' in _h02 and 2*3*4 == 24 == det3([[2, 0, 0], [0, 3, 0], [0, 0, 4]]) and det3([[1, 1, 0], [2, 2, 1], [3, 3, 0]]) == 0 and det3([[1, 2, 3], [0, 4, 5], [1, 0, 6]]) == 22, 'revisor 1: «La fórmula» dice qué se comprobó y en cuáles casos (caja 24 = 24; dos flechas iguales, 0; matriz A, solo la cuenta, 22)')
+ok2('distancia de la cara de arriba al plano de la base' not in _h02 and '<b>Altura:</b> distancia entre el plano de la base y el plano de la cara opuesta' in _h02 and 'distancia entre el plano de la base (el suelo) y el plano de la cara opuesta' in _h02, 'revisor 3: altura = distancia entre el plano de la base y el plano de la cara opuesta (vale también con h < 0)')
+for _hc in range(-200, 251):  # la cara opuesta es la base trasladada por w: todos sus puntos tienen tercera coordenada h, y la distancia entre los dos planos es |h|
+    _hh = Fr(_hc, 100); _W = (Fr(1, 2), Fr(1, 2), _hh); ok2(set(p_[2] + _W[2] for p_ in ((0, 0, 0), (2, 0, 0), (3, 2, 0), (1, 2, 0))) == {_hh} and abs(_hh - 0) == abs(_hh), 'revisor 3: la cara opuesta está en el plano de tercera coordenada h; distancia al suelo |h|')
+ok2('una flecha que es suma de múltiplos de otras dos queda en el plano de esas dos' in _h02 and 'Que una flecha que es suma de múltiplos de otras dos queda en el plano de esas dos (ejercicio B)' in _h02 and '<b>Múltiplo de una flecha:</b>' in _h02 and (2*2, 2*5, 2*8) == (4, 10, 16) and tuple(2*y_ + (-1)*x_ for x_, y_ in zip((1, 4, 7), (2, 5, 8))) == (3, 6, 9), 'revisor 4: ejercicio B explica por qué la tercera columna queda en el plano de las otras dos, y la regla está en «Se usó sin demostrarlo»')
+ok2(all(t_ in _h02 for t_ in ('<b>Números enteros:</b>', 'Los <b>números enteros</b> son los que no llevan parte decimal', '<b>Paralelos:</b>', 'dos lados son <b>paralelos</b> cuando', '<b>Área:</b> cuánta superficie cubre una figura plana', 'El <b>área</b> de una figura plana es cuánta superficie cubre', '<b>Cuerpo:</b>', '<b>Cara:</b>', '<b>Base:</b>', '<b>Cara opuesta:</b>', '<b>Capacidad:</b>', '<b>Expresión:</b>', '<b>Igualdad:</b>', '<b>Comprobar:</b>', '<b>Demostrar:</b>')), 'revisor 5: área, paralelos, números enteros y los demás términos, en «Palabras de esta hoja» y en su primer uso')
+ok2(_h02.index('Los <b>números enteros</b>') < _h02.index('números enteros cuyo producto') and _h02.index('<b>Paralelos:</b>') < _h02.index('<b>Paralelogramo:</b>') and _h02.index('<b>Cara:</b>') < _h02.index('cuerpo de seis caras') and _h02.index('<b>Cuerpo:</b>') > _h02.index('un cuerpo (una figura del espacio'), 'revisor 5: cada término se explica antes de usarse, o en el mismo lugar')
+ok2('sin descontar el espesor de las paredes ni del fondo' in _h02 and 'se contó el volumen del cuerpo completo como capacidad' in _h02, 'revisor 7: el ejercicio C avisa que se toma el volumen del cuerpo como capacidad, sin el espesor de las paredes')
+ok2('primero \\(24+10+(-12)=34+(-12)\\) y debajo \\(34+(-12)=22\\)' in _h02 and 'Lee la franja «Qué muestra», arriba de la figura' in _h02, 'revisor 2 y 6: «Cómo leer» nombra la franja de la escena de volumen y las dos filas del paso 5')
 # (2) las cuentas, escritas a mano
 for _hc in range(-200, 251):
     _hh = Fr(_hc, 100); _D = det3([[1, 2, Fr(1, 2)], [2, 0, Fr(1, 2)], [0, 0, _hh]])
@@ -779,6 +789,14 @@ if _esc:
         _nl = _lee(_lineas(_e['est'][4]['lectura']), _ENVS, _n + ' lectura'); ok2(_nl >= (3 if _n == 'det3-idea' else 18), _n + ': igualdades evaluadas en la lectura: %d' % _nl)
         _lab = dict((l_[0], l_[1]) for l_ in _e['labels']); _nr = _c02[1]
         for j_ in range(1, 6): _trozos(_lab['R%d' % j_], _ENVS, _n + ' registro R%d' % j_)
+        # corrección del revisor (punto 6): en det3-num la suma del paso 5 va en dos filas del registro, una operación en cada una; det3-idea no lleva segunda fila
+        ok2(('R6' in _lab) == (_n == 'det3-num'), _n + ': segunda fila del paso 5 del registro solo en la escena con números')
+        if _n == 'det3-num':
+            ok2(_lab['R5'] == '24+10+(-12)=34+(-12)' and _lab['R6'] == '34+(-12)=22' and all(_lab['R%d' % j_].count('=') <= (1 if j_ >= 5 else 2) for j_ in range(1, 7)), 'det3-num: la suma del paso 5 queda en dos filas, una operación (un signo igual) en cada una')
+            _trozos(_lab['R6'], _ENVS, _n + ' registro R6'); ok2(24 + 10 + (-12) == 34 + (-12) and 34 + (-12) == 22, 'det3-num: las dos filas del paso 5, a mano')
+            ok2(all((s_['labs'].get('R6') is not None) == (j_ == 4) for j_, s_ in enumerate(_e['est'])), 'det3-num: la segunda fila del paso 5 aparece solo en el paso 5')
+            # la segunda fila cabe en el lienzo: su centro queda a más de 12 px del borde de abajo (lienzo de prueba de 340 px de ancho)
+            ok2(_e['est'][4]['labs']['R6'][1] + 12 <= 340*_e['aspect'] and _e['est'][4]['labs']['R6'][1] - _e['est'][4]['labs']['R5'][1] >= 20, 'det3-num: la segunda fila del paso 5 cabe en el lienzo y no se encima con la primera')
         ok2(_c02[1] - _nr >= (3 if _n == 'det3-idea' else 8), _n + ': igualdades evaluadas en el registro')
         for j_, s_ in enumerate(_e['est']):
             _frases(s_['txt'], _n)
@@ -799,13 +817,27 @@ if _esc:
         _frases(s_['txt'], 'det3-vol')
         for id_ in ('VA', 'VV'): _trozos(s_['din'][id_].replace('|h|=', '|%s|=' % ('(%s)' % float(hh_) if hh_ < 0 else float(hh_))).replace('.', '{,}'), [dict(h=hh_)], 'det3-vol rótulo ' + id_)
         ok2(s_['din']['VV'].endswith('=' + ('%.2f' % float(4*abs(hh_))).replace('.', '{,}')) and ('=' + ('%.2f' % float(abs(hh_))).replace('.', '{,}')) in s_['din']['VA'] and ('%.2f' % float(4*hh_)).replace('.', '{,}').replace('-0{,}00', '0{,}00') in s_['pie'], 'det3-vol: altura, volumen y pie con los valores exactos (h = %s)' % hh_)
-    for s_ in _e['est']: ok2(all(s_['labs'].get(i_) is not None for i_ in ('PU', 'PV', 'PW', 'AX', 'AY', 'AZ', 'AO', 'BA', 'CH', 'AH', 'VW', 'VA', 'VV', 'gz-2', 'gz-1', 'gz1', 'gz2', 'gz3', 'SU', 'gx1', 'gx2', 'gx3', 'gx4', 'gy1', 'gy2')), 'det3-vol: ejes con su escala, suelo rotulado, coordenadas de u y v, base, marca h, cota de altura y valores quedan siempre a la vista')
+    for s_ in _e['est']: ok2(all(s_['labs'].get(i_) is not None for i_ in ('PU', 'PV', 'PW', 'AX', 'AY', 'AZ', 'AO', 'BA', 'CH', 'AH', 'VW', 'VA', 'VV', 'QS', 'gz-2', 'gz-1', 'gz1', 'gz2', 'gz3', 'SU', 'gx1', 'gx2', 'gx3', 'gx4', 'gy1', 'gy2')), 'det3-vol: ejes con su escala, suelo rotulado, coordenadas de u y v, base, marca h, cota de altura y valores quedan siempre a la vista')
     for s_ in _e['est']: ok2(s_['labs']['CH'][0] - s_['labs']['AH'][0] >= 40 and abs(s_['labs']['CH'][0] - s_['labs']['PW'][0]) + abs(s_['labs']['CH'][1] - s_['labs']['PW'][1]) >= 18, 'det3-vol: la letra h queda separada de la cota de altura y de su rótulo')
+    # correcciones del revisor (punto 2 y rótulos): franja de tres líneas, sin «con signo»; rótulos que no se enciman ni se cortan
+    for s_ in _e['est'] + _e['rec']:
+        ok2(s_['txt'].count('el volumen es el valor absoluto') == 1 and s_['txt'].count('del determinante: área de la base por altura.') == 1 and s_['txt'].count('El signo vale con el orden') == 1 and s_['din']['QS'] == '\\small\\vec u,\\ \\vec v,\\ \\vec w', 'det3-vol: la franja dice que el volumen es el valor absoluto del determinante y que el signo vale con el orden u, v, w (h = %s)' % s_['h'])
+    def _caja(s_, id_, w_, h_, ax_=-50): x_, y_ = s_['labs'][id_]; return (x_ + w_*ax_/100.0, y_ - h_/2.0, x_ + w_*(100 + ax_)/100.0, y_ + h_/2.0)
+    def _libre(a_, b_): return a_[2] <= b_[0] or b_[2] <= a_[0] or a_[3] <= b_[1] or b_[3] <= a_[1]
+    for s_ in _e['est']:
+        hh_ = s_['h']; w_ = _caja(s_, 'PW', 17, 17)
+        # medidas de los rótulos tomadas de las capturas (px): letra de w 17 × 17; marca 1 del eje y 13 × 16; O 18 × 16; marca 1 del eje x 13 × 16; «altura |h|» en dos renglones, 36 px de ancho, alineado a la derecha
+        if hh_ > -0.35: ok2(_libre(w_, _caja(s_, 'gy1', 13, 16)) and _libre(w_, _caja(s_, 'AO', 18, 16, -100)) and _libre(w_, _caja(s_, 'gx1', 13, 16)) and _libre(w_, _caja(s_, 'CH', 16, 16)), 'det3-vol: la letra de w no se encima con la marca 1 del eje y, con la O, con la marca 1 del eje x ni con la letra h (h = %s)' % hh_)
+        ok2(_libre(_caja(s_, 'CH', 16, 16), _caja(s_, 'AO', 18, 16, -100)), 'det3-vol: la letra h no se encima con la O (h = %s)' % hh_)
+        # a 390 px el lienzo mide 298 px: el origen queda a 3,1/8,3 de ese ancho y el rótulo de la altura no puede salirse por la izquierda
+        ok2(298*3.1/8.3 - (340*3.1/8.3 - s_['labs']['AH'][0]) - 36 >= 4, 'det3-vol: «altura |h|» no se corta a la izquierda en un teléfono de 390 px')
+        ok2(s_['labs']['AX'][0] >= 340*(4.875 + 3.1)/8.3 and s_['labs']['AX'][0] + 7 <= 340, 'det3-vol: la letra x queda más allá del cuerpo (que llega hasta 4,875) y dentro del lienzo')
+    ok2(_e['world']['y1'] == 5.7 and abs(_e['aspect'] - 11.2/8.3) < 1e-12 and 340*_e['aspect']*(5.7 - 3.45)/11.2 - 8 >= 68, 'det3-vol: la franja de tres líneas (68 px) no tapa la letra z del eje')
     _rec = _e['rec']; _z = [r_['p'] for r_ in _rec if r_['h'] == 0]
     ok2(_rec[0]['h'] == 2.5 and _rec[-1]['h'] == -2 and all(_rec[j_]['h'] >= _rec[j_ + 1]['h'] for j_ in range(1000)) and len(_z) >= 240 and min(_z) <= 0.38 and max(_z) >= 0.62 and (max(_z) - min(_z))*_e['run'] >= 6000, 'det3-vol: la reproducción baja de 2,5 a −2, pasa exactamente por h = 0 y se detiene ahí al menos 6 s')
     ok2(max(abs(_rec[j_]['h'] - _rec[j_ + 1]['h']) for j_ in range(1000)) < 0.012, 'det3-vol: h avanza sin saltos')
     ok2(all(0 < len(l_) <= 45 for l_ in _re2.findall(r"dtQue\(S, '([^']*)', '([^']*)'\)", _s02)[0]) and all(0 < len(l_) <= 45 for m_ in _re2.findall(r"que:\['([^']*)', '([^']*)'\]", _s02) for l_ in m_), 'franjas «Qué muestra» de 45 caracteres o menos por línea')
-ok2(_s02.count('dtQue(') == 2 and _s02.count('dtPasos(') == 2 and _s02.count('oaRegF(') == 1 and _s02.count("OA.scene('det3-") == 3 and 'fillText(\'paso' not in _s02, 'escenas: franja, lectura con dtPasos y registro con frases')
+ok2('con signo: base por altura' not in _s02 and 'el determinante es el volumen' not in _s02 and len('El signo vale con el orden') <= 45 and _s02.count('dtQue(') == 2 and _s02.count('dtPasos(') == 2 and _s02.count('oaRegF(') == 1 and _s02.count("OA.scene('det3-") == 3 and 'fillText(\'paso' not in _s02, 'escenas: franja, lectura con dtPasos y registro con frases')
 print('H02 v008: %d comprobaciones (%d igualdades leídas de la hoja y de las escenas), %d errores' % (_c02[0], _c02[1], len(set(m_ for m_ in err if m_.startswith('H02 v008')))))
 for m_ in sorted(set(m_ for m_ in err if m_.startswith('H02 v008')))[:40]: print('   ·', m_)
 # <<< H02 v008

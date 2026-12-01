@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Lote 30 · H11 «Límites de funciones trigonométricas» (v001): comprobación de las cuentas de la hoja. Autocontenido.
+"""Lote 30 · H11 «Límites de funciones trigonométricas» (v002): comprobación de las cuentas de la hoja. Autocontenido.
 
 EXACTO (sin decimales de máquina):
   · racionales con fractions.Fraction;
@@ -17,6 +17,10 @@ NUMÉRICO (math, con tolerancia):
   · la tabla exacta de valores notables se contrasta además con math.sin y math.cos (segundo camino).
 Las lecturas, el registro y los rótulos de las escenas se obtienen de su código real (node), en todos los pasos y en las
 nueve posiciones del deslizador. Lo que el código no puede comprobar se dice al final.
+v002 (corrección tras el revisor independiente): además se comprueba la continuación de cada cadena «&=» de los bloques
+alineados (cada línea contra la anterior), el orden «símbolo → se lee» en la primera aparición, las dos imprecisiones
+corregidas (sen² + cos² = 1 sobre los ejes; el pie H en la mitad de OA, por cuenta), los despejes del ejercicio C y la
+tabla de posiciones de los rótulos de la escena 3.
 Para sembrar errores: variable de entorno H11_PARTES = carpeta con copias de 11.art.html, 11.scene.js y los ayudantes."""
 from fractions import Fraction as Fr
 import json, math, os, pathlib, re, shutil, subprocess, sys
@@ -29,6 +33,14 @@ PARTES = pathlib.Path(os.environ.get('H11_PARTES') or (RAIZ/'taller'/'src'/'l30'
 A = (PARTES/'11.art.html').read_text(encoding='utf-8'); E = (PARTES/'11.scene.js').read_text(encoding='utf-8')
 def dice(*frases):
     for f in frases: ok(f in A, 'la hoja no trae: ' + f)
+def _esq(t):
+    """esqueleto de una fórmula alineada: sin los comentarios (a la derecha o en línea aparte), sin marcas de alineación y sin espacios"""
+    t = re.sub(r'&&.*?(?=\\\\|\\end\{aligned\}|$)', '', t, flags=re.S)
+    t = re.sub(r'\\\\\s*&\\q?quad\s*\\text.*?(?=\\\\|\\end\{aligned\}|$)', '', t, flags=re.S)
+    return re.sub(r'\\q?quad|\s|&|\\\\', '', t)
+def dice2(*frases):
+    for f in frases: ok(f in A or _esq(f) in ESQ_A, 'la hoja no trae (sin contar comentarios ni alineación): ' + f)
+ESQ_A = _esq(A)
 
 # ───────── 0) aritmética exacta: el cuerpo Q(√2, √3) ─────────
 class K:
@@ -250,12 +262,12 @@ def mates_de(h): return re.findall(r'\\\((.*?)\\\)', h, re.S) + re.findall(r'\\\
 T11, I11, C11, ESC = 'Límites de funciones trigonométricas', 'lim-trig', 'Límites por sustitución directa', ['trig-idea', 'trig-cota', 'trig-vivo']
 ok(A.startswith('<!--file:H11_limites_de_funciones_trigonometricas.html-->\n<!--title:%s-->\n<!--id:%s-->\n<!--tab:H11 %s-->\n<article class="sheet" id="%s" data-hoja="L30 H11">' % (T11, I11, T11, I11)), 'H11 encabezado')
 ok('<h1>%s</h1>' % T11 in A and '<li>Cursos</li>\n      <li>Cálculo diferencial 1ª parte</li>\n      <li>%s</li>\n      <li><b>%s</b></li>' % (C11, T11) in A, 'H11 título y ruta')
-ok(A.rstrip().endswith('<footer>\n  <span class="status">CD-L30-H11 · v001 · Pendiente de APR</span>\n</footer>\n</article>') and A.count('class="status"') == 1 and 'APR de Óscar' not in A, 'H11 pie: código, versión y estado')
+ok(A.rstrip().endswith('<footer>\n  <span class="status">CD-L30-H11 · v002 · Pendiente de APR</span>\n</footer>\n</article>') and A.count('class="status"') == 1 and 'APR de Óscar' not in A, 'H11 pie: código, versión y estado')
 ok(re.findall(r'data-scene="([^"]+)"', A) == ESC and re.findall(r"OA\.scene\('([^']+)'", E) == ESC, 'H11 escenas')
 for m in re.finditer(r'<div class="stage"', A): ok(A[:m.start()].rstrip().endswith('</ol>'), 'H11: falta «cómo leerla» justo antes de una animación')
 ok(A.count('<p><b>Cómo leerla:</b></p>') == 3 and A.count('<ul class="keys">') == 3 and all(4 <= len(re.findall(r'<li>', A[m.end():A.index('</ol>', m.end())])) <= 5 for m in re.finditer(r'<p><b>Cómo leerla:</b></p>', A)), 'H11 cómo leerla (4 o 5 pasos) y claves')
 ok(E.count('hold:3000') == 3 and E.count('dtQue(S,') == 3 and E.count('dtPasos(R.slice(0, k))') == 3 and E.count('oaReg(S, k, N') == 3 and E.count('run:49000') == 1 and E.count('run:42000') == 1 and E.count('run:35000') == 1, 'H11 hold, franja, lectura acumulada, registro y 7 s por paso')
-ok(A.count('card k1') == 2 and A.count('card k2') == 1 and A.count('card k3') == 1 and all(A.count('prop p%d' % z) == 1 for z in range(1, 9)) and A.count('<div class="ex">') == 3 and A.count('<summary>Pista</summary>') == 3 and A.count('<summary>Solución paso a paso</summary>') == 3 and 'De la vida cotidiana' in A and '<b>Modelo:</b>' in A and A.count('class="why"') == 2 and 'Aviso de rigor' in A and 'errores frecuentes' in A and A.count('<p class="lede">') == 1 and len(re.search(r'<p class="lede">(.*?)</p>', A, re.S).group(1)) < 1000, 'H11 recuadros, ejemplos, ejercicios, avisos y entradilla')
+ok(A.count('card k1') == 2 and A.count('card k2') == 1 and A.count('card k3') == 1 and all(A.count('prop p%d' % z) == 1 for z in range(1, 9)) and A.count('<div class="ex">') == 3 and A.count('<summary>Pista</summary>') == 3 and A.count('<summary>Solución paso a paso</summary>') == 3 and 'De la vida cotidiana' in A and '<b>Modelo:</b>' in A and A.count('class="why"') == 3 and 'Para tener en cuenta' in A and 'Aviso de rigor' in A and 'errores frecuentes' in A and A.count('<p class="lede">') == 1 and len(re.search(r'<p class="lede">(.*?)</p>', A, re.S).group(1)) < 1200, 'H11 recuadros, ejemplos, ejercicios, avisos y entradilla')
 ok(re.findall(r'<span class="n">(\w)</span>', A) == ['A', 'B', 'C'], 'H11 ejercicios A, B y C')
 ok(A.count('<b>Qué se demuestra.</b>') == 2 and A.count('<b>Cómo funciona el método.</b>') == 2 and A.index('<b>Qué se demuestra.</b>') < A.index('<b>Cómo funciona el método.</b>') < A.index('<b>Caso 1:'), 'H11: cada demostración dice antes qué demuestra y cómo (regla D3)')
 SINTEX = re.sub(r'\\\(.*?\\\)|\\\[.*?\\\]', ' ', A, flags=re.S)
@@ -280,9 +292,89 @@ ok(A.count('sin demostrar') >= 12 and '\\dfrac{\\operatorname{sen}x}{x}' in A an
 # ───────── 2) todas las relaciones numéricas de la hoja, recalculadas ─────────
 NH = relaciones('hoja', mates_de(A), 190)
 
-# ───────── 3) cuentas señaladas, una por una (segundo camino: con la tabla exacta y con math) ─────────
 dec = lambda q, nd=2: ('%.*f' % (nd, q)).replace('.', '{,}')
 def red(x, nd): return dec(math.floor(abs(x)*10**nd + 0.5)/10**nd*(1 if x >= 0 else -1), nd)
+# ───────── 2 bis) v002: cadenas alineadas, lecturas en la primera aparición y lo corregido tras el revisor ─────────
+def cadenas(et, formulas, minimo=0):
+    """en cada bloque alineado, una línea que empieza con el signo («&=», «&\approx») se compara con el último lado numérico de la línea anterior"""
+    n0 = sum(CNT[z] for z in ('exactas', 'aprox', 'orden')); hechas = 0
+    for mt in formulas:
+        if '\\begin{aligned}' not in mt: continue
+        cuerpo = mt.split('\\begin{aligned}', 1)[1].rsplit('\\end{aligned}', 1)[0]; ultimo = None
+        for linea in re.split(r'\\\\(?:\[[^\]]*\])?', cuerpo):
+            l = linea.split('&&', 1)[0].strip()
+            if not l or re.match(r'^&?\s*\\q?quad\s*\\text', l): continue          # línea de comentario: no corta la cadena
+            l = re.sub(r'^&\s*\\quad', '&', l)
+            part = REL.split(l.replace('&', ' ')); lados, ops = part[0::2], part[1::2]
+            if len(lados) < 2: ultimo = None; continue
+            def num(t):
+                try: valor(t); return True
+                except (NoNum, ZeroDivisionError, AssertionError): return False
+            if not lados[0].strip():
+                if ultimo is not None and num(lados[1]) and ops[0] in ('=', '\\approx'):
+                    relaciones(et + ' (cadena)', [ultimo + ops[0] + lados[1]]); hechas += 1
+                if not num(lados[1]): ultimo = None
+            fin = [t for t in lados if t.strip() and num(t)]
+            if lados[-1].strip() and num(lados[-1]): ultimo = lados[-1]
+            elif lados[0].strip() or not fin: ultimo = None
+    ok(hechas >= minimo, '%s: se esperaban al menos %d continuaciones de cadena y se comprobaron %d' % (et, minimo, hechas))
+    return hechas
+NC = cadenas('hoja', re.findall(r'\\\[(.*?)\\\]', A, re.S), 14)
+# prueba del comprobador de cadenas: una cadena buena pasa y una mala se detecta
+_e = len(err); cadenas('prueba', ['\\begin{aligned}\\tan\\dfrac{\\pi}{6}&=\\dfrac{\\frac{1}{2}}{\\frac{\\sqrt{3}}{2}}&&\\text{x}\\\\ &=\\dfrac{1}{\\sqrt{3}}\\\\ &\\approx 0{,}58\\end{aligned}'], 2); ok(len(err) == _e, 'comprobador de cadenas: rechazó una cadena correcta')
+cadenas('prueba', ['\\begin{aligned}\\tan\\dfrac{\\pi}{6}&=\\dfrac{\\frac{1}{2}}{\\frac{\\sqrt{3}}{2}}\\\\ &=\\dfrac{2}{\\sqrt{3}}\\end{aligned}']); _malo = len(err) > _e; del err[_e:]; ok(_malo, 'comprobador de cadenas: no detectó una cadena falsa')
+# pregunta 10: cada símbolo se lee donde aparece por primera vez (la lectura está antes, o a lo más un párrafo después)
+def primero(patron, lectura, margen=700):
+    m = re.search(patron, A); j = A.find(lectura)
+    ok(bool(m) and j >= 0 and j - m.start() <= margen, 'lectura tardía o ausente: «%s» debe ir junto a la primera aparición del símbolo (símbolo en %s, lectura en %s)' % (lectura, m.start() if m else None, j))
+for patron, lectura in ((r'\\lim_', 'se lee «límite cuando \\(x\\) tiende a \\(a\\)»'), (r'\\operatorname\{sen\}', 'se lee «seno de \\(x\\)»'), (r'\\cos(?![a-z])', '«coseno de \\(x\\)»'), (r'\\\(\|', 'se lee «valor absoluto de \\(u\\)»'),
+                        (r'\\le(?![a-z])', 'se lee «menor o igual que»'), (r'\\varepsilon', 'se lee «épsilon»'), (r'\\sqrt', 'se lee «raíz cuadrada de»'), (r"P'", 'se lee «P prima»'), (r'f\(x\)', 'se lee «f de \\(x\\)»'), (r'h\(x\)', 'se lee «h de \\(x\\)»'),
+                        (r'\\approx', 'se lee «aproximadamente igual a»'), (r'\\pi', 'se lee «pi sextos'), (r'\\theta', 'se lee «theta»'), (r'\\delta', 'se lee «delta»'), (r'\\lt', 'se lee «menor que»'), (r'\\gt', 'se lee «mayor que»'), (r'\\ge(?![a-z])', '«mayor o igual que»'),
+                        (r'\\ne(?![a-z])', 'se lee «distinto de»'), (r'\\tan', 'se lee «tangente de \\(x\\)»'), (r'\\sec', '«secante de \\(x\\)»'), (r'\\operatorname\{cosec\}', '«cosecante de \\(x\\)»'), (r'\\cot', '«cotangente de \\(x\\)»'),
+                        (r'\\Longrightarrow', 'se lee «entonces»'), (r'\\cdot', 'es el signo de multiplicar'), (r'\^\{2\}', 'al cuadrado'), (r'\\operatorname\{sen\}\^\{2\}', 'se lee «seno al cuadrado de \\(x\\)»')):
+    primero(patron, lectura, 900 if 'distinto' in lectura else 700)
+ok(A.index('<b>límite</b> de una función') < A.index('\\[\\lim_{x\\to a}') and A.index('<b>abscisa</b>') < A.index('class="stage"') and A.index('(el cuarto de arriba a la derecha)') < A.index('class="stage"') and A.index('(los <b>catetos</b>)') < A.index('<b>Caso 1:') and A.index('(la <b>hipotenusa</b>)') < A.index('<b>Caso 1:'), 'términos explicados en su primera aparición: límite, abscisa, cuadrante, catetos, hipotenusa')
+# imprecisión 1: sen² + cos² = 1 también cuando P está sobre un eje (los cuatro puntos, con su cuenta)
+dice2('<b>Si \\(P\\) no está sobre un eje,</b>', '<b>Si \\(P\\) está sobre un eje,</b>', 'En \\((1,\\ 0)\\): \\(1^{2}+0^{2}=1\\).', 'En \\((-1,\\ 0)\\): \\((-1)^{2}+0^{2}=1\\).', 'En \\((0,\\ 1)\\): \\(0^{2}+1^{2}=1\\).', 'En \\((0,\\ -1)\\): \\(0^{2}+(-1)^{2}=1\\).', '|\\cos x|^{2}+|\\operatorname{sen}x|^{2}&=1^{2}', 'para todo ángulo \\(x\\)')
+ok([(cosK(k), senK(k)) for k in (0, 12, 6, 18)] == [(UNO, CERO), (-UNO, CERO), (CERO, UNO), (CERO, -UNO)] and all((cosK(k) == CERO or senK(k) == CERO) == (k % 6 == 0) for k in range(0, 24) if k % 2 == 0 or k % 3 == 0), 'los puntos del círculo que están sobre un eje son esos cuatro (tabla exacta)')
+for i in range(0, 6284):
+    x = i/1000.0
+    if abs(math.cos(x)) < 5e-4 or abs(math.sin(x)) < 5e-4: ok(min(abs(x - z) for z in (0, math.pi/2, math.pi, 3*math.pi/2, 2*math.pi)) < 1e-3, 'un punto sobre un eje fuera de 0, π/2, π, 3π/2 (rejilla): x = %s' % x)
+# imprecisión 2: el pie H queda en la mitad de OA por cuenta (m² = (1 − m)² da m = 1/2), no «tomado de la figura»
+dice2('OH^{2}+PH^{2}&=1&&\\text{Pitágoras en }OHP\\\\ OH^{2}&=1-PH^{2}&&\\text{se resta }PH^{2}', 'HA^{2}+PH^{2}&=1&&\\text{Pitágoras en }AHP\\\\ HA^{2}&=1-PH^{2}&&\\text{se resta }PH^{2}', '\\(OH=|m|\\)', '\\(HA=|1-m|\\)', 'm^{2}&=(1-m)^{2}&&\\text{se reemplaza}\\\\ m^{2}&=1-2m+m^{2}&&\\text{se desarrolla}\\\\ 0&=1-2m&&\\text{se resta }m^{2}\\\\ 2m&=1&&\\text{se suma }2m\\\\ m&=\\dfrac{1}{2}&&\\text{se divide por }2', '(1-m)^{2}&=(1-m)\\cdot(1-m)&&\\text{cuadrado}\\\\ &=1-m-m+m^{2}&&\\text{se multiplica}\\\\ &=1-2m+m^{2}&&\\text{se juntan}', 'eso no se tomó de la figura: salió de la cuenta', 'El punto \\(H\\) no es \\(O\\)', 'y no es \\(A\\)')
+ok('OH+HA=1' not in A and 'entonces \\(OH=HA\\), y como' not in A, 'π/3: ya no se supone que H cae entre O y A')
+for q in [Fr(i, 16) for i in range(-48, 49)]:
+    ok((1 - q)**2 == (1 - q)*(1 - q) == 1 - q - q + q**2 == 1 - 2*q + q**2 and ((q**2 == (1 - q)**2) == (q == Fr(1, 2))) and ((0 == 1 - 2*q) == (q == Fr(1, 2))), 'm² = (1 − m)² solo si m = 1/2 (exacto), m = %s' % q)
+_P = (math.cos(math.pi/3), math.sin(math.pi/3)); _H = (_P[0], 0.0)
+ok(abs(math.dist((0, 0), _H)**2 + math.dist(_P, _H)**2 - 1) < 1e-12 and abs(math.dist((1, 0), _H)**2 + math.dist(_P, _H)**2 - 1) < 1e-12 and abs(math.dist((0, 0), _H) - math.dist((1, 0), _H)) < 1e-12 and 0.4 < _H[0] < 0.6 and cosK(4) == K(Fr(1, 2)), 'π/3: los dos triángulos rectángulos OHP y AHP, y OH = HA (numérico)')
+dice2('\\operatorname{sen}^{2}\\dfrac{\\pi}{3}+\\cos^{2}\\dfrac{\\pi}{3}&=1&&\\text{la relación}', '\\operatorname{sen}^{2}\\dfrac{\\pi}{3}&=1-\\dfrac{1}{4}&&\\text{se resta }\\dfrac{1}{4}', '\\operatorname{sen}\\dfrac{\\pi}{3}&=\\sqrt{\\dfrac{3}{4}}&&\\text{raíz cuadrada}', '\\(1-\\dfrac{1}{4}=\\dfrac{4}{4}-\\dfrac{1}{4}=\\dfrac{3}{4}\\)', '\\cos^{2}\\dfrac{\\pi}{6}&=1-\\dfrac{1}{4}&&\\text{se resta }\\dfrac{1}{4}', '\\cos\\dfrac{\\pi}{6}&=\\sqrt{\\dfrac{3}{4}}&&\\text{raíz cuadrada}', "1&=2\\cdot\\operatorname{sen}\\dfrac{\\pi}{6}&&\\text{porque }PP'=1\\\\ \\dfrac{1}{2}&=\\operatorname{sen}\\dfrac{\\pi}{6}&&\\text{se divide por }2", 't&=\\sqrt{\\dfrac{1}{2}}&&\\text{raíz cuadrada}')
+ok(A.count('se toma el valor positivo') >= 3 and 'su seno es positivo (se toma de la figura)' in A and 'su coseno es positivo (se toma de la figura)' in A, 'el porqué del signo positivo de cada raíz')
+# pregunta 4: lo tomado de la figura, en el aviso de rigor
+AV = A[A.index('Aviso de rigor'):A.index('<h2>De dónde sale, con números</h2>')]
+for z in ('su punto \\(P\\) está sobre el eje horizontal y \\(\\operatorname{sen}x\\) es positivo', 'a la derecha del eje vertical y su coseno es positivo', 'Cómo se leen los símbolos de este aviso', 'constante, suma, resta, múltiplo constante, producto y cociente'):
+    ok(z in AV, 'aviso de rigor (v002): falta «%s»' % z)
+ok(AV.index('se lee «valor absoluto de') < AV.index('|\\operatorname{sen}x|\\le |x|') and AV.index('se lee «épsilon»') < AV.index('para todo \\(\\varepsilon\\)'), 'aviso de rigor: las lecturas van antes del primer uso')
+# pregunta 6: una operación o propiedad por línea, nombrada (las líneas que el revisor marcó y las demás que se separaron)
+ok('triangular y producto' not in A and 'Se toma valor absoluto y se usa la desigualdad triangular' not in A and '|=|\\operatorname{sen}(-x)|\\\\' not in A, 'pregunta 6: quedan líneas con dos operaciones de las marcadas por el revisor')
+dice2('<li>Se toma valor absoluto en los dos lados (dos números iguales tienen el mismo valor absoluto):', '<li>Desigualdad triangular, \\(|p+q|\\le |p|+|q|\\), con', '\\le |h|+|h|&&\\text{las dos cotas}\\\\ &=2\\cdot |h|&&\\text{se suman}\\\\ &=2\\cdot |x-a|&&\\text{porque }h=x-a',
+     '&\\le |\\cos a\\cdot(\\cos h-1)|+|{-\\operatorname{sen}a\\cdot\\operatorname{sen}h}|\\\\ &\\qquad\\text{desigualdad triangular}', '&=|\\cos a|\\cdot |\\cos h-1|+|\\operatorname{sen}a|\\cdot |\\operatorname{sen}h|\\\\ &\\qquad\\text{valor absoluto del producto}', '&\\le |h|+|h|\\\\ &\\qquad\\text{las dos cotas}\\\\ &=2\\cdot |h|\\\\ &\\qquad\\text{se suman}\\\\ &=2\\cdot |x-a|\\\\ &\\qquad\\text{porque }h=x-a',
+     '&=|{-\\operatorname{sen}x}|&&\\text{opuesto}\\\\ &=|\\operatorname{sen}(-x)|&&\\text{reflejo}\\\\ &\\le |{-x}|&&\\text{cota para }-x\\\\ &=|x|&&\\text{opuesto}', '&\\qquad\\text{propiedad de la suma}', '&\\qquad\\text{propiedad de la resta}', '&\\qquad\\text{múltiplo constante}', '&\\qquad\\text{límite de la constante}')
+ok(A.count('<li>', A.index('<b>Primera parte, para el seno.</b>'), A.index('<b>Segunda parte, para el seno.</b>')) == 9 and 'igual que en los pasos 4 a 9 del seno' in A, 'la primera parte del seno tiene 9 pasos, y el coseno remite a los pasos 4 a 9')
+for a in [i/7.0 for i in range(-30, 31)]:
+    for h in (0.3, -0.7, 1.9, -2.6):
+        co_ = [abs(math.cos(a + h) - math.cos(a)), abs(math.cos(a)*(math.cos(h) - 1) - math.sin(a)*math.sin(h)), abs(math.cos(a)*(math.cos(h) - 1)) + abs(-math.sin(a)*math.sin(h)), abs(math.cos(a))*abs(math.cos(h) - 1) + abs(math.sin(a))*abs(math.sin(h)), abs(math.cos(h) - 1) + abs(math.sin(h)), abs(1 - math.cos(h)) + abs(math.sin(h)), abs(h) + abs(h), 2*abs(h)]
+        ok(abs(co_[0] - co_[1]) < 1e-12 and co_[1] <= co_[2] + 1e-12 and abs(co_[2] - co_[3]) < 1e-12 and co_[3] <= co_[4] + 1e-12 and abs(co_[4] - co_[5]) < 1e-12 and co_[5] <= co_[6] + 1e-12 and co_[6] == co_[7], 'cadena del coseno, línea por línea, en a = %s, h = %s' % (a, h))
+# preguntas 7 y 8: el modelo del ejercicio C, despejado, y el origen de la inclinación
+dice2('\\operatorname{sen}x&=\\dfrac{y}{r}&&\\text{definición}\\\\ r\\cdot\\operatorname{sen}x&=y&&\\text{se multiplica por }r\\\\ y&=10\\operatorname{sen}x&&\\text{se reemplaza }r=10', '\\cos x&=\\dfrac{w}{r}&&\\text{definición}\\\\ r\\cdot\\cos x&=w&&\\text{se multiplica por }r\\\\ w&=10\\cos x&&\\text{se reemplaza }r=10',
+     '\\(h(x)=12+y=12+10\\operatorname{sen}x\\)', 'p(x)&=\\dfrac{10\\operatorname{sen}x}{10\\cos x}&&\\text{sube / avanza}\\\\ &=\\dfrac{\\operatorname{sen}x}{\\cos x}&&\\text{se simplifica el }10\\\\ &=\\tan x&&\\text{definición de tangente}', 'Condición: \\(\\cos x\\ne 0\\).', 'lo que sube dividido por lo que avanza')
+for i in range(-300, 301):
+    x = i/37.0
+    if abs(math.cos(x)) > 1e-6: ok(abs((10*math.sin(x))/(10*math.cos(x)) - math.tan(x)) < 1e-9*max(1, abs(math.tan(x))), 'inclinación del brazo: 10 sen x / (10 cos x) = tan x en x = %s' % x)
+# nota de redondeo: los valores «con más decimales»
+ok(red(math.cos(3.1)/math.sin(3.1), 2) == '-24{,}03' and red(math.cos(3.2)/math.sin(3.2), 2) == '17{,}10' and red(2*math.sin(1.56) + 3*math.cos(1.56), 4) == '2{,}0323' and red(math.sin(1.04)*math.cos(1.04), 4) == '0{,}4366' and red(1/math.sin(0.1), 2) == '10{,}02', 'nota de redondeo: cot 3,1 ≈ −24,03; cot 3,2 ≈ 17,10; 2,0323; 0,4366; cosec 0,1 ≈ 10,02')
+dice2('\\(\\cot 3{,}1\\approx -24{,}03\\)', '\\(\\cot 3{,}2\\approx 17{,}10\\)', 'las cuentas con datos redondeados', '\\(\\dfrac{-1{,}00}{0{,}04}=-25\\)', '\\(\\operatorname{cosec}0{,}1\\approx 10{,}02\\)')
+
+# ───────── 3) cuentas señaladas, una por una (segundo camino: con la tabla exacta y con math) ─────────
 # radianes
 ok(Fr(180, 2) == 90 and Fr(180, 3) == 60 and Fr(180, 4) == 45 and Fr(180, 6) == 30 and Fr(3, 2) == Fr('1.5'), 'radián: divisiones de 180 y el ejemplo 3/2')
 for d, g, ap in ((2, 90, '1{,}57'), (3, 60, '1{,}05'), (4, 45, '0{,}79'), (6, 30, '0{,}52')):
@@ -340,7 +432,7 @@ ok([cosK(k) != CERO for k in (2, 6, 12, 18)] == [True, False, True, False] and [
 dice('(sí), \\(\\cos\\dfrac{\\pi}{2}=0\\) (no), \\(\\cos\\pi=-1\\) (sí) y \\(\\cos\\dfrac{3\\pi}{2}=0\\) (no)', '(sí), \\(\\operatorname{sen}\\dfrac{\\pi}{2}=1\\) (sí), \\(\\operatorname{sen}\\pi=0\\) (no) y \\(\\operatorname{sen}\\dfrac{3\\pi}{2}=-1\\) (sí)', 'en \\(\\dfrac{\\pi}{2}\\) y en \\(\\dfrac{3\\pi}{2}\\), solo la cosecante; en \\(\\pi\\), solo la tangente')
 hK = lambda k: K(12) + K(10)*senK(k); dK = lambda k: K(10)*cosK(k)
 ok(hK(0) == K(12) and hK(2) == K(17) and hK(6) == K(22) and dK(6) == CERO and tanK(3) == UNO and red(math.sin(0.5), 2) == '0{,}48' and 12 + 10*Fr('0.48') == Fr('16.8') and red(math.sin(0.55), 2) == '0{,}52' and 12 + 10*Fr('0.52') == Fr('17.2') and 0.5 < math.pi/6 < 0.55, 'ejercicio C: la rueda de la fortuna')
-dice('\\(h(x)=12+10\\operatorname{sen}x\\)', '\\(d(x)=10\\cos x\\)', '\\(h(0)=12\\)', '\\(h\\!\\left(\\dfrac{\\pi}{6}\\right)=17\\)', '\\(h\\!\\left(\\dfrac{\\pi}{2}\\right)=22\\)', '\\(12+10\\cdot\\dfrac{1}{2}=12+5=17\\)', '\\(\\lim_{x\\to \\pi/2}d(x)=10\\cdot 0=0\\)', '\\(\\lim_{x\\to \\pi/4}p(x)=\\tan\\dfrac{\\pi}{4}=1\\)')
+dice('\\(h(x)=12+10\\operatorname{sen}x\\)', '\\(d(x)=10\\cos x\\)', '\\(h(0)=12\\)', '\\(h\\!\\left(\\dfrac{\\pi}{6}\\right)=17\\)', '\\(h\\!\\left(\\dfrac{\\pi}{2}\\right)=22\\)', '\\(h(0)=12\\)'); dice2('&=12+10\\cdot\\dfrac{1}{2}\\\\ &\\qquad\\text{límite del seno}\\\\ &=12+5\\\\ &\\qquad\\text{producto}\\\\ &=17\\\\ &\\qquad\\text{suma}', '&=10\\cdot 0&&\\text{límite del coseno}\\\\ &=0&&\\text{producto}'); dice( '\\(\\lim_{x\\to \\pi/4}p(x)=\\tan\\dfrac{\\pi}{4}\\)', '\\(\\lim_{x\\to \\pi/4}p(x)=1\\)')
 for i in range(0, 629):   # modelo de la rueda: el asiento está siempre a 10 metros del eje, entre 2 y 22 metros del suelo
     x = i/100.0; ok(abs(math.hypot(10*math.cos(x), 12 + 10*math.sin(x) - 12) - 10) < 1e-9 and 2 - 1e-9 <= 12 + 10*math.sin(x) <= 22 + 1e-9, 'modelo de la rueda en x = %s' % x)
 
@@ -376,8 +468,8 @@ for a in GA:
 ok(red(math.sin(0.9), 2) == '0{,}78' and red(math.cos(0.9), 2) == '0{,}62' and 1 - Fr('0.62') == Fr('0.38') and Fr('0.78')**2 == Fr('0.6084') and Fr('0.38')**2 == Fr('0.1444') and Fr('0.6084') + Fr('0.1444') == Fr('0.7528') and red(math.sqrt(0.7528), 2) == '0{,}87' and red(2*math.sin(0.45), 2) == '0{,}87' and Fr('0.78') <= Fr('0.87') <= Fr('0.9') and Fr('0.38') <= Fr('0.87'), 'caso 1 con números (x = 0,9); la cuerda por dos caminos')
 ok(red(math.sin(3), 2) == '0{,}14' and red(math.cos(3), 2) == '-0{,}99' and 1 - Fr('-0.99') == Fr('1.99') and red(math.sin(-0.9), 2) == '-0{,}78', 'casos 2 y 4 con números')
 ok(Fr('1.1') - 1 == Fr('0.1') and red(math.sin(1), 2) == '0{,}84' and red(math.sin(1.1), 2) == '0{,}89' and Fr('0.89') - Fr('0.84') == Fr('0.05') <= 2*Fr('0.1') == Fr('0.2') and Fr('0.1')/2 == Fr('0.05') and abs(Fr('1.04') - 1) == Fr('0.04') < Fr('0.05') and red(math.sin(1.04), 2) == '0{,}86' and Fr('0.86') - Fr('0.84') == Fr('0.02') < Fr('0.1') and red(math.cos(1), 2) == '0{,}54' and red(math.cos(1.1), 2) == '0{,}45' and Fr('0.54') - Fr('0.45') == Fr('0.09') <= Fr('0.2'), 'demostración del límite, con números')
-dice('\\(|\\operatorname{sen}x|\\le |x|\\) y \\(|1-\\cos x|\\le |x|\\)', '\\(PH=\\operatorname{sen}x\\)', '\\(HA=1-\\cos x\\)', '\\(c^{2}=PH^{2}+HA^{2}\\)', '\\(c\\le x\\)', '\\(\\cos(-x)=\\cos x\\)', '\\(\\operatorname{sen}(-x)=-\\operatorname{sen}x\\)', '\\(\\delta=\\dfrac{\\varepsilon}{2}\\)', '&=2\\cdot \\dfrac{\\varepsilon}{2}=\\varepsilon', '&=\\operatorname{sen}a\\cdot(\\cos h-1)+\\cos a\\cdot\\operatorname{sen}h\\\\', '&=\\cos a\\cdot(\\cos h-1)-\\operatorname{sen}a\\cdot\\operatorname{sen}h\\\\', '\\operatorname{sen}(a+h)&=\\operatorname{sen}a\\cdot\\cos h\\\\ &\\quad +\\cos a\\cdot\\operatorname{sen}h', '\\cos(a+h)&=\\cos a\\cdot\\cos h\\\\ &\\quad -\\operatorname{sen}a\\cdot\\operatorname{sen}h', '\\(|\\operatorname{sen}x-\\operatorname{sen}a|\\le 2\\cdot |x-a|\\)', '\\(\\lim_{x\\to 0}\\operatorname{sen}x=\\operatorname{sen}0=0\\)', '\\(\\lim_{x\\to 0}\\cos x=\\cos 0=1\\)', '\\(\\operatorname{sen}(\\pi-t)=\\operatorname{sen}t\\)', '\\(\\cos(\\pi-t)=-\\cos t\\)')
-ok(A.count('\\[\\lim_{x\\to a}\\operatorname{sen}x=\\operatorname{sen}a\\qquad \\lim_{x\\to a}\\cos x=\\cos a\\]') == 2 and '&=\\dfrac{\\operatorname{sen}a}{\\cos a}=\\tan a\\\\ &\\qquad\\text{si }\\cos a\\ne 0' in A and '\\lim_{x\\to a}\\sec x&=\\dfrac{1}{\\cos a}&&\\text{si }\\cos a\\ne 0' in A and '\\lim_{x\\to a}\\operatorname{cosec}x&=\\dfrac{1}{\\operatorname{sen}a}&&\\text{si }\\operatorname{sen}a\\ne 0' in A and '\\lim_{x\\to a}\\cot x&=\\dfrac{\\cos a}{\\operatorname{sen}a}&&\\text{si }\\operatorname{sen}a\\ne 0' in A, 'las reglas, con su condición exacta')
+dice('\\(|\\operatorname{sen}x|\\le |x|\\) y \\(|1-\\cos x|\\le |x|\\)', '\\(PH=\\operatorname{sen}x\\)', '\\(HA=1-\\cos x\\)', '\\(c^{2}=PH^{2}+HA^{2}\\)', '\\(c\\le x\\)', '\\(\\cos(-x)=\\cos x\\)', '\\(\\operatorname{sen}(-x)=-\\operatorname{sen}x\\)', '\\(\\delta=\\dfrac{\\varepsilon}{2}\\)'); dice2('&=2\\cdot \\dfrac{\\varepsilon}{2}&&\\text{porque }\\delta=\\dfrac{\\varepsilon}{2}\\\\ &=\\varepsilon&&\\text{se simplifica el }2'); dice( '&=\\operatorname{sen}a\\cdot(\\cos h-1)+\\cos a\\cdot\\operatorname{sen}h\\\\', '&=\\cos a\\cdot(\\cos h-1)-\\operatorname{sen}a\\cdot\\operatorname{sen}h\\\\', '\\operatorname{sen}(a+h)&=\\operatorname{sen}a\\cdot\\cos h\\\\ &\\quad +\\cos a\\cdot\\operatorname{sen}h', '\\cos(a+h)&=\\cos a\\cdot\\cos h\\\\ &\\quad -\\operatorname{sen}a\\cdot\\operatorname{sen}h', '\\(|\\operatorname{sen}x-\\operatorname{sen}a|\\le 2\\cdot |x-a|\\)', '\\(\\lim_{x\\to 0}\\operatorname{sen}x=\\operatorname{sen}0=0\\)', '\\(\\lim_{x\\to 0}\\cos x=\\cos 0=1\\)', '\\(\\operatorname{sen}(\\pi-t)=\\operatorname{sen}t\\)', '\\(\\cos(\\pi-t)=-\\cos t\\)')
+ok(A.count('\\[\\lim_{x\\to a}\\operatorname{sen}x=\\operatorname{sen}a\\qquad \\lim_{x\\to a}\\cos x=\\cos a\\]') == 2 and '&=\\dfrac{\\operatorname{sen}a}{\\cos a}\\\\ &\\qquad\\text{límites del seno y del coseno}\\\\ &=\\tan a\\\\ &\\qquad\\text{definición; vale si }\\cos a\\ne 0' in A and '&=\\dfrac{\\lim_{x\\to a}\\operatorname{sen}x}{\\lim_{x\\to a}\\cos x}\\\\ &\\qquad\\text{propiedad del cociente}' in A and '\\lim_{x\\to a}\\sec x&=\\dfrac{1}{\\cos a}&&\\text{si }\\cos a\\ne 0' in A and '\\lim_{x\\to a}\\operatorname{cosec}x&=\\dfrac{1}{\\operatorname{sen}a}&&\\text{si }\\operatorname{sen}a\\ne 0' in A and '\\lim_{x\\to a}\\cot x&=\\dfrac{\\cos a}{\\operatorname{sen}a}&&\\text{si }\\operatorname{sen}a\\ne 0' in A, 'las reglas, con su condición exacta')
 
 # ───────── 5) las tres escenas, con su código real ─────────
 NODO = r"""
@@ -453,7 +545,7 @@ if not SIN_NODO:
     for i, k in enumerate(KS):
         et = 'trig-vivo, posición %d (%dπ/12)' % (i, k); q = Vv['Q%d' % i]; m = re.match(r'\\text\{¿límites en \}a=(.*)\\text\{\?\}$', q); lv = R['trig-vivo']['lect'][str(i)][-1]
         ok(bool(m) and (valor(m.group(1)).pim or Fr(0)) == Fr(k, 12) and TPIM[AST[i][0]] == k, et + ': el ángulo del rótulo es el del dibujo')
-        ok(K_de(Vv['SA%d' % i].split('a=', 1)[1]) == senK(k) and K_de(Vv['CA%d' % i].split('a=', 1)[1]) == cosK(k), et + ': rótulos de seno y coseno')
+        ok(K_de(Vv['SA%d' % i].split('a=', 1)[1]) == senK(k) and K_de(Vv['CA%d' % i].replace('{=}', '=').replace('{-}', '-').split('a=', 1)[1]) == cosK(k), et + ': rótulos de seno y coseno')
         ma = re.search(r'A=\\left\((.*?),\\ (.*?)\\right\)', lv)
         ok(bool(ma) and K_de(ma.group(1)) == cosK(k) and K_de(ma.group(2)) == senK(k), et + ': coordenadas de A en la lectura')
         ms = re.search(r'\\lim_\{x\\to a\}\\operatorname\{sen\}x=\\operatorname\{sen\}a=(.*?)(?:\\\\|$)', lv); mc = re.search(r'\\lim_\{x\\to a\}\\cos x=\\cos a=(.*?)(?:\\\\|$)', lv)
@@ -469,7 +561,21 @@ if not SIN_NODO:
     ok(Vv['R2'].startswith('\\lim_{x\\to a}' + SENX + 'x=' + SENX + 'a') and Vv['R3'].startswith('\\lim_{x\\to a}\\cos x=\\cos a') and Vv['R4'].startswith('\\tan a=\\dfrac{' + SENX + 'a}{\\cos a}') and '\\cos a\\ne 0' in Vv['R4'] and Vv['R5'] == '\\lim_{x\\to a}\\tan x=\\tan a\\text{, si }\\cos a\\ne 0', 'trig-vivo: registro, con la condición cos a ≠ 0')
     ok('tn === null' in E and "var co = Math.abs(Math.cos(z)) < 1e-9 ? 0 : Math.cos(z), si = Math.abs(Math.sin(z)) < 1e-9 ? 0 : Math.sin(z), Ax = CX + R*co, Ay = CY + R*si, tn = co === 0 ? null : si/co" in E and 'tgSeg(S, CX + R, CY, CX + R, CY + R*tn*a, C.tan, 3, 0)' in E and 'tgSeg(S, CX, CY, CX, CY + R*si*a, C.sec, 3, 0)' in E and 'tgSeg(S, CX, CY, CX + R*co*a, CY, C.alt, 3, 0)' in E, 'trig-vivo: el dibujo usa cos a, sen a y sen a / cos a del mismo ángulo')
 
-print('%d comprobaciones. Relaciones numéricas recalculadas en la hoja: %d; en rótulos y lecturas de las escenas: %d (%d líneas de lectura). En total, %d igualdades «=» exactas, %d aproximaciones «≈» (numéricas) y %d comparaciones de orden.%s' % (N[0], NH, NE, NL, CNT['exactas'], CNT['aprox'], CNT['orden'], ' SIN node: las escenas no se evaluaron con su código.' if SIN_NODO else ' Escenas evaluadas con su código real, en todos los pasos y en las nueve posiciones del deslizador.'))
+# v002, escenas: ningún fondo pintado bajo un rótulo, líneas guía, marcas de trazo nulo y tabla de posiciones de la escena 3
+E1 = E[E.index("OA.scene('trig-idea'"):E.index("OA.scene('trig-cota'")]; E3 = E[E.index("OA.scene('trig-vivo'"):]
+ok('lmFondo(' not in E1 and 'lmFondo(' not in E3 and 'tgEtq(S, T,' not in E[E.index("OA.scene('trig-idea'"):] and 'function tgGuia(S, x, y, ax, ay, bx, by, col)' in E and E1.count('tgGuia(') == 5 and "tgArco(S, OX, OY, 0.8, 0, AA*t, C.rise, 1.6, true)" in E1 and "angulo(xd, C.alt, 0.9," in E1 and "angulo(xi, C.sec, 2.2," in E1, 'escenas: sin fondos pintados que corten trazos; líneas guía; un arco por ángulo, cada uno a su radio (0,8; 0,9; 2,2)')
+ok("if (si === 0) prAnillo(S, TG0, CX, CY, C.sec, 6)" in E3 and "if (co === 0) prAnillo(S, TG0, CX, CY, C.alt, 6)" in E3, 'trig-vivo: marca (anillo) cuando el trazo del seno o del coseno se reduce a un punto (pregunta 12)')
+mp = re.search(r'var POS = \[(.*?)\];', E3, re.S); FILASP = re.findall(r'\{([^{}]*)\}', mp.group(1)) if mp else []
+ok(len(FILASP) == 9, 'trig-vivo: la tabla de posiciones de rótulos tiene 9 filas')
+for i, fila in enumerate(FILASP):
+    d = {k: [float(z) for z in v.split(',')] for k, v in re.findall(r'(\w+):\[([^\]]*)\]', fila)}
+    ok(set(d) == ({'SA', 'CA', 'PA', 'AL', 'RU', 'OO'} | ({'TN'} if i == 4 else {'TA', 'PT'})) and all(len(v) in (2, 6) and all(abs(z) <= 90 for z in v) for v in d.values()), 'trig-vivo: fila %d de la tabla de posiciones: %s' % (i, sorted(d)))
+if not SIN_NODO:
+    for i in range(9): ok(('{=}' in Vv['CA%d' % i]) and Vv['CA%d' % i].count('=') == 1 and Vv['SA%d' % i].count('=') == 1, 'trig-vivo: forma de los rótulos de seno y coseno en la posición %d' % i)
+    for i in (1, 3, 5, 7):
+        lv = R['trig-vivo']['lect'][str(i)][-1]; ok(('\\dfrac{1\\cdot 2}{2\\cdot' in lv or '\\cdot 2}{2\\cdot' in lv), 'trig-vivo, posición %d: la división de la tangente trae el producto de fracciones antes de simplificar' % i)
+
+print('%d comprobaciones. Relaciones numéricas recalculadas en la hoja: %d (más %d continuaciones de cadena «&=»); en rótulos y lecturas de las escenas: %d (%d líneas de lectura). En total, %d igualdades «=» exactas, %d aproximaciones «≈» (numéricas) y %d comparaciones de orden.%s' % (N[0], NH, NC, NE, NL, CNT['exactas'], CNT['aprox'], CNT['orden'], ' SIN node: las escenas no se evaluaron con su código.' if SIN_NODO else ' Escenas evaluadas con su código real, en todos los pasos y en las nueve posiciones del deslizador.'))
 print('Exacto: racionales (Fraction), radicales en Q(√2, √3), múltiplos de π y valores notables. Numérico (math, con tolerancia): cada «≈», senos y cosenos de ángulos decimales y las desigualdades de las demostraciones en rejilla.')
-print('No comprobado por código: que cada límite valga «para todo épsilon» (solo rejilla y llegadas numéricas), los hechos de geometría usados sin demostrar, los argumentos con letras de las demostraciones, la posición de los rótulos en el lienzo (se miró en capturas) y la redacción.')
+print('No comprobado por código: que cada límite valga «para todo épsilon» (solo rejilla y llegadas numéricas), los hechos de geometría usados sin demostrar, los argumentos con letras de las demostraciones, la posición de los rótulos en el lienzo (se midió aparte en el navegador, a 390 y 820 píxeles: ningún rótulo sobre un trazo ni sobre otro rótulo; aquí solo se comprueba la tabla) y la redacción.')
 print('Lote 30 H11: sin errores' if not err else 'ERRORES (%d):\n- ' % len(set(err)) + '\n- '.join(sorted(set(err)))); sys.exit(1 if err else 0)

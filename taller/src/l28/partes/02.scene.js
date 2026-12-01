@@ -14,9 +14,12 @@ function h2Fila(cfg){
     ['c1', '\\small\\text{col. }1', 'col. 1', ''], ['c2', '\\small\\text{col. }2', 'col. 2', ''], ['c3', '\\small\\text{col. }3', 'col. 3', ''],
     ['PS', '\\small\\text{paso }1\\text{ de }5', 'paso 1 de 5', '']]);
   for (j = 0; j < N; j++) PZ.push(['R' + (j + 1), cfg.reg[j][0], cfg.reg[j][1], j === N - 1 ? 'diff' : '']);
+  /* segunda fila del último paso del registro (una operación por fila): solo si la escena la trae */
+  if (cfg.reg2) PZ.push(['R6', cfg.reg2[0], cfg.reg2[1], 'diff']);
   function cx(i){ return 0.2 + (i % 3)*0.8; } function cy(i){ return 2.6 - Math.floor(i/3)*0.8; }
   return {
-    world:{x0:-1.3, x1:5.3, y0:-6.4, y1:5.4}, aspect:11.8/6.6,
+    /* con una segunda fila en el último paso del registro, el lienzo baja medio renglón más para que no se corte en un teléfono */
+    world:{x0:-1.3, x1:5.3, y0:cfg.reg2 ? -6.9 : -6.4, y1:5.4}, aspect:(cfg.reg2 ? 12.3 : 11.8)/6.6,
     aria:cfg.aria,
     labels:PZ,
     sliders:[{id:'paso', tex:'\\text{paso}', min:1, max:N, step:1, value:1}],
@@ -52,6 +55,7 @@ function h2Fila(cfg){
       T.fin(); S.lab('F', X(-1.2) + S.labW('Q') + 8, Y(3.92), 0, -50, k === N && u > 0.5);
       dtDin(S, PZ, 'PS', '\\small\\text{paso }' + k + '\\text{ de }' + N, 'paso ' + k + ' de ' + N); S.lab('PS', X(5.2), Y(0.3), -100, -50, true);
       oaRegF(S, k, N, -1.2, -0.9, cfg.fila, cfg.FR);
+      if (cfg.reg2) S.lab('R6', X(-1.2) + 25, Y(-0.9) + cfg.fila[N - 1] + 38, 0, -50, k === N && u > 0.5);
     },
     caption:function(v){ return 'Cada paso deja su frase y su cuenta en el registro numerado de la figura: nada se borra.'; },
     readout:function(v){ var k = Math.round(v.paso || 1); return dtPasos(cfg.R.slice(0, cfg.corte[k - 1])); }
@@ -87,11 +91,12 @@ OA.scene('det3-num', h2Fila({
     ['+1\\cdot\\begin{vmatrix}4&5\\\\0&6\\end{vmatrix}=+1\\cdot 24=24', '+1 · 24 = 24'],
     ['-2\\cdot\\begin{vmatrix}0&5\\\\1&6\\end{vmatrix}=-2\\cdot(-5)=10', '−2 · (−5) = 10'],
     ['+3\\cdot\\begin{vmatrix}0&4\\\\1&0\\end{vmatrix}=+3\\cdot(-4)=-12', '+3 · (−4) = −12'],
-    ['24+10+(-12)=34+(-12)=22', '24 + 10 + (−12) = 34 + (−12) = 22']],
+    ['24+10+(-12)=34+(-12)', '24 + 10 + (−12) = 34 + (−12)']],
+  reg2:['34+(-12)=22', '34 + (−12) = 22'],
   FR:['La matriz. Se recorre su primera fila.', 'Primera entrada: su menor y su aporte.', 'Segunda entrada: su menor y su aporte.', 'Tercera entrada: su menor y su aporte.', 'Se suman los tres aportes: es el determinante.'],
   fila:[0, 44, 98, 152, 206],
   que:['lo mismo, con números:', 'cada entrada, con su signo, por su menor.'],
-  aria:'Animación en cinco pasos, con números. Uno: la matriz de filas 1, 2, 3; 0, 4, 5; 1, 0, 6. Dos: se marca la entrada 1, se tapan su fila y su columna, y quedan 4, 5, 0, 6; ese menor vale 24 y el aporte es más 1 por 24, igual a 24. Tres: con la entrada 2 quedan 0, 5, 1, 6; el menor vale menos 5 y el aporte es menos 2 por menos 5, igual a 10. Cuatro: con la entrada 3 quedan 0, 4, 1, 0; el menor vale menos 4 y el aporte es más 3 por menos 4, igual a menos 12. Cinco: se suman los tres aportes, 24 más 10 menos 12, igual a 22. Bajo la figura, un registro numerado guarda la frase y la cuenta de cada paso, sin borrar las anteriores.',
+  aria:'Animación en cinco pasos, con números. Uno: la matriz de filas 1, 2, 3; 0, 4, 5; 1, 0, 6. Dos: se marca la entrada 1, se tapan su fila y su columna, y quedan 4, 5, 0, 6; ese menor vale 24 y el aporte es más 1 por 24, igual a 24. Tres: con la entrada 2 quedan 0, 5, 1, 6; el menor vale menos 5 y el aporte es menos 2 por menos 5, igual a 10. Cuatro: con la entrada 3 quedan 0, 4, 1, 0; el menor vale menos 4 y el aporte es más 3 por menos 4, igual a menos 12. Cinco: se suman los tres aportes, 24 más 10 menos 12, igual a 22. Bajo la figura, un registro numerado guarda la frase y la cuenta de cada paso, sin borrar las anteriores; la suma del paso cinco queda en dos filas, una operación en cada una: 24 más 10 más menos 12 es 34 más menos 12, y 34 más menos 12 es 22.',
   R:[h2L('la matriz', 'A=\\begin{pmatrix}1&2&3\\\\0&4&5\\\\1&0&6\\end{pmatrix}'), '\\text{se recorre la primera fila: }1,\\ 2,\\ 3',
     '\\text{entrada }1\\text{: se tapan la fila }1\\text{ y la columna }1', h2L('su menor', '\\begin{vmatrix}4&5\\\\0&6\\end{vmatrix}=4\\cdot 6-5\\cdot 0'), h2L('primer producto', '=24-5\\cdot 0'), h2L('segundo producto', '=24-0'), h2L('se resta', '=24'), h2L('aporte, con signo más', '+1\\cdot 24=24'),
     '\\text{entrada }2\\text{: se tapan la fila }1\\text{ y la columna }2', h2L('su menor', '\\begin{vmatrix}0&5\\\\1&6\\end{vmatrix}=0\\cdot 6-5\\cdot 1'), h2L('primer producto', '=0-5\\cdot 1'), h2L('segundo producto', '=0-5'), h2L('se resta', '=-5'), h2L('aporte, con signo menos', '-2\\cdot(-5)=10'),
@@ -104,12 +109,14 @@ OA.scene('det3-vol', (function(){
   var U = [2, 0, 0], V = [1, 2, 0], VIS = [0.55, -1, 0.32], gi;
   var PZ = [['PU', '\\vec u=(2,0,0)', 'u = (2, 0, 0)', 'c-sec'], ['PV', '\\vec v=(1,2,0)', 'v = (1, 2, 0)', 'diff'], ['PW', '\\vec w', 'w', 'c-tan'],
     ['AX', 'x', 'x', ''], ['AY', 'y', 'y', ''], ['AZ', 'z', 'z', ''], ['AO', 'O', 'O', ''],
-    ['BA', '\\text{base: área }4', 'base: área 4', ''], ['CH', 'h', 'h', 'c-tan'], ['AH', '\\small\\text{altura }|h|', 'altura |h|', 'c-tan'],
+    ['BA', '\\text{base: área }4', 'base: área 4', ''], ['CH', 'h', 'h', 'c-tan'], ['AH', '\\small\\begin{array}{c}\\text{altura}\\\\[-3pt]|h|\\end{array}', 'altura |h|', 'c-tan'],
     ['VW', '\\vec w=\\left(\\tfrac12,\\tfrac12,h\\right),\\ \\ h=2{,}00', 'w = (1/2, 1/2, h), h = 2,00', 'c-tan'],
     ['VA', '\\text{altura}=|h|=2{,}00', 'altura = |h| = 2,00', ''],
     ['VV', '\\text{volumen}=4\\cdot 2{,}00=8{,}00', 'volumen = 4 · 2,00 = 8,00', 'pt']];
   for (gi = -2; gi <= 3; gi++) if (gi) PZ.push(['gz' + gi, '' + gi, ('' + gi).replace('-', '−'), '']);
   PZ.push(['SU', '\\small\\text{suelo}', 'suelo', '']);
+  /* tercera línea de la franja «Qué muestra»: las tres flechas van como fórmula, no como texto plano */
+  PZ.push(['QS', '\\small\\vec u,\\ \\vec v,\\ \\vec w', 'u, v, w', '']);
   for (gi = 1; gi <= 4; gi++) PZ.push(['gx' + gi, '\\scriptstyle ' + gi, '' + gi, '']);
   for (gi = 1; gi <= 2; gi++) PZ.push(['gy' + gi, '\\scriptstyle ' + gi, '' + gi, '']);
   function pr(p){ return [p[0] + 0.55*p[1], p[2] + 0.32*p[1]]; }
@@ -119,8 +126,8 @@ OA.scene('det3-vol', (function(){
   function cr(p, q){ return [p[1]*q[2] - p[2]*q[1], p[2]*q[0] - p[0]*q[2], p[0]*q[1] - p[1]*q[0]]; }
   var CARAS = [[0, 1, 2, 3], [4, 5, 6, 7], [0, 1, 5, 4], [1, 2, 6, 5], [2, 3, 7, 6], [3, 0, 4, 7]];
   return {
-    world:{x0:-3.1, x1:5.2, y0:-5.5, y1:5.1}, aspect:10.6/8.3,
-    aria:'Un paralelepípedo dibujado en tres dimensiones, con los ejes x, y, z y el origen O. El suelo es un plano gris claro, con su rótulo; los ejes x e y llevan también su escala. Su base, en el suelo, es el paralelogramo de los vectores u igual a (2, 0, 0) y v igual a (1, 2, 0), de área 4. El tercer vector, w igual a (un medio, un medio, h), sube o baja con h. La coordenada h se lee en el eje z, que lleva su escala; a la izquierda, una cota marca la altura del cuerpo, que es el valor absoluto de h. Con h positivo el cuerpo queda sobre el suelo y es burdeo; con h igual a cero se aplasta y no tiene volumen; con h negativo queda bajo el suelo y es verde. Bajo la figura van escritos el valor de h, la altura y el volumen. Bajo el dibujo se calcula el determinante, 4 por h, y el volumen, su valor absoluto. El signo vale con las columnas en el orden u, v, w.',
+    world:{x0:-3.1, x1:5.2, y0:-5.5, y1:5.7}, aspect:11.2/8.3,
+    aria:'Arriba, una franja dice qué muestra la figura: el volumen es el valor absoluto del determinante, área de la base por altura, y el signo vale con el orden u, v, w. Un paralelepípedo dibujado en tres dimensiones, con los ejes x, y, z y el origen O. El suelo es un plano gris claro, con su rótulo; los ejes x e y llevan también su escala. Su base, en el suelo, es el paralelogramo de los vectores u igual a (2, 0, 0) y v igual a (1, 2, 0), de área 4. El tercer vector, w igual a (un medio, un medio, h), sube o baja con h. La coordenada h se lee en el eje z, que lleva su escala; a la izquierda, una cota marca la altura del cuerpo, que es el valor absoluto de h. Con h positivo el cuerpo queda sobre el suelo y es burdeo; con h igual a cero se aplasta y no tiene volumen; con h negativo queda bajo el suelo y es verde. Bajo la figura van escritos el valor de h, la altura y el volumen. Bajo el dibujo se calcula el determinante, 4 por h, y el volumen, su valor absoluto. El signo vale con las columnas en el orden u, v, w.',
     labels:PZ,
     sliders:[{id:'h', tex:'h', min:-2, max:2.5, step:0.1, value:2}],
     legend:'<span><i class="sw sec"></i> \\(\\vec u\\)</span><span><i class="sw rise"></i> \\(\\vec v\\)</span><span><i class="sw tan"></i> \\(\\vec w\\) y el cuerpo, con \\(h\\gt 0\\)</span><span><i class="sw alt"></i> el cuerpo, con \\(h\\lt 0\\)</span>',
@@ -137,7 +144,7 @@ OA.scene('det3-vol', (function(){
       c.globalAlpha = 0.05; c.fillStyle = C.ink; ruta([[-0.6, -1.5, 0], [3.9, -1.5, 0], [3.9, 2.6, 0], [-0.6, 2.6, 0]]); c.fill(); c.globalAlpha = 1;
       t = Q([3.7, 1.9, 0]); S.lab('SU', X(t[0]), Y(t[1]), -50, -50, true);
       /* ejes x, y, z, finos, con punta */
-      t = Q([4.3, 0, 0]); dtFlecha(S, -0.5, 0, t[0], t[1], G, 1); t = Q([0, 2.7, 0]); j = Q([0, -0.4, 0]); dtFlecha(S, j[0], j[1], t[0], t[1], G, 1); dtFlecha(S, 0, -2.45, 0, 3.45, G, 1);
+      t = Q([4.97, 0, 0]); dtFlecha(S, -0.5, 0, t[0], t[1], G, 1); t = Q([0, 2.7, 0]); j = Q([0, -0.4, 0]); dtFlecha(S, j[0], j[1], t[0], t[1], G, 1); dtFlecha(S, 0, -2.45, 0, 3.45, G, 1);
       /* escala del eje z: una marca y su número, a la izquierda del eje */
       c.strokeStyle = G; c.lineWidth = 1; c.setLineDash([]);
       for (i = -2; i <= 3; i++) if (i){ c.beginPath(); c.moveTo(x0 - 3, Y(i)); c.lineTo(x0 + 3, Y(i)); c.stroke(); S.lab('gz' + i, x0 - 6, Y(i), -100, -50, true); }
@@ -165,23 +172,28 @@ OA.scene('det3-vol', (function(){
       if (ah >= 0.3){ j = h > 0 ? -7 : 7; c.strokeStyle = C.tan; c.lineWidth = 1; c.beginPath(); c.moveTo(X(w0[0]) + 7, Y(w0[1])); c.lineTo(X(w0[0]) + 7, Y(w0[1]) + j); c.lineTo(X(w0[0]), Y(w0[1]) + j); c.stroke(); }
       /* la coordenada h se lee en el eje z: guía desde la punta de w, marca y letra */
       c.strokeStyle = C.tan; c.globalAlpha = 0.75; c.lineWidth = 1; c.setLineDash([3, 4]); c.beginPath(); c.moveTo(X(w1[0]), Y(w1[1])); c.lineTo(x0, Y(h)); c.stroke(); c.setLineDash([]); c.globalAlpha = 1;
-      c.fillStyle = C.tan; c.fillRect(x0 - 5, Y(h) - 1.5, 10, 3); S.lab('CH', x0 + (ah < 0.35 ? -12 : 11), Y(h) + (h >= 0 || ah < 0.35 ? -10 : 10), -50, -50, true);
+      c.fillStyle = C.tan; c.fillRect(x0 - 5, Y(h) - 1.5, 10, 3); S.lab('CH', x0 + (ah < 0.35 ? -12 : 11), ah < 0.35 ? Y(Math.max(h, 0)) - 10 : Y(h) + (h >= 0 ? -10 : 10), -50, -50, true); /* con h apenas negativo la letra queda sobre el nivel del suelo, para no encimarse con la O */
       /* cota de la altura |h|: línea fina con una marca en cada extremo, del nivel del suelo al nivel de la punta de w */
-      c.strokeStyle = C.tan; c.lineWidth = 0.7; c.globalAlpha = 0.6; c.setLineDash([1, 3]); c.beginPath(); c.moveTo(x0 - 26, Y(0)); c.lineTo(x0 - 66, Y(0)); c.moveTo(x0 - 26, Y(h)); c.lineTo(x0 - 66, Y(h)); c.stroke(); c.setLineDash([]); c.globalAlpha = 1;
-      c.lineWidth = 1.2; c.beginPath(); c.moveTo(x0 - 60, Y(0)); c.lineTo(x0 - 60, Y(h)); c.moveTo(x0 - 64, Y(0)); c.lineTo(x0 - 56, Y(0)); c.moveTo(x0 - 64, Y(h)); c.lineTo(x0 - 56, Y(h)); c.stroke();
-      S.lab('AH', x0 - 68, Y(h/2), -100, -50, true);
+      c.strokeStyle = C.tan; c.lineWidth = 0.7; c.globalAlpha = 0.6; c.setLineDash([1, 3]); c.beginPath(); c.moveTo(x0 - 28, Y(0)); c.lineTo(x0 - 56, Y(0)); c.moveTo(x0 - 28, Y(h)); c.lineTo(x0 - 56, Y(h)); c.stroke(); c.setLineDash([]); c.globalAlpha = 1;
+      c.lineWidth = 1.2; c.beginPath(); c.moveTo(x0 - 50, Y(0)); c.lineTo(x0 - 50, Y(h)); c.moveTo(x0 - 54, Y(0)); c.lineTo(x0 - 46, Y(0)); c.moveTo(x0 - 54, Y(h)); c.lineTo(x0 - 46, Y(h)); c.stroke();
+      S.lab('AH', x0 - 58, Y(h/2), -100, -50, true);
       /* rótulos fijos: ejes, origen, coordenadas de u y de v, área de la base */
-      t = Q([4.3, 0, 0]); S.lab('AX', X(t[0]) + 5, Y(t[1]), 0, -50, true); t = Q([0, 2.7, 0]); S.lab('AY', X(t[0]) + 2, Y(t[1]) - 9, -50, -50, true); S.lab('AZ', x0 - 8, Y(3.45), -100, -50, true); S.lab('AO', x0 - 6, Y(0) + 11, -100, -50, true);
-      S.lab('PU', X(1.8), Y(0) + 24, -50, -50, true); S.lab('PV', X(2.3), Y(0.64) - 16, 0, -50, true); S.lab('BA', X(2.8), Y(0.3), -50, -50, true);
+      S.lab('AX', X(4.97) - 3, Y(0) + 12, -50, -50, true); t = Q([0, 2.7, 0]); S.lab('AY', X(t[0]) + 2, Y(t[1]) - 9, -50, -50, true); S.lab('AZ', x0 - 8, Y(3.45), -100, -50, true); S.lab('AO', x0 - 6, Y(0) + 11, -100, -50, true);
+      S.lab('PU', X(1.8), Y(0) + 27, -50, -50, true); S.lab('PV', X(2.3), Y(0.64) - 16, 0, -50, true); S.lab('BA', X(2.8), Y(0.3), -50, -50, true);
       /* la letra de w va más allá de su punta, del lado contrario al suelo */
-      S.lab('PW', X(w1[0]) + (h >= 0 ? -12 : 12), Y(w1[1]) + (h >= 0 ? -19 : 19), -50, -50, true);
+      /* con la flecha casi en el suelo (|h| < 0,35) no cabe entre las flechas u y v ni junto al eje y: va bajo el arranque de la flecha, entre O y la marca 1 del eje x */
+      if (ah < 0.35) S.lab('PW', x0 + 19, Y(0) + 14, -50, -50, true);
+      else S.lab('PW', X(w1[0]) + (h >= 0 ? -12 : 12), Y(w1[1]) + (h >= 0 ? -22 : 19), -50, -50, true);
       /* valores que cambian, escritos como fórmulas bajo la figura */
       dtDin(S, PZ, 'VW', '\\vec w=\\left(\\tfrac12,\\tfrac12,h\\right),\\ \\ h=' + n2(h), 'w = (1/2, 1/2, h), h = ' + f2(h)); S.lab('VW', X(-3.0), yb + 20, 0, -50, true);
       dtDin(S, PZ, 'VA', '\\text{altura}=|h|=' + (h < 0 ? '\\left|' + n2(h) + '\\right|=' : '') + n2(ah), 'altura = |h| = ' + f2(ah)); S.lab('VA', X(-3.0), yb + 46, 0, -50, true);
       dtDin(S, PZ, 'VV', '\\text{volumen}=4\\cdot ' + n2(ah) + '=' + n2(vol), 'volumen = 4 · ' + f2(ah) + ' = ' + f2(vol)); S.lab('VV', X(-3.0), yb + 68, 0, -50, true);
       t = hc === 0 ? ['Determinante cero: cuerpo aplastado, sin volumen', C.ink] : (h > 0 ? ['Determinante positivo: el cuerpo sobre el suelo', C.tan] : ['Determinante negativo: el cuerpo bajo el suelo', C.alt]);
       c.font = '600 12.5px ' + F; c.fillStyle = t[1]; c.textAlign = 'left'; c.textBaseline = 'middle'; c.fillText(t[0], X(-3.0), yb + 92);
-      dtQue(S, 'el determinante es el volumen', 'del cuerpo, con signo: base por altura.');
+      dtQue(S, 'el volumen es el valor absoluto', 'del determinante: área de la base por altura.');
+      /* tercera línea de la franja: el signo vale con las columnas en un orden; las tres letras son un rótulo dibujado como fórmula */
+      t = c.canvas.clientWidth ? c.canvas.clientWidth - 16 : 324; c.fillStyle = 'rgba(31,93,134,0.08)'; c.fillRect(8, 50, t, 18); c.fillStyle = C.sec; c.fillRect(8, 50, 3, 18);
+      c.font = '600 12px ' + F; c.fillStyle = C.ink; c.textAlign = 'left'; c.textBaseline = 'middle'; c.fillText('El signo vale con el orden', 17, 55); S.lab('QS', 17 + c.measureText('El signo vale con el orden ').width + 2, 55, 0, -50, true);
     },
     caption:function(v){ var hc = Math.round((v.h == null ? 2 : +v.h)*100), h = hc/100, D = 4*hc/100, M = function(t){ return '\\(' + t + '\\)'; }, n2 = function(z){ return OA.num(z, 2); }; return 'Con ' + M('h=' + n2(h)) + ' el determinante vale ' + M(n2(D)) + ' y el cuerpo mide ' + M(n2(Math.abs(D))) + ' unidades cúbicas: área de la base, ' + M('4') + ', por altura, ' + M(n2(Math.abs(h))) + '.'; },
     readout:function(v){ var hc = Math.round((v.h == null ? 2 : +v.h)*100), h = hc/100, D = 4*hc/100, n = function(z){ return OA.num(z, 2); }, p = function(z){ return z < 0 ? '(' + n(z) + ')' : n(z); }, L = h2L;
