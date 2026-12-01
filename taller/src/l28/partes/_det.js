@@ -20,3 +20,11 @@ function dtQue(S, l1, l2){ var c = S.ctx, C = S.C, x = S.X(S.world ? S.world.x0 
   c.font = '600 12px ' + F; c.fillStyle = C.ink; c.fillText(l1, x0 + 9 + tw, y0 + 13); if (l2) c.fillText(l2, x0 + 9, y0 + 31); }
 /* rótulo con valor que cambia: se vuelve a dibujar como fórmula solo cuando su texto cambia (regla E1: ningún número del lienzo como texto plano) */
 function dtDin(S, PZ, id, tex, fb){ var i, e = null, ch = S.ctx.canvas.parentNode.children; for (i = 0; i < PZ.length; i++) if (PZ[i][0] === id) e = ch[i + 1]; if (!e || (e.dataset.tex === tex && e.dataset.mj === (OA.mj ? '1' : '0'))) return; e.dataset.tex = tex; e.dataset.fb = fb; e.dataset.mj = OA.mj ? '1' : '0'; if (OA.mj && window.MathJax && MathJax.tex2svg) e.replaceChildren(MathJax.tex2svg(tex, {display:false})); else e.textContent = fb; }
+/* registro acumulado con la frase de cada paso: la frase y la expresión de cada paso quedan escritas, numeradas, y ninguna se reemplaza por la siguiente (regla G-2) */
+function oaRegF(S, k, n, xw, yw, FILA, FR){ var c = S.ctx, C = S.C, x0 = S.X(xw), y0 = S.Y(yw), i, act, F = '"Source Sans 3", system-ui, sans-serif';
+  c.font = '600 11.5px ' + F; c.fillStyle = C.muted || '#6b6b6b'; c.textAlign = 'left'; c.textBaseline = 'middle'; c.fillText('Paso a paso: lo que se hace y lo que se obtiene', x0, y0 - 30);
+  for (i = 0; i < n; i++){ if (i >= k){ S.lab('R' + (i + 1), 0, 0, 0, 0, false); continue; } act = i === k - 1;
+    c.beginPath(); c.arc(x0 + 9, y0 + FILA[i] - 9, 9, 0, 6.2832); c.fillStyle = act ? C.rise : 'rgba(0,0,0,0.08)'; c.fill();
+    c.font = '700 11px ' + F; c.fillStyle = act ? '#fff' : C.ink; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('' + (i + 1), x0 + 9, y0 + FILA[i] - 8.5);
+    c.font = '600 12px ' + F; c.fillStyle = C.ink; c.textAlign = 'left'; c.fillText(FR[i], x0 + 25, y0 + FILA[i] - 9);
+    S.lab('R' + (i + 1), x0 + 25, y0 + FILA[i] + 14, 0, -50, true); } }

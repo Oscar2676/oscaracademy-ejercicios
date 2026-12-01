@@ -516,7 +516,8 @@ ok(all(det2(2, 0, 0, k_) == 2*k_ - 0*0 == 2*k_ for k_ in _G) and 2*Fr(1, 2) == 1
 ok(1 + 4 == 5 and -1 + 4 == 3 and abs(2.24**2 - 5) < 0.02 and abs(1.73**2 - 3) < 0.01 and 2*2 == 4 == (-2)*(-2) and 2*2 - 1*4 == 0, 'H11 v003 ejercicio B')
 # >>> H01 v007 · control del prompt maestro (1-dic): encabezado por operaciones, segundo caso, diagonales, base y altura (θ agudo y obtuso), ejemplos y ejercicios
 ok(3 + 1 == 4 and 1 + 2 == 3 and 4*3 == 12 and 1*1 == 1 and 2*1 == 2 and Fr(3*1, 2) == Fr(3, 2) and 2*Fr(3, 2) == 3 and Fr(1*2, 2) == 1 and 2 + 3 + 2 == 7 and 12 - 7 == 5 == det2(3, 1, 1, 2), 'H01 v007 encabezado, una operación por línea')
-ok((2 + 1)*(1 + 3) == 3*4 == 12 and 2*(1*1) == 2 and 2*Fr(2*1, 2) == 2 and 2*Fr(1*3, 2) == 3 and 2 + 2 + 3 == 7 and 12 - 7 == 5 == det2(2, 1, 1, 3) == 2*3 - 1*1 == 6 - 1, 'H01 v007 encabezado, segundo caso')
+ok(4 + 1 == 5 and 1 + 2 == 3 and 5*3 == 15 and 1*1 == 1 and 2*1 == 2 and Fr(4*1, 2) == Fr(4, 2) == 2 and 2*2 == 4 and Fr(1*2, 2) == 1 and 2 + 4 + 2 == 8 and 15 - 8 == 7 == det2(4, 1, 1, 2) and 4*2 == 8 and 8 - 1 == 7, 'H01 v007 encabezado, segundo caso (4, 1; 1, 2)')
+ok(all((x_ + p_)*(x_ + q_) == x_*x_ + x_*q_ + p_*x_ + p_*q_ for x_ in range(-3, 4) for p_ in range(-3, 4) for q_ in range(-3, 4)) and all((k_ - 6)*(k_ + 6) == k_*k_ + k_*6 - 6*k_ - 36 for k_ in range(-9, 10)) and 3*Fr(-7, 10) == Fr(-21, 10), 'H01 v007 tercera vuelta: desarrollos del ejemplo 4 y del ejercicio B')
 ok(3*4 == 12 and 5*2 == 10 and 12 - 10 == 2 == det2(3, 5, 2, 4), 'H01 v007 escena det2-diag')
 def _area2(u, v):
     """(|u|^2, |v|^2, u·v, cos^2 θ, h^2, Área^2) exactos; h = |v| sen θ, sen^2 = 1 - cos^2"""
@@ -552,5 +553,11 @@ ok('AL-L28-H01 · v007 · Pendiente de APR' in _h01 and _h01.count('data-scene='
 ok(3*Fr(-7, 10) - Fr(-21, 10)*1 == 0 and 3*Fr(7, 10) - Fr(21, 10)*1 == 0 and (Fr(21, 10), Fr(7, 10)) == (Fr(7, 10)*3, Fr(7, 10)*1), 'H01 v007 det2-vivo: detenciones en (−2,1; −0,7) y (2,1; 0,7), determinante 0')
 for _p, _q in itertools.product(range(-3, 4), repeat=2): ok((_p*_q)**2 == _p*_p*_q*_q and (_p - _q)*(_p - _q) == _p*_p - _p*_q - _q*_p + _q*_q, 'H01 v007 (pq)² y (p − q)²')
 for _b, _d, k_ in itertools.product((-2, 0, 3), (-1, 0, 2), (Fr(-1, 2), 0, 3)): ok(det2(k_*_b, _b, k_*_d, _d) == 0, 'H01 v007 k3 ida con u = k v')
+import re as _re
+for _m in _re.finditer(r'\\\[(.*?)\\\]|\\\((.*?)\\\)', _h01, _re.S):
+    _b = _m.group(1) or _m.group(2) or ''; _n = 0; _bad = False
+    for _ch in _b:
+        _n += (_ch == '{') - (_ch == '}'); _bad = _bad or _n < 0
+    ok(_n == 0 and not _bad and _b.count('\\begin{') == _b.count('\\end{') and _b.count('\\left') == _b.count('\\right'), 'H01 v007 fórmula con llaves o entornos sin cerrar: ' + _b[:60])
 # <<< H01 v007
 print('Lote 28 H01–H11: sin errores' if not err else 'ERRORES: ' + '; '.join(sorted(set(err)))); sys.exit(1 if err else 0)

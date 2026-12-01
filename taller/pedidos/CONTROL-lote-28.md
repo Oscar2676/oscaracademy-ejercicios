@@ -1,6 +1,6 @@
 # Control del prompt maestro · Lote 28 · Determinantes
 
-Fecha: 25-nov-2026 (última corrida: 1-dic-2026). Estado: **en curso**. Ninguna hoja tiene APR. Ninguna hoja tiene 24 de 24. H01 controlada el 1-dic: 17 de 24 (ficha al final). Sigue H02.
+Fecha: 25-nov-2026 (última corrida: 1-dic-2026). Estado: **en curso**. Ninguna hoja tiene APR. Ninguna hoja tiene 24 de 24. H01 controlada el 1-dic en tres vueltas: 12, 17 y 14 de 24; la última versión está sin revisar (ficha al final). Sigue una vuelta más de H01 y después H02.
 
 ## Resultado del primer control (3 revisores independientes)
 
@@ -74,14 +74,33 @@ El puntaje «ahora» **no está medido**: falta el segundo control independiente
 
 Archivo: `determinantes/lote28/H01_determinante_de_segundo_orden.html` · código AL-L28-H01 · v007 · Pendiente de APR.
 
-**Estado: NO pasa la puerta. No está lista para Óscar.** Dos revisores independientes (agentes que no vieron la producción):
+**Estado: NO pasa la puerta. No está lista para Óscar.** Tres revisores independientes (agentes que no vieron la producción), en dos corridas del 1-dic:
 
 | Vuelta | Puntaje | Errores de cálculo |
 |---|---|---|
-| Primera (v007, primera redacción) | 12 de 24 | 0 (81 comprobaciones rehechas, 81 coinciden) |
-| Segunda (v007 corregida) | 17 de 24 | 0 (unas 130 líneas rehechas, todas coinciden) |
+| Primera | 12 de 24 | 0 (81 comprobaciones rehechas) |
+| Segunda | 17 de 24 | 0 (unas 130 líneas rehechas) |
+| Tercera (segunda corrida) | 14 de 24 | 0 (37 306 comprobaciones exactas) |
 
-Después de la segunda vuelta se corrigieron cuatro cosas más (abajo) y **esa última versión no ha sido revisada de nuevo**: su puntaje no está medido.
+**Por qué bajó en la tercera vuelta:** al corregir, el productor dejó dos fórmulas con una llave sin cerrar (el «Otro caso» del encabezado y el paso 4 de la demostración) y se veían como código en vez de fórmula. El revisor lo encontró; eso solo costó las preguntas 5, 7, 8 y 20. Está corregido, y desde ahora lo comprueban dos pruebas automáticas (llaves balanceadas en `verificar_lote_28.py`; `qa/rigor/latex_crudo.py` con la hoja dibujada). **La versión corregida después de la tercera vuelta no ha sido revisada de nuevo: su puntaje no está medido.**
+
+### Tercera vuelta: qué se corrigió después y qué queda (actualizado 01-dic-2026 05:53 UTC)
+
+| Pregunta | Hallazgo de la tercera vuelta | Estado |
+|---|---|---|
+| 5, 7, 8, 20 | Dos fórmulas rotas (llave sin cerrar) | Corregido; 0 nodos con LaTeX crudo a 820 y 390 px |
+| 7 | Cuatro despejes comentados y no hechos | Corregido (línea intermedia escrita) |
+| 5 | Referencias al recuadro equivocado; «a la derecha» por «debajo»; alturas iguales sin decir |v| = √5 | Corregido |
+| 10 | «identidad», «opuesto» sin explicar | Corregido. Falta «unidades cuadradas» |
+| 20 | «Se usó sin demostrarlo» como párrafo de 18 renglones | Corregido: ahora es una lista |
+| 18 | Rótulos encimados en `det2-vivo` y `det2-area`; «y» bajo la franja en teléfono | Corregido; prueba `qa/rigor/solapes_rotulos_lote_28_h01.py`: 0 solapes en 2 280 estados, a 820 y 390 px |
+| 14 | (de la segunda vuelta) frases del lienzo que se reemplazaban | Corregido: cada paso deja su frase y su expresión en el registro; el tercer revisor dio «sí» |
+| 22 | Logotipo | **Pendiente**: no hay archivo oficial en el repositorio |
+| 15 | Ritmo: 7 s por paso (2,8 s de movimiento, 4,2 s quieto); en `det2-area` hay pasos con 3 líneas de lectura; detenciones de 3 s en `det2-vivo` | **Pendiente**: no se vio en movimiento; falta alargar los pasos con más lectura |
+| 12 | `det2-area` dibuja 2 de los 5 casos de la altura (faltan 90°, 0° o 180°, flecha nula) | **Pendiente** |
+| 6 | Líneas con más de una operación: «√5 · 1/√2 = √2,5» en registro y lectura de `det2-area`; «(1·2)/2 = 2/2 = 1» y «(4·1)/2 = 4/2 = 2» en el encabezado; «3/2 · 6 = 18/2 = 9» en el ejemplo 3 | **Pendiente** |
+
+En teléfono (390 px): 0 fórmulas cortadas y 0 desbordes (medido con la hoja dibujada).
 
 ### Qué se corrigió respecto de v006 (primer control, entrega E-0002-H01 de ChatGPT y las dos vueltas de esta corrida)
 
@@ -100,22 +119,11 @@ Después de la segunda vuelta se corrigieron cuatro cosas más (abajo) y **esa �
 | Fórmulas cortadas a lo ancho | En escritorio (820 px): 0 cortadas. En teléfono: quedan 5 (abajo). |
 | **Afirmación falsa introducida en esta corrida** («el triángulo queda dentro del paralelogramo»), hallada por el segundo revisor | Quitada. La fórmula de la altura no dependía de ella. |
 
-### Lo que falta para 24 de 24 (segunda vuelta; lo no corregido)
-
-| Pregunta | Qué falta |
-|---|---|
-| 22 | Logotipo: no hay archivo oficial en el repositorio. No se inventó ni se redibujó. |
-| 14 | La frase del lienzo de cada paso se reemplaza por la del paso siguiente (piezas, rótulos, registro y lectura sí se acumulan). Pasa en todas las animaciones por pasos del taller: es duda para Óscar. |
-| 15 | Ritmo: 5 a 5,5 segundos por paso; nadie lo vio en movimiento. |
-| 18 | En `det2-vivo`, en las dos detenciones y cuando la flecha naranja apunta abajo a la izquierda, los rótulos b, d y v quedan sobre las flechas. En teléfono, la franja «Qué muestra» tapa el extremo del eje y. |
-| 6 | Quedan pasos con dos operaciones: «√5 · 1/√2 = √(5/2)», «(x + p)(x + q) = x² + (p + q)x + pq» sin desarrollar, y el paso 6 del ejercicio B. |
-| 2 y 10 | Corregidos después de la segunda vuelta (frase falsa, flecha nula en la demostración, signos en Pitágoras, «cota»); sin revisar de nuevo. |
-| Teléfono (390 px) | 5 fórmulas todavía necesitan desplazarse a lo ancho (dos del encabezado, paso 4 de la demostración, una línea de lectura y una de las claves), y en tres líneas con fracciones seguidas el renglón queda apretado. |
-
 ### Comprobación por código
 
 - `qa/rigor/verificar_lote_28.py`, bloque «H01 v007»: 0 errores. Cubre el encabezado operación por operación, el segundo caso, las diagonales, los dos casos de base y altura (cos²θ = 1/2, h² = 2,5, Área² = 25, pie de la altura perpendicular), el método con números, binomios, factorizaciones, comprobaciones del ejemplo 4, múltiplos, ejercicios, las dos detenciones de `det2-vivo` y la demostración «determinante 0 ⇔ columna múltiplo» en rejilla de enteros.
 - `qa/rigor/barrido_animaciones_lote_28.py`: `det2-vivo`, 4 001 estados, 854 con determinante 0, 0 discrepancias entre dibujo, clasificación y lectura.
+- `qa/rigor/latex_crudo.py` (nuevo): 0 fórmulas sin dibujar. `qa/rigor/solapes_rotulos_lote_28_h01.py` (nuevo): 0 rótulos encimados o fuera del lienzo.
 - No es exacto (coma flotante): que los ángulos sean 45° y 135°, y los redondeos √10 ≈ 3,16 y √2,5 ≈ 1,58.
 
 ### Fuentes
@@ -126,7 +134,7 @@ Leídas en corridas anteriores para este lote (lista completa en «Fuentes leíd
 - OpenStax, Calculus Volume 3, §2.4 · https://openstax.org/books/calculus-volume-3/pages/2-4-the-cross-product · se comparó: área del paralelogramo como producto de los largos por el seno del ángulo.
 - OpenStax, Algebra and Trigonometry 2e, §11.8 · https://openstax.org/books/algebra-and-trigonometry-2e/pages/11-8-solving-systems-with-cramers-rule · se comparó: definición del determinante 2×2 como ad − bc.
 
-**En esta corrida (1-dic) no se pudo leer ninguna fuente:** la lectura de páginas web no estuvo disponible (se intentó con Math Insight, OpenStax Calculus 3 §2.4 y OpenStax College Algebra 2e §7.8; ninguna cargó). Lo agregado en v007 (figura de base y altura, ángulo obtuso, ángulos de 45° y 135°, casos de 90°, 0° y 180°) **no está contrastado con una fuente leída**; está comprobado solo por código y por los dos revisores. Los revisores tampoco pudieron abrir los enlaces.
+**En las dos corridas del 1-dic no se pudo leer ninguna fuente:** la lectura de páginas web no estuvo disponible (se intentó con Math Insight, OpenStax Calculus 3 §2.4 y OpenStax College Algebra 2e §7.8; ninguna cargó). Lo agregado en v007 (figura de base y altura, ángulo obtuso, ángulos de 45° y 135°, casos de 90°, 0° y 180°) **no está contrastado con una fuente leída**; está comprobado solo por código y por los dos revisores. Los revisores tampoco pudieron abrir los enlaces.
 
 ### Usado sin demostrar (avisado en la hoja)
 
@@ -142,9 +150,10 @@ Leídas en corridas anteriores para este lote (lista completa en «Fuentes leíd
 ### Dudas para Óscar
 
 1. D2 pide demostrar toda propiedad que aparece; K4 pide cada materia en su hoja. Esta hoja usa Pitágoras, el producto punto y las identidades trigonométricas con aviso (B3), sin demostrarlas aquí. ¿Basta el aviso con remisión, o se demuestran dentro de esta hoja?
-2. G-2: ¿la frase del lienzo que cambia en cada paso cuenta como algo que «desaparece», aunque el registro numerado conserve la expresión de cada paso? Si cuenta, hay que cambiar todas las animaciones por pasos del taller.
+2. G-2: en H01 la frase de cada paso ahora queda escrita en el registro (ayudante `oaRegF`). Las demás hojas del taller todavía reemplazan la frase en cada paso: ¿se cambian todas así?
+4. F7 y F8: ¿hay que dibujar también el producto punto (es un número, sin figura propia)?
 3. Falta el archivo oficial del logotipo; sin él ninguna hoja puede llegar a 24 de 24.
 
 ### Para las demás hojas del lote (H02–H11)
 
-Lo aprendido en H01 que se repite: notas de cada línea bajo la línea (no a la derecha) para que no se corten; `dtDin` en `_det.js` para valores del lienzo como fórmula; la reproducción de las animaciones de deslizador debe pasar exactamente por el caso cero y detenerse; recuadro de símbolos; casos límite en cada demostración.
+Lo aprendido en H01 que se repite: pasar `qa/rigor/latex_crudo.py` después de cada cambio; registro con frases (`oaRegF`); graduaciones en un marco, fuera del alcance de las flechas; notas de cada línea bajo la línea (no a la derecha) para que no se corten; `dtDin` en `_det.js` para valores del lienzo como fórmula; la reproducción de las animaciones de deslizador debe pasar exactamente por el caso cero y detenerse; recuadro de símbolos; casos límite en cada demostración.

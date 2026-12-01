@@ -21,12 +21,12 @@ OA.scene('det2-idea', (function(){
     ['También sobran cuatro triángulos rectángulos,', 'iguales de dos en dos.'],
     ['Al rectángulo se le quita todo lo que sobra.', 'Queda el área del paralelogramo.']];
   return {
-    world:{x0:-1.3, x1:5.3, y0:-6.45, y1:5.5}, aspect:11.95/6.6,
+    world:{x0:-1.3, x1:5.3, y0:-7.2, y1:5.75}, aspect:12.95/6.6,
     aria:'Animación en seis pasos, sobre los ejes x e y con origen O. Uno: las columnas de la matriz, u igual a (a, c) y v igual a (b, d), dibujadas como dos flechas desde el origen. Dos: el paralelogramo que forman. Tres: un rectángulo de ancho a más b y alto c más d que lo encierra. Cuatro: entre el rectángulo y el paralelogramo sobran dos rectángulos de área b por c. Cinco: sobran también cuatro triángulos rectángulos, dos de área a por c sobre 2 y dos de área b por d sobre 2. Seis: al área del rectángulo se le resta lo que sobra y queda a por d menos b por c. Bajo la figura, un registro numerado guarda la expresión de cada paso, una bajo la otra, sin borrar las anteriores.',
     labels:PZ,
     sliders:[{id:'paso', tex:'\\text{paso}', min:1, max:N, step:1, value:1}],
     legend:'<span><i class="sw sec"></i> \\(\\vec u=(a,c)\\), primera columna</span><span><i class="sw rise"></i> \\(\\vec v=(b,d)\\), segunda columna</span><span><i class="sw tan"></i> paralelogramo</span><span><i class="sw alt"></i> rectángulos que sobran</span>',
-    anim:{run:30000, hold:3000, still:1, apply:function(p, v){ var t = Math.min(N - 1e-6, p*N); v.q = p; v.paso = 1 + Math.floor(t); v.u = dtSuave((t - Math.floor(t))*1.4); }},
+    anim:{run:42000, hold:3000, still:1, apply:function(p, v){ var t = Math.min(N - 1e-6, p*N); v.q = p; v.paso = 1 + Math.floor(t); v.u = dtSuave((t - Math.floor(t))*2.5); }},
     onInput:function(v){ v.q = null; v.u = 1; },
     draw:function(S, v){
       var k = Math.round(v.paso || 1), u = v.u == null ? 1 : v.u, C = S.C, c = S.ctx, X = S.X, Y = S.Y, T = dtEtq(S, PZ), L = T.L, F = '"Source Sans 3", system-ui, sans-serif';
@@ -61,15 +61,14 @@ OA.scene('det2-idea', (function(){
       if (k > 1 || u > 0.6){ L('LU', a - 0.3, cc + 0.2, -100); L('LV', b + 0.14, d - 0.06, 0); }
       if (k === 6 && u > 0.5) L('AR', 2.95, 2.0);
       /* pregunta arriba; al final, en el mismo lugar, la respuesta */
-      L('Q', -1.2, 4.12, 0); if (k === 6 && u > 0.5) L('F', 1.45, 4.12, 0); /* la pregunta queda; la respuesta se escribe a su lado */
-      txt(TXT[k - 1][0], -1.2, -1.0); if (TXT[k - 1][1]) txt(TXT[k - 1][1], -1.2, -1.0 - 21/(X(1) - X(0)));
+      L('Q', -1.2, 4.12, 0); /* la pregunta queda; la respuesta se escribe a su lado */
       c.font = '600 11px ' + F; c.fillStyle = C.muted || '#6b6b6b'; c.textAlign = 'right'; c.textBaseline = 'middle'; c.fillText('paso ' + k + ' de ' + N, X(5.2), Y(-0.55));
       dtQue(S, 'de dónde sale la fórmula: el área de', 'un rectángulo, menos las piezas que sobran.');
-      T.fin();
-      oaReg(S, k, N, -1.2, -2.45, [0, 40, 70, 100, 132, 166]);
+      T.fin(); S.lab('F', X(-1.2) + S.labW('Q') + 8, Y(4.12), 0, -50, k === 6 && u > 0.5);
+      oaRegF(S, k, N, -1.2, -1.55, [0, 56, 100, 144, 188, 234], ['Las dos columnas, dibujadas como flechas.', 'Las flechas forman un paralelogramo: su área.', 'Se encierra en un rectángulo: ancho por alto.', 'Sobran dos rectángulos iguales (verdes).', 'Sobran cuatro triángulos, iguales de dos en dos.', 'Rectángulo menos lo que sobra: queda el área.']);
     },
-    caption:function(v){ var k = Math.round(v.paso || 1); return 'Paso ' + k + '. ' + TXT[k - 1][0] + ' ' + TXT[k - 1][1]; },
-    readout:function(v){ var k = Math.round(v.paso || 1), R = ['\\vec u=(a,c),\\qquad \\vec v=(b,d)', '\\text{Área del paralelogramo}=\\ ?', '\\text{rectángulo}=(a+b)(c+d)=ac+ad+bc+bd', '\\text{sobran dos rectángulos: }2\\cdot bc', '\\text{sobran cuatro triángulos: }2\\cdot\\dfrac{ac}{2}+2\\cdot\\dfrac{bd}{2}=ac+bd', '\\text{Área}=(a+b)(c+d)-2bc-(ac+bd)', '\\text{se distribuye: }(a+b)(c+d)=ac+ad+bc+bd', '\\text{Área}=ac+ad+bc+bd-2bc-ac-bd', '\\text{se cancelan: }ac-ac=0,\\quad bd-bd=0', '\\text{se juntan: }bc-2bc=-bc', '\\text{Área}=ad-bc']; return dtPasos(R.slice(0, k < 6 ? k : 11)); }
+    caption:function(v){ return 'Cada paso deja su frase y su cuenta en el registro numerado de la figura: nada se borra.'; },
+    readout:function(v){ var k = Math.round(v.paso || 1), R = ['\\vec u=(a,c),\\qquad \\vec v=(b,d)', '\\text{Área del paralelogramo}=\\ ?', '\\text{rectángulo}=(a+b)(c+d)=ac+ad+bc+bd', '\\text{sobran dos rectángulos: }2\\cdot bc', '\\text{sobran cuatro triángulos:}', '2\\cdot\\dfrac{ac}{2}+2\\cdot\\dfrac{bd}{2}=ac+bd', '\\text{Área}=(a+b)(c+d)-2bc-(ac+bd)', '\\text{se distribuye: }(a+b)(c+d)=ac+ad+bc+bd', '\\text{Área}=ac+ad+bc+bd-2bc-ac-bd', '\\text{se cancelan: }ac-ac=0,\\quad bd-bd=0', '\\text{se juntan: }bc-2bc=-bc', '\\text{Área}=ad-bc']; return dtPasos(R.slice(0, k < 5 ? k : (k === 5 ? 6 : 12))); }
   };
 })());
 /* número ↔ figura: la segunda columna se mueve y el determinante cambia con el área y con el sentido de giro */
@@ -77,12 +76,12 @@ OA.scene('det2-vivo', (function(){
   var A0 = 3, C0 = 1;
   var PZ = [['PU', '\\vec u=(3,1)', 'u = (3, 1)', 'c-sec'], ['PV', '\\vec v', 'v', 'diff'], ['VV', '\\vec v=(b,d)=(1{,}00;\\ 2{,}00)', 'v = (b, d) = (1,00; 2,00)', 'diff'],
     ['VX', 'x', 'x', ''], ['VY', 'y', 'y', ''], ['VO', 'O', 'O', ''],
-    ['CB', 'b', 'b', 'diff'], ['CD', 'd', 'd', 'diff'], ['AV', '\\text{área}=5{,}00', 'área = 5,00', 'pt']], gi;
-  for (gi = -3; gi <= 5; gi++) if (gi) PZ.push(['gx' + gi, '' + gi, ('' + gi).replace('-', '−'), '']);
-  for (gi = -2; gi <= 4; gi++) if (gi) PZ.push(['gy' + gi, '' + gi, ('' + gi).replace('-', '−'), '']);
+    ['CB', 'b', 'b', 'diff'], ['CD', 'd', 'd', 'diff'], ['AV', '\\text{área pintada}=5{,}00', 'área pintada = 5,00', 'pt']], gi;
+  for (gi = -3; gi <= 5; gi++) PZ.push(['gx' + gi, '' + gi, ('' + gi).replace('-', '−'), '']);
+  for (gi = -2; gi <= 3; gi++) PZ.push(['gy' + gi, '' + gi, ('' + gi).replace('-', '−'), '']);
   return {
-    world:{x0:-3.3, x1:5.5, y0:-4.5, y1:5.5}, aspect:10/8.8,
-    aria:'El vector azul u igual a (3, 1) está fijo. El vector naranja v igual a (b, d) gira alrededor del origen. Los dos forman un paralelogramo. Cuando v queda a la izquierda de u, el paralelogramo es burdeo y el determinante es positivo. Cuando v queda sobre la misma recta que u, el paralelogramo se aplasta y el determinante vale cero. Cuando v pasa al otro lado, el paralelogramo es verde y el determinante es negativo. Dos líneas punteadas llevan la punta de v a los ejes y muestran los valores de b y de d. Un arco con punta de flecha, junto al origen, muestra el giro más corto de u a v. El área va escrita con su valor. Bajo el dibujo se calcula el determinante, 3 por d menos b por 1, y el área, que es su valor absoluto.',
+    world:{x0:-4.6, x1:5.7, y0:-6.6, y1:6.0}, aspect:12.6/10.3,
+    aria:'El vector azul u igual a (3, 1) está fijo. El vector naranja v igual a (b, d) gira alrededor del origen. Los dos forman un paralelogramo. Cuando v queda a la izquierda de u, el paralelogramo es burdeo y el determinante es positivo. Cuando v queda sobre la misma recta que u, el paralelogramo se aplasta y el determinante vale cero. Cuando v pasa al otro lado, el paralelogramo es verde y el determinante es negativo. La escala va en un marco: los números de abajo son la x y los de la izquierda son la y. Dos líneas punteadas llevan la punta de v hasta el marco y marcan ahí b y d; sus valores van escritos bajo la figura. Un arco con punta de flecha, junto al origen, muestra el giro más corto de u a v. El área va escrita con su valor. Bajo el dibujo se calcula el determinante, 3 por d menos b por 1, y el área, que es su valor absoluto.',
     labels:PZ,
     sliders:[{id:'b', tex:'b', min:-2.5, max:2.5, step:0.1, value:1}, {id:'d', tex:'d', min:-2.5, max:2.5, step:0.1, value:2}],
     legend:'<span><i class="sw sec"></i> \\(\\vec u=(3,1)\\), fijo</span><span><i class="sw rise"></i> \\(\\vec v=(b,d)\\)</span><span><i class="sw tan"></i> determinante positivo</span><span><i class="sw alt"></i> determinante negativo</span>',
@@ -96,33 +95,38 @@ OA.scene('det2-vivo', (function(){
     onInput:function(v){ v.q = null; },
     draw:function(S, v){
       var b = (Math.round((v.b == null ? 1 : +v.b)*100)/100), d = (Math.round((v.d == null ? 2 : +v.d)*100)/100), C = S.C, c = S.ctx, X = S.X, Y = S.Y, T = dtEtq(S, PZ), D = Math.round((A0*d - b*C0)*100)/100, i, F = '"Source Sans 3", system-ui, sans-serif', col = D > 0 ? C.tan : C.alt, t;
-      var n2 = function(z){ return OA.num(z, 2); }, f2 = function(z){ return oaDec(z, 2); }, au = Math.atan2(C0, A0), av = Math.atan2(d, b), dl = av - au, lv = Math.hypot(b, d), j, cx, cy;
-      S.line(-3.1, 0, 5.3, 0, {color:C.ink, width:1}); S.line(0, -2.9, 0, 4.1, {color:C.ink, width:1});
-      /* graduaciones de los ejes: cada número es una fórmula dibujada, no texto del lienzo */
-      for (i = -3; i <= 5; i++) if (i){ c.strokeStyle = C.ink; c.lineWidth = 1; c.beginPath(); c.moveTo(X(i), Y(0) - 3); c.lineTo(X(i), Y(0) + 3); c.stroke(); S.lab('gx' + i, X(i), Y(0) + 11, -50, -50, true); }
-      for (i = -2; i <= 4; i++) if (i){ c.beginPath(); c.moveTo(X(0) - 3, Y(i)); c.lineTo(X(0) + 3, Y(i)); c.stroke(); S.lab('gy' + i, X(0) - 6, Y(i), -100, -50, true); }
-      S.lab('VX', X(5.3) - 2, Y(0) - 10, -100, -50, true); S.lab('VY', X(0) + 6, Y(4.1) - 2, 0, -50, true); S.lab('VO', X(0) - 5, Y(0) + 10, -100, -50, true);
-      /* coordenadas de la punta de v: guías punteadas hasta los ejes, con el valor de b y de d */
-      if (lv > 1e-9){ c.strokeStyle = C.muted || '#6b6b6b'; c.lineWidth = 1; c.setLineDash([3, 4]); c.beginPath(); c.moveTo(X(b), Y(d)); c.lineTo(X(b), Y(0)); c.moveTo(X(b), Y(d)); c.lineTo(X(0), Y(d)); c.stroke(); c.setLineDash([]); }
-      dtDin(S, PZ, 'VV', '\\vec v=(b,d)=(' + n2(b) + ';\\ ' + n2(d) + ')', 'v = (b, d) = (' + f2(b) + '; ' + f2(d) + ')'); S.lab('VV', X(-3.2), Y(-3.2), 0, -50, true);
-      S.lab('CB', X(b) - 4, Y(0) + 25, -100, -50, lv > 1e-9); S.lab('CD', X(0) - 22, Y(d) - 8, -100, -50, lv > 1e-9);
+      var n2 = function(z){ return OA.num(z, 2); }, f2 = function(z){ return oaDec(z, 2); }, au = Math.atan2(C0, A0), av = Math.atan2(d, b), dl = av - au, lv = Math.hypot(b, d), j, cx, cy, XL = -3.05, XR = 5.6, YB = -3.3, YT = 3.6, yb, ex, ey, m, su = D > 0 ? 1 : -1;
+      /* marco con la escala: las graduaciones van en el borde de abajo y en el borde izquierdo, donde ninguna flecha llega; cada número es una fórmula dibujada */
+      c.strokeStyle = 'rgba(120,120,120,0.22)'; c.lineWidth = 1; c.setLineDash([]);
+      for (i = -3; i <= 5; i++){ c.beginPath(); c.moveTo(X(i), Y(YB)); c.lineTo(X(i), Y(YT)); c.stroke(); S.lab('gx' + i, X(i), Y(YB) + 10, -50, -50, true); }
+      for (i = -2; i <= 3; i++){ c.beginPath(); c.moveTo(X(XL), Y(i)); c.lineTo(X(XR), Y(i)); c.stroke(); S.lab('gy' + i, X(XL) - 5, Y(i), -100, -50, true); }
+      S.line(XL, 0, XR, 0, {color:C.ink, width:1}); S.line(0, YB, 0, YT, {color:C.ink, width:1});
+      S.lab('VX', X(XR) - 3, Y(0) + 10, -100, -50, true); S.lab('VY', X(0) + 6, Y(YT) - 7, 0, -50, true);
+      /* coordenadas de la punta de v: guías punteadas hasta el marco, con una marca y la letra b o d; sus valores, bajo la figura */
+      c.strokeStyle = C.rise; c.globalAlpha = 0.75; c.lineWidth = 1; c.setLineDash([3, 4]); c.beginPath(); c.moveTo(X(b), Y(d)); c.lineTo(X(b), Y(YB)); c.moveTo(X(b), Y(d)); c.lineTo(X(XL), Y(d)); c.stroke(); c.setLineDash([]); c.globalAlpha = 1;
+      c.fillStyle = C.rise; c.fillRect(X(b) - 1.5, Y(YB) - 5, 3, 10); c.fillRect(X(XL) - 5, Y(d) - 1.5, 10, 3);
+      yb = Y(YB); S.lab('CB', X(b), yb + 25, -50, -50, true); S.lab('CD', X(XL) - 30, Y(d), -100, -50, true);
+      dtDin(S, PZ, 'VV', '\\vec v=(b,d)=(' + n2(b) + ';\\ ' + n2(d) + ')', 'v = (b, d) = (' + f2(b) + '; ' + f2(d) + ')'); S.lab('VV', X(-4.4), yb + 45, 0, -50, true);
       /* recta de u: sobre ella el determinante vale 0 */
-      c.strokeStyle = 'rgba(31,93,134,0.35)'; c.lineWidth = 1; c.setLineDash([4, 4]); c.beginPath(); c.moveTo(X(-3), Y(-1)); c.lineTo(X(5.1), Y(1.7)); c.stroke(); c.setLineDash([]);
+      c.strokeStyle = 'rgba(31,93,134,0.45)'; c.lineWidth = 1; c.setLineDash([4, 4]); c.beginPath(); c.moveTo(X(-3), Y(-1)); c.lineTo(X(5.4), Y(1.8)); /* recta de u */ c.stroke(); c.setLineDash([]);
       if (Math.abs(D) > 1e-9){ S.poly([[0, 0], [A0, C0], [A0 + b, C0 + d], [b, d]], {fill:col, alpha:0.32});
         c.strokeStyle = col; c.lineWidth = 1.2; c.setLineDash([4, 3]); c.beginPath(); c.moveTo(X(A0), Y(C0)); c.lineTo(X(A0 + b), Y(C0 + d)); c.lineTo(X(b), Y(d)); c.stroke(); c.setLineDash([]); }
       dtFlecha(S, 0, 0, A0, C0, C.sec, 2); dtFlecha(S, 0, 0, b, d, C.rise, 2);
       c.fillStyle = C.ink; c.beginPath(); c.arc(X(0), Y(0), 2.4, 0, 6.2832); c.fill();
+      /* la letra O va al lado contrario de las dos flechas, para que ninguna la cruce */
+      ex = -(Math.cos(au) + (lv > 1e-9 ? b/lv : 0)); ey = -(Math.sin(au) + (lv > 1e-9 ? d/lv : 0)); m = Math.hypot(ex, ey); if (m < 0.35){ ex = Math.sin(au); ey = -Math.cos(au); m = 1; }
+      S.lab('VO', X(0) + 14*ex/m, Y(0) - 14*ey/m, -50, -50, true);
       /* giro más corto de u a v: arco con punta de flecha junto al origen */
       if (lv > 0.3 && Math.abs(D) > 1e-9){ while (dl > Math.PI) dl -= 2*Math.PI; while (dl < -Math.PI) dl += 2*Math.PI;
         c.strokeStyle = col; c.lineWidth = 1.4; c.beginPath(); for (j = 0; j <= 40; j++){ cx = X(0) + 26*Math.cos(au + dl*j/40); cy = Y(0) - 26*Math.sin(au + dl*j/40); if (j) c.lineTo(cx, cy); else c.moveTo(cx, cy); } c.stroke();
         var sg = dl > 0 ? 1 : -1, tx = -Math.sin(av)*sg, ty = -Math.cos(av)*sg, nx = Math.cos(av), ny = -Math.sin(av); c.fillStyle = col; c.beginPath(); c.moveTo(cx + tx*5, cy + ty*5); c.lineTo(cx - tx*4 + nx*3.5, cy - ty*4 + ny*3.5); c.lineTo(cx - tx*4 - nx*3.5, cy - ty*4 - ny*3.5); c.closePath(); c.fill(); }
-      /* área, escrita con su valor: dentro del paralelogramo si cabe; si es angosto, al lado, con una línea guía */
-      dtDin(S, PZ, 'AV', '\\text{área}=' + n2(Math.abs(D)), 'área = ' + f2(Math.abs(D)));
-      if (Math.abs(D) > 1e-9){ cx = X((A0 + b)/2); cy = Y((C0 + d)/2); c.strokeStyle = col; c.lineWidth = 0.8; c.beginPath(); c.moveTo(cx, cy); c.lineTo(X(2.2), Y(-2.98)); c.stroke(); c.fillStyle = col; c.beginPath(); c.arc(cx, cy, 2, 0, 6.2832); c.fill(); }
-      S.lab('AV', X(1.3), Y(-3.2), 0, -50, true);
-      T.L('PU', A0, C0, 0, 8, D > 0 ? 11 : -11); S.lab('PV', X(b) + (lv > 1e-9 ? 13*b/lv : 10), Y(d) - (lv > 1e-9 ? 13*d/lv : 10), -50, -50, true);
+      /* área pintada, con su valor, bajo la figura */
+      dtDin(S, PZ, 'AV', '\\text{área pintada}=' + n2(Math.abs(D)), 'área pintada = ' + f2(Math.abs(D))); S.lab('AV', X(-4.4), yb + 64, 0, -50, true);
+      /* rótulos de las flechas: cada uno al costado de su flecha, del lado contrario a la otra */
+      S.lab('PU', X(A0) + 8, Y(C0) + su*12, 0, -50, true);
+      if (lv*(X(1) - X(0)) > 34) S.lab('PV', X(b) - su*14*d/lv, Y(d) - su*14*b/lv, -50, -50, true); else if (lv > 1e-9) S.lab('PV', X(b) - su*24*d/lv + 10*b/lv, Y(d) - su*24*b/lv - 10*d/lv, -50, -50, true); else S.lab('PV', X(0) + 16*Math.sin(au), Y(0) + 16*Math.cos(au), -50, -50, true);
       t = Math.abs(D) < 1e-9 ? [lv > 1e-9 ? 'Determinante cero: flechas alineadas, sin área' : 'Determinante cero: la flecha naranja es un punto', C.ink] : (D > 0 ? ['Determinante positivo: giro antihorario', C.tan] : ['Determinante negativo: giro horario', C.alt]);
-      c.font = '600 12.5px ' + F; c.fillStyle = t[1]; c.textAlign = 'left'; c.textBaseline = 'middle'; c.fillText(t[0], X(-3.2), Y(-3.85));
+      c.font = '600 12.5px ' + F; c.fillStyle = t[1]; c.textAlign = 'left'; c.textBaseline = 'middle'; c.fillText(t[0], X(-4.4), yb + 84);
       dtQue(S, 'el determinante es el área pintada,', 'con signo. Gira la flecha naranja y míralo cambiar.');
     },
     caption:function(v){ var R = function(z){ return Math.round(z*100)/100; }, N = function(z){ return '\\(' + OA.num(R(z), 2) + '\\)'; }, M = function(t){ return '\\(' + t + '\\)'; }, n2 = function(z){ return OA.num(R(z), 2); }, b = R(v.b == null ? 1 : +v.b), d = R(v.d == null ? 2 : +v.d), D = R(R(A0*d) - R(b*C0)); return 'Con ' + M('\\vec v=(' + n2(b) + ';\\ ' + n2(d) + ')') + ' el determinante vale ' + N(D) + ' y el paralelogramo mide ' + N(Math.abs(D)) + ' unidades cuadradas. Sobre la recta punteada, la de ' + M('\\vec u') + ', el determinante es ' + M('0'); },
@@ -153,12 +157,12 @@ OA.scene('det2-diag', (function(){
     ['La otra diagonal: de arriba a la derecha', 'a abajo a la izquierda. Se multiplica.'],
     ['Se resta: diagonal principal menos la otra.', 'El resultado es el determinante.']];
   return {
-    world:{x0:0, x1:6.6, y0:-5.1, y1:4.5}, aspect:9.6/6.6,
+    world:{x0:0, x1:6.6, y0:-6.0, y1:4.75}, aspect:10.75/6.6,
     aria:'Animación en cuatro pasos. Uno: dos determinantes de dos filas y dos columnas, uno con las letras a, b, c, d y otro con los números 3, 5, 2, 4. Dos: una flecha burdeo recorre la diagonal principal, de a hasta d; debajo queda su producto, a por d; con números, 3 por 4 igual a 12. Tres: una flecha verde recorre la otra diagonal, de b hasta c; debajo queda su producto, b por c; con números, 5 por 2 igual a 10. Cuatro: se resta, a por d menos b por c; con números, 12 menos 10 igual a 2. Bajo la figura, un registro numerado guarda la expresión de cada paso, sin borrar las anteriores.',
     labels:PZ,
     sliders:[{id:'paso', tex:'\\text{paso}', min:1, max:N, step:1, value:1}],
     legend:'<span><i class="sw tan"></i> diagonal principal: \\(a\\cdot d\\)</span><span><i class="sw alt"></i> otra diagonal: \\(b\\cdot c\\)</span>',
-    anim:{run:22000, hold:3000, still:1, apply:function(p, v){ var t = Math.min(N - 1e-6, p*N); v.q = p; v.paso = 1 + Math.floor(t); v.u = dtSuave((t - Math.floor(t))*1.4); }},
+    anim:{run:28000, hold:3000, still:1, apply:function(p, v){ var t = Math.min(N - 1e-6, p*N); v.q = p; v.paso = 1 + Math.floor(t); v.u = dtSuave((t - Math.floor(t))*2.5); }},
     onInput:function(v){ v.q = null; v.u = 1; },
     draw:function(S, v){
       var k = Math.round(v.paso || 1), u = v.u == null ? 1 : v.u, C = S.C, c = S.ctx, X = S.X, Y = S.Y, T = dtEtq(S, PZ), L = T.L, F = '"Source Sans 3", system-ui, sans-serif', m, g;
@@ -175,14 +179,13 @@ OA.scene('det2-diag', (function(){
       m = ap(3); banda(2.48, 2.18, 0.7, 0.4, C.alt, m); banda(5.88, 2.18, 4.1, 0.4, C.alt, m); if (m > 0.6){ L('PB', 0.48, 0.1); L('QB', 4.1, -0.02); }
       /* la resta (paso 4) */
       if (ap(4) > 0.4){ L('SA', 1.6, -0.72); L('SB', 5.0, -0.72); }
-      L('Q', 0.15, 3.15, 0); if (k === N && u > 0.5) L('F', 1.62, 3.15, 0);
-      txt(TXT[k - 1][0], 0.15, -1.45); txt(TXT[k - 1][1], 0.15, -1.45 - 21/(X(1) - X(0)));
+      L('Q', 0.15, 3.15, 0);
       c.font = '600 11px ' + F; c.fillStyle = C.muted || '#6b6b6b'; c.textAlign = 'right'; c.textBaseline = 'middle'; c.fillText('paso ' + k + ' de ' + N, X(6.5), Y(-1.05));
       dtQue(S, 'cómo se calcula el determinante:', 'una diagonal por vez, y al final la resta.');
-      T.fin();
-      oaReg(S, k, N, 0.15, -2.75, [0, 40, 70, 100]);
+      T.fin(); S.lab('F', X(0.15) + S.labW('Q') + 8, Y(3.15), 0, -50, k === N && u > 0.5);
+      oaRegF(S, k, N, 0.15, -2.0, [0, 58, 102, 146], ['Un determinante, con letras y con números.', 'Diagonal principal: se multiplica.', 'La otra diagonal: se multiplica.', 'Se resta: diagonal principal menos la otra.']);
     },
-    caption:function(v){ var k = Math.round(v.paso || 1); return 'Paso ' + k + '. ' + TXT[k - 1][0] + ' ' + TXT[k - 1][1]; },
+    caption:function(v){ return 'Cada paso deja su frase y su cuenta en el registro numerado de la figura: nada se borra.'; },
     readout:function(v){ var k = Math.round(v.paso || 1), R = ['\\text{datos: }a=3,\\quad b=5,\\quad c=2,\\quad d=4', '\\text{fórmula: }\\begin{vmatrix}a&b\\\\c&d\\end{vmatrix}=ad-bc',
       '\\text{diagonal principal: }a\\cdot d=3\\cdot 4=12', '\\text{otra diagonal: }b\\cdot c=5\\cdot 2=10', '\\text{se resta: }ad-bc=12-10=2', '\\begin{vmatrix}3&5\\\\2&4\\end{vmatrix}=2\\quad\\text{(positivo)}']; return dtPasos(R.slice(0, [2, 3, 4, 6][k - 1])); }
   };
@@ -212,12 +215,12 @@ OA.scene('det2-area', (function(){
     ['La altura cae sobre la prolongación de la base.', 'El triángulo queda al otro lado.'],
     ['El seno de los dos ángulos es el mismo:', 'la fórmula del área no cambia.']];
   return {
-    world:{x0:-2.9, x1:4.7, y0:-13.3, y1:5.55}, aspect:18.85/7.6,
+    world:{x0:-2.9, x1:4.7, y0:-15.8, y1:5.8}, aspect:21.6/7.6,
     aria:'Animación en ocho pasos, con dos figuras. Figura de arriba, ángulo agudo: las flechas u igual a (3, 1) y v igual a (1, 2) salen del origen O y forman el ángulo theta, de 45 grados. La base es el largo de u. La altura h baja desde la punta de v hasta la base, en ángulo recto. El triángulo rectángulo de hipotenusa el largo de v tiene a h como cateto opuesto a theta, por eso h es el largo de v por el seno de theta. El área del paralelogramo es base por altura. Figura de abajo, ángulo obtuso: u igual a (3, 1) y v igual a (menos 2, 1), con theta de 135 grados. La altura cae sobre la prolongación de la base y el triángulo queda al otro lado, con ángulo 180 grados menos theta; como el seno de 180 grados menos theta es igual al seno de theta, la fórmula del área es la misma. Bajo las figuras, un registro numerado guarda la expresión de cada paso, sin borrar las anteriores.',
     labels:PZ,
     sliders:[{id:'paso', tex:'\\text{paso}', min:1, max:N, step:1, value:1}],
     legend:'<span><i class="sw sec"></i> \\(\\vec u\\): la base mide \\(|\\vec u|\\)</span><span><i class="sw rise"></i> \\(\\vec v\\): hipotenusa \\(|\\vec v|\\)</span><span><i class="sw tan"></i> altura \\(h\\) y paralelogramo</span>',
-    anim:{run:44000, hold:3000, still:1, apply:function(p, v){ var t = Math.min(N - 1e-6, p*N); v.q = p; v.paso = 1 + Math.floor(t); v.u = dtSuave((t - Math.floor(t))*1.4); }},
+    anim:{run:56000, hold:3000, still:1, apply:function(p, v){ var t = Math.min(N - 1e-6, p*N); v.q = p; v.paso = 1 + Math.floor(t); v.u = dtSuave((t - Math.floor(t))*2.5); }},
     onInput:function(v){ v.q = null; v.u = 1; },
     draw:function(S, v){
       var k = Math.round(v.paso || 1), u = v.u == null ? 1 : v.u, C = S.C, c = S.ctx, X = S.X, Y = S.Y, T = dtEtq(S, PZ), L = T.L, F = '"Source Sans 3", system-ui, sans-serif', G = C.muted || '#6b6b6b';
@@ -246,7 +249,7 @@ OA.scene('det2-area', (function(){
         /* las dos flechas y el ángulo entre ellas */
         if (pa.f > 0){ dtFlecha(S, ox, oy, ox + ux*pa.f, oy + uy*pa.f, C.sec, 2); dtFlecha(S, ox, oy, ox + vx*pa.f, oy + vy*pa.f, C.rise, 2);
           c.fillStyle = C.ink; c.beginPath(); c.arc(X(ox), Y(oy), 2.4, 0, 6.2832); c.fill();
-          if (pa.f > 0.6){ L(pre + 'O', ox - 0.05, oy - 0.27, -100); L(pre + 'U', ox + ux + 0.14, oy + uy + (pre === 'a' ? 0.3 : -0.08), pre === 'a' ? -30 : 0);
+          if (pa.f > 0.6){ L(pre + 'O', ox + 0.12, oy - 0.3, 0); L(pre + 'U', ox + ux + 0.1, oy + uy + 0.42, pre === 'a' ? -20 : -45);
             if (pre === 'a') L('aV', ox + vx + 0.1, oy + vy + 0.3, -100); else L('bV', ox + vx - 0.6, oy + vy + 0.55, 0);
             S.arc(ox, oy, 20, au, av, {color:C.ink, width:1.1}); mid = (au + av)/2; L(pre + 'T', ox, oy, -50, 33*Math.cos(mid), -33*Math.sin(mid)); } }
         if (pa.tr > 0.5){ mid = lv; L(pre + 'L', ox + vx/2 - sg*0.36*vy/mid, oy + vy/2 + sg*0.36*vx/mid); }
@@ -259,21 +262,20 @@ OA.scene('det2-area', (function(){
       if (ap(4) > 0.5) L('aF', -2.8, -1.2, 0); if (ap(5) > 0.5) L('aA', -2.8, -1.65, 0);
       if (ap(6) > 0){ tit('Caso 2: ángulo obtuso', -2.8, -2.2); figura('b', 0, OB, -2, 1, {f:ap(6), b:ap(6), h:ap(7), tr:ap(7), p:ap(8)}); }
       if (ap(8) > 0.5) L('bF', -2.8, OB - 1.55, 0);
-      L('Q', -2.8, 4.02, 0); if (k === N && u > 0.5) L('F', 0.95, 4.02, 0);
-      txt(TXT[k - 1][0], -2.8, -6.45); if (TXT[k - 1][1]) txt(TXT[k - 1][1], -2.8, -6.45 - 21/(X(1) - X(0)));
+      L('Q', -2.8, 4.02, 0);
       c.font = '600 11px ' + F; c.fillStyle = G; c.textAlign = 'right'; c.textBaseline = 'middle'; c.fillText('paso ' + k + ' de ' + N, X(4.6), Y(3.3));
       dtQue(S, 'la base, la altura y el ángulo del', 'paralelogramo, con ángulo agudo y con obtuso.');
-      T.fin();
-      oaReg(S, k, N, -2.8, -8.1, [0, 30, 60, 92, 124, 154, 184, 216]);
+      T.fin(); S.lab('F', X(-2.8) + S.labW('Q') + 8, Y(4.02), 0, -50, k === N && u > 0.5);
+      oaRegF(S, k, N, -2.8, -6.9, [0, 44, 88, 134, 180, 224, 268, 314], ['Las dos flechas y el ángulo agudo que forman.', 'La base es la flecha azul: su largo, por Pitágoras.', 'La altura baja de la punta naranja a la base.', 'Triángulo rectángulo: la altura es un cateto.', 'El área es base por altura.', 'Otro caso: el ángulo es obtuso; la misma base.', 'La altura cae en la prolongación de la base.', 'Los dos senos son iguales: la misma fórmula.']);
     },
-    caption:function(v){ var k = Math.round(v.paso || 1); return 'Paso ' + k + '. ' + TXT[k - 1][0] + ' ' + TXT[k - 1][1]; },
+    caption:function(v){ return 'Cada paso deja su frase y su cuenta en el registro numerado de la figura: nada se borra.'; },
     readout:function(v){ var k = Math.round(v.paso || 1), R = ['\\text{datos: }\\vec u=(3,1),\\quad \\vec v=(1,2)', '\\theta=45^\\circ\\ \\text{(calculado en la hoja)}',
       '\\text{base}=|\\vec u|=\\sqrt{3^{2}+1^{2}}=\\sqrt{9+1}=\\sqrt{10}',
       'h\\text{: de la punta de }\\vec v\\text{ a la base, en ángulo recto}',
       '\\operatorname{sen}\\theta=\\dfrac{\\text{cateto opuesto}}{\\text{hipotenusa}}=\\dfrac{h}{|\\vec v|}', '\\text{se multiplica por }|\\vec v|\\text{: }h=|\\vec v|\\operatorname{sen}\\theta', 'h=\\sqrt{5}\\cdot\\operatorname{sen}45^\\circ=\\sqrt{5}\\cdot\\dfrac{1}{\\sqrt{2}}=\\sqrt{2{,}5}',
       '\\text{Área}=\\text{base}\\cdot\\text{altura}=|\\vec u|\\cdot h', '\\text{Área}=|\\vec u|\\,|\\vec v|\\operatorname{sen}\\theta', '\\text{Área}=\\sqrt{10}\\cdot\\sqrt{2{,}5}=\\sqrt{25}=5',
-      '\\text{otro caso: }\\vec u=(3,1),\\quad \\vec v=(-2,1),\\quad \\theta=135^\\circ',
+      '\\text{otro caso: }\\vec u=(3,1),\\quad \\vec v=(-2,1)', '\\theta=135^\\circ\\ \\text{(calculado en la hoja)}',
       '\\text{ángulo del triángulo}=180^\\circ-\\theta', '180^\\circ-135^\\circ=45^\\circ',
-      'h=|\\vec v|\\operatorname{sen}(180^\\circ-\\theta)=\\sqrt{5}\\cdot\\operatorname{sen}45^\\circ', 'h=\\sqrt{5}\\cdot\\dfrac{1}{\\sqrt{2}}=\\sqrt{2{,}5}', '\\text{Área}=\\sqrt{10}\\cdot\\sqrt{2{,}5}=\\sqrt{25}=5', '\\text{la misma fórmula: Área}=|\\vec u|\\,|\\vec v|\\operatorname{sen}\\theta']; return dtPasos(R.slice(0, [2, 3, 4, 7, 10, 11, 13, 17][k - 1])); }
+      'h=|\\vec v|\\operatorname{sen}(180^\\circ-\\theta)', 'h=\\sqrt{5}\\cdot\\operatorname{sen}45^\\circ', 'h=\\sqrt{5}\\cdot\\dfrac{1}{\\sqrt{2}}=\\sqrt{2{,}5}', '\\text{Área}=\\sqrt{10}\\cdot\\sqrt{2{,}5}=\\sqrt{25}=5', '\\text{la misma fórmula: Área}=|\\vec u|\\,|\\vec v|\\operatorname{sen}\\theta']; return dtPasos(R.slice(0, [2, 3, 4, 7, 10, 12, 14, 19][k - 1])); }
   };
 })());
