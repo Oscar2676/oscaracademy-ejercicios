@@ -1,0 +1,363 @@
+<!--file:H09_limite_de_la_funcion_valor_absoluto.html-->
+<!--title:Límite de la función valor absoluto-->
+<!--id:lim-abs-->
+<!--tab:H09 Límite de la función valor absoluto-->
+<article class="sheet" id="lim-abs" data-hoja="L30 H09">
+<header>
+  <section>
+    <ol class="route" aria-label="Ruta de selección en oscaracademy.org">
+      <li>Cursos</li>
+      <li>Cálculo diferencial 1ª parte</li>
+      <li>Límites por sustitución directa</li>
+      <li><b>Límite de la función valor absoluto</b></li>
+    </ol>
+    <h1>Límite de la función valor absoluto</h1>
+    <p class="lede">El <b>valor absoluto</b> de un número, \(|x|\) (se lee «valor absoluto de \(x\)»), es su distancia al \(0\). El <b>límite</b> de una función en un lugar \(a\) es el número al que se acercan sus valores cuando \(x\) se acerca a \(a\), sin llegar a él. El límite del valor absoluto se calcula reemplazando \(x\) por \(a\) (<b>sustitución directa</b>):
+    \[\lim_{x\to a}|x|=|a|\]
+    De dónde sale esta fórmula, con números y paso a paso, está en los recuadros que siguen a la animación. Cuidado: cuando las barras van dentro de un cociente, como \(\dfrac{|x-a|}{x-a}\), el límite puede no existir.</p>
+  </section>
+</header>
+
+<section>
+  <h2>La idea, en una animación</h2>
+  <p>La gráfica de \(y=|x|\) tiene forma de V. Está hecha de dos <b>trozos</b> rectos: a la derecha del \(0\), la recta \(y=x\); a la izquierda, la recta \(y=-x\). El punto donde se juntan, \((0,\ 0)\), es el <b>vértice</b>. La <b>altura</b> de la gráfica en un lugar \(x\) es el valor \(|x|\). La animación calcula el límite en tres lugares: uno negativo (\(-2\)), uno positivo (\(3\)) y el \(0\).</p>
+  <p><b>Cómo leerla:</b></p>
+  <ol class="steps">
+    <li><b>Mira primero la V (paso 1):</b> el punto rotulado «vértice» es \((0,\ 0)\); el «trozo izquierdo» lleva su fórmula, \(y=-x\) si \(x\lt 0\), y está en el II cuadrante; el «trozo derecho» lleva la suya, \(y=x\) si \(x\ge 0\), y está en el I cuadrante. Se juntan en el vértice \((0,\ 0)\).</li>
+    <li><b>Paso 2, el valor absoluto como distancia (burdeo):</b> sobre el eje \(x\) hay un trazo burdeo que va del \(0\) al \(-2\). Su largo es \(2\): eso es \(|{-2}|\). Sobre el \(-2\), la gráfica tiene el punto \((-2,\ 2)\): la altura es igual al largo del trazo.</li>
+    <li><b>Pasos 3 y 4, dos lugares lejos del vértice:</b> la flecha azul llega al punto por la izquierda y la verde, por la derecha. Las dos van por el mismo trozo, y la altura se acerca a \(2\). En el \(3\) pasa igual: el trazo burdeo mide \(3\) y la altura se acerca a \(3\).</li>
+    <li><b>Pasos 5, 6 y 7, el vértice:</b> en el \(0\) cambia la fórmula. La flecha azul baja por el trozo izquierdo y la verde por el trozo derecho: las dos alturas van hacia \(0\). Avanza con el deslizador «paso» o con «Reproducir»: nada se borra, y bajo la figura un registro numerado guarda lo obtenido en cada paso.</li>
+    <li><b>Lee la cuenta de abajo, línea por línea:</b> las dos fórmulas; \(|{-2}|\) calculado; dos valores cerca de \(-2\) con su distancia a \(2\) y el límite; lo mismo en \(3\); los dos laterales en \(0\). Conclusión: en los tres lugares, \(\lim_{x\to a}|x|=|a|\).</li>
+  </ol>
+  <div class="stage" data-scene="va-idea"></div>
+  <ul class="keys">
+    <li><b>Burdeo:</b> los trazos sobre el eje \(x\), del \(0\) al \(-2\) y del \(0\) al \(3\). Su largo es el valor absoluto: \(|{-2}|=2\) y \(|3|=3\).</li>
+    <li><b>Azul:</b> \(x\) se acerca al lugar por la izquierda (con valores menores).</li>
+    <li><b>Verde:</b> \(x\) se acerca al lugar por la derecha (con valores mayores).</li>
+    <li><b>Naranjo:</b> el límite en cada lugar, el anillo sobre el vértice y la regla \(\lim_{x\to a}|x|=|a|\).</li>
+    <li><b>Puntos llenos:</b> \((-2,\ 2)\), \((3,\ 3)\) y \((0,\ 0)\) son puntos de la gráfica: ahí la función vale lo mismo que su límite.</li>
+    <li><b>Punteadas grises:</b> guías desde cada punto hasta los ejes, para leer sus coordenadas.</li>
+  </ul>
+  <div class="why">
+    <p><b>Aviso de rigor: qué se demuestra en esta hoja y qué no.</b> Las animaciones y las tablas muestran una gráfica y unos pocos valores: sugieren el resultado, no lo demuestran. El desarrollo está escrito en los recuadros que siguen.</p>
+    <ol class="steps">
+      <li><b>Se deduce aquí</b> que \(\lim_{x\to a}|x|=|a|\) para todo número \(a\) (primer recuadro, tres casos), a partir de tres resultados de otras hojas que se usan sin demostrar de nuevo: el principio local, el criterio de los laterales y el límite de un polinomio. Un <b>polinomio</b> es una suma de términos de la forma \(c\,x^{k}\) (un número fijo \(c\) por una potencia de \(x\), con \(k\) entero positivo) y, quizá, un término sin \(x\); por ejemplo \(x\), \(-x\) y \(2x-5\).</li>
+      <li><b>Se demuestra aquí</b> la propiedad \(\lim_{x\to a}|f(x)|=|L|\) cuando \(\lim_{x\to a}f(x)=L\) (recuadro de la demostración), con la definición de límite y la desigualdad \(\big|\,|u|-|v|\,\big|\le |u-v|\), que también se demuestra. Se lee: «el valor absoluto de la resta entre el valor absoluto de \(u\) y el valor absoluto de \(v\) es menor o igual que el valor absoluto de \(u\) menos \(v\)». En palabras: la distancia entre los valores absolutos de dos números no supera la distancia entre los dos números.</li>
+      <li><b>Se usa sin demostrar el principio local:</b> si dos funciones valen lo mismo en todos los \(x\ne a\) de un intervalo abierto que contiene a \(a\), tienen el mismo límite en \(a\); y lo mismo por cada lado (hoja «Límites de funciones definidas por partes», donde se demuestra por la izquierda).</li>
+      <li><b>Se usa sin demostrar el criterio de los laterales:</b> \(\lim_{x\to a}F(x)=L\) si y solo si los dos límites laterales de \(F\) en \(a\) existen y los dos valen \(L\).</li>
+      <li><b>Se usan sin demostrar tres resultados de la hoja «Propiedades de límites»:</b> el límite de un polinomio se obtiene reemplazando, \(\lim_{x\to a}P(x)=P(a)\), y lo mismo por cada lado; el límite de una constante es la misma constante; y el límite de un cociente es el cociente de los límites cuando el límite del denominador no es \(0\).</li>
+      <li><b>Se usan sin demostrar:</b> la desigualdad triangular, \(|p+q|\le |p|+|q|\), que se lee «el valor absoluto de \(p\) más \(q\) es menor o igual que el valor absoluto de \(p\) más el valor absoluto de \(q\)»; que \(|c\cdot t|=c\cdot |t|\) cuando \(c\) es positivo; y las reglas de las igualdades y del orden de los números (sumar o restar un mismo número a los dos lados mantiene una desigualdad; multiplicar o dividir los dos lados por un número positivo la mantiene; un número distinto de \(0\) dividido por sí mismo da \(1\)).</li>
+      <li><b>Se usa sin demostrar</b> que todo número no negativo \(N\) tiene una sola raíz cuadrada no negativa (un único número no negativo cuyo cuadrado es \(N\)). Con eso se demuestra, en el recuadro de errores frecuentes, que \(\sqrt{x^{2}}=|x|\).</li>
+      <li><b>No se comprueba con números</b> la frase «para todo \(\varepsilon\)» ni «para todo \(x\)»: eso lo cubre la demostración con letras; los números solo la acompañan.</li>
+    </ol>
+  </div>
+</section>
+
+<section>
+  <h2>De dónde sale, con números</h2>
+  <div class="prop p5">
+  <h3>De dónde sale, con números: una tabla cerca de \(-2\)</h3>
+  <div class="body">
+  <p>El <b>valor absoluto</b> de un número es su distancia al \(0\) en la recta numérica: cuántas unidades hay entre el número y el \(0\), sin importar hacia qué lado. Se escribe con dos barras: \(|x|\) se lee «valor absoluto de \(x\)». El \(3\) está a \(3\) unidades del \(0\): \(|3|=3\). El \(-3\) también está a \(3\) unidades del \(0\), hacia el otro lado: \(|{-3}|=3\). Una distancia nunca es negativa. Para calcularlo sin dibujar: si el número es positivo o es \(0\), se deja igual; si es negativo, se le cambia el signo, y queda positivo: \(|{-3}|=-(-3)=3\). Ahora se calcula \(|x|\) en dos lugares a la izquierda de \(-2\) (menores que \(-2\)) y en dos a la derecha (mayores que \(-2\)), cada vez más cerca. Los cuatro lugares son negativos: a cada uno se le cambia el signo. Los resultados parecen acercarse a \(2\); al lado de cada uno se anota su distancia a \(2\):
+    \[\begin{aligned}|{-2{,}1}|&=-(-2{,}1)=2{,}1&&\text{distancia a dos: }2{,}1-2=0{,}1\\ |{-2{,}01}|&=-(-2{,}01)=2{,}01&&\text{distancia a dos: }2{,}01-2=0{,}01\\ |{-1{,}99}|&=-(-1{,}99)=1{,}99&&\text{distancia a dos: }2-1{,}99=0{,}01\\ |{-1{,}9}|&=-(-1{,}9)=1{,}9&&\text{distancia a dos: }2-1{,}9=0{,}1\end{aligned}\]</p>
+  </div>
+  </div>
+
+  <div class="prop p6">
+  <h3>La regularidad, y qué es un límite</h3>
+  <div class="body">
+  <p>La distancia de cada lugar a \(-2\) es \(-2-(-2{,}1)=0{,}1\); \(-2-(-2{,}01)=0{,}01\); \(-1{,}99-(-2)=0{,}01\) y \(-1{,}9-(-2)=0{,}1\). Son las mismas cuatro distancias de la tabla: cuando \(x\) está a \(0{,}1\) de \(-2\), \(|x|\) está a \(0{,}1\) de \(2\); cuando \(x\) está a \(0{,}01\), \(|x|\) está a \(0{,}01\). Mientras más cerca de \(-2\) está \(x\), más cerca de \(2\) está \(|x|\), y eso pasa a los dos lados. El número al que se acercan los valores de una función cuando \(x\) se acerca a un lugar \(a\), sin llegar a él, se llama <b>límite</b> de la función en \(a\). Se escribe \(\lim_{x\to a}\) y se lee «límite cuando \(x\) tiende a \(a\)». Aquí, \(\lim_{x\to -2}|x|=2\). Y \(2\) es justamente \(|{-2}|\): salió lo mismo que reemplazar \(x\) por \(-2\) en \(|x|\).</p>
+  </div>
+  </div>
+
+  <div class="prop p7">
+  <h3>La regla</h3>
+  <div class="body">
+  <p>Lo mismo pasa en todo lugar \(a\), sea positivo, negativo o \(0\):
+    \[\lim_{x\to a}|x|=|a|\]
+    Se lee: «el límite del valor absoluto de \(x\), cuando \(x\) tiende a \(a\), es igual al valor absoluto de \(a\)». Calcular un límite reemplazando \(x\) por \(a\) se llama <b>sustitución directa</b>. No toda función lo permite; el valor absoluto sí, y más abajo se muestra por qué, caso por caso. También vale con una función adentro de las barras: si \(f\) tiene límite en \(a\),
+    \[\lim_{x\to a}|f(x)|=\left|\lim_{x\to a}f(x)\right|\]
+    Se lee: «el límite del valor absoluto de \(f\) de \(x\), cuando \(x\) tiende a \(a\), es igual al valor absoluto del límite de \(f\) de \(x\)». En palabras: primero se calcula el límite de lo de adentro y después se le toma valor absoluto.</p>
+  </div>
+  </div>
+
+  <div class="prop p8">
+  <h3>Cuidado: a veces el valor absoluto cambia el resultado</h3>
+  <div class="body">
+  <p>El cociente \(\dfrac{|x-3|}{x-3}\) no tiene valor en \(x=3\), porque ahí el denominador es \(3-3=0\) y no se divide por \(0\). Se calcula a cada lado de \(3\), una operación por línea:
+    \[\begin{aligned}x=2{,}9:\quad &2{,}9-3=-0{,}1&&\text{la resta}\\ &|{-0{,}1}|=-(-0{,}1)=0{,}1&&\text{el valor absoluto}\\ &\dfrac{0{,}1}{-0{,}1}=-1&&\text{el cociente}\\ x=3{,}1:\quad &3{,}1-3=0{,}1&&\text{la resta}\\ &|0{,}1|=0{,}1&&\text{el valor absoluto}\\ &\dfrac{0{,}1}{0{,}1}=1&&\text{el cociente}\end{aligned}\]
+    A un lado de \(3\) el cociente vale \(-1\) y al otro vale \(1\): no hay un solo número al que se acerquen los valores por los dos lados, y ese límite <b>no existe</b>. Sin las barras, \(\dfrac{x-3}{x-3}\) vale \(1\) a los dos lados y su límite es \(1\). Está hecho paso a paso en el recuadro «Caso especial» y en el ejemplo 4.</p>
+  </div>
+  </div>
+</section>
+
+<section>
+  <div class="card k1">
+    <h3>El valor absoluto, por trozos, y su límite</h3>
+    <p><b>Palabras que se usan.</b> Una <b>función por trozos</b> es una función que no tiene una sola fórmula: los números se reparten en trozos y en cada trozo vale una fórmula. Un <b>intervalo abierto</b> es el conjunto de los números que están entre dos extremos, sin contar los extremos. \(x\to a^{-}\) se lee «\(x\) tiende a \(a\) por la izquierda»: \(x\) se acerca a \(a\) con valores menores que \(a\). \(x\to a^{+}\) se lee «\(x\) tiende a \(a\) por la derecha»: con valores mayores que \(a\). El número al que se acercan los valores de la función por un solo lado es un <b>límite lateral</b>: \(\lim_{x\to a^{-}}f(x)\) es el lateral izquierdo y \(\lim_{x\to a^{+}}f(x)\), el lateral derecho. Los signos: \(\ge\) se lee «mayor o igual que», \(\lt\) «menor que», \(\gt\) «mayor que» y \(\ne\) «distinto de».</p>
+    <p><b>Definición.</b> El valor absoluto de \(x\) es su distancia al \(0\). Escrito por trozos, con una llave y una línea por trozo:
+    \[|x|=\begin{cases}x&\text{si }x\ge 0\\ -x&\text{si }x\lt 0\end{cases}\]
+    Se lee: «el valor absoluto de \(x\) es igual a \(x\) si \(x\) es mayor o igual que \(0\), y es igual a menos \(x\) si \(x\) es menor que \(0\)». Ojo con la segunda línea: \(-x\) no es un número negativo. Si \(x\) es negativo, \(-x\) es su opuesto, que es positivo.</p>
+    <p><b>De dónde sale cada línea.</b> Si \(x\) es positivo o \(0\), su distancia al \(0\) es el mismo \(x\). Si \(x\) es negativo, está a la izquierda del \(0\) y la distancia entre los dos es \(0-x=-x\). Tres valores, mirando primero en qué trozo cae el número:</p>
+    <ol class="steps">
+      <li>\(|5|\): como \(5\ge 0\), se usa la primera línea: \(|5|=5\).</li>
+      <li>\(|{-4}|\): como \(-4\lt 0\), se usa la segunda línea y se reemplaza \(x\) por \(-4\): \(|{-4}|=-(-4)=4\).</li>
+      <li>\(|0|\): como \(0\ge 0\), se usa la primera línea: \(|0|=0\).</li>
+    </ol>
+    <p><b>Con una expresión adentro.</b> Si adentro de las barras hay una expresión \(u(x)\), se mira el signo de la expresión completa:
+    \[|u(x)|=\begin{cases}u(x)&\text{si }u(x)\ge 0\\ -u(x)&\text{si }u(x)\lt 0\end{cases}\]
+    Ejemplo con \(u(x)=x-3\). Primero se busca para qué \(x\) lo de adentro es positivo o \(0\), una operación por línea:
+    \[\begin{aligned}x-3&\ge 0&&\text{lo que se pide}\\ x&\ge 3&&\text{se suma }3\text{ a los dos lados}\end{aligned}\]
+    Y para qué \(x\) lo de adentro es negativo, igual:
+    \[\begin{aligned}x-3&\lt 0&&\text{lo que se pide}\\ x&\lt 3&&\text{se suma }3\text{ a los dos lados}\end{aligned}\]
+    Entonces \(|x-3|=x-3\) si \(x\ge 3\), y \(|x-3|=-(x-3)\) si \(x\lt 3\). Con números: en \(x=5\), \(5-3=2\) y \(|2|=2\); en \(x=1\), \(1-3=-2\) y \(|{-2}|=-(-2)=2\). El número \(|x-3|\) es la distancia entre \(x\) y \(3\): tanto \(5\) como \(1\) están a \(2\) unidades de \(3\). En general, \(|x-a|\) es la distancia entre \(x\) y \(a\).</p>
+    <p><b>El límite de \(|x|\) en \(a\), en tres casos.</b> En cada caso se dice qué fórmula vale cerca de \(a\) y por qué.</p>
+    <ol class="steps">
+      <li><b>Caso 1: \(a\) es positivo.</b> Todos los \(x\) del intervalo abierto que va de \(0\) a \(2a\) son positivos, y ese intervalo contiene a \(a\). Ahí \(|x|=x\). Por el principio local, \(|x|\) y \(x\) tienen el mismo límite en \(a\); y \(x\) es un polinomio (tiene un solo término, \(1\cdot x\)), así que su límite se obtiene reemplazando \(x\) por \(a\):
+      \[\lim_{x\to a}|x|=\lim_{x\to a}x=a=|a|\]
+      La última igualdad vale porque \(a\) es positivo. Con números, \(a=3\): el intervalo va de \(0\) a \(2\cdot 3=6\), y \(\lim_{x\to 3}|x|=3\).</li>
+      <li><b>Caso 2: \(a\) es negativo.</b> Todos los \(x\) del intervalo abierto que va de \(2a\) a \(0\) son negativos, y ese intervalo contiene a \(a\). Ahí \(|x|=-x\). Por el principio local, \(|x|\) y \(-x\) tienen el mismo límite en \(a\); y \(-x\) es un polinomio (un solo término, \(-1\cdot x\)), así que se reemplaza \(x\) por \(a\):
+      \[\lim_{x\to a}|x|=\lim_{x\to a}(-x)=-a=|a|\]
+      La última igualdad vale porque \(a\) es negativo. Con números, \(a=-2\): el intervalo va de \(2\cdot(-2)=-4\) a \(0\), y \(\lim_{x\to -2}|x|=-(-2)=2\).</li>
+      <li><b>Caso 3: \(a=0\).</b> Aquí cambia la fórmula: a la izquierda de \(0\) vale \(-x\) y a la derecha vale \(x\). No hay un intervalo abierto que contenga al \(0\) con una sola fórmula, así que se calcula cada lateral con la fórmula de su lado:
+      \[\begin{aligned}\lim_{x\to 0^{-}}|x|&=\lim_{x\to 0^{-}}(-x)=-0=0&&\text{por la izquierda vale }-x\\ \lim_{x\to 0^{+}}|x|&=\lim_{x\to 0^{+}}x=0&&\text{por la derecha vale }x\end{aligned}\]
+      Los dos laterales valen \(0\). Por el criterio de los laterales, \(\lim_{x\to 0}|x|=0\), y \(0=|0|\).</li>
+    </ol>
+    <p><b>Conclusión.</b> En los tres casos el límite es \(|a|\): para todo número real \(a\), \(\lim_{x\to a}|x|=|a|\). No se excluye ningún \(a\). Por eso el límite del valor absoluto se calcula por sustitución directa.</p>
+    <p><b>Procedimiento para \(\lim_{x\to a}|u(x)|\):</b></p>
+    <ol class="steps">
+      <li>Calcular el límite de lo de adentro, \(\lim_{x\to a}u(x)\).</li>
+      <li>Si ese límite existe y vale \(L\), el resultado es \(|L|\) (propiedad del recuadro siguiente).</li>
+      <li>Si las barras están dentro de un cociente cuyo denominador tiende a \(0\), la propiedad no alcanza: se escribe el valor absoluto por trozos y se calcula cada lateral (recuadro «Caso especial»).</li>
+    </ol>
+  </div>
+
+  <div class="card k2">
+    <h3>Demostración paso a paso: el límite del valor absoluto es el valor absoluto del límite</h3>
+    <p><b>Qué se demuestra.</b> Se sabe: \(f\) está definida en un intervalo abierto que contiene a \(a\), salvo quizá en \(a\), y \(\lim_{x\to a}f(x)=L\), con \(L\) un número. Hay que probar: \(\lim_{x\to a}|f(x)|=|L|\).</p>
+    <p><b>Cómo se leen los símbolos.</b> \(\lim_{x\to a}f(x)=L\) significa, por definición: para todo \(\varepsilon\gt 0\) existe \(\delta\gt 0\) tal que, si \(0\lt |x-a|\lt \delta\), entonces \(|f(x)-L|\lt \varepsilon\). \(\varepsilon\) se lee «épsilon» y es la <b>tolerancia</b>: la distancia máxima que se acepta entre \(f(x)\) y \(L\). \(\delta\) se lee «delta» y dice qué tan cerca de \(a\) tiene que estar \(x\). \(|x-a|\) es la distancia entre \(x\) y \(a\); \(|f(x)-L|\), la distancia entre \(f(x)\) y \(L\). \(\le\) se lee «menor o igual que».</p>
+    <p><b>Cómo funciona el método.</b> Tiene dos partes. En la primera se demuestra una desigualdad: al tomar valor absoluto, dos números nunca quedan más lejos entre sí de lo que estaban. En la segunda se usa: si \(f(x)\) está a menos de \(\varepsilon\) de \(L\), entonces \(|f(x)|\) está a menos de \(\varepsilon\) de \(|L|\), con el mismo \(\delta\).</p>
+    <p><b>Primera parte: para todo par de números \(u\) y \(v\), \(\big|\,|u|-|v|\,\big|\le |u-v|\).</b> Los números que acompañan: \(u=-3\) y \(v=2\).</p>
+    <ol class="steps">
+      <li>Se escribe \(u\) restando y sumando \(v\): \(u=(u-v)+v\). <b>Con números:</b> \(-3-2=-5\) y \(-5+2=-3\).</li>
+      <li>Desigualdad triangular (se usa sin demostrar) con \(p=u-v\) y \(q=v\): \(|u|\le |u-v|+|v|\). <b>Con números:</b> \(|{-3}|=3\), \(|{-5}|=5\) y \(|2|=2\); la suma es \(5+2=7\), y \(3\le 7\).</li>
+      <li>Se resta \(|v|\) a los dos lados: \(|u|-|v|\le |u-v|\). <b>Con números:</b> \(3-2=1\), y \(1\le 5\).</li>
+      <li>Los pasos 1 a 3 valen para cualquier par de números. Se repiten con \(u\) y \(v\) cambiados de lugar: \(|v|-|u|\le |v-u|\). <b>Con números:</b> \(2-3=-1\); \(2-(-3)=5\) y \(|5|=5\); y \(-1\le 5\).</li>
+      <li>\(|v-u|=|u-v|\), porque \(v-u\) y \(u-v\) son opuestos y dos números opuestos están a la misma distancia del \(0\). Con la definición: si \(t\) es positivo, \(|{-t}|=-(-t)=t=|t|\); si \(t\) es negativo, \(-t\) es positivo y \(|{-t}|=-t=|t|\); si \(t=0\), los dos valen \(0\). <b>Con números:</b> \(|5|=5\) y \(|{-5}|=5\).</li>
+      <li>Se llama \(t=|u|-|v|\). El paso 3 dice \(t\le |u-v|\). El paso 4, con el paso 5, dice \(-t\le |u-v|\), porque \(|v|-|u|=-t\). Por la definición, \(|t|\) es \(t\) o es \(-t\): en los dos casos, \(|t|\le |u-v|\). Eso es \(\big|\,|u|-|v|\,\big|\le |u-v|\). <b>Con números:</b> \(t=1\), \(|1|=1\), y \(1\le 5\): entre \(-3\) y \(2\) hay \(5\) unidades; entre sus valores absolutos, \(3\) y \(2\), hay solo \(1\).</li>
+    </ol>
+    <p><b>La desigualdad, en una figura.</b> En la recta numérica se marcan los dos números de la primera parte, \(u=-3\) y \(v=2\), y cada distancia se dibuja como un trazo con su largo.</p>
+    <p><b>Cómo leerla:</b></p>
+    <ol class="steps">
+      <li><b>Mira primero los dos puntos (paso 1):</b> \(u=-3\), en burdeo, y \(v=2\), en verde, sobre la recta numérica.</li>
+      <li><b>Pasos 2 y 3, los valores absolutos:</b> el trazo burdeo va del \(0\) a \(u\) y mide \(|u|=3\); el trazo verde va del \(0\) a \(v\) y mide \(|v|=2\).</li>
+      <li><b>Paso 4, la distancia entre los dos números:</b> el trazo azul va de \(u\) a \(v\) y mide \(|u-v|=5\).</li>
+      <li><b>Paso 5, la distancia entre los valores absolutos:</b> bajo la recta, los dos largos se ponen desde el \(0\) hacia la derecha, uno de \(3\) y otro de \(2\). Lo que sobra es el trazo naranjo, que mide \(|3-2|=1\).</li>
+      <li><b>Paso 6 y la cuenta de abajo:</b> el trazo naranjo (\(1\)) es más corto que el azul (\(5\)): \(1\le 5\). La cuenta trae cada largo con su resta. Conclusión: con estos números, \(\big|\,|u|-|v|\,\big|\le |u-v|\). La figura muestra un caso; la demostración de arriba vale para todos.</li>
+    </ol>
+    <div class="stage" data-scene="va-dist"></div>
+    <ul class="keys">
+      <li><b>Burdeo:</b> el número \(u=-3\) y su valor absoluto, \(|u|=3\): el trazo del \(0\) a \(u\).</li>
+      <li><b>Verde:</b> el número \(v=2\) y su valor absoluto, \(|v|=2\): el trazo del \(0\) a \(v\).</li>
+      <li><b>Azul:</b> la distancia entre los dos números, \(|u-v|=5\): el trazo de \(u\) a \(v\).</li>
+      <li><b>Naranjo:</b> la distancia entre los dos valores absolutos, \(\big|\,|u|-|v|\,\big|=1\): lo que sobra al poner los dos largos desde el \(0\).</li>
+    </ul>
+    <p><b>Segunda parte: el límite.</b> Los números que acompañan: \(f(x)=2x-7\) y \(a=2\). Su límite es \(L=2\cdot 2-7=4-7=-3\) (límite de un polinomio). La distancia entre \(f(x)\) y \(L\), línea por línea:</p>
+    \[\begin{aligned}|f(x)-L|&=|(2x-7)-(-3)|&&\text{se reemplazan }f(x)\text{ y }L\\ &=|2x-7+3|&&\text{restar }-3\text{ es sumar }3\\ &=|2x-4|&&\text{porque }-7+3=-4\\ &=|2\cdot(x-2)|&&\text{factor común }2\\ &=2\cdot |x-2|&&\text{porque }2\text{ es positivo}\end{aligned}\]
+    <ol class="steps">
+      <li>Se fija una tolerancia cualquiera \(\varepsilon\gt 0\). <b>Con números:</b> \(\varepsilon=0{,}2\).</li>
+      <li>Como \(\lim_{x\to a}f(x)=L\), existe \(\delta\gt 0\) tal que, si \(0\lt |x-a|\lt \delta\), entonces \(|f(x)-L|\lt \varepsilon\). <b>Con números:</b> la distancia es \(2\cdot |x-2|\) (cuenta de arriba), y se quiere menor que \(0{,}2\). Se busca \(\delta\) con \(2\cdot \delta=0{,}2\); se divide por \(2\) a los dos lados: \(\delta=\dfrac{0{,}2}{2}=0{,}1\). Sirve \(\delta=0{,}1\), porque si \(|x-2|\lt 0{,}1\), entonces \(2\cdot |x-2|\lt 2\cdot 0{,}1=0{,}2\).</li>
+      <li>Se toma un \(x\) cualquiera con \(0\lt |x-a|\lt \delta\). <b>Con números:</b> \(x=2{,}05\), que cumple \(|2{,}05-2|=0{,}05\) y \(0{,}05\lt 0{,}1\). Ahí \(2\cdot 2{,}05=4{,}1\) y \(4{,}1-7=-2{,}9\): la función vale \(-2{,}9\).</li>
+      <li>Primera parte, con \(u=f(x)\) y \(v=L\): \(\big|\,|f(x)|-|L|\,\big|\le |f(x)-L|\). <b>Con números:</b> \(|{-2{,}9}|=2{,}9\) y \(|{-3}|=3\); a la izquierda queda \(|2{,}9-3|=|{-0{,}1}|=0{,}1\); a la derecha, \(|{-2{,}9}-(-3)|=|0{,}1|=0{,}1\); y \(0{,}1\le 0{,}1\).</li>
+      <li>Se encadena con el paso 2: \(\big|\,|f(x)|-|L|\,\big|\le |f(x)-L|\lt \varepsilon\). <b>Con números:</b> \(0{,}1\lt 0{,}2\).</li>
+      <li>Como \(\varepsilon\) era cualquiera y el \(x\) también, el mismo \(\delta\) sirve para \(|f(x)|\) y \(|L|\): \(\lim_{x\to a}|f(x)|=|L|\). <b>Con números:</b> \(\lim_{x\to 2}|2x-7|=|{-3}|=3\). (El caso \(\varepsilon=0{,}2\) solo acompaña a las letras; la demostración es la de las letras, que vale para toda tolerancia.)</li>
+    </ol>
+    <p><b>Otro camino al resultado del recuadro anterior.</b> Con \(f(x)=x\), cuyo límite en \(a\) es \(a\) (polinomio), la propiedad da \(\lim_{x\to a}|x|=|a|\), sin separar casos. Los dos caminos coinciden.</p>
+    <p><b>La propiedad no se lee al revés.</b> Dice: si \(f\) tiene límite, \(|f|\) también. No dice que si \(|f|\) tiene límite, \(f\) lo tenga. El recuadro siguiente trae un caso: una función que vale \(-1\) a un lado y \(1\) al otro no tiene límite, pero su valor absoluto vale siempre \(1\) y tiene límite \(1\).</p>
+  </div>
+
+  <div class="card k3">
+    <h3>Caso especial: el cociente con valor absoluto, donde el límite no existe</h3>
+    <p>Sea \(a\) un número fijo y \(c(x)=\dfrac{|x-a|}{x-a}\). <b>Restricción:</b> \(c\) está definida solo para \(x\ne a\), porque en \(x=a\) el denominador es \(a-a=0\) y no se divide por \(0\). La sustitución directa no se puede usar: daría \(\dfrac{0}{0}\), que no es un número. Tampoco la propiedad del cociente, porque el límite del denominador es \(0\). Se escribe el valor absoluto por trozos y se calcula cada lateral.</p>
+    <ol class="steps">
+      <li><b>A la izquierda de \(a\).</b> Si \(x\lt a\), se resta \(a\) a los dos lados y queda \(x-a\lt 0\): lo de adentro es negativo. Por la definición, \(|x-a|=-(x-a)\).</li>
+      <li>Se reemplaza en el cociente: \(c(x)=\dfrac{-(x-a)}{x-a}=-1\). (El número \(x-a\) no es \(0\); dividido por sí mismo da \(1\), y con el signo de adelante, \(-1\).) Para todo \(x\lt a\), la función vale \(-1\).</li>
+      <li>A la izquierda de \(a\), \(c\) vale lo mismo que la función constante \(-1\). Por el principio local por la izquierda, las dos tienen el mismo límite por la izquierda; y el límite de una constante es la misma constante: \(\lim_{x\rightarrow a^{-}}c(x)=-1\).</li>
+      <li><b>A la derecha de \(a\).</b> Si \(x\gt a\), se resta \(a\) a los dos lados y queda \(x-a\gt 0\): lo de adentro es positivo. Por la definición, \(|x-a|=x-a\).</li>
+      <li>Se reemplaza en el cociente: \(c(x)=\dfrac{x-a}{x-a}=1\). Para todo \(x\gt a\), la función vale \(1\), lo mismo que la función constante \(1\). Por el principio local por la derecha y el límite de una constante: \(\lim_{x\rightarrow a^{+}}c(x)=1\).</li>
+      <li><b>Comparación.</b> Los laterales son \(-1\) y \(1\), y \(-1\ne 1\). Por el criterio de los laterales, \(\lim_{x\to a}\dfrac{|x-a|}{x-a}\) <b>no existe</b>. En la gráfica hay un <b>salto</b>: la altura cambia de golpe de \(-1\) a \(1\). Su tamaño es la diferencia de los laterales: \(1-(-1)=1+1=2\).</li>
+      <li><b>Sin las barras.</b> \(\dfrac{x-a}{x-a}=1\) para todo \(x\ne a\), a los dos lados, y su límite en \(a\) es \(1\). El valor absoluto cambió el resultado: de «el límite es \(1\)» a «el límite no existe».</li>
+      <li><b>El valor absoluto de \(c\) sí tiene límite.</b> Para \(x\lt a\), \(|c(x)|=|{-1}|=1\); para \(x\gt a\), \(|c(x)|=|1|=1\). Es la constante \(1\) y su límite en \(a\) es \(1\), aunque \(c\) no tiene límite: la propiedad del recuadro anterior no se lee al revés.</li>
+    </ol>
+    <p><b>Lejos de \(a\) no hay problema.</b> En cualquier lugar \(b\ne a\) el denominador tiene límite \(b-a\), que no es \(0\), y vale la sustitución directa. Está hecho con números en el ejemplo 4.</p>
+    <p>En la animación, el lugar \(a\) se elige con un deslizador. Un <b>círculo vacío</b> marca un lugar de la gráfica donde no hay punto (los trozos llegan hasta ahí sin tocarlo); un <b>punto lleno</b> es un punto de la gráfica.</p>
+    <p><b>Cómo leerla:</b></p>
+    <ol class="steps">
+      <li><b>Mira primero la vertical punteada (paso 1):</b> pasa por el lugar \(a\), rotulado abajo. Ahí el cociente no tiene valor. Las dos líneas grises finas marcan las alturas \(1\) y \(-1\).</li>
+      <li><b>Pasos 2 y 3, el lado izquierdo (azul):</b> el trazo burdeo sobre el eje va desde un punto \(x\) hasta \(a\) y mide \(1{,}2\): es la distancia \(|x-a|\). En ese \(x\) el cociente vale \(-1\) (punto lleno azul, con sus coordenadas). Todo el trozo izquierdo está a esa altura y termina en un círculo vacío.</li>
+      <li><b>Pasos 4 y 5, el lado derecho (verde):</b> lo mismo a la derecha, también a distancia \(1{,}2\): ahí el cociente vale \(1\), y todo el trozo derecho está a la altura \(1\).</li>
+      <li><b>Pasos 6 y 7:</b> la cota burdeo vertical, que va de un círculo vacío al otro, es el salto, de tamaño \(2\). Los dos ejes tienen la misma escala: el salto (\(2\)) se ve más largo que cada trazo de \(1{,}2\). La recta segmentada gris, rotulada «sin barras», es el cociente sin valor absoluto: a la izquierda también está a la altura \(1\).</li>
+      <li><b>Lleva el deslizador «paso» hasta 7 y mueve \(a\)</b> (de \(-1{,}5\) a \(1{,}5\); con \(a=0\) el cociente es \(\dfrac{|x|}{x}\)). Toda la figura se corre con \(a\), pero las alturas \(-1\) y \(1\) y el salto no cambian. Lee la cuenta de abajo: para cada \(a\) trae la resta, el valor absoluto y el cociente, a cada lado. Conclusión: para cualquier \(a\), los laterales son \(-1\) y \(1\) y el límite no existe.</li>
+    </ol>
+    <div class="stage" data-scene="va-vivo"></div>
+    <ul class="keys">
+      <li><b>Azul:</b> el lado izquierdo de \(a\): el trozo \(y=-1\), su punto lleno y la flecha hacia \(a\).</li>
+      <li><b>Verde:</b> el lado derecho de \(a\): el trozo \(y=1\), su punto lleno y la flecha hacia \(a\).</li>
+      <li><b>Burdeo:</b> los dos trazos sobre el eje, de largo \(|x-a|=1{,}2\), y la cota vertical del salto, de tamaño \(2\).</li>
+      <li><b>Círculos vacíos:</b> sobre \(a\), a las alturas \(-1\) y \(1\): la gráfica no tiene punto ahí, porque \(c\) no está definida en \(a\).</li>
+      <li><b>Segmentada gris:</b> el cociente sin valor absoluto, que vale \(1\) también a la izquierda de \(a\).</li>
+      <li><b>Vertical punteada gris:</b> el lugar \(a\). No es parte de la gráfica.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <h2>Paso a paso</h2>
+  <p>En cada ejemplo se dice qué fórmula vale cerca del lugar y por qué; después se hace cada operación por separado y se comprueba con valores a los dos lados.</p>
+
+  <div class="prop p1">
+  <h3>Ejemplo 1: sustitución directa en un lugar negativo y en uno positivo</h3>
+  <div class="body">
+  <p>Se piden \(\lim_{x\to -5}|x|\) y \(\lim_{x\to 1{,}5}|x|\).</p>
+  <ol class="steps">
+    <li>En \(-5\), que es negativo (caso 2). El intervalo abierto que va de \(2\cdot(-5)=-10\) a \(0\) contiene a \(-5\), y todos sus números son negativos: ahí \(|x|=-x\).</li>
+    <li>Por el principio local, se cambia \(|x|\) por \(-x\): \(\lim_{x\to -5}|x|=\lim_{x\to -5}(-x)\).</li>
+    <li>Límite de un polinomio: se reemplaza \(x\) por \(-5\). Queda \(-(-5)=5\). Entonces \(\lim_{x\to -5}|x|=5\).</li>
+    <li>La sustitución directa da lo mismo: \(|{-5}|=-(-5)=5\).</li>
+    <li>Comprobación con valores: \(|{-5{,}1}|=-(-5{,}1)=5{,}1\), a distancia \(5{,}1-5=0{,}1\) de \(5\); y \(|{-4{,}9}|=-(-4{,}9)=4{,}9\), a distancia \(5-4{,}9=0{,}1\) de \(5\).</li>
+    <li>En \(1{,}5\), que es positivo (caso 1). El intervalo abierto que va de \(0\) a \(2\cdot 1{,}5=3\) contiene a \(1{,}5\), y todos sus números son positivos: ahí \(|x|=x\).</li>
+    <li>Por el principio local y el límite de un polinomio: \(\lim_{x\to 1{,}5}|x|=\lim_{x\to 1{,}5}x\), y al reemplazar \(x\) por \(1{,}5\) queda \(1{,}5\). La sustitución directa da lo mismo: \(|1{,}5|=1{,}5\).</li>
+    <li>Comprobación con valores: \(|1{,}4|=1{,}4\), a distancia \(1{,}5-1{,}4=0{,}1\); y \(|1{,}6|=1{,}6\), a distancia \(1{,}6-1{,}5=0{,}1\).</li>
+    <li>Interpretación: lejos del \(0\), cerca del lugar vale una sola fórmula y el límite es la distancia del lugar al \(0\): \(5\) para \(-5\) y \(1{,}5\) para \(1{,}5\).</li>
+  </ol>
+  </div>
+  </div>
+
+  <div class="prop p2">
+  <h3>Ejemplo 2: una expresión adentro, \(\lim_{x\to 1}|2x-5|\), por dos caminos</h3>
+  <div class="body">
+  <ol class="steps">
+    <li>Primer camino, con la propiedad. Lo de adentro es el polinomio \(2x-5\). Su límite en \(1\): se reemplaza \(x\) por \(1\) y queda \(2\cdot 1-5\). Producto: \(2\cdot 1=2\). Resta: \(2-5=-3\).</li>
+    <li>El límite de adentro existe y vale \(-3\). Por la propiedad, \(\lim_{x\to 1}|2x-5|=|{-3}|\).</li>
+    <li>Valor absoluto de un negativo: \(|{-3}|=-(-3)=3\). Entonces \(\lim_{x\to 1}|2x-5|=3\).</li>
+    <li>Segundo camino, por trozos. Primero, para qué \(x\) lo de adentro es negativo:
+    \[\begin{aligned}2x-5&\lt 0&&\text{lo que se busca}\\ 2x&\lt 5&&\text{se suma }5\text{ a los dos lados}\\ x&\lt 2{,}5&&\text{se divide por }2\text{, que es positivo}\end{aligned}\]
+    La cuenta: \(\dfrac{5}{2}=2{,}5\).</li>
+    <li>Para \(x\lt 2{,}5\), por la definición, \(|2x-5|=-(2x-5)\). Se reparte el signo: \(-(2x-5)=-2x+5=5-2x\).</li>
+    <li>El lugar \(1\) es menor que \(2{,}5\). En el intervalo abierto que va de \(0\) a \(2\), que contiene a \(1\), todos los números son menores que \(2{,}5\): ahí \(|2x-5|=5-2x\).</li>
+    <li>Principio local y límite de un polinomio: se reemplaza \(x\) por \(1\) en \(5-2x\). Producto: \(2\cdot 1=2\). Resta: \(5-2=3\). Los dos caminos dan \(3\).</li>
+    <li>Comprobación a la izquierda, \(x=0{,}9\): \(2\cdot 0{,}9=1{,}8\); \(1{,}8-5=-3{,}2\); \(|{-3{,}2}|=3{,}2\), a distancia \(3{,}2-3=0{,}2\) de \(3\).</li>
+    <li>Comprobación a la derecha, \(x=1{,}1\): \(2\cdot 1{,}1=2{,}2\); \(2{,}2-5=-2{,}8\); \(|{-2{,}8}|=2{,}8\), a distancia \(3-2{,}8=0{,}2\) de \(3\).</li>
+    <li>Interpretación: el límite de adentro es \(-3\), negativo; el valor absoluto lo deja en \(3\). La propiedad ahorra separar trozos.</li>
+  </ol>
+  </div>
+  </div>
+
+  <div class="prop p3">
+  <h3>Ejemplo 3: lo de adentro cambia de signo justo en el lugar, \(\lim_{x\to 2}|x^{2}-4|\)</h3>
+  <div class="body">
+  <ol class="steps">
+    <li>Lo de adentro es el polinomio \(x^{2}-4\). Su límite en \(2\): se reemplaza \(x\) por \(2\) y queda \(2^{2}-4\). Potencia: \(2^{2}=2\cdot 2=4\). Resta: \(4-4=0\).</li>
+    <li>El límite de adentro existe y vale \(0\). Por la propiedad, \(\lim_{x\to 2}|x^{2}-4|=|0|=0\).</li>
+    <li>Comprobación a la izquierda, \(x=1{,}9\): \(1{,}9\cdot 1{,}9=3{,}61\); \(3{,}61-4=-0{,}39\), negativo; \(|{-0{,}39}|=-(-0{,}39)=0{,}39\).</li>
+    <li>Comprobación a la derecha, \(x=2{,}1\): \(2{,}1\cdot 2{,}1=4{,}41\); \(4{,}41-4=0{,}41\), positivo; \(|0{,}41|=0{,}41\).</li>
+    <li>Más cerca, \(x=1{,}99\): \(1{,}99\cdot 1{,}99=3{,}9601\); \(3{,}9601-4=-0{,}0399\); \(|{-0{,}0399}|=0{,}0399\). Los tres resultados, \(0{,}39\), \(0{,}41\) y \(0{,}0399\), están cerca de \(0\).</li>
+    <li>Interpretación: a un lado de \(2\) lo de adentro es negativo y al otro, positivo; aun así el límite existe. La propiedad no pide saber el signo de lo de adentro: solo pide que su límite exista. Lo que impide el límite en el recuadro «Caso especial» no son las barras solas: es la división por una expresión que tiende a \(0\).</li>
+  </ol>
+  </div>
+  </div>
+
+  <div class="prop p4">
+  <h3>Ejemplo 4: el cociente \(q(x)=\dfrac{|x-3|}{x-3}\), en \(3\), en \(5\) y en \(1\)</h3>
+  <div class="body">
+  <p>Dato: \(q\) está definida para \(x\ne 3\), porque en \(x=3\) el denominador es \(3-3=0\).</p>
+  <ol class="steps">
+    <li>En \(3\), por la izquierda. Si \(x\lt 3\), se resta \(3\) a los dos lados: \(x-3\lt 0\). Por la definición, \(|x-3|=-(x-3)\).</li>
+    <li>Se reemplaza en el cociente: \(q(x)=\dfrac{-(x-3)}{x-3}=-1\) para todo \(x\lt 3\). Límite de una constante: \(\lim_{x\rightarrow 3^{-}}q(x)=-1\).</li>
+    <li>En \(3\), por la derecha. Si \(x\gt 3\), se resta \(3\) a los dos lados: \(x-3\gt 0\). Por la definición, \(|x-3|=x-3\).</li>
+    <li>Se reemplaza en el cociente: \(q(x)=\dfrac{x-3}{x-3}=1\) para todo \(x\gt 3\). Límite de una constante: \(\lim_{x\rightarrow 3^{+}}q(x)=1\).</li>
+    <li>Comparación: \(-1\ne 1\). Por el criterio de los laterales, \(\lim_{x\to 3}q(x)\) no existe. El salto mide \(1-(-1)=1+1=2\).</li>
+    <li>Comprobación más cerca, \(x=2{,}99\): la resta es \(2{,}99-3=-0{,}01\); el valor absoluto, \(|{-0{,}01}|=0{,}01\); el cociente, \(\dfrac{0{,}01}{-0{,}01}=-1\). Y \(x=3{,}01\): \(3{,}01-3=0{,}01\); \(|0{,}01|=0{,}01\); \(\dfrac{0{,}01}{0{,}01}=1\).</li>
+    <li>En \(5\). El denominador tiene límite \(5-3=2\), que no es \(0\): vale la sustitución directa (propiedad del cociente y propiedad del valor absoluto). Numerador: \(|5-3|=|2|=2\). Cociente: \(\dfrac{2}{2}=1\). Entonces \(\lim_{x\to 5}q(x)=1\).</li>
+    <li>En \(1\). El denominador tiene límite \(1-3=-2\), que no es \(0\). Numerador: \(|1-3|=|{-2}|=2\). Cociente: \(\dfrac{2}{-2}=-1\). Entonces \(\lim_{x\to 1}q(x)=-1\).</li>
+    <li>Interpretación: \(5\) está en el trozo derecho, donde \(q\) vale \(1\); \(1\) está en el trozo izquierdo, donde vale \(-1\). El único lugar donde \(q\) no tiene límite es \(3\), donde se juntan los dos trozos con un salto.</li>
+  </ol>
+  </div>
+  </div>
+
+  <div class="why">
+    <p><b>Cinco errores frecuentes.</b></p>
+    <ol class="steps">
+      <li><b>«Quitar el signo» a una letra y escribir \(|{-x}|=x\).</b> Es falso cuando \(x\) es negativo: con \(x=-4\), \(|{-(-4)}|=|4|=4\), y \(4\ne -4\). Lo correcto es \(|{-x}|=|x|\).</li>
+      <li><b>Escribir \(\sqrt{x^{2}}=x\).</b> Con \(x=-3\): \((-3)^{2}=9\) y \(\sqrt{9}=3\), que no es \(-3\). Lo correcto es \(\sqrt{x^{2}}=|x|\); la demostración está más abajo, en este mismo recuadro.</li>
+      <li><b>Simplificar \(\dfrac{|x-a|}{x-a}\) como si fuera \(1\)</b>, sin mirar el signo de \(x-a\): a la izquierda de \(a\) vale \(-1\).</li>
+      <li><b>Responder «no existe» solo porque hay barras</b> o porque la fórmula cambia: en \(0\), los dos laterales de \(|x|\) valen \(0\) y el límite existe.</li>
+      <li><b>Leer la propiedad al revés:</b> que \(|f|\) tenga límite no dice que \(f\) lo tenga.</li>
+    </ol>
+    <p><b>Por qué \(\sqrt{x^{2}}=|x|\), paso a paso.</b> \(\sqrt{N}\) se lee «raíz cuadrada de \(N\)». Para un número \(N\) que no es negativo, \(\sqrt{N}\) es el único número no negativo cuyo cuadrado es \(N\) (que hay uno solo se usa sin demostrar). <b>Qué se demuestra:</b> que \(\sqrt{x^{2}}=|x|\) para todo número \(x\). <b>Cómo funciona el método:</b> se comprueba que \(|x|\) cumple las dos condiciones de la raíz con \(N=x^{2}\): no es negativo y su cuadrado es \(x^{2}\). Cada una se revisa en los dos trozos de la definición.</p>
+    <ol class="steps">
+      <li><b>\(|x|\) no es negativo.</b> Si \(x\ge 0\), \(|x|=x\), que no es negativo. Si \(x\lt 0\), \(|x|=-x\), que es positivo. <b>Con números:</b> \(|4|=4\) y \(|{-3}|=-(-3)=3\).</li>
+      <li><b>El cuadrado de \(|x|\) es \(x^{2}\).</b> Si \(x\ge 0\): \(|x|\cdot |x|=x\cdot x=x^{2}\). Si \(x\lt 0\): \(|x|\cdot |x|=(-x)\cdot(-x)=x\cdot x=x^{2}\), porque menos por menos da más. <b>Con números:</b> \(4\cdot 4=16\); y \(3\cdot 3=9\), lo mismo que \((-3)\cdot(-3)=9\).</li>
+      <li><b>\(x^{2}\) no es negativo</b>, así que tiene raíz cuadrada: por el paso 2 es \(|x|\cdot |x|\), el producto de dos números que no son negativos.</li>
+      <li><b>Conclusión.</b> \(|x|\) es un número no negativo cuyo cuadrado es \(x^{2}\), y de esos hay uno solo: \(\sqrt{x^{2}}=|x|\). <b>Con números:</b> \(\sqrt{(-3)^{2}}=\sqrt{9}=3\), y \(|{-3}|=3\).</li>
+    </ol>
+  </div>
+</section>
+
+<section>
+  <h2>Ahora tú</h2>
+  <div class="ex">
+    <p><span class="n">A</span>Calcula: a) \(\lim_{x\to -7}|x|\). b) \(\lim_{x\to 2}|3x-10|\). c) \(\lim_{x\to 4}|x-4|\). d) Comprueba b) calculando \(|3x-10|\) en \(x=1{,}9\) y en \(x=2{,}1\).</p>
+    <details><summary>Pista</summary><div><p>En a), sustitución directa. En b) y c), primero el límite de lo de adentro (es un polinomio: se reemplaza) y después su valor absoluto.</p></div></details>
+    <details><summary>Solución paso a paso</summary><div>
+      <ol class="steps">
+        <li>a) Sustitución directa: \(\lim_{x\to -7}|x|=|{-7}|\). Como \(-7\) es negativo, se le cambia el signo: \(|{-7}|=-(-7)=7\).</li>
+        <li>b) Límite de lo de adentro: se reemplaza \(x\) por \(2\) en \(3x-10\). Producto: \(3\cdot 2=6\). Resta: \(6-10=-4\).</li>
+        <li>Ese límite existe y vale \(-4\). Por la propiedad, \(\lim_{x\to 2}|3x-10|=|{-4}|=-(-4)=4\).</li>
+        <li>c) Límite de lo de adentro: se reemplaza \(x\) por \(4\) en \(x-4\). Resta: \(4-4=0\). Por la propiedad, \(\lim_{x\to 4}|x-4|=|0|=0\).</li>
+        <li>d) En \(x=1{,}9\): \(3\cdot 1{,}9=5{,}7\); \(5{,}7-10=-4{,}3\); \(|{-4{,}3}|=4{,}3\), a distancia \(4{,}3-4=0{,}3\) de \(4\).</li>
+        <li>En \(x=2{,}1\): \(3\cdot 2{,}1=6{,}3\); \(6{,}3-10=-3{,}7\); \(|{-3{,}7}|=3{,}7\), a distancia \(4-3{,}7=0{,}3\) de \(4\).</li>
+        <li>Interpretación: los dos valores están cerca de \(4\), uno por arriba y otro por abajo. En c), \(|x-4|\) es la distancia entre \(x\) y \(4\): cuando \(x\) se acerca a \(4\), esa distancia se acerca a \(0\).</li>
+      </ol>
+    </div></details>
+  </div>
+  <div class="ex">
+    <p><span class="n">B</span>Sea \(g(x)=\dfrac{|x+2|}{x+2}\), definida para \(x\ne -2\). a) Halla los dos límites laterales de \(g\) en \(-2\). ¿Existe \(\lim_{x\to -2}g(x)\)? b) Calcula \(\lim_{x\to 1}g(x)\). c) Calcula \(\lim_{x\to -5}g(x)\). d) ¿Existe \(\lim_{x\to -2}|g(x)|\)?</p>
+    <details><summary>Pista</summary><div><p>\(x+2\) es lo mismo que \(x-(-2)\): el lugar especial es \(-2\). En a), mira el signo de \(x+2\) a cada lado. En b) y c), el denominador no tiende a \(0\). En d), calcula primero cuánto vale \(|g(x)|\) a cada lado.</p></div></details>
+    <details><summary>Solución paso a paso</summary><div>
+      <ol class="steps">
+        <li>a) Por la izquierda. Si \(x\lt -2\), se suma \(2\) a los dos lados: \(x+2\lt 0\). Por la definición, \(|x+2|=-(x+2)\).</li>
+        <li>Se reemplaza: \(g(x)=\dfrac{-(x+2)}{x+2}=-1\) para todo \(x\lt -2\). Límite de una constante: \(\lim_{x\rightarrow -2^{-}}g(x)=-1\).</li>
+        <li>Por la derecha. Si \(x\gt -2\), se suma \(2\) a los dos lados: \(x+2\gt 0\). Por la definición, \(|x+2|=x+2\).</li>
+        <li>Se reemplaza: \(g(x)=\dfrac{x+2}{x+2}=1\) para todo \(x\gt -2\). Límite de una constante: \(\lim_{x\rightarrow -2^{+}}g(x)=1\).</li>
+        <li>Como \(-1\ne 1\), \(\lim_{x\to -2}g(x)\) no existe. Comprobación: en \(x=-2{,}1\), \(-2{,}1+2=-0{,}1\), \(|{-0{,}1}|=0{,}1\) y \(\dfrac{0{,}1}{-0{,}1}=-1\); en \(x=-1{,}9\), \(-1{,}9+2=0{,}1\), \(|0{,}1|=0{,}1\) y \(\dfrac{0{,}1}{0{,}1}=1\).</li>
+        <li>b) El denominador tiene límite \(1+2=3\), que no es \(0\): sustitución directa. Numerador: \(|1+2|=|3|=3\). Cociente: \(\dfrac{3}{3}=1\). Entonces \(\lim_{x\to 1}g(x)=1\).</li>
+        <li>c) El denominador tiene límite \(-5+2=-3\), que no es \(0\). Numerador: \(|{-5}+2|=|{-3}|=3\). Cociente: \(\dfrac{3}{-3}=-1\). Entonces \(\lim_{x\to -5}g(x)=-1\).</li>
+        <li>d) Para \(x\lt -2\), \(|g(x)|=|{-1}|=1\); para \(x\gt -2\), \(|g(x)|=|1|=1\). A los dos lados vale la constante \(1\): \(\lim_{x\to -2}|g(x)|=1\). Sí existe.</li>
+        <li>Interpretación: \(g\) no tiene límite en \(-2\) y \(|g|\) sí. La propiedad «el límite del valor absoluto es el valor absoluto del límite» no se lee al revés.</li>
+      </ol>
+    </div></details>
+  </div>
+  <div class="ex">
+    <p><span class="n">C</span><b>De la vida cotidiana.</b> En la pieza de la guagua de Antonia se quiere mantener una temperatura de \(21\) grados. <b>Modelo:</b> (números inventados para el ejercicio) si el termómetro marca \(T\) grados, el <b>desvío</b> es \(D(T)=|T-21|\) grados: la distancia entre \(T\) y \(21\), sin importar si falta o sobra calor. La estufa recibe la señal \(s(T)=\dfrac{|T-21|}{T-21}\), definida para \(T\ne 21\): con \(-1\) se enciende y con \(1\) se apaga. a) Calcula \(D(19{,}5)\) y \(D(23)\). b) Calcula \(\lim_{T\to 21}D(T)\) y compruébalo con \(D(20{,}9)\) y \(D(21{,}1)\). c) Calcula \(\lim_{T\to 18}D(T)\). d) ¿Existe \(\lim_{T\to 21}s(T)\)? Compruébalo con \(s(20{,}9)\) y \(s(21{,}1)\).</p>
+    <details><summary>Pista</summary><div><p>La variable se llama \(T\) en vez de \(x\); todo lo demás es igual. En b) y c), primero el límite de \(T-21\) y después su valor absoluto. En d), mira el signo de \(T-21\) a cada lado de \(21\).</p></div></details>
+    <details><summary>Solución paso a paso</summary><div>
+      <ol class="steps">
+        <li>a) Con \(T=19{,}5\): la resta es \(19{,}5-21=-1{,}5\), negativa; \(|{-1{,}5}|=-(-1{,}5)=1{,}5\). Entonces \(D(19{,}5)=1{,}5\): faltan \(1{,}5\) grados.</li>
+        <li>Con \(T=23\): la resta es \(23-21=2\), positiva; \(|2|=2\). Entonces \(D(23)=2\): sobran \(2\) grados.</li>
+        <li>b) Límite de lo de adentro: se reemplaza \(T\) por \(21\) en \(T-21\). Resta: \(21-21=0\). Por la propiedad, \(\lim_{T\to 21}D(T)=|0|=0\).</li>
+        <li>Comprobación: \(20{,}9-21=-0{,}1\) y \(|{-0{,}1}|=0{,}1\), así que \(D(20{,}9)=0{,}1\); \(21{,}1-21=0{,}1\) y \(|0{,}1|=0{,}1\), así que \(D(21{,}1)=0{,}1\). Los dos están cerca de \(0\).</li>
+        <li>c) Límite de lo de adentro: \(18-21=-3\). Por la propiedad, \(\lim_{T\to 18}D(T)=|{-3}|=-(-3)=3\) grados.</li>
+        <li>d) Por la izquierda. Si \(T\lt 21\), se resta \(21\) a los dos lados: \(T-21\lt 0\), y \(|T-21|=-(T-21)\). Entonces \(s(T)=\dfrac{-(T-21)}{T-21}=-1\), y el lateral izquierdo es \(-1\).</li>
+        <li>Por la derecha. Si \(T\gt 21\), se resta \(21\) a los dos lados: \(T-21\gt 0\), y \(|T-21|=T-21\). Entonces \(s(T)=\dfrac{T-21}{T-21}=1\), y el lateral derecho es \(1\).</li>
+        <li>Como \(-1\ne 1\), \(\lim_{T\to 21}s(T)\) no existe. Comprobación, con las restas y los valores absolutos del paso 4: \(s(20{,}9)=\dfrac{0{,}1}{-0{,}1}=-1\) y \(s(21{,}1)=\dfrac{0{,}1}{0{,}1}=1\).</li>
+        <li>Interpretación: cerca de \(21\) grados el desvío se achica hasta \(0\), venga la temperatura desde abajo o desde arriba. La señal, en cambio, salta de \(-1\) a \(1\): apenas bajo \(21\) la estufa está encendida y apenas sobre \(21\), apagada. Un salto de tamaño \(1-(-1)=1+1=2\).</li>
+      </ol>
+    </div></details>
+  </div>
+</section>
+
+<footer>
+  <span class="status">CD-L30-H09 · v002 · Pendiente de APR</span>
+</footer>
+</article>
