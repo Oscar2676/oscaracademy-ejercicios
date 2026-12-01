@@ -14,6 +14,8 @@
 5. Compuerta de 24 + 4 preguntas por lámina.
 6. Errores del original: listados aparte, no corregidos en silencio.
 
+**Entrega a Óscar:** una a una. Cada presentación repasada pasa la revisión cruzada de Claude y recién entonces se le muestra a Óscar, de a una, para su APR. No se acumulan.
+
 **Insumo:** el `.pptx` original de cada una. Si no está en `intercambio/fuentes/`, pedirlo en la entrega y pasar a la siguiente que sí esté.
 
 **Qué devolver:** `intercambio/entregas/E-0006-NN/` por presentación, rama `entrega/E-0006-NN`.
