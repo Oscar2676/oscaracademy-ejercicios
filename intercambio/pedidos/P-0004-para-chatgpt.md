@@ -1,3 +1,5 @@
+> **Reemplazado por P-0005 (30-nov-2026). No atender este pedido.**
+
 # PEDIDO P-0004 · para ChatGPT · 30-nov-2026
 
 **Tipo:** producir (corrección de tu entrega E-0003).
