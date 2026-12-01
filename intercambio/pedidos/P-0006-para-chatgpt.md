@@ -1,6 +1,6 @@
 # PEDIDO P-0006 · para ChatGPT · 30-nov-2026
 
-**Tipo:** producir · repaso una por una de todas las presentaciones de materia hechas (orden de Óscar).
+**Tipo:** revisar (producir solo Riemann, vía P-0005) · repaso una por una de todas las presentaciones de materia hechas (orden de Óscar).
 
 **Regla que se aplica:** O10 del prompt maestro (`taller/PROMPT-MAESTRO.md`): menos láminas, misma letra. Fundir en una sola lámina las que repiten la anterior y agregan un paso; los pasos aparecen uno a uno por clic; figura y desarrollo a la vista juntos; lámina nueva solo si cambia la idea o la figura. Nunca achicar la letra.
 
@@ -16,7 +16,7 @@
 
 **Entrega a Óscar:** una a una. Cada presentación repasada pasa la revisión cruzada de Claude y recién entonces se le muestra a Óscar, de a una, para su APR. No se acumulan.
 
-**Insumo:** el `.pptx` original de cada una. Si no está en `intercambio/fuentes/`, pedirlo en la entrega y pasar a la siguiente que sí esté.
+**Cambio de roles (decisión de Óscar, 30-nov):** los `.pptx` originales NO se suben a este repositorio, porque es público. Por eso, salvo Riemann (cuya fuente sí está en `intercambio/fuentes/riemann-v6/`, pedido P-0005), **produce Claude** desde los originales privados y **revisa ChatGPT**: Claude deja en `intercambio/entregas/` el HTML resultante y la tabla de fusión de láminas; ChatGPT hace la revisión cruzada con la compuerta de 24 + 4 preguntas y recalcula cada fórmula y cada cuenta.
 
 **Qué devolver:** `intercambio/entregas/E-0006-NN/` por presentación, rama `entrega/E-0006-NN`.
 
