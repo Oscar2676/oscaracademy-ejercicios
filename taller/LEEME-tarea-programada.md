@@ -1,5 +1,7 @@
 # Producción automática de hojas · guía para la tarea programada (22-nov-2026)
 
+> **RÉGIMEN DE PRODUCCIÓN (APR de Óscar, 1-dic-2026).** Queda sin efecto «no producir hojas nuevas hasta terminar el control». Cada corrida: 2 hojas nuevas (cola del estado) y 1 hoja de control. Las preguntas 22, 23 y 24 no bloquean. Una hoja se presenta a Óscar con 0 errores matemáticos y las preguntas 1 a 10 en «sí»; lo demás va en «Observaciones». Detalle: `taller/PROMPT-MAESTRO.md`, final de la Parte 5.
+
 > **PROMPT MAESTRO v2 EN VIGOR (APR de Óscar, 30-nov 18:52 de Chile).** `taller/PROMPT-MAESTRO.md` es ahora la versión 2: roles (Parte 2), procedimiento (Parte 3), contratos de pedido y entrega (Parte 4), puerta de control de 24 preguntas (Parte 5) y las 138 reglas (Parte 6). Donde esta guía o la instrucción de la tarea citen «Parte 2, 3 o 4» de la versión 1, vale la numeración nueva. Revisa también `intercambio/` en cada corrida: entregas de ChatGPT por integrar y pedidos abiertos para Claude.
 
 > **PROMPT MAESTRO EN VIGOR (APR de Óscar, 25-nov 13:33 de Chile).** Antes de tocar una hoja, lee `taller/PROMPT-MAESTRO.md` completo y cúmplelo: gobierno G1–G10, las 137 reglas, el procedimiento y «la puerta» de 24 preguntas con revisor independiente. Una hoja que no pasa 24 de 24 no se entrega a Óscar como lista. Si esta guía y el prompt maestro se contradicen, manda el prompt maestro. Primer trabajo al reanudar: terminar el control del lote 28 (`taller/pedidos/CONTROL-lote-28.md`), luego L25 H06–H34, L29 y L30.

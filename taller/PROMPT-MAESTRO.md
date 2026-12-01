@@ -2,7 +2,7 @@
 
 Versión 2 · 30-nov-2026 · Redactado por Claude sobre el prompt maestro v1 de Óscar Morales León.
 
-**Estado: EN VIGOR. Aprobado por Óscar con APR el 30-nov-2026, 18:52 de Chile.** Reemplaza a la versión 1 (APR del 25-nov-2026), que se conserva como historial en `taller/PROMPT-MAESTRO-v1.md`. Gobierna toda la producción, la revisión cruzada y la tarea programada.
+**Estado: EN VIGOR. Aprobado por Óscar con APR el 30-nov-2026, 18:52 de Chile.** Enmienda del 1-dic-2026 (APR de Óscar): «Régimen de producción», al final de la Parte 5. Reemplaza a la versión 1 (APR del 25-nov-2026), que se conserva como historial en `taller/PROMPT-MAESTRO-v1.md`. Gobierna toda la producción, la revisión cruzada y la tarea programada.
 
 **Qué cambia respecto de la v1.** Ninguna regla de Óscar se quita ni se reescribe: las 141 reglas van completas en la Parte 6. Lo nuevo es la estructura: quién hace qué, qué recibe y qué devuelve cada agente, cuándo una entrega se rechaza, y ejemplos de entrega buena y mala.
 
@@ -185,6 +185,16 @@ Una pieza pasa solo si las 24 respuestas son «sí», o «no aplica» con su mot
 
 23. ¿Está la lista de fuentes consultadas, con enlace exacto y qué se comparó?
 24. ¿Está dicho qué no se pudo contrastar o comprobar?
+
+### Régimen de producción (APR de Óscar, 1-dic-2026, 13:50 de Chile aprox.)
+
+Óscar levantó tres trabas para volver a producir. Mientras él no diga otra cosa:
+
+1. **Las preguntas 22 (logotipo), 23 y 24 (fuentes) no bloquean.** Se responden con la verdad y quedan como pendiente general: se completan en todas las hojas de una vez cuando exista el archivo oficial del logotipo y haya lectura web. El resto de la pregunta 22 (crédito, código, versión, estado) sí se exige.
+2. **Cada corrida de la tarea programada: 2 hojas nuevas y 1 hoja de control.** Ya no se detiene la producción nueva hasta terminar el control pendiente.
+3. **Una hoja se presenta a Óscar para APR cuando tiene 0 errores matemáticos (por código y por revisor independiente) y las preguntas 1 a 10 en «sí» o «no aplica».** Las preguntas 11 a 21 que queden en «no» van en una lista corta junto a la hoja («Observaciones»), para que él decida. El revisor independiente sigue respondiendo las 24.
+
+Sigue igual: tolerancia cero al error matemático, nadie revisa lo propio, solo Óscar aprueba con APR.
 
 **Para presentaciones** se agregan cuatro preguntas: ¿es editable y trae las fórmulas como ecuaciones?, ¿trae la fuente de las fórmulas?, ¿termina con «Fin» y «Muchas gracias»?, ¿la versión HTML muestra lo mismo que el `.pptx`, lámina por lámina y paso por paso, sin perder nada?
 
