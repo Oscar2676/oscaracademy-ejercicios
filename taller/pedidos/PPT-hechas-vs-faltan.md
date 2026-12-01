@@ -105,3 +105,24 @@ Fecha: 30-nov-2026. Fuente: carpeta del Mac `Documents/03_Educacion/Oscar_Academ
 - Hay dos carpetas de respaldo casi iguales: `OA_ED01_Campos_de_pendientes_REV02_RESPALDO` y `… RESPALDO 2`.
 - Álgebra y Álgebra I existen completas (REV01) y además partidas en Partes (REV02): falta decidir cuál es la vigente.
 - Este listado no dice si una presentación cubre toda la materia de su página.
+
+## Orden de producción dado por Óscar (30-nov) · «Matemáticas · Parte 2 · PPT que hacer»
+
+1. Matemáticas elementales
+2. Matemáticas I
+3. Matemáticas I · Parte 2
+4. Matemáticas II
+5. Matemáticas II · Parte 2
+6. Aritmética
+7. Conjuntos Numéricos
+8. Otros tipos de Números
+9. Preálgebra
+10. Fundamentos de álgebra
+11. Álgebra 2ª parte (2 de 2)
+12. Álgebra I 3ª parte
+13. Álgebra II 1ª parte
+14. Álgebra II 2ª parte
+15. Álgebra II 3ª parte
+16. Álgebra II 3ª parte (2 de 2)
+
+Pedido: `intercambio/pedidos/P-0007-para-chatgpt.md`.

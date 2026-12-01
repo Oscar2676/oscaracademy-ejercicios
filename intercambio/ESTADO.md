@@ -8,3 +8,4 @@
 | P-0004 | ChatGPT | Corregir símbolos corruptos del HTML de Riemann v7 | reemplazado por P-0005 | — |
 | P-0005 | ChatGPT | Riemann v8 desde la fuente original v6 (`intercambio/fuentes/riemann-v6/`) | abierto | creado 30-nov-2026. Óscar decidió subir la fuente al repositorio. |
 | P-0006 | ChatGPT | Repaso una por una de las presentaciones hechas con la regla O10 (menos láminas, misma letra) | abierto | creado 30-nov-2026. Orden de Óscar. Los `.pptx` originales no se suben (repositorio público): produce Claude, revisa ChatGPT. |
+| P-0007 | ChatGPT | Producir 16 presentaciones nuevas (lista y orden de Óscar: Matemáticas elementales … Álgebra II 3ª parte 2 de 2) | abierto | creado 30-nov-2026. Una por una. |
