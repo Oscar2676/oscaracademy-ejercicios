@@ -536,7 +536,7 @@ for i in range(-40, 41):
 dice('<b>Simplificar</b> una fracción es dividir su numerador y su denominador por un mismo número distinto de \\(0\\); eso no cambia el valor de la fracción.', '«Se simplifica el \\(2\\)» quiere decir que arriba y abajo se dividió por \\(2\\).',
      'que una fracción no cambia de valor al simplificarla (al dividir su numerador y su denominador por un mismo número distinto de \\(0\\))', 'Ahí se simplificó la \\(r\\): arriba y abajo se dividió por \\(r\\), que no es \\(0\\).',
      '«Se simplifica el \\(2\\)»: \\(2\\cdot\\dfrac{\\varepsilon}{2}\\) es \\(\\dfrac{2\\cdot\\varepsilon}{2}\\), y al dividir el numerador y el denominador por \\(2\\) queda \\(\\varepsilon\\).', '\\(2\\cdot\\dfrac{0{,}1}{2}=\\dfrac{0{,}2}{2}=0{,}1\\)')
-ok(re.search(r'[Ss]implific', A).start() == A.index('<b>Simplificar</b> una fracción') + 3 and '<b>Simplificar</b>' in AVISO and 'al simplificarla' in AVISO and len(re.findall(r'[Ss]e simplifica el', A)) == 13, 'simplificar: la primera vez que aparece la palabra es su explicación, y está en el aviso de rigor (usos: %d)' % len(re.findall(r'[Ss]e simplifica el', A)))
+ok(re.search(r'[Ss]implific', A).start() == A.index('<b>Simplificar</b> una fracción') + 3 and '<b>Simplificar</b>' in AVISO and 'al simplificarla' in AVISO and len(re.findall(r'[Ss]e simplifica el', A)) == 14, 'simplificar: la primera vez que aparece la palabra es su explicación, y está en el aviso de rigor (usos: %d)' % len(re.findall(r'[Ss]e simplifica el', A)))
 ok(K_de('\\dfrac{6}{4}') == K_de('\\dfrac{3}{2}') == K(Fr(6, 2))/K(Fr(4, 2)) == K(Fr(3, 2)) and K_de('\\dfrac{2\\cdot\\sqrt{3}}{4}') == K_de('\\dfrac{\\sqrt{3}}{2}') and K_de('\\dfrac{2}{4}') == K(Fr(1, 2)) and valor('\\dfrac{2\\pi}{6}').pim == Fr(1, 3) == valor('\\dfrac{\\pi}{3}').pim and K_de('\\dfrac{1\\cdot 2}{2\\cdot\\sqrt{3}}') == K_de('\\dfrac{1}{\\sqrt{3}}') and K_de('\\dfrac{\\sqrt{3}\\cdot 2}{2\\cdot 1}') == R3 and K_de('\\dfrac{2\\cdot\\sqrt{2}}{2}') == R2, 'cada simplificación de la hoja, exacta')
 for q in _G:
     for d in _G:
@@ -736,6 +736,64 @@ if not SIN_NODO:
     for i in range(9): ok(('{=}' in Vv['CA%d' % i]) and Vv['CA%d' % i].count('=') == 1 and Vv['SA%d' % i].count('=') == 1, 'trig-vivo: forma de los rótulos de seno y coseno en la posición %d' % i)
     for i in (1, 3, 5, 7):
         lv = R['trig-vivo']['lect'][str(i)][-1]; ok(('\\dfrac{1\\cdot 2}{2\\cdot' in lv or '\\cdot 2}{2\\cdot' in lv), 'trig-vivo, posición %d: la división de la tangente trae el producto de fracciones antes de simplificar' % i)
+
+# ───────── 6) correcciones del cuarto revisor (1-dic): dos imprecisiones, lecturas del II cuadrante con una regla por línea, reglas de las cuentas en el aviso y tres observaciones ─────────
+# 1) π/3: el coseno vale 0 solo en π/2 + kπ (k entero), y π/3 no es uno de esos ángulos
+dice('(eso pasa solo en \\(\\dfrac{\\pi}{2}\\) y en los ángulos que se obtienen sumándole o restándole medias vueltas, \\(\\dfrac{\\pi}{2}+k\\pi\\) con \\(k\\) entero, es decir, con \\(k\\) un número sin decimales, \\(\\ldots,-2,-1,0,1,2,\\ldots\\); \\(\\dfrac{\\pi}{3}\\) no es ninguno de ellos)')
+ok('eso pasa solo en los ángulos' not in A and A.index('con \\(k\\) entero, es decir, con \\(k\\) un número sin decimales') == A.index('\\(k\\) entero') - len('con '), 'imprecisión (π/3): «k entero» se explica en su primera aparición y ya no se dice «solo en π/2 y 3π/2»')
+ok(all((cosK(k) == CERO) == (k % 12 == 6) for k in range(-48, 49) if k % 2 == 0 or k % 3 == 0) and all((Fr(k, 12) - Fr(1, 2)).denominator == 1 for k in range(-48, 49) if k % 12 == 6) and (Fr(1, 3) - Fr(1, 2)).denominator != 1 and cosK(4) != CERO, 'imprecisión (π/3): el coseno vale 0 justo en π/2 + kπ (tabla exacta, cuatro vueltas) y π/3 no es de esos')
+# 2) las cotas, en palabras: en valor absoluto (hoja); para un ángulo positivo (franja y descripción de la figura)
+dice('aquí, en valor absoluto (en tamaño, sin contar el signo), ni el seno de un ángulo ni lo que le falta a su coseno para llegar a \\(1\\) superan al ángulo.')
+ok('aquí, ni el seno de un ángulo' not in A and ('ángulo positivo: ni el seno ni lo', 'que le falta al coseno para llegar a 1 lo superan.') in QUE and "dtQue(S, 'ni el seno ni lo que le falta al'" not in E and 'qué muestra: en un ángulo positivo, ni el seno ni lo que le falta al coseno para llegar a 1 superan al ángulo.' in E and 'no superan al ángulo.' not in E, 'imprecisión (cotas): la hoja dice «en valor absoluto» y la franja y la descripción de trig-cota dicen «ángulo positivo»')
+for z in [i/8 for i in range(1, 400)]:
+    ok(math.sin(z) <= z and 1 - math.cos(z) <= z and abs(math.sin(-z)) <= z and abs(1 - math.cos(-z)) <= z and math.sin(-z) > -z and 1 - math.cos(-z) > -z, 'cotas en palabras, x = %s: valen sin valor absoluto si x es positivo; con x negativo solo valen en valor absoluto' % z)
+# 3) reglas de las cuentas del aviso: once, todas «sin demostrar», y exactas en rejilla
+mr = re.search(r'También <b>se usan sin demostrar</b> once reglas de las cuentas: (.*?)</li>', AVISO, re.S); REGLAS = mr.group(1).split('; ') if mr else []
+ok(len(REGLAS) == 11 and 'cuatro reglas de las cuentas' not in A, 'aviso de rigor: dice «once reglas de las cuentas» y lista once (lista %d)' % len(REGLAS))
+for z in ('que dos fracciones se multiplican numerador por numerador y denominador por denominador, \\(\\dfrac{p}{q}\\cdot\\dfrac{u}{w}=\\dfrac{p\\cdot u}{q\\cdot w}\\)', 'que positivo dividido por negativo da negativo: si \\(p\\) y \\(q\\) son positivos, \\(\\dfrac{p}{-q}=-\\dfrac{p}{q}\\)', 'un número distinto de \\(0\\) dividido por su opuesto da \\(-1\\)', 'que menos por menos da más, \\((-p)\\cdot(-q)=p\\cdot q\\) y \\(-(-p)=p\\)', 'que un número distinto de \\(0\\) dividido por sí mismo da \\(1\\)', 'que dividir por \\(1\\) no cambia el número, \\(\\dfrac{p}{1}=p\\)', 'que restar es sumar el opuesto, \\(p-q=p+(-q)\\)'):
+    ok(z in AVISO and any(z in r_ for r_ in REGLAS), 'aviso de rigor: falta la regla de las cuentas «%s»' % z[:60])
+_GR = [Fr(a, b) for a in range(-6, 7) for b in (1, 2, 3)]
+for p_ in _GR:
+    for q_ in _GR:
+        ok(p_ - q_ == p_ + (-q_) and (-p_)*(-q_) == p_*q_ and -(-p_) == p_ and p_/1 == p_, 'reglas de las cuentas (exacto): restar, menos por menos y dividir por 1, p = %s, q = %s' % (p_, q_))
+        if p_ > 0 and q_ > 0: ok(p_/(-q_) == -(p_/q_) < 0 and p_/(-p_) == -1 == (-p_)/p_ and p_/p_ == 1 == (-p_)/(-p_) and all((p_/q_)*(u_/w_) == (p_*u_)/(q_*w_) for u_ in (Fr(-5, 2), Fr(1), Fr(3, 7)) for w_ in (Fr(-2), Fr(1, 3), Fr(4))), 'reglas de las cuentas (exacto): signo del cociente, opuesto, sí mismo y producto de fracciones, p = %s, q = %s' % (p_, q_))
+for z_ in (R2, R3, UNO/R3, R2/K(2), R3/K(2)):
+    ok(z_/(-z_) == -UNO and z_/z_ == UNO and z_/(-UNO) == -(z_/UNO) and z_/UNO == z_, 'reglas de las cuentas (exacto, con radicales)')
+# 4) observaciones: segunda parte del coseno con sus líneas, HA ≤ c con su porqué, y el producto del ejercicio C en dos pasos
+dice2('&|\\cos x-\\cos a|\\le 2\\cdot |x-a|\\\\ &\\qquad\\text{primera parte}\\\\ &\\lt 2\\cdot \\delta\\\\ &\\qquad\\text{porque }|x-a|\\lt \\delta\\\\ &=2\\cdot \\dfrac{\\varepsilon}{2}\\\\ &\\qquad\\text{porque }\\delta=\\dfrac{\\varepsilon}{2}\\\\ &=\\varepsilon\\\\ &\\qquad\\text{se simplifica el }2')
+dice('La segunda parte es la misma, con \\(\\delta=\\dfrac{\\varepsilon}{2}\\). Sus líneas: se fija una tolerancia cualquiera \\(\\varepsilon\\gt 0\\); se elige \\(\\delta=\\dfrac{\\varepsilon}{2}\\), que es positivo; y se toma un \\(x\\) cualquiera con \\(0\\lt |x-a|\\lt \\delta\\). Entonces:', 'Como \\(\\varepsilon\\) era cualquiera y el \\(x\\) también, se cumple la definición: \\(\\lim_{x\\to a}\\cos x=\\cos a\\).', '\\(a=1\\), \\(\\varepsilon=0{,}1\\), \\(\\delta=0{,}05\\) y \\(x=1{,}04\\): \\(\\cos 1{,}04\\approx 0{,}51\\); \\(0{,}54-0{,}51=0{,}03\\); y \\(0{,}03\\lt 0{,}1\\).',
+     'Del mismo modo, como \\(PH^{2}\\) no es negativo, \\(HA^{2}\\le c^{2}\\); y como \\(HA\\) y \\(c\\) no son negativos, \\(HA\\le c\\).',
+     'producto \\(10\\cdot\\dfrac{1}{2}=\\dfrac{10\\cdot 1}{2}=\\dfrac{10}{2}\\); se divide: \\(\\dfrac{10}{2}=5\\); suma \\(12+5=17\\)')
+ok(red(math.cos(1.04), 2) == '0{,}51' and Fr('0.54') - Fr('0.51') == Fr('0.03') < Fr('0.1') and Fr('0.1')/2 == Fr('0.05') and abs(Fr('1.04') - 1) < Fr('0.05') and 10*Fr(1, 2) == Fr(10*1, 2) == Fr(10, 2) == 5 and 12 + 5 == 17, 'observaciones: segunda parte del coseno con números (ε = 0,1; δ = 0,05; x = 1,04) y producto del ejercicio C')
+for e_ in (Fr(1, 100), Fr(1, 10), Fr(1, 2), Fr(3)):
+    for a_ in (-2.0, 0.0, 1.0, 2.5):
+        for t_ in (-0.99, -0.5, 0.01, 0.5, 0.99):
+            x_ = a_ + t_*float(e_/2); ok(2*(e_/2) == e_ and abs(math.cos(x_) - math.cos(a_)) <= 2*abs(x_ - a_) + 1e-12 and 2*abs(x_ - a_) < float(e_), 'segunda parte del coseno, en rejilla: ε = %s, a = %s, x = %s' % (e_, a_, x_))
+for z in [i/50 for i in range(1, 100)]:
+    ph, ha = math.sin(z), 1 - math.cos(z); c_ = math.hypot(ph, ha); ok(ph*ph >= 0 and ha*ha <= c_*c_ + 1e-12 and ha <= c_ + 1e-12 and ph <= c_ + 1e-12, 'HA ≤ c y PH ≤ c en rejilla, x = %s' % z)
+# 3 bis) lecturas de trig-vivo en 2π/3, 3π/4 y 5π/6 (paso 4): una línea para simplificar el 2 y otra para el signo, cada una con su nombre; cada línea se recalcula exacta en Q(√2, √3)
+if not SIN_NODO:
+    SIMP = '\\text{se simplifica el }2:'; PN = ['\\text{positivo dividido por}', '\\text{negativo da negativo:}']; OPU = ['\\text{un número dividido por}', '\\text{su opuesto da }-1:']; DU = '\\text{dividir por }1\\text{ no lo cambia:}'
+    D_ = lambda a, b: '\\dfrac{%s}{%s}' % (a, b); r2, r3 = '\\sqrt{2}', '\\sqrt{3}'
+    ESPER = {5: ['\\dfrac{\\frac{%s}{2}}{-\\frac{1}{2}}=' % r3 + D_(r3, 2) + '\\cdot' + D_(2, -1), D_(r3, 2) + '\\cdot' + D_(2, -1) + '=' + D_(r3 + '\\cdot 2', '2\\cdot(-1)'), SIMP, D_(r3 + '\\cdot 2', '2\\cdot(-1)') + '=' + D_(r3, -1), PN[0], PN[1], D_(r3, -1) + '=-' + D_(r3, 1), DU, '-' + D_(r3, 1) + '=-' + r3, '-' + r3 + '\\approx -1{,}73'],
+             6: ['\\dfrac{\\frac{%s}{2}}{-\\frac{%s}{2}}=' % (r2, r2) + D_(r2, 2) + '\\cdot' + D_(2, '-' + r2), '=' + D_(r2 + '\\cdot 2', '2\\cdot(-' + r2 + ')'), SIMP, D_(r2 + '\\cdot 2', '2\\cdot(-' + r2 + ')') + '=' + D_(r2, '-' + r2), OPU[0], OPU[1], D_(r2, '-' + r2) + '=-1'],
+             7: ['\\dfrac{\\frac{1}{2}}{-\\frac{%s}{2}}=' % r3 + D_(1, 2) + '\\cdot' + D_(2, '-' + r3), D_(1, 2) + '\\cdot' + D_(2, '-' + r3) + '=' + D_('1\\cdot 2', '2\\cdot(-' + r3 + ')'), SIMP, D_('1\\cdot 2', '2\\cdot(-' + r3 + ')') + '=' + D_(1, '-' + r3), PN[0], PN[1], D_(1, '-' + r3) + '=-' + D_(1, r3), '-' + D_(1, r3) + '=-' + D_('1\\cdot' + r3, r3 + '\\cdot' + r3), '-' + D_('1\\cdot' + r3, r3 + '\\cdot' + r3) + '=-' + D_(r3, 3), '-' + D_(r3, 3) + '\\approx -0{,}58']}
+    for i, esp in ESPER.items():
+        k = KS[i]; et = 'trig-vivo, posición %d (%dπ/12), paso 4' % (i, k); p4 = R['trig-vivo']['lect'][str(i)][3].split('\\\\[5pt]')[3].split(SEPL)
+        i0 = p4.index('\\text{una operación por línea:}') + 1 if '\\text{una operación por línea:}' in p4 else 0; cu = p4[i0:i0 + len(esp)]
+        ok(cu == esp, et + ': las líneas de la división no son las esperadas: %s' % cu)
+        ig = [z for z in cu if '=' in z and '\\text' not in z and '\\approx' not in z]; lados = [l for z in ig for l in z.split('=') if l]
+        ok(len(ig) == (4 if i == 6 else (5 if i == 5 else 6)) and all(K_de(l) == tanK(k) for l in lados) and tanK(k) == senK(k)/cosK(k), et + ': cada lado de cada igualdad, recalculado exacto, vale tan a = sen a / cos a')
+        ok(all(z.count('=') == 1 for z in ig) and all(ig[j].split('=')[1] == (ig[j + 1].split('=')[0] or ig[j].split('=')[1]) for j in range(len(ig) - 1)) and (i != 6 or cu[1].startswith('=')), et + ': cada línea parte de donde terminó la anterior')
+        js = cu.index(SIMP); a_, b_ = cu[js + 1].split('=')
+        ok('\\cdot 2}{2\\cdot' in a_ and '\\cdot 2}' not in b_ and '{2\\cdot' not in b_ and '{-' in b_ and not b_.startswith('-'), et + ': la línea «se simplifica el 2» solo simplifica (el signo menos sigue en el denominador)')
+        if i == 6: jn = cu.index(OPU[0]); ok(cu[jn + 1] == OPU[1] and cu[jn + 2] == D_(r2, '-' + r2) + '=-1' and K_de('-' + r2) == -K_de(r2) and K_de(r2) != CERO, et + ': la línea del signo usa «un número dividido por su opuesto da −1» (el denominador es el opuesto del numerador, que no es 0)')
+        else:
+            jn = cu.index(PN[0]); a_, b_ = cu[jn + 2].split('='); mn = re.match(r'\\dfrac\{(.*)\}\{-(.*)\}$', a_)
+            ok(cu[jn + 1] == PN[1] and bool(mn) and b_ == '-' + D_(mn.group(1), mn.group(2)) and float(K_de(mn.group(1))) > 0 and float(K_de(mn.group(2))) > 0, et + ': la línea del signo solo saca el signo (numerador positivo, denominador negativo)')
+        lv = R['trig-vivo']['lect'][str(i)][-1]
+        ok(not any(z in lv for z in ('2\\cdot(-1)}=-\\sqrt{3}', '\\frac{\\sqrt{2}}{2}}=-1', '2\\cdot(-\\sqrt{3})}=-\\dfrac{1}{\\sqrt{3}}')), et + ': queda una línea que simplifica el 2 y saca el signo a la vez')
+    for i in (0, 1, 2, 3, 4, 8): ok(not any(z in ' '.join(R['trig-vivo']['lect'][str(i)]) for z in (SIMP, PN[0], OPU[0], DU)), 'trig-vivo, posición %d: no es del II cuadrante y no trae las líneas del signo' % i)
 
 print('%d comprobaciones. Relaciones numéricas recalculadas en la hoja: %d (más %d continuaciones de cadena «&=»); en rótulos y lecturas de las escenas: %d (%d líneas de lectura). En total, %d igualdades «=» exactas, %d aproximaciones «≈» (numéricas) y %d comparaciones de orden.%s' % (N[0], NH, NC, NE, NL, CNT['exactas'], CNT['aprox'], CNT['orden'], ' SIN node: las escenas no se evaluaron con su código.' if SIN_NODO else ' Escenas evaluadas con su código real, en todos los pasos y en las nueve posiciones del deslizador.'))
 print('Exacto: racionales (Fraction), radicales en Q(√2, √3), múltiplos de π y valores notables. Numérico (math, con tolerancia): cada «≈», senos y cosenos de ángulos decimales y las desigualdades de las demostraciones en rejilla.')
