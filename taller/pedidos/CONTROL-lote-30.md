@@ -1,0 +1,78 @@
+# Control del lote 30 · Propiedades de límites (hojas nuevas del régimen de producción)
+
+Fichas de las hojas hechas desde el 1-dic-2026 (régimen de producción, final de la Parte 5 del prompt maestro). Las hojas H08 y H09 tienen su ficha en la línea «Corrida 1-dic-2026 (en conversación con Óscar…)» de `ESTADO-pedido-20-nov.md`.
+
+## Ficha de control · H10 «Límites indefinidos por sustitución directa» · v002 (corrida del 1-dic-2026, 20:25–23:40 UTC)
+
+Archivo: `limites/lote30/H10_limites_indefinidos_por_sustitucion_directa.html` · CD-L30-H10 · v002 · Pendiente de APR · sin enlazar. Fuentes: `taller/src/l30/partes/10.art.html`, `10.scene.js` (escenas `ind-idea`, `ind-tope`, `ind-vivo`).
+
+**Estado: LISTA PARA APR** (régimen del 1-dic: 0 errores matemáticos y preguntas 1 a 10 en «sí» o «no aplica»).
+
+Puntaje del revisor independiente (cuarta vuelta, preguntas 1 a 10): 1 sí · 2 sí · 3 no aplica · 4 sí · 5 sí · 6 sí · 7 sí · 8 sí · 9 sí · 10 sí. Errores matemáticos: 0. Las dos imprecisiones leves de esa vuelta (traslado del caso 2 a la función w; signo «a la izquierda de 2» sin «cerca de 2») se corrigieron y un quinto revisor independiente revisó solo esos cambios: 0 errores, 0 imprecisiones, ninguna pregunta afectada. Preguntas 11 a 24 (segunda vuelta, sobre v002 antes de las últimas correcciones de texto): 11 a 18 sí; 19 y 20 no (leve); 21 sí; 22, 23 y 24 no (no bloquean).
+
+Vueltas: cinco revisores independientes distintos, ninguno vio la producción. Primera: 4 imprecisiones de enunciado y «no» en 2, 4, 5, 6, 7, 8, 10. Segunda: 5 imprecisiones y «no» en 4, 5, 7, 10. Tercera: 2 imprecisiones y «no» en 2, 4, 6, 10. Cuarta: 0 «no». En ninguna vuelta hubo error de cálculo ni de demostración.
+
+Comprobación por código: `qa/rigor/verificar_lote_30_h10.py`, 59 980 comprobaciones, 0 errores (igualdades leídas de la hoja y de las tres escenas con aritmética exacta; lecturas reales de las escenas con node; rejillas de las demostraciones; errores sembrados detectados). `qa/rigor/latex_crudo.py`: 0. Cuentas rehechas aparte por cada revisor con código propio (144 a 7 387 comprobaciones): todas coinciden.
+
+### Observaciones (para que Óscar decida)
+- Pregunta 19: en el lienzo quedan frases con una letra o número como texto («al acercar x al 2…», «sobre el 2»).
+- Pregunta 20: algunos recuadros son largos («Para tener en cuenta» de los laterales, «Seis errores frecuentes»).
+- Despejes de una sola operación van nombrados entre paréntesis («se suma 2 a los dos lados») sin la cuenta de cada lado; el mismo despeje está hecho completo en el encabezado y en el ejemplo 2.
+- En la lectura de `ind-tope`, «δ = mín{1,5; 0,15; 1}» no repite de dónde salen 1,5 y 1 (pasos 2 y 5 de la demostración, mismo recuadro).
+- En `ind-vivo` y `ind-tope` los rótulos numéricos se quitan durante el tránsito entre posiciones y vuelven en cada parada (avisado en «Cómo leerla»).
+- Los ejemplos 2, 3 y 4 y los ejercicios no tienen gráfica propia.
+- El aviso de rigor cita «Límite de la funciones por trozos» (título del pedido, con su errata).
+
+### Fuentes realmente leídas (a través del resumen de la herramienta web, no del texto íntegro)
+- OpenStax, Calculus Volume 1, §2.2 «The Limit of a Function» · https://openstax.org/books/calculus-volume-1/pages/2-2-the-limit-of-a-function · definiciones de límite infinito lateral y bilateral, aviso de que «= ±∞» no afirma que el límite exista, asíntota vertical, teorema de 1/(x−a)ⁿ. Coincide.
+- La misma sección en LibreTexts · https://math.libretexts.org/Bookshelves/Calculus/Calculus_(OpenStax)/02%3A_Limits/2.02%3A_The_Limit_of_a_Function · leída por el productor.
+- Paul's Online Math Notes, Calculus I, «Infinite Limits» · https://tutorial.math.lamar.edu/Classes/CalcI/InfiniteLimits.aspx · método de signos, ejemplos −4/(x+2) y 2x/(x−3), asíntota vertical. Coincide; diferencia de convención: trata ±∞ como valor del límite, la hoja dice «no existe» y lo declara.
+
+### Usado sin demostrar (avisado en la hoja)
+Límite de un polinomio y propiedad del cociente («Propiedades de límites»); funciones iguales cerca de a y límite de una constante; reglas de los números, del valor absoluto, de las fracciones, del orden, de las igualdades y del razonamiento (aviso de rigor, 11 puntos). Alcance: numerador y denominador polinomios.
+
+### No se pudo comprobar
+Las animaciones en movimiento (solo cuadros fijos y tiempos del código); modo oscuro; que las hojas citadas demuestren lo que se les atribuye; «para todo K» y «para todo ε» por código (solo rejilla; revisados a mano); la demostración directa de k2 no se halló en ninguna fuente (elaboración propia). Sin logotipo (no hay archivo oficial) y sin lista de fuentes dentro de la hoja.
+
+### Dudas para Óscar
+1. Convención: la hoja escribe lím = +∞ o −∞ pero dice que el límite «no existe» como número (como OpenStax). ¿Se mantiene?
+2. El título dice «indefinidos»: se interpretó como «la sustitución queda indefinida (división por 0)»; el caso 0/0 solo se reconoce.
+3. La vista ampliada usa «escala de alturas» en vez del eje y real.
+
+## Ficha de control · H11 «Límites de funciones trigonométricas» · v002 (corrida del 1-dic-2026, 20:25–23:40 UTC)
+
+Archivo: `limites/lote30/H11_limites_de_funciones_trigonometricas.html` · CD-L30-H11 · v002 · Pendiente de APR · sin enlazar. Fuentes: `taller/src/l30/partes/11.art.html`, `11.scene.js` (escenas `trig-idea`, `trig-cota`, `trig-vivo`).
+
+**Estado: NO se presenta todavía.** Errores matemáticos: 0 en las cinco vueltas. Falta la pregunta 6 y una imprecisión.
+
+Puntaje del último revisor (preguntas 1 a 10): 1 sí · 2 sí · 3 no aplica · 4 sí · 5 sí · **6 no** · 7 sí · 8 sí · 9 sí · 10 sí (con un lugar por corregir).
+
+### Lo que falta
+- Pregunta 6, lectura de `trig-vivo`, paso 4, ángulos 2π/3, 3π/4 y 5π/6: la línea que invierte la fracción del denominador mete el signo menos en el denominador sin línea ni nombre propios; y varias líneas de la lectura (productos, racionalización, y las de π/6, π/4, π/3, 0 y π) no llevan el nombre de la operación.
+- «0 dividido por un número distinto de 0 da 0» se usa y no está entre las once reglas del aviso.
+- Imprecisión: en la regla del producto de fracciones del aviso falta «q y w distintos de 0» y la letra w no está declarada.
+- π − π/4 y π − π/6 se restan sin escribir el denominador común.
+- Después: nueva vuelta completa de las preguntas 1 a 10.
+
+### Observaciones (preguntas 11 a 21)
+- Pregunta 13: la desigualdad |sen x − sen a| ≤ 2·|x − a| y δ = ε/2 no tienen figura.
+- «teorema del sándwich» queda solo nombrado, con remisión a su hoja; no se dice cómo se leen 2π/3, 3π/4 y 5π/6.
+- A 360 px de ancho hay un solape chico de rótulos en `trig-idea` (a 390 px no).
+
+Comprobación por código: `qa/rigor/verificar_lote_30_h11.py`, 149 113 comprobaciones, 0 errores (exacto: racionales, radicales en Q(√2, √3), múltiplos de π, valores notables; numérico con tolerancia: cada «≈» y las cotas en rejilla). `latex_crudo.py`: 0.
+
+### Fuentes realmente leídas (resumen de la herramienta web)
+- OpenStax Calculus vol. 1 §2.3 en LibreTexts · https://math.libretexts.org/Bookshelves/Calculus/Calculus_(OpenStax)/02%3A_Limits/2.03%3A_The_Limit_Laws · 0 < sen θ < θ en el círculo unitario, límites de seno y coseno en 0. Coincide; solo trata θ → 0.
+- Paul's Online Math Notes, «Proof of Trig Limits» · https://tutorial.math.lamar.edu/Classes/CalcI/ProofTrigDeriv.aspx · cateto < cuerda < arco. Mismo argumento del caso 1.
+- Lumen Learning (texto de OpenStax §2.3) · https://content.one.lumenlearning.com/calculus1/chapter/the-limit-laws-learn-it-4
+- LibreTexts, Mount Royal University, 2.7 «Limit of Trigonometric functions» · https://math.libretexts.org/Courses/Mount_Royal_University/Calculus_for_Scientists_I/2%3A_Limit__and_Continuity_of_Functions/2.7%3A_Limit_of__Trigonometric_functions · teorema «si a está en el dominio, el límite es el valor» para las seis funciones.
+- APEX Calculus §1.3 · https://sites.und.edu/timothy.prescott/apex/web/apex.Ch1.S3.html
+- No contrastado con fuente: el camino de la hoja para todo a (suma de ángulos + dos cotas + δ = ε/2) y la cota |1 − cos x| ≤ |x| por la cuerda.
+
+### Usado sin demostrar (avisado en la hoja)
+2πr, Pitágoras, hechos de triángulos, cuerda ≤ arco, semejanza (proporcionalidad), reflejos tomados de la figura, fórmulas de la suma de ángulos (comprobadas en un caso), desigualdad triangular, reglas de orden y de cuentas, propiedades de límites y el resultado «numerador con límite ≠ 0 y denominador con límite 0 ⇒ no hay límite».
+
+### Dudas para Óscar
+1. Las fórmulas de sen(a + h) y cos(a + h) van avisadas «sin demostrar» y comprobadas en un caso. ¿Basta, o se exige la demostración o el enlace a su hoja?
+2. Notación: «cosec», «cot» y «tan». ¿Es la que quiere?
+3. ¿Extender `trig-vivo` a la vuelta completa (hoy llega hasta π)?

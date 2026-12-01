@@ -1,0 +1,1159 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Límites indefinidos por sustitución directa | Oscar Academy</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fjalla+One&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+/* Layout: hoja de estudio en una columna de lectura; la animación es la única pieza con marco. */
+:root{
+  --bg:#ffffff; --surface:#f7f3f4; --ink:#241a1c; --muted:#6d5f62; --line:#e4d9db;
+  --brand:#8a1f2d; --brand-soft:#f3e3e5; --secant:#1f5f8a; --rise:#a85f00; --tangent:#8a1f2d; --alt:#2e6b3e;
+  --display:"Fjalla One","Arial Narrow",Impact,sans-serif;
+  --body:"Source Sans 3","Segoe UI",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#171213; --surface:#211a1c; --ink:#f1e9ea; --muted:#b3a4a7; --line:#3a2e31;
+    --brand:#e58a96; --brand-soft:#3a2126; --secant:#7cc0ea; --rise:#f0b45a; --tangent:#e58a96; --alt:#8fd3a0;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#171213; --surface:#211a1c; --ink:#f1e9ea; --muted:#b3a4a7; --line:#3a2e31;
+  --brand:#e58a96; --brand-soft:#3a2126; --secant:#7cc0ea; --rise:#f0b45a; --tangent:#e58a96; --alt:#8fd3a0;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{overflow-wrap:break-word;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6}
+.page{max-width:760px;margin:0 auto;padding-block:24px 56px;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));
+  display:flex;flex-direction:column;gap:28px}
+article.sheet{display:flex;flex-direction:column;gap:34px;min-width:0}
+section{display:flex;flex-direction:column;gap:14px;min-width:0}
+p{margin:0;max-width:66ch}
+h1,h2,h3{font-family:var(--display);font-weight:400;margin:0;text-wrap:balance;line-height:1.15}
+h1{font-size:clamp(1.9rem,6vw,2.7rem);color:var(--brand)}
+h2{font-size:1.5rem;color:var(--brand)}
+h3{font-size:1.15rem;letter-spacing:.01em}
+a{color:var(--brand)}
+.route{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;font-size:.86rem;color:var(--muted);list-style:none;margin:0;padding:0}
+.route li{display:flex;align-items:center;gap:8px}
+.route li+li::before{content:"›";color:var(--brand)}
+.route b{color:var(--ink);font-weight:600}
+.lede{font-size:1.08rem;color:var(--muted)}
+.status{font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+
+/* Navegación del lote */
+.lote{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:12px;font-size:.92rem}
+.lote b{font-family:var(--display);font-weight:400;color:var(--brand);font-size:1.05rem;margin-right:6px}
+.lote a{text-decoration:none;padding:2px 0;border-bottom:2px solid transparent}
+.lote a[aria-current="page"]{border-bottom-color:var(--brand);font-weight:600}
+.index{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.index li{border-top:1px solid var(--line);padding:14px 0;display:flex;flex-direction:column;gap:4px}
+.index a{font-family:var(--display);font-size:1.25rem;text-decoration:none}
+.index small{color:var(--muted);font-size:.9rem}
+
+/* Animación */
+.stage{border:1px solid var(--line);background:var(--surface);border-radius:6px;padding:14px;display:flex;flex-direction:column;gap:12px}
+.plot{position:relative;width:100%;max-width:600px;margin:0 auto;overflow:hidden;border-radius:4px}
+canvas{display:block;width:100%;height:auto;max-width:100%;background:var(--bg)}
+.lab{position:absolute;left:0;top:0;white-space:nowrap;pointer-events:none;font-size:.8rem;line-height:1.2;
+  padding:1px 4px;border-radius:3px;background:color-mix(in srgb, var(--bg) 84%, transparent);
+  color:var(--ink);transition:opacity .15s;will-change:transform}
+.lab.diff{color:var(--rise);font-weight:600}
+.lab.pt{font-weight:600}
+.lab.c-sec{color:var(--secant)} .lab.c-alt{color:var(--alt)} .lab.c-tan{color:var(--tangent)}
+@media (min-width:560px){.lab{font-size:.92rem}}
+.caption{font-weight:600;min-height:1.6em}
+.readout{min-height:5.6em;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:6px 28px;align-items:center}
+.readout>*{min-width:0;overflow-x:auto;overflow-y:hidden}
+.readout .d{color:var(--rise)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:.92rem;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:18px;height:0;border-top:3px solid var(--ink);display:inline-block}
+.sw.sec{border-color:var(--secant)} .sw.rise{border-color:var(--rise)} .sw.alt{border-color:var(--alt)}
+.sw.tan{border-color:var(--tangent)} .sw.dot{border-top-style:dotted}
+.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px 20px;align-items:center}
+.controls label{display:flex;align-items:center;gap:10px;min-width:0}
+.controls input[type=range]{flex:1;min-width:0;accent-color:var(--brand)}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+button{font:600 .95rem var(--body);padding:8px 16px;border-radius:4px;border:1px solid var(--brand);background:var(--brand);color:var(--bg);cursor:pointer}
+button.ghost{background:transparent;color:var(--brand)}
+button:focus-visible,summary:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--secant);outline-offset:2px}
+
+/* Matemática */
+mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%;margin:.4em 0 !important;padding:2px 0}
+.def{border-left:4px solid var(--brand);background:var(--brand-soft);padding:14px 18px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.steps{margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:10px}
+.steps li{min-width:0}
+
+/* Ejercicios */
+.ex{border-top:1px solid var(--line);padding-top:12px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.ex .n{font-family:var(--display);color:var(--brand);margin-right:8px}
+details{border:1px solid var(--line);border-radius:4px;padding:6px 12px;min-width:0}
+details[open]{background:var(--surface)}
+summary{cursor:pointer;font-weight:600;color:var(--brand)}
+details>div{padding:6px 0 4px;display:flex;flex-direction:column;gap:6px;min-width:0}
+footer{border-top:1px solid var(--line);padding-top:14px;font-size:.88rem;color:var(--muted)}
+
+/* v002: explicaciones paso a paso */
+h1 mjx-container{font-size:78% !important}
+.keys{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:6px}
+.keys li{min-width:0}
+.why{border:1px solid var(--line);border-radius:6px;padding:14px 16px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.why>h3{color:var(--brand)}
+.tblwrap{overflow-x:auto}
+table.tbl{border-collapse:collapse;font-variant-numeric:tabular-nums}
+table.tbl th,table.tbl td{border-bottom:1px solid var(--line);padding:6px 14px;text-align:left;vertical-align:middle}
+table.tbl th{font-weight:600;color:var(--muted);font-size:.9rem}
+.mnemo{font-family:var(--display);font-size:1.25rem;color:var(--brand);line-height:1.35}
+.mnemo b{color:var(--ink);font-weight:400;text-decoration:underline;text-decoration-color:var(--rise);text-underline-offset:4px}
+/* DIAGRAMACION-BLOQUES v1 (Óscar, 13-nov-2026): solo estilos, contenido intacto. */
+.steps>li::marker{color:var(--brand);font-weight:700}
+.why{border:0;border-left:6px solid var(--rise);border-radius:12px;background:color-mix(in srgb,var(--rise) 9%,transparent)}
+.why>h3{color:var(--rise);margin:0}
+.ex{border:1.5px solid var(--brand-soft);border-radius:12px;padding:12px 16px;margin:14px 0}
+.sheet section>.steps{background:color-mix(in srgb,var(--secant) 7%,transparent);border-left:6px solid var(--secant);border-radius:12px;padding:14px 18px 14px 2.6em}
+.sheet section>.keys{background:color-mix(in srgb,var(--alt) 8%,transparent);border-left:6px solid var(--alt);border-radius:12px;padding:12px 18px 12px 2.4em}
+.def{border-left:6px solid var(--brand);border-radius:12px}
+
+/* Regla de Óscar: animaciones y figuras chicas (mitad del tamaño antiguo). */
+.plot{max-width:340px}
+.plot.wide{max-width:460px}
+.lab{font-size:.72rem}
+/* Recuadros de color (Óscar, 13-nov): lista de propiedades y una tarjeta por demostración. */
+.props{background:var(--brand-soft);border-left:6px solid var(--brand);border-radius:12px;padding:14px 18px;margin:18px 0;overflow-x:auto}
+.props h3{margin:0 0 6px;color:var(--brand)}
+.prop{border:1.5px solid var(--brand-soft);border-radius:12px;margin:20px 0;overflow:hidden}
+.prop>h3{background:var(--brand-soft);color:var(--brand);margin:0;padding:10px 16px;border-left:6px solid var(--brand)}
+.prop>.body{padding:4px 16px 10px}
+/* Cada demostración en un recuadro de color distinto (Óscar, 15-nov). */
+.prop{--k:var(--brand);border-color:color-mix(in srgb,var(--k) 30%,transparent)}
+.prop>h3{background:color-mix(in srgb,var(--k) 15%,transparent);color:color-mix(in srgb,var(--k) 78%,var(--ink));border-left-color:var(--k)}
+.prop>.body{background:color-mix(in srgb,var(--k) 5%,transparent)}
+.prop.p2{--k:#2e6b3e}.prop.p3{--k:#1f5f8a}.prop.p4{--k:#a85f00}.prop.p5{--k:#5b3a8c}.prop.p6{--k:#1f7a78}.prop.p7{--k:#a8456b}.prop.p8{--k:#6b6b1f}.prop.p9{--k:#3d5a80}
+/* Diagramación que invite a leer (Óscar, 13-nov): bloques con fondo de color, uno por idea. */
+.card{--k:var(--brand);border-left:6px solid var(--k);background:color-mix(in srgb,var(--k) 9%,transparent);border-radius:12px;padding:14px 18px;margin:22px 0;display:flex;flex-direction:column;gap:10px;min-width:0;overflow-x:auto}
+.card>h3{margin:0;color:var(--k)}
+.card.k1{--k:var(--alt)} .card.k2{--k:var(--secant)} .card.k3{--k:var(--rise)}
+.card .stage{background:var(--bg);border-radius:10px;padding:8px}
+.steps>li::marker{color:var(--brand);font-weight:700}
+.why{border:0;border-left:6px solid var(--rise);border-radius:12px;background:color-mix(in srgb,var(--rise) 9%,transparent)}
+.why>h3{color:var(--rise);margin:0}
+.ex{border:1.5px solid var(--brand-soft);border-radius:12px;padding:12px 16px;margin:14px 0}
+/* Hojas anteriores, sin tocar su contenido: el paso a paso principal y la lista de claves toman fondo de color. */
+.sheet section>.steps{background:color-mix(in srgb,var(--secant) 7%,transparent);border-left:6px solid var(--secant);border-radius:12px;padding:14px 18px 14px 2.6em}
+.sheet section>.keys{background:color-mix(in srgb,var(--alt) 8%,transparent);border-left:6px solid var(--alt);border-radius:12px;padding:12px 18px 12px 2.4em}
+.def{border-left-width:6px;border-radius:12px}
+</style>
+</head>
+<body style="margin:0">
+<div class="page">
+<article class="sheet" id="lim-indef" data-hoja="L30 H10">
+<header>
+  <section>
+    <ol class="route" aria-label="Ruta de selección en oscaracademy.org">
+      <li>Cursos</li>
+      <li>Cálculo diferencial 1ª parte</li>
+      <li>Límites por sustitución directa</li>
+      <li><b>Límites indefinidos por sustitución directa</b></li>
+    </ol>
+    <h1>Límites indefinidos por sustitución directa</h1>
+    <p class="lede">Para buscar el <b>límite</b> de una división en un lugar \(a\), es decir, el número al que se acercan sus valores cuando \(x\) se acerca al valor \(a\), lo primero es la <b>sustitución directa</b>: reemplazar \(x\) por \(a\) y hacer la cuenta. A veces el número de abajo da \(0\). Dividir por \(0\) no está definido: la sustitución queda <b>indefinida</b>. Si el número de arriba da un número \(b\) distinto de \(0\), y arriba y abajo hay polinomios (expresiones como \(x+1\) o \(3x-3\); se explican en el tercer recuadro), con el de abajo distinto de \(0\) en los lugares vecinos de \(a\), el límite no existe. Si el de arriba también da \(0\), la sustitución no decide. Los tres recuadros que siguen muestran, con números, de dónde sale cada afirmación.</p>
+    <div class="props">
+    <h3>Por qué no se puede dividir por \(0\)</h3>
+    <p>Un <b>cociente</b> es el resultado de una división. \(\dfrac{6}{2}\) se lee «\(6\) partido por \(2\)». En \(\dfrac{6}{2}\), el número de arriba, \(6\), es el <b>numerador</b>, y el de abajo, \(2\), es el <b>denominador</b>. Dividir \(6\) por \(2\) es buscar el número que multiplicado por \(2\) da \(6\). Ese número es \(3\): \(\dfrac{6}{2}=3\) porque \(3\cdot 2=6\). El punto \(\cdot\) se lee «por»: es el signo de multiplicar.</p>
+    <ol class="steps">
+      <li><b>Un número distinto de \(0\) partido por \(0\).</b> Para darle un valor a \(\dfrac{3}{0}\) habría que hallar un número \(c\) con \(c\cdot 0=3\). Pero todo número multiplicado por \(0\) da \(0\) (regla de los números; ver el aviso de rigor): \(5\cdot 0=0\), \(100\cdot 0=0\), \(-7\cdot 0=0\). Y \(0\ne 3\) (el signo \(\ne\) se lee «distinto de»). Ningún número sirve.</li>
+      <li><b>\(0\) partido por \(0\).</b> Para darle un valor a \(\dfrac{0}{0}\) habría que hallar un número \(c\) con \(c\cdot 0=0\). Ahora sirven todos: \(1\cdot 0=0\), \(4\cdot 0=0\), \(-9\cdot 0=0\). Como no hay uno solo, tampoco se le da un valor.</li>
+      <li><b>Conclusión.</b> Una expresión es <b>indefinida</b> cuando no representa ningún número. Toda división por \(0\) es indefinida. En cambio, \(0\) partido por un número distinto de \(0\) sí es un número: \(\dfrac{0}{4}=0\) porque \(0\cdot 4=0\).</li>
+    </ol>
+    </div>
+    <div class="props">
+    <h3>De dónde sale, con números: el lugar \(2\)</h3>
+    <p>Una <b>función</b> es una regla que, a partir de un número \(x\) (el lugar), entrega otro número (el valor). La función es \(f(x)=\dfrac{x+1}{x-2}\); \(f(x)\) se lee «\(f\) de \(x\)» y es el valor que la función da en el lugar \(x\). Su numerador es \(x+1\) y su denominador es \(x-2\). El <b>límite</b> de \(f\) en un lugar \(a\) es el número al que se acercan los valores \(f(x)\) cuando \(x\) se acerca a \(a\), sin que \(x\) sea \(a\). Se busca el límite en el lugar \(2\).</p>
+    <p><b>Sustitución directa.</b> Se reemplaza \(x\) por \(2\). Numerador: \(2+1=3\). Denominador: \(2-2=0\). Queda \(\dfrac{3}{0}\), que es indefinido: \(f(2)\) no existe. Hay que mirar los lugares cercanos.</p>
+    <p><b>Lugares mayores que \(2\)</b> (a la derecha de \(2\)), cada vez más cerca:</p>
+    <ol class="steps">
+      <li>En \(2{,}1\). Numerador: \(2{,}1+1=3{,}1\). Denominador: \(2{,}1-2=0{,}1\). Cociente: \(f(2{,}1)=\dfrac{3{,}1}{0{,}1}=31\). Comprobación de la división: \(31\cdot 0{,}1=3{,}1\).</li>
+      <li>En \(2{,}01\). Numerador: \(2{,}01+1=3{,}01\). Denominador: \(2{,}01-2=0{,}01\). Cociente: \(f(2{,}01)=\dfrac{3{,}01}{0{,}01}=301\). Comprobación: \(301\cdot 0{,}01=3{,}01\).</li>
+      <li>En \(2{,}001\). Numerador: \(2{,}001+1=3{,}001\). Denominador: \(2{,}001-2=0{,}001\). Cociente: \(f(2{,}001)=\dfrac{3{,}001}{0{,}001}=3001\). Comprobación: \(3001\cdot 0{,}001=3{,}001\).</li>
+    </ol>
+    <p><b>Lugares menores que \(2\)</b> (a la izquierda de \(2\)), cada vez más cerca:</p>
+    <ol class="steps">
+      <li>En \(1{,}9\). Numerador: \(1{,}9+1=2{,}9\). Denominador: \(1{,}9-2=-0{,}1\). Cociente: \(f(1{,}9)=\dfrac{2{,}9}{-0{,}1}=-29\). Comprobación: \(-29\cdot(-0{,}1)=2{,}9\).</li>
+      <li>En \(1{,}99\). Numerador: \(1{,}99+1=2{,}99\). Denominador: \(1{,}99-2=-0{,}01\). Cociente: \(f(1{,}99)=\dfrac{2{,}99}{-0{,}01}=-299\). Comprobación: \(-299\cdot(-0{,}01)=2{,}99\).</li>
+      <li>En \(1{,}999\). Numerador: \(1{,}999+1=2{,}999\). Denominador: \(1{,}999-2=-0{,}001\). Cociente: \(f(1{,}999)=\dfrac{2{,}999}{-0{,}001}=-2999\). Comprobación: \(-2999\cdot(-0{,}001)=2{,}999\).</li>
+    </ol>
+    <p>A la derecha los valores son \(31\), \(301\), \(3001\): cada vez más grandes. A la izquierda son \(-29\), \(-299\), \(-2999\): cada vez más abajo. No se acercan a ningún número.</p>
+    </div>
+    <div class="props">
+    <h3>La regularidad y la regla</h3>
+    <p>Una <b>regularidad</b> es algo que se repite en todos los casos calculados. En los seis lugares el numerador quedó cerca de \(3\) y el denominador quedó cerca de \(0\). El <b>divisor</b> es el número por el que se divide; aquí, el denominador. El <b>tamaño</b> de un número es el número sin su signo: el tamaño de \(-0{,}001\) es \(0{,}001\) y el de \(-2999\) es \(2999\) (más adelante se le da su nombre, valor absoluto). Dividir un número cercano a \(3\) por uno de tamaño muy chico da un resultado de tamaño muy grande. En los seis lugares de las listas pasa, además, que mientras más chico es el tamaño del divisor, más grande es el tamaño del resultado; se comprueba con los números que siguen. (No es una regla para dos divisiones cualesquiera: si el número que se divide también cambia, puede fallar. Por ejemplo, \(\dfrac{3{,}5}{0{,}1}=35\) y \(\dfrac{2{,}7}{0{,}09}=30\): el divisor \(0{,}09\) es más chico que \(0{,}1\), y el resultado \(30\) no es más grande que \(35\).) A la derecha, los divisores \(0{,}1\); \(0{,}01\) y \(0{,}001\) dieron \(31\), \(301\) y \(3001\). A la izquierda, los divisores \(-0{,}1\); \(-0{,}01\) y \(-0{,}001\), de tamaños \(0{,}1\); \(0{,}01\) y \(0{,}001\), dieron \(-29\), \(-299\) y \(-2999\), de tamaños \(29\), \(299\) y \(2999\). Cerca de \(2\) (en los seis lugares de las listas), el signo del resultado lo pone el divisor, porque el numerador es positivo: positivo a la derecha de \(2\), negativo a la izquierda. La regla, si el numerador \(N(x)\) y el denominador \(D(x)\) son polinomios (expresiones armadas solo con sumas, restas y productos de números y de la letra \(x\), como \(x+1\) o \(x^{2}-x\); \(x^{2}\) se lee «\(x\) al cuadrado» y es la potencia \(x\cdot x\): con números, \(3^{2}=3\cdot 3=9\); y un número escrito pegado a una letra la multiplica: \(3x\) quiere decir \(3\cdot x\)):</p>
+    \[\begin{aligned}&N(a)=b\ \text{ con }\ b\ne 0,\ \text{ y }\ D(a)=0,\\ &\text{y }D(x)\ne 0\text{ cerca de }a\text{ (sin contar }a\text{)}\\ &\Longrightarrow\quad \lim_{x\to a}\dfrac{N(x)}{D(x)}\ \text{ no existe}\end{aligned}\]
+    <p>Se lee: «si el numerador vale \(b\) en \(a\), con \(b\) distinto de \(0\), y el denominador vale \(0\) en \(a\), y el denominador es distinto de \(0\) en los lugares cercanos a \(a\) que no son \(a\), entonces el límite de \(N\) de \(x\) partido por \(D\) de \(x\), cuando \(x\) tiende a \(a\), no existe». \(N(a)\) se lee «\(N\) de \(a\)»: el valor del numerador en el lugar \(a\). «\(x\) tiende a \(a\)» quiere decir «\(x\) se acerca a \(a\)». La condición sobre los lugares cercanos se revisa en cada ejemplo de la hoja; las condiciones exactas y la demostración están en los recuadros de más abajo. Comprobación con la \(f\) del comienzo: el numerador en \(2\) vale \(2+1=3\), y \(3\ne 0\); el denominador en \(2\) vale \(2-2=0\), y cerca de \(2\) no vale \(0\), porque \(x-2=0\) solo si \(x=2\): se suma \(2\) a los dos lados de \(x-2=0\), queda \(x-2+2=0+2\), y al hacer las dos sumas (a la izquierda, \(-2+2=0\) y queda \(x\); a la derecha, \(0+2=2\)) queda \(x=2\); entonces todo \(x\) distinto de \(2\) da un denominador distinto de \(0\) (en los seis lugares de las listas dio \(0{,}1\); \(0{,}01\); \(0{,}001\); \(-0{,}1\); \(-0{,}01\) y \(-0{,}001\)); y las dos listas mostraron que los valores no se acercan a ningún número.</p>
+    <p><b>Si el numerador también da \(0\)</b>, queda \(\dfrac{0}{0}\): la sustitución no dice si hay límite ni cuánto vale. Ese caso solo se reconoce en esta hoja, con dos ejemplos breves; se trabaja en la caja «Límites por manejo algebraico».</p>
+    </div>
+  </section>
+</header>
+
+<section>
+  <h2>La idea, en una animación</h2>
+  <p>La función de la animación es la del encabezado, \(f(x)=\dfrac{x+1}{x-2}\), y el lugar es \(2\). El dibujo es una <b>vista ampliada</b>: solo muestra los \(x\) entre \(1{,}5\) y \(2{,}5\). La línea horizontal es el eje \(x\). La línea vertical de la izquierda es una <b>escala de alturas</b>: sirve para leer la altura \(y\) de cada punto (el eje \(y\) de verdad pasa por \(x=0\) y queda fuera de esta vista). La <b>gráfica</b> de la función es la curva que forman todos los puntos que tienen por lugar un \(x\) y por altura el valor \(f(x)\). La <b>altura</b> de la gráfica en un lugar \(x\) es el valor \(f(x)\). El dibujo solo alcanza a mostrar alturas entre \(-35\) y \(35\).</p>
+  <p><b>Cómo leerla:</b></p>
+  <ol class="steps">
+    <li><b>Mira primero la gráfica (paso 1):</b> tiene dos partes separadas, una a cada lado de la recta vertical punteada \(x=2\). Sobre esa recta no hay ningún punto de la gráfica.</li>
+    <li><b>Paso 2, la sustitución (naranjo):</b> bajo el dibujo se reemplaza \(x\) por \(2\): numerador \(2+1=3\), denominador \(2-2=0\). Queda \(\dfrac{3}{0}\), indefinido. El anillo naranjo sobre el eje \(x\) marca el lugar \(2\), donde la función no tiene valor.</li>
+    <li><b>Pasos 3 y 4, los lugares cercanos (verde y azul):</b> a la derecha de \(2\) aparecen los puntos \((2{,}2;\ 16)\) y \((2{,}1;\ 31)\): más cerca de \(2\), más alto. Un punto se escribe con sus dos coordenadas entre paréntesis: primero la \(x\) o abscisa (el lugar) y después la \(y\) u ordenada (la altura). \((2{,}2;\ 16)\) se lee «el punto de \(x\) igual a \(2{,}2\) e \(y\) igual a \(16\)», y dice que \(f(2{,}2)=16\). Las dos coordenadas se separan con punto y coma porque la coma ya se usa en los decimales. A la izquierda aparecen \((1{,}8;\ {-14})\) y \((1{,}9;\ {-29})\): más cerca de \(2\), más abajo. Cada flecha dice hacia dónde van las alturas.</li>
+    <li><b>Paso 5, un tope (burdeo):</b> un <b>tope</b> es un número positivo que se elige como altura máxima; aquí es \(10\). Las dos horizontales punteadas marcan las alturas \(10\) y \(-10\). La banda burdeo sobre el eje \(x\) marca los lugares que están a menos de \(0{,}15\) de \(2\), entre \(1{,}85\) y \(2{,}15\), sin contar el \(2\). El \(0{,}15\) sale de la demostración de más abajo (paso 4): es \(\dfrac{b}{2\cdot K}\), donde \(b=3\) es el número al que va el numerador (\(2+1=3\)) y \(K=10\) es el tope; con esos números, \(\dfrac{3}{2\cdot 10}=\dfrac{3}{20}=0{,}15\) (la cuenta está también bajo el dibujo). Dentro de la banda, la gráfica está más arriba de \(10\) o más abajo de \(-10\). Bajo el dibujo queda escrito \(0\lt |x-2|\lt 0{,}15\ \Rightarrow\ |f(x)|\gt 10\). Las barras \(|\ \ |\) se leen «valor absoluto»: el <b>valor absoluto</b> de un número es su <b>tamaño</b>, el número sin su signo (\(|{-29}|=29\) y \(|31|=31\)); \(|x-2|\) es la distancia de \(x\) a \(2\). \(\lt\) se lee «menor que»; \(\gt\), «mayor que»; \(\Rightarrow\), «entonces». Todo junto se lee: «si la distancia de \(x\) a \(2\) es mayor que \(0\) y menor que \(0{,}15\), entonces el valor absoluto de \(f\) de \(x\) es mayor que \(10\)».</li>
+    <li><b>Pasos 6 y 7, y la cuenta de abajo:</b> bajo el dibujo queda escrito cómo se comporta cada lado, con los símbolos \(+\infty\) y \(-\infty\) (se leen «más infinito» y «menos infinito»; no son números). \(\lim_{x\to 2^{+}}f(x)=+\infty\) se lee «el límite de \(f\) de \(x\), cuando \(x\) tiende a \(2\) por la derecha, es más infinito»: a la derecha de \(2\), los valores suben por encima de cualquier tope (un tope cualquiera se nombra con la letra \(K\)). \(\lim_{x\to 2^{-}}f(x)=-\infty\) se lee «el límite de \(f\) de \(x\), cuando \(x\) tiende a \(2\) por la izquierda, es menos infinito»: a la izquierda de \(2\), los valores bajan por debajo de \(-K\), el opuesto de cualquier tope \(K\) (el opuesto de un número es ese número con el signo cambiado: para el tope \(10\), bajan por debajo de \(-10\)). Arriba, junto a la pregunta, queda la respuesta después del signo \(\Longrightarrow\), que se lee «entonces». Avanza con el deslizador «paso» o con «Reproducir»: nada se borra, y un registro numerado guarda lo obtenido en cada paso. Lee la cuenta línea por línea. Conclusión: numerador \(3\) y denominador \(0\) en el lugar \(2\); los valores no tienen tope, y el límite no existe.</li>
+  </ol>
+  <div class="stage" data-scene="ind-idea"></div>
+<p class="oa-credito" style="display:block;text-align:right;font-size:.82em;color:#6b6b6b;margin:.35em 0 0">Creado por Oscar Morales León asistido por IA.</p>
+  <ul class="keys">
+    <li><b>Naranjo:</b> la sustitución directa en \(2\): numerador \(2+1=3\), denominador \(2-2=0\) y el cociente indefinido \(\dfrac{3}{0}\); el anillo sobre el eje \(x\) marca el lugar \(2\).</li>
+    <li><b>Verde:</b> lo que ocurre a la derecha de \(2\): los puntos \((2{,}2;\ 16)\) y \((2{,}1;\ 31)\), la flecha «sube sin tope» y \(\lim_{x\to 2^{+}}f(x)=+\infty\).</li>
+    <li><b>Azul:</b> lo que ocurre a la izquierda de \(2\): los puntos \((1{,}8;\ {-14})\) y \((1{,}9;\ {-29})\), la flecha «baja sin tope» y \(\lim_{x\to 2^{-}}f(x)=-\infty\).</li>
+    <li><b>Burdeo:</b> el tope \(10\) (las horizontales punteadas de las alturas \(10\) y \(-10\)), la banda de los lugares a menos de \(0{,}15\) de \(2\), con sus extremos \(1{,}85\) y \(2{,}15\), y la conclusión.</li>
+    <li><b>Vertical punteada gris:</b> la recta \(x=2\), donde el denominador vale \(0\). No es parte de la gráfica.</li>
+    <li><b>Escala de alturas:</b> la vertical de la izquierda, con las marcas \(-30\), \(-20\), \(-10\), \(10\), \(20\) y \(30\).</li>
+  </ul>
+  <div class="why">
+    <p><b>Aviso de rigor: qué se demuestra en esta hoja y qué no.</b> Las listas de valores y las animaciones muestran unos pocos números: sugieren el resultado, no lo demuestran. El desarrollo está escrito en los recuadros que siguen.</p>
+    <p><b>Palabras y signos de este aviso.</b> «El numerador <b>tiende</b> a \(b\)» quiere decir que el límite del numerador en \(a\) es \(b\). Una <b>igualdad</b> son dos expresiones unidas por el signo igual, como \(2+1=3\). Una <b>desigualdad</b> son dos expresiones unidas por un signo de comparación, como \(3\lt 5\); los signos son \(\lt\) («menor que»), \(\gt\) («mayor que»), \(\le\) («menor o igual que») y \(\ge\) («mayor o igual que»). Los «dos lados» son lo que queda a la izquierda y a la derecha del signo. Una <b>función constante</b> es la que vale lo mismo en todos los lugares, como la que vale \(4\) para todo \(x\). El <b>opuesto</b> de un número \(u\) es \(-u\) (el opuesto de \(29\) es \(-29\)). El <b>inverso</b> de un número \(p\) distinto de \(0\) es \(\dfrac{1}{p}\). Los <b>factores</b> de un producto son los números o expresiones que se multiplican. El cuadrado de un número es ese número multiplicado por sí mismo.</p>
+    <ol class="steps">
+      <li><b>Se demuestra aquí:</b> si el numerador tiende a un número \(b\ne 0\), el denominador tiende a \(0\) y el denominador no vale \(0\) cerca de \(a\), entonces los valores del cociente superan cualquier tope cerca de \(a\) (primera parte) y el cociente no tiene límite en \(a\) (segunda parte). También se demuestra cuándo se puede escribir \(+\infty\) o \(-\infty\) a un lado de \(a\) (recuadro «Cómo no existe: los laterales y los símbolos \(+\infty\) y \(-\infty\)»).</li>
+      <li><b>Se usa sin demostrar el límite de un polinomio:</b> si \(P\) es un polinomio, \(\lim_{x\to a}P(x)=P(a)\) para todo número \(a\) (hoja «Propiedades de límites»). Por eso el límite del numerador y el del denominador se obtienen reemplazando.</li>
+      <li><b>Se usa sin demostrar la propiedad del cociente:</b> si el límite del numerador es \(L\) y el del denominador es \(M\), con \(M\ne 0\), el límite del cociente es \(\dfrac{L}{M}\) (hoja «Propiedades de límites»). Es la que permite la sustitución directa cuando el denominador no da \(0\).</li>
+      <li><b>Se usan sin demostrar, solo en los ejemplos de la forma \(\dfrac{0}{0}\):</b> que dos funciones que valen lo mismo en todos los lugares cercanos a \(a\), salvo quizá en \(a\), tienen el mismo límite en \(a\); por eso, si una no tiene límite en \(a\), la otra tampoco (demostrado en la hoja «Límite de la funciones por trozos»), y que el límite de una función constante es esa constante (hoja «Propiedades de límites»).</li>
+      <li><b>Se usan sin demostrar reglas de los números:</b> todo número por \(0\) da \(0\); un producto vale \(0\) solo si alguno de sus factores vale \(0\); el cuadrado de un número distinto de \(0\) es positivo; la regla de los signos, en la división (positivo entre positivo y negativo entre negativo dan positivo; positivo entre negativo y negativo entre positivo dan negativo) y en el producto (positivo por positivo y negativo por negativo dan positivo; positivo por negativo y negativo por positivo dan negativo); repartir un factor (propiedad distributiva): \(c\cdot(x-y)=c\cdot x-c\cdot y\), como en \(4\cdot(x-2)=4\cdot x-4\cdot 2\); la mitad de un número positivo es positiva y la mitad de un número negativo es negativa; sumar o restar \(0\) no cambia un número (\(u+0=u\) y \(u-0=u\)), y multiplicar por \(1\) tampoco (\(1\cdot u=u\)); un número menos sí mismo da \(0\), y un número más su opuesto también (\(u-u=0\) y \(-u+u=0\), como en \(-2+2=0\)); restar un número es sumar su opuesto, y sumar un opuesto es restar (\(u-v=u+(-v)\)); el opuesto del opuesto de un número es ese número (\(-(-u)=u\)); el opuesto de una resta se obtiene cambiando el signo de sus dos términos (\(-(u-v)=-u+v\)); en una suma y en un producto se puede cambiar el orden y agrupar de otra manera (\(-u+v=v-u\) y \(p\cdot q=q\cdot p\)); dos veces un número menos ese número da el número (\(2u-u=u\)); un número distinto de \(0\) partido por sí mismo da \(1\); la suma de un número positivo y otro mayor o igual que \(0\) es positiva.</li>
+      <li><b>Se usan sin demostrar reglas del valor absoluto:</b> el valor absoluto de un cociente es el cociente de los valores absolutos, \(\left|\dfrac{u}{v}\right|=\dfrac{|u|}{|v|}\), con \(v\ne 0\); \(|-u|=|u|\); la desigualdad triangular, \(|u+v|\le |u|+|v|\); un número positivo es igual a su valor absoluto y un número negativo es el opuesto de su valor absoluto (si \(u\gt 0\), \(|u|=u\); si \(u\lt 0\), \(|u|=-u\)); \(|u|\gt 0\) si \(u\ne 0\), y \(|L|\ge 0\) para todo número \(L\).</li>
+      <li><b>Se usan sin demostrar reglas de las fracciones:</b> dividir es multiplicar por el inverso, \(\dfrac{u}{v}=u\cdot \dfrac{1}{v}\), con \(v\ne 0\); el producto de dos fracciones es la fracción del producto de los numeradores partido por el producto de los denominadores, \(\dfrac{p}{q}\cdot \dfrac{s}{t}=\dfrac{p\cdot s}{q\cdot t}\), con los denominadores \(q\ne 0\) y \(t\ne 0\); un factor distinto de \(0\) que está arriba y abajo se puede quitar de los dos a la vez (simplificar), \(\dfrac{p\cdot c}{q\cdot c}=\dfrac{p}{q}\), con \(q\ne 0\) y \(c\ne 0\); dos fracciones de igual denominador se restan restando sus numeradores, \(\dfrac{p}{q}-\dfrac{s}{q}=\dfrac{p-s}{q}\), con \(q\ne 0\); multiplicar y después dividir por un mismo número distinto de \(0\), o dividir y después multiplicar, deja lo que había: \(\dfrac{u\cdot v}{v}=u\) y \(\dfrac{u}{v}\cdot v=u\), con \(v\ne 0\).</li>
+      <li><b>Se usan sin demostrar reglas del orden:</b> encadenar desigualdades, es decir, unir dos seguidas en una sola: si \(p\le q\) y \(q\lt s\), entonces \(p\lt s\); si \(p\lt q\) y \(q\lt s\), entonces \(p\lt s\); si \(p\gt q\) y \(q\gt s\), entonces \(p\gt s\); si \(p\lt q\) y \(q\le s\), entonces \(p\lt s\); si \(p\gt q\) y \(q\ge s\), entonces \(p\gt s\); \(p\lt q\) y \(q\gt p\) dicen lo mismo, y también \(p\le q\) y \(q\ge p\); un número no puede ser a la vez menor y mayor que otro; todo número negativo es menor que todo número positivo; la mitad de un número positivo es menor que ese número (\(\dfrac{m}{2}\lt m\) si \(m\gt 0\)); el menor de dos o de tres números (su mínimo) no supera a ninguno de ellos, y es positivo si todos lo son; en una igualdad o en una desigualdad se puede reemplazar una expresión por otra que vale lo mismo; en una desigualdad doble, como \(p\lt q\lt s\), las reglas que siguen se aplican a los tres términos a la vez; sumar o restar un mismo número a los dos lados de una desigualdad la mantiene; multiplicar o dividir los dos lados por un número positivo la mantiene, y por un número negativo la invierte; entre dos números positivos, el menor tiene el inverso mayor (si \(0\lt p\lt q\), entonces \(\dfrac{1}{p}\gt \dfrac{1}{q}\)); si \(p\gt q\gt 0\) y \(s\gt t\gt 0\), entonces \(p\cdot s\gt q\cdot t\); un número \(x\) cumple \(|x-a|\lt c\) exactamente cuando \(a-c\lt x\lt a+c\) (se lee «\(x\) es mayor que \(a\) menos \(c\) y menor que \(a\) más \(c\)»).</li>
+      <li><b>Se usan sin demostrar reglas de las igualdades:</b> sumar o restar un mismo número a los dos lados de una igualdad la mantiene; multiplicar o dividir los dos lados de una igualdad por un mismo número distinto de \(0\) la mantiene.</li>
+      <li><b>Se usan sin demostrar reglas del razonamiento:</b> si de una suposición se llega, paso a paso, a algo imposible, la suposición era falsa (es el método «por contradicción» de la segunda parte de la demostración); lo que se prueba para un número cualquiera, usando de él solo las condiciones que se le pidieron (por ejemplo, de un tope \(K\), solo que es positivo), queda probado para todos los números que cumplen esas condiciones; si cada paso de una cadena de igualdades o de desigualdades se puede deshacer con la operación contraria, cada línea vale exactamente cuando vale la línea de antes.</li>
+      <li><b>Alcance:</b> en los ejemplos y ejercicios, numeradores y denominadores son polinomios. La demostración del recuadro vale para cualquier numerador y denominador que cumplan sus condiciones; con otras funciones que no son polinomios, el límite del numerador y el del denominador no siempre se obtienen reemplazando: cada una tiene sus propias reglas, en sus hojas.</li>
+    </ol>
+  </div>
+</section>
+
+<section>
+  <div class="card k1">
+    <h3>Qué puede pasar al reemplazar en un cociente</h3>
+    <p><b>Palabras que se usan.</b></p>
+    <ol class="steps">
+      <li>Un <b>cociente</b> es el resultado de una división; se escribe \(\dfrac{N(x)}{D(x)}\), con el <b>numerador</b> \(N(x)\) arriba y el <b>denominador</b> \(D(x)\) abajo.</li>
+      <li>«\(x\) <b>tiende</b> a \(a\)» quiere decir que \(x\) se acerca a \(a\) tanto como se quiera, sin ser \(a\). «\(N(x)\) tiende a \(b\)» quiere decir que el límite de \(N\) en \(a\) es \(b\).</li>
+      <li>Una expresión es <b>indefinida</b> cuando no representa ningún número, como \(\dfrac{3}{0}\).</li>
+      <li>Un <b>límite lateral</b> mira un solo lado: por la derecha, solo los \(x\) mayores que \(a\); por la izquierda, solo los menores.</li>
+      <li>Un <b>tope</b> es un número positivo \(K\) que se elige como altura máxima.</li>
+      <li>Los valores de una función <b>superan cualquier tope</b> cerca de \(a\) cuando, para cada tope \(K\), hay una distancia tal que todos los \(x\) a menos de esa distancia de \(a\) (y distintos de \(a\)) cumplen \(|f(x)|\gt K\).</li>
+      <li>Una función está <b>acotada</b> cerca de \(a\) («acotada» quiere decir «con tope») cuando hay un tope \(K\) y una distancia tales que todos los \(x\) a menos de esa distancia de \(a\) (y distintos de \(a\)) cumplen \(|f(x)|\le K\). Si los valores superan cualquier tope cerca de \(a\), la función no está acotada cerca de \(a\). Pero las dos frases no dicen lo mismo: «no está acotada» pide menos, porque le basta con que, para cada tope y cada distancia, <b>algún</b> \(x\) a menos de esa distancia supere el tope; «superan cualquier tope» pide que lo superen <b>todos</b> los \(x\) de una banda alrededor de \(a\). En esta hoja se demuestra esto último, que es más fuerte.</li>
+      <li>Un <b>factor</b> es cada uno de los números o expresiones que se multiplican en un producto.</li>
+      <li>El <b>inverso</b> de un número \(p\) distinto de \(0\) es \(\dfrac{1}{p}\): el inverso de \(4\) es \(\dfrac{1}{4}=0{,}25\).</li>
+      <li>El <b>opuesto</b> de un número \(u\) es \(-u\): el opuesto de \(29\) es \(-29\).</li>
+      <li><b>Simplificar</b> un factor es quitarlo del numerador y del denominador a la vez; se puede solo si ese factor no vale \(0\).</li>
+    </ol>
+    <p><b>Cómo se escribe y cómo se lee.</b> \(\dfrac{N(x)}{D(x)}\) se lee «\(N\) de \(x\) partido por \(D\) de \(x\)». \(\lim_{x\to a}f(x)=L\) se lee «el límite de \(f\) de \(x\), cuando \(x\) tiende a \(a\), es \(L\)». \(x\to a^{+}\) se lee «\(x\) tiende a \(a\) por la derecha» y \(x\to a^{-}\), «\(x\) tiende a \(a\) por la izquierda». El signo \(\ne\) se lee «distinto de»; \(\lt\), «menor que»; \(\gt\), «mayor que»; \(\le\), «menor o igual que»; \(\ge\), «mayor o igual que». \(|u|\) se lee «valor absoluto de \(u\)» y es la distancia de \(u\) al \(0\), es decir, el tamaño de \(u\) sin su signo: \(|{-29}|=29\) y \(|31|=31\). El símbolo \(\infty\) se lee «infinito» y no es un número. Las flechas \(\Longrightarrow\) y \(\Rightarrow\) se leen «entonces».</p>
+    <p><b>Al reemplazar \(x\) por \(a\) en \(\dfrac{N(x)}{D(x)}\), con \(N\) y \(D\) polinomios, hay tres casos:</b></p>
+    <ol class="steps">
+      <li><b>Caso 1: el denominador no da \(0\), es decir, \(D(a)\ne 0\).</b> La sustitución directa entrega el límite: \(\lim_{x\to a}\dfrac{N(x)}{D(x)}=\dfrac{N(a)}{D(a)}\) (propiedad del cociente, ver el aviso de rigor). Con números, en la \(f\) del encabezado y el lugar \(3\): numerador \(3+1=4\); denominador \(3-2=1\); división \(\dfrac{4}{1}=4\). Entonces \(\lim_{x\to 3}f(x)=4\). El numerador sí puede dar \(0\): en el lugar \(-1\), numerador \(-1+1=0\); denominador \(-1-2=-3\); división \(\dfrac{0}{-3}=0\). Entonces \(\lim_{x\to -1}f(x)=0\).</li>
+      <li><b>Caso 2: el denominador da \(0\) y el numerador no, es decir, \(D(a)=0\) y \(N(a)=b\) con \(b\ne 0\).</b> La sustitución queda indefinida. Si además \(D(x)\ne 0\) en los lugares cercanos a \(a\) distintos de \(a\), el límite <b>no existe</b>: los valores superan cualquier tope (demostración en el recuadro siguiente). Con números: la \(f\) del encabezado en \(2\), con numerador \(2+1=3\) y denominador \(2-2=0\).</li>
+      <li><b>Caso 3: los dos dan \(0\), es decir, \(D(a)=0\) y \(N(a)=0\).</b> Queda \(\dfrac{0}{0}\), que se llama <b>forma indeterminada</b>: «indeterminada» porque no determina el límite. Puede haber límite o no haberlo. No se escribe «no existe»: se transforma la expresión (caja «Límites por manejo algebraico»). Abajo van dos ejemplos breves.</li>
+      <li><b>En los casos 2 y 3 el valor en el lugar no existe</b>, porque la división por \(0\) es indefinida. Eso solo no dice nada del límite: el límite mira los lugares cercanos a \(a\), nunca el lugar \(a\).</li>
+    </ol>
+    <p><b>Dos ejemplos breves del caso 3, en el lugar \(2\).</b></p>
+    <ol class="steps">
+      <li>Sea \(u(x)=\dfrac{4x-8}{x-2}\). Numerador en \(2\): \(4\cdot 2-8\); producto \(4\cdot 2=8\); resta \(8-8=0\). Denominador en \(2\): \(2-2=0\). Forma \(\dfrac{0}{0}\).</li>
+      <li>Para \(x\ne 2\), el numerador es \(4\cdot(x-2)\), porque al repartir el \(4\) queda \(4\cdot x-4\cdot 2=4x-8\). Entonces \(u(x)=\dfrac{4\cdot(x-2)}{x-2}\). El factor \(x-2\) está arriba y abajo y no vale \(0\) (porque \(x\ne 2\)): se simplifica, y queda \(u(x)=4\) para todo \(x\ne 2\).</li>
+      <li>Cerca de \(2\), \(u\) vale lo mismo que la función constante \(4\). Entonces \(\lim_{x\to 2}u(x)=4\) (ver el aviso de rigor). Comprobación en \(2{,}1\): numerador \(4\cdot 2{,}1=8{,}4\) y \(8{,}4-8=0{,}4\); denominador \(2{,}1-2=0{,}1\); cociente \(\dfrac{0{,}4}{0{,}1}=4\). Aquí la forma \(\dfrac{0}{0}\) escondía un límite que sí existe.</li>
+      <li>Sea \(w(x)=\dfrac{x-2}{(x-2)^{2}}\). Numerador en \(2\): \(2-2=0\). Denominador en \(2\): \((2-2)^{2}=0^{2}\), y \(0^{2}=0\cdot 0=0\). Forma \(\dfrac{0}{0}\).</li>
+      <li>Para \(x\ne 2\), el denominador es \((x-2)\cdot(x-2)\). Se simplifica un factor \(x-2\), que no vale \(0\): queda \(w(x)=\dfrac{1}{x-2}\) para todo \(x\ne 2\).</li>
+      <li>Ahora, en \(2\), el numerador vale \(1\) y el denominador \(2-2=0\): es el caso 2, y no hay límite. El caso 2 se aplicó a \(\dfrac{1}{x-2}\), cuyo denominador \(x-2\) vale \(0\) solo en \(2\): la que no tiene límite en \(2\) es \(\dfrac{1}{x-2}\). Se pasa a \(w\) así: \(w(x)\) y \(\dfrac{1}{x-2}\) valen lo mismo para todo \(x\ne 2\) (paso 5). Si \(w\) tuviera un límite \(L\) en \(2\), \(\dfrac{1}{x-2}\) tendría ese mismo límite \(L\) en \(2\) (regla de las funciones que valen lo mismo cerca de \(a\), punto 4 del aviso de rigor); y por el caso 2 no tiene ninguno. Luego \(w\) tampoco tiene límite en \(2\). Comprobación: en \(2{,}1\), numerador \(2{,}1-2=0{,}1\); denominador \(0{,}1\cdot 0{,}1=0{,}01\); cociente \(\dfrac{0{,}1}{0{,}01}=10\). En \(1{,}9\), numerador \(1{,}9-2=-0{,}1\); denominador \((-0{,}1)\cdot(-0{,}1)=0{,}01\); cociente \(\dfrac{-0{,}1}{0{,}01}=-10\). Aquí la forma \(\dfrac{0}{0}\) escondía un límite que no existe.</li>
+      <li>Las dos sustituciones dieron lo mismo, \(\dfrac{0}{0}\), y los resultados fueron distintos: por eso la sustitución no decide.</li>
+    </ol>
+    <p><b>Procedimiento:</b></p>
+    <ol class="steps">
+      <li>Reemplazar \(x\) por \(a\) en el numerador y hacer la cuenta.</li>
+      <li>Reemplazar \(x\) por \(a\) en el denominador y hacer la cuenta.</li>
+      <li>Si el denominador no dio \(0\): dividir. Ese número es el límite.</li>
+      <li>Si el denominador dio \(0\) y el numerador no: revisar que el denominador no valga \(0\) en los lugares vecinos; el límite no existe. Para decir cómo se comportan los valores, mirar el signo a cada lado (recuadro de los laterales).</li>
+      <li>Si los dos dieron \(0\): forma indeterminada. No decidir todavía: transformar la expresión.</li>
+    </ol>
+  </div>
+
+  <div class="card k2">
+    <h3>Demostración paso a paso: numerador que tiende a \(b\ne 0\) sobre denominador que tiende a \(0\)</h3>
+    <p><b>Qué se demuestra.</b> Se sabe: hay un número \(r\gt 0\) tal que, para todo \(x\) con \(0\lt |x-a|\lt r\), \(N(x)\) y \(D(x)\) existen y \(D(x)\ne 0\); \(\lim_{x\to a}N(x)=b\), con \(b\ne 0\); y \(\lim_{x\to a}D(x)=0\). Se llama \(f(x)=\dfrac{N(x)}{D(x)}\). Hay que probar dos cosas. <b>Primera parte:</b> para todo tope \(K\gt 0\) existe \(\delta\gt 0\) tal que, si \(0\lt |x-a|\lt \delta\), entonces \(|f(x)|\gt K\). <b>Segunda parte:</b> \(f\) no tiene límite en \(a\), es decir, ningún número \(L\) cumple \(\lim_{x\to a}f(x)=L\).</p>
+    <p><b>Cómo se leen los símbolos.</b> \(|x-a|\) se lee «valor absoluto de \(x\) menos \(a\)» y es la distancia entre \(x\) y \(a\). \(0\lt |x-a|\lt \delta\) dice que \(x\) está a menos de \(\delta\) de \(a\) y que \(x\) no es \(a\). \(\varepsilon\) se lee «épsilon» y es una <b>tolerancia</b>: la distancia máxima que se acepta entre los valores y el límite. \(\delta\) se lee «delta» y es una distancia a \(a\); \(\delta_{1}\) y \(\delta_{2}\) se leen «delta sub uno» y «delta sub dos» y son otras dos distancias a \(a\): una sale del numerador y la otra del denominador. \(K\) es el tope, y \(2K\) quiere decir \(2\cdot K\). \(\min\{p,\ q,\ s\}\) se lee «el mínimo entre \(p\), \(q\) y \(s\)»: el menor de los tres números. Que \(\lim_{x\to a}N(x)=b\) quiere decir: para toda tolerancia \(\varepsilon\gt 0\) existe una distancia \(\delta\gt 0\) tal que, si \(0\lt |x-a|\lt \delta\), entonces \(|N(x)-b|\lt \varepsilon\).</p>
+    <p><b>Cómo funciona el método de la primera parte.</b> Alguien fija el tope \(K\), tan grande como quiera. Hay que responder con una distancia \(\delta\). Cerca de \(a\) el numerador se parece a \(b\): se le pide que su tamaño (su valor absoluto, \(|N(x)|\)) sea mayor que la mitad de \(|b|\). Cerca de \(a\) el denominador se parece a \(0\): se le pide que su tamaño, \(|D(x)|\), sea menor que \(\dfrac{|b|}{2K}\). Dividir algo de tamaño mayor que \(\dfrac{|b|}{2}\) por algo de tamaño menor que \(\dfrac{|b|}{2K}\) da un resultado de tamaño mayor que \(K\).</p>
+    <p><b>Los números que acompañan a las letras.</b> La \(f\) del encabezado: \(N(x)=x+1\), \(D(x)=x-2\), \(a=2\). El límite del numerador es \(b=2+1=3\) y el del denominador es \(2-2=0\) (límite de un polinomio). El denominador \(x-2\) vale \(0\) solo si \(x=2\) (se suma \(2\) a los dos lados de \(x-2=0\)); sirve \(r=1\). El tope del ejemplo es \(K=10\).</p>
+    <ol class="steps">
+      <li>Se fija un tope cualquiera \(K\gt 0\). <b>Con números:</b> \(K=10\).</li>
+      <li>Como \(b\ne 0\), el número \(\dfrac{|b|}{2}\) es positivo y sirve de tolerancia. Como el límite de \(N\) en \(a\) es \(b\), existe \(\delta_{1}\gt 0\) tal que, si \(0\lt |x-a|\lt \delta_{1}\), entonces \(|N(x)-b|\lt \dfrac{|b|}{2}\). <b>Con números:</b> la tolerancia es \(\dfrac{3}{2}=1{,}5\). La distancia entre el numerador y \(3\) es \(|(x+1)-3|=|x-2|\), porque \(1-3=-2\). Sirve \(\delta_{1}=1{,}5\): si \(|x-2|\lt 1{,}5\), entonces \(|(x+1)-3|\lt 1{,}5\).</li>
+      <li>Para esos \(x\), el tamaño del numerador es mayor que \(\dfrac{|b|}{2}\). Línea por línea (después de la raya, lo que se hizo en esa línea):
+      <br>\(|b|=|(b-N(x))+N(x)|\) — se resta y se suma \(N(x)\)
+      <br>\(|b|\le |b-N(x)|+|N(x)|\) — desigualdad triangular
+      <br>\(|b-N(x)|=|N(x)-b|\) — regla \(|-u|=|u|\), con \(u=N(x)-b\)
+      <br>\(|b-N(x)|\lt \dfrac{|b|}{2}\) — paso 2, con el reemplazo de la línea anterior
+      <br>\(|b-N(x)|+|N(x)|\lt \dfrac{|b|}{2}+|N(x)|\) — se suma \(|N(x)|\) a los dos lados
+      <br>\(|b|\lt \dfrac{|b|}{2}+|N(x)|\) — se encadenan las líneas segunda y quinta
+      <br>\(|b|-\dfrac{|b|}{2}\lt |N(x)|\) — se resta \(\dfrac{|b|}{2}\) a los dos lados
+      <br>\(\dfrac{|b|}{2}\lt |N(x)|\) — se hace la resta de la izquierda
+      <br>En la tercera línea, el opuesto de \(u=N(x)-b\) es \(-u=-(N(x)-b)\); al repartir el signo menos, \(-(N(x)-b)=-N(x)+b\); y \(-N(x)+b=b-N(x)\). En la cuarta, el paso 2 dice \(|N(x)-b|\lt \dfrac{|b|}{2}\), y se reemplaza \(|N(x)-b|\) por \(|b-N(x)|\), que vale lo mismo. En la sexta se encadenan la segunda línea, \(|b|\le |b-N(x)|+|N(x)|\), y la quinta, \(|b-N(x)|+|N(x)|\lt \dfrac{|b|}{2}+|N(x)|\): si \(p\le q\) y \(q\lt s\), entonces \(p\lt s\) (regla del orden, aviso de rigor). En la séptima, a la derecha queda \(\dfrac{|b|}{2}+|N(x)|-\dfrac{|b|}{2}=|N(x)|\). En la octava, la resta es \(|b|-\dfrac{|b|}{2}=\dfrac{2|b|}{2}-\dfrac{|b|}{2}\), y \(\dfrac{2|b|}{2}-\dfrac{|b|}{2}=\dfrac{2|b|-|b|}{2}=\dfrac{|b|}{2}\). <b>Con números:</b> si \(|x-2|\lt 1{,}5\), entonces \(x\gt 2-1{,}5\), es decir, \(x\gt 0{,}5\); se suma \(1\) a los dos lados: \(x+1\gt 1{,}5\). El numerador es mayor que \(1{,}5\).</li>
+      <li>Como \(|b|\gt 0\) y \(K\gt 0\), el número \(\dfrac{|b|}{2K}\) es positivo y sirve de tolerancia. Como el límite de \(D\) en \(a\) es \(0\), existe \(\delta_{2}\gt 0\) tal que, si \(0\lt |x-a|\lt \delta_{2}\), entonces \(|D(x)-0|\lt \dfrac{|b|}{2K}\), es decir, \(|D(x)|\lt \dfrac{|b|}{2K}\). <b>Con números:</b> producto \(2\cdot 10=20\); la tolerancia es \(\dfrac{3}{20}=0{,}15\). El tamaño del denominador es \(|x-2|\). Sirve \(\delta_{2}=0{,}15\).</li>
+      <li>Se elige \(\delta=\min\{\delta_{1},\ \delta_{2},\ r\}\), el menor de los tres. Es positivo, porque los tres lo son, y no supera a ninguno. <b>Con números:</b> \(\delta=\min\{1{,}5;\ 0{,}15;\ 1\}=0{,}15\).</li>
+      <li>Se toma un \(x\) cualquiera con \(0\lt |x-a|\lt \delta\). Como \(\delta\) no supera a \(\delta_{1}\), a \(\delta_{2}\) ni a \(r\), valen a la vez: \(|N(x)|\gt \dfrac{|b|}{2}\) (paso 3), \(|D(x)|\lt \dfrac{|b|}{2K}\) (paso 4) y \(D(x)\ne 0\), de modo que \(|D(x)|\gt 0\). <b>Con números:</b> se toma \(x=2{,}1\). Su distancia a \(2\) es \(2{,}1-2=0{,}1\), menor que \(0{,}15\). Numerador: \(2{,}1+1=3{,}1\), mayor que \(1{,}5\). Denominador: \(2{,}1-2=0{,}1\), menor que \(0{,}15\) y distinto de \(0\).</li>
+      <li>Entre números positivos, el menor tiene el inverso mayor: de \(0\lt |D(x)|\lt \dfrac{|b|}{2K}\) sale \(\dfrac{1}{|D(x)|}\gt \dfrac{2K}{|b|}\). El inverso de \(\dfrac{|b|}{2K}\) es \(\dfrac{2K}{|b|}\), la misma fracción dada vuelta: el inverso de un número es el que multiplicado por él da \(1\), y \(\dfrac{2K}{|b|}\cdot \dfrac{|b|}{2K}=\dfrac{2K\cdot |b|}{|b|\cdot 2K}=1\). <b>Con números:</b> \(\dfrac{1}{0{,}1}=10\) y \(\dfrac{2\cdot 10}{3}=\dfrac{20}{3}\); como \(10=\dfrac{30}{3}\), se cumple \(10\gt \dfrac{20}{3}\).</li>
+      <li>Se multiplican las dos desigualdades entre positivos, \(|N(x)|\gt \dfrac{|b|}{2}\) y \(\dfrac{1}{|D(x)|}\gt \dfrac{2K}{|b|}\). Línea por línea; cada línea continúa la anterior:
+      <br>\(|f(x)|=\dfrac{|N(x)|}{|D(x)|}\) — valor absoluto de un cociente
+      <br>\({}=|N(x)|\cdot \dfrac{1}{|D(x)|}\) — dividir es multiplicar por el inverso
+      <br>\({}\gt \dfrac{|b|}{2}\cdot \dfrac{2K}{|b|}\) — se multiplican las dos desigualdades (pasos 6 y 7)
+      <br>\({}=\dfrac{|b|\cdot 2K}{2\cdot |b|}\) — producto de fracciones
+      <br>\({}=\dfrac{2K}{2}\) — se simplifica \(|b|\), que no vale \(0\)
+      <br>\({}=K\) — se simplifica el \(2\)
+      <br>En la tercera línea se usa la regla del orden para multiplicar desigualdades entre positivos (aviso de rigor): si \(p\gt q\gt 0\) y \(s\gt t\gt 0\), entonces \(p\cdot s\gt q\cdot t\); aquí \(p=|N(x)|\), \(q=\dfrac{|b|}{2}\), \(s=\dfrac{1}{|D(x)|}\) y \(t=\dfrac{2K}{|b|}\). En la quinta, antes de simplificar se cambia el orden de los factores de arriba, \(|b|\cdot 2K=2K\cdot |b|\), para que \(|b|\) quede como último factor arriba y abajo.
+      <br><b>Con números:</b> \(f(2{,}1)=\dfrac{3{,}1}{0{,}1}=31\), y \(31\gt 10\). El producto que queda a la derecha del signo \(\gt\) en la tercera línea, con \(\dfrac{|b|}{2}=\dfrac{3}{2}=1{,}5\) y \(\dfrac{2K}{|b|}=\dfrac{2\cdot 10}{3}=\dfrac{20}{3}\): \(1{,}5\cdot \dfrac{20}{3}=\dfrac{30}{3}=10\) (arriba, \(1{,}5\cdot 20=30\)), que es el tope \(K\). Ese producto es el número que \(|f(x)|\) supera; no hay que confundirlo con la «cota» de la animación de más abajo, que es una línea de medida del dibujo.</li>
+      <li>Como \(K\) era cualquiera y el \(x\) también, queda probada la primera parte: los valores de \(f\) superan cualquier tope cerca de \(a\). (El caso \(K=10\) solo acompaña a las letras; la demostración es la de las letras, que vale para todo tope.)</li>
+    </ol>
+    <p><b>Cómo funciona el método de la segunda parte.</b> Es una demostración <b>por contradicción</b>: se supone que el límite sí existe y se llega a algo imposible; entonces lo supuesto era falso. Si los valores se acercaran a un número \(L\), cerca de \(a\) tendrían un tope. Pero la primera parte dice que superan todo tope.</p>
+    <ol class="steps">
+      <li>Se supone que existe un número \(L\) con \(\lim_{x\to a}f(x)=L\). Con la tolerancia \(\varepsilon=1\), existe \(\delta'\gt 0\) (se lee «delta prima»: otra distancia) tal que, si \(0\lt |x-a|\lt \delta'\), entonces \(|f(x)-L|\lt 1\).</li>
+      <li>Para esos \(x\), los valores tienen tope. Línea por línea (después de la raya, lo que se hizo en esa línea):
+      <br>\(|f(x)|=|(f(x)-L)+L|\) — se resta y se suma \(L\)
+      <br>\(|f(x)|\le |f(x)-L|+|L|\) — desigualdad triangular
+      <br>\(|f(x)-L|\lt 1\) — lo que dice el paso 1
+      <br>\(|f(x)-L|+|L|\lt 1+|L|\) — se suma \(|L|\) a los dos lados
+      <br>\(|f(x)|\lt 1+|L|\) — se encadenan las líneas segunda y cuarta
+      <br>En la primera línea, \((f(x)-L)+L=f(x)\), porque \(-L+L=0\). En la segunda se aplica la desigualdad triangular, \(|u+v|\le |u|+|v|\), con \(u=f(x)-L\) y \(v=L\), al lado derecho de la primera línea. En la cuarta, sumar un mismo número a los dos lados de una desigualdad la mantiene. En la quinta se encadenan la segunda línea, \(|f(x)|\le |f(x)-L|+|L|\), y la cuarta, \(|f(x)-L|+|L|\lt 1+|L|\): si \(p\le q\) y \(q\lt s\), entonces \(p\lt s\) (regla del orden, aviso de rigor).</li>
+      <li>Se usa la primera parte con el tope \(K=1+|L|\), que es positivo (porque \(|L|\ge 0\) y \(1\gt 0\)): existe \(\delta\gt 0\) tal que, si \(0\lt |x-a|\lt \delta\), entonces \(|f(x)|\gt 1+|L|\).</li>
+      <li>Se llama \(m\) al menor entre \(\delta\) y \(\delta'\), y se toma \(x_{0}=a+\dfrac{m}{2}\) (se lee «\(x\) sub cero»). Su distancia a \(a\) es \(\dfrac{m}{2}\), porque \(x_{0}-a=a+\dfrac{m}{2}-a=\dfrac{m}{2}\): \(m\) es positivo, porque \(\delta\) y \(\delta'\) lo son, y la mitad de un número positivo es positiva y menor que ese número: \(0\lt \dfrac{m}{2}\lt m\). Como \(m\) es el menor entre \(\delta\) y \(\delta'\), no supera a ninguno de los dos: \(m\le \delta\) y \(m\le \delta'\). Se encadena (si \(p\lt q\) y \(q\le s\), entonces \(p\lt s\); aviso de rigor): de \(\dfrac{m}{2}\lt m\) y \(m\le \delta\) sale \(\dfrac{m}{2}\lt \delta\); de \(\dfrac{m}{2}\lt m\) y \(m\le \delta'\) sale \(\dfrac{m}{2}\lt \delta'\). La distancia de \(x_{0}\) a \(a\) es positiva, menor que \(\delta\) y menor que \(\delta'\).</li>
+      <li>Para ese \(x_{0}\) valen las dos cosas: \(|f(x_{0})|\lt 1+|L|\) (paso 2) y \(|f(x_{0})|\gt 1+|L|\) (paso 3). Un número no puede ser menor y mayor que otro a la vez (regla del orden, aviso de rigor): es imposible.</li>
+      <li>Lo supuesto era falso: no existe ningún número \(L\) que sea el límite. \(f\) no tiene límite en \(a\).</li>
+    </ol>
+    <p><b>Con números.</b> Alguien propone \(L=14\) como límite de la \(f\) del encabezado en \(2\). Entonces, muy cerca de \(2\), los valores deberían estar a menos de \(1\) de \(14\): entre \(14-1=13\) y \(14+1=15\). Con el tope \(K=1+14=15\), la primera parte da \(\delta_{2}=\dfrac{3}{2\cdot 15}=\dfrac{3}{30}=0{,}1\) y \(\delta=\min\{1{,}5;\ 0{,}1;\ 1\}=0{,}1\): todo \(x\) a menos de \(0{,}1\) de \(2\) (y distinto de \(2\)) cumple \(|f(x)|\gt 15\). Por ejemplo, en \(2{,}05\): su distancia a \(2\) es \(2{,}05-2=0{,}05\), y \(0{,}05\lt 0{,}1\), así que está a menos de \(0{,}1\) de \(2\); numerador \(2{,}05+1=3{,}05\); denominador \(2{,}05-2=0{,}05\); \(f(2{,}05)=\dfrac{3{,}05}{0{,}05}=61\), que no está entre \(13\) y \(15\). El \(14\) no sirve. Que tampoco sirve ningún otro número \(L\) es lo que prueba, con letras, la segunda parte (pasos 1 a 6).</p>
+    <p><b>Dónde quedó el valor \(f(a)\).</b> En ninguna parte: todas las condiciones dicen \(0\lt |x-a|\), es decir, \(x\ne a\).</p>
+    <p><b>La demostración, en una animación: elige el tope.</b> La misma \(f(x)=\dfrac{x+1}{x-2}\), cerca de \(2\). El deslizador cambia el tope \(K\) entre \(10\) y \(30\). Esta vista muestra alturas entre \(-80\) y \(80\).</p>
+    <p><b>Cómo leerla:</b></p>
+    <ol class="steps">
+      <li><b>Mira primero la franja horizontal burdeo:</b> va de la altura \(-K\) a la altura \(K\). Son las alturas que no superan el tope. Sus bordes punteados llevan los rótulos \(K\) y \(-K\) con su valor.</li>
+      <li><b>Mira la banda vertical naranja:</b> son los lugares a menos de \(\delta\) de \(2\), donde \(\delta=\dfrac{3}{2K}\) es la distancia que entrega la demostración. Los rótulos de abajo dicen sus extremos, \(2-\delta\) y \(2+\delta\). Bajo el eje \(x\), la cota naranja (una línea fina con una punta de flecha en cada extremo) mide la distancia \(\delta\) entre el \(2\) y el borde derecho de la banda, con su valor. En dibujo técnico, una <b>cota</b> es la línea que marca una medida sobre la figura, con el valor escrito a su lado.</li>
+      <li><b>Mira la gráfica dentro de la banda</b> (trazo naranjo grueso): queda entera fuera de la franja horizontal, arriba a la derecha de \(2\) y abajo a la izquierda. Los dos puntos naranjos son lugares de prueba dentro de la banda, con sus coordenadas.</li>
+      <li><b>Mueve el tope \(K\):</b> al subirlo, la franja horizontal se ensancha y la banda vertical se angosta. Mientras el tope va de un valor al siguiente, los rótulos con números se quitan un momento; vuelven cuando el tope se detiene, ya con los números de ese tope. Para cada tope hay una banda: los valores no tienen tope.</li>
+      <li><b>Lee la cuenta de abajo:</b> los datos; la distancia \(\delta\) con cada operación; los extremos de la banda; un lugar de prueba a cada lado, con su numerador, su denominador y su cociente; y la comparación con el tope.</li>
+    </ol>
+    <div class="stage" data-scene="ind-tope"></div>
+<p class="oa-credito" style="display:block;text-align:right;font-size:.82em;color:#6b6b6b;margin:.35em 0 0">Creado por Oscar Morales León asistido por IA.</p>
+    <ul class="keys">
+      <li><b>Burdeo:</b> el tope \(K\): la franja de las alturas entre \(-K\) y \(K\), con sus dos bordes punteados.</li>
+      <li><b>Naranjo:</b> la banda de los lugares a menos de \(\delta\) de \(2\), con sus extremos; la cota de la distancia \(\delta\), bajo el eje \(x\); la parte de la gráfica que está dentro de la banda; y los dos puntos de prueba, con sus coordenadas.</li>
+      <li><b>Vertical punteada gris:</b> la recta \(x=2\), donde el denominador vale \(0\).</li>
+    </ul>
+    <p><b>Dos topes, con su cuenta.</b></p>
+    <ol class="steps">
+      <li>\(K=10\). Producto: \(2\cdot 10=20\). División: \(\dfrac{3}{20}=0{,}15\). Entonces \(\delta=0{,}15\) y la banda va de \(2-0{,}15=1{,}85\) a \(2+0{,}15=2{,}15\). Prueba en \(2{,}12\): está dentro de la banda, porque \(|2{,}12-2|=|0{,}12|=0{,}12\) y \(0{,}12\lt 0{,}15\); numerador \(2{,}12+1=3{,}12\); denominador \(2{,}12-2=0{,}12\); cociente \(\dfrac{3{,}12}{0{,}12}=26\), y \(26\gt 10\). Prueba en \(1{,}88\): está dentro de la banda, porque \(|1{,}88-2|=|{-0{,}12}|=0{,}12\) y \(0{,}12\lt 0{,}15\); numerador \(1{,}88+1=2{,}88\); denominador \(1{,}88-2=-0{,}12\); cociente \(\dfrac{2{,}88}{-0{,}12}=-24\); \(|{-24}|=24\), y \(24\gt 10\).</li>
+      <li>\(K=30\). Producto: \(2\cdot 30=60\). División: \(\dfrac{3}{60}=0{,}05\). Entonces \(\delta=0{,}05\) y la banda va de \(2-0{,}05=1{,}95\) a \(2+0{,}05=2{,}05\). Prueba en \(2{,}04\): está dentro de la banda, porque \(|2{,}04-2|=|0{,}04|=0{,}04\) y \(0{,}04\lt 0{,}05\); numerador \(2{,}04+1=3{,}04\); denominador \(2{,}04-2=0{,}04\); cociente \(\dfrac{3{,}04}{0{,}04}=76\), y \(76\gt 30\). Prueba en \(1{,}96\): está dentro de la banda, porque \(|1{,}96-2|=|{-0{,}04}|=0{,}04\) y \(0{,}04\lt 0{,}05\); numerador \(1{,}96+1=2{,}96\); denominador \(1{,}96-2=-0{,}04\); cociente \(\dfrac{2{,}96}{-0{,}04}=-74\); \(|{-74}|=74\), y \(74\gt 30\).</li>
+    </ol>
+    <p><b>Para tener en cuenta.</b> La banda de la demostración no es la más ancha posible: fuera de ella también hay lugares donde la gráfica supera el tope. No importa: a la demostración le basta con que exista una banda que sirva.</p>
+  </div>
+
+  <div class="card k3">
+    <h3>El número junto con la figura: mueve \(x\) hacia el \(2\)</h3>
+    <p>La misma función, \(f(x)=\dfrac{x+1}{x-2}\). Ahora el deslizador mueve \(x\) por quince posiciones: siete a la izquierda de \(2\), el \(2\) mismo y siete a la derecha. Las posiciones son \(1{,}7\); \(1{,}8\); \(1{,}85\); \(1{,}9\); \(1{,}95\); \(1{,}98\); \(1{,}99\); \(2\); \(2{,}01\); \(2{,}02\); \(2{,}05\); \(2{,}1\); \(2{,}15\); \(2{,}2\) y \(2{,}3\).</p>
+    <p><b>Cómo leerla:</b></p>
+    <ol class="steps">
+      <li><b>Mira primero el rótulo de \(x\) junto al eje:</b> dice el valor elegido. El trazo naranjo grueso sobre el eje va de \(x\) al \(2\): su largo es la distancia de \(x\) al lugar \(2\).</li>
+      <li><b>Mira el punto naranjo sobre la gráfica:</b> la punteada lo une con el eje \(x\), y a su lado están sus coordenadas. Su altura es el cociente. Si la altura no cabe en el dibujo (más de \(35\) o menos de \(-35\)), la punteada termina en una punta de flecha y las coordenadas quedan escritas en una esquina.</li>
+      <li><b>Lee las cuatro líneas bajo el dibujo:</b> la distancia al \(2\), el numerador, el denominador y el cociente, cada uno con su cuenta.</li>
+      <li><b>Mueve \(x\) hacia el \(2\)</b> por cada lado (en «Reproducir», \(x\) se detiene en cada posición; mientras pasa de una a la siguiente, los rótulos con números se quitan un momento y vuelven al detenerse): el numerador se acerca a \(3\), el denominador se acerca a \(0\) y el cociente crece (a la derecha) o baja (a la izquierda) sin tope. <b>Caso especial, \(x=2\)</b> (el único de los quince lugares donde la función no tiene valor): el numerador es \(3\), el denominador es \(0\) y el cociente \(\dfrac{3}{0}\) es indefinido; el anillo burdeo marca que sobre el \(2\) no hay punto.</li>
+      <li><b>Lee la cuenta de abajo:</b> los datos; el lado y la distancia; el numerador; el denominador; la división con su comprobación; y qué significa. Conclusión: los valores no se acercan a ningún número, y el límite en \(2\) no existe.</li>
+    </ol>
+    <div class="stage" data-scene="ind-vivo"></div>
+<p class="oa-credito" style="display:block;text-align:right;font-size:.82em;color:#6b6b6b;margin:.35em 0 0">Creado por Oscar Morales León asistido por IA.</p>
+    <ul class="keys">
+      <li><b>Naranjo:</b> el valor \(x\) elegido, el trazo de su distancia al \(2\), el punto de la gráfica con sus coordenadas, y las cuatro cuentas bajo el dibujo.</li>
+      <li><b>Burdeo</b> (solo con \(x=2\)): el anillo sobre el eje, en el lugar donde la función no tiene valor, y el cociente indefinido \(\dfrac{3}{0}\).</li>
+      <li><b>Vertical punteada gris:</b> la recta \(x=2\), donde el denominador vale \(0\).</li>
+    </ul>
+    <p><b>Tres posiciones, con su cuenta.</b></p>
+    <ol class="steps">
+      <li>\(x=2{,}15\). Distancia al \(2\): \(2{,}15-2=0{,}15\). Numerador: \(2{,}15+1=3{,}15\). Denominador: \(2{,}15-2=0{,}15\). Cociente: \(f(2{,}15)=\dfrac{3{,}15}{0{,}15}=21\). Comprobación: \(21\cdot 0{,}15=3{,}15\).</li>
+      <li>\(x=1{,}95\). Distancia al \(2\): \(2-1{,}95=0{,}05\). Numerador: \(1{,}95+1=2{,}95\). Denominador: \(1{,}95-2=-0{,}05\). Cociente: \(f(1{,}95)=\dfrac{2{,}95}{-0{,}05}=-59\). Comprobación: \(-59\cdot(-0{,}05)=2{,}95\). Esta altura no cabe en el dibujo.</li>
+      <li>\(x=2\). Numerador: \(2+1=3\). Denominador: \(2-2=0\). Cociente: \(\dfrac{3}{0}\), indefinido. \(f(2)\) no existe.</li>
+    </ol>
+  </div>
+
+  <div class="card k1">
+    <h3>Cómo no existe: los laterales y los símbolos \(+\infty\) y \(-\infty\)</h3>
+    <p>«No existe» dice que ningún número es el límite. Se puede decir algo más: <b>de qué manera</b> se comportan los valores a cada lado. Para eso se usan los símbolos \(+\infty\) y \(-\infty\).</p>
+    <p><b>Qué significan.</b> \(K\) es un tope: un número positivo cualquiera.</p>
+    <ol class="steps">
+      <li>\(\lim_{x\to a^{+}}f(x)=+\infty\) se lee «el límite de \(f\) de \(x\), cuando \(x\) tiende a \(a\) por la derecha, es más infinito». Quiere decir: para todo \(K\gt 0\) existe \(\delta\gt 0\) tal que, si \(a\lt x\lt a+\delta\), entonces \(f(x)\gt K\). Los valores suben por encima de cualquier tope. \(a\lt x\lt a+\delta\) se lee «\(x\) es mayor que \(a\) y menor que \(a\) más delta»: \(x\) está a la derecha de \(a\), a menos de \(\delta\) de \(a\).</li>
+      <li>\(\lim_{x\to a^{+}}f(x)=-\infty\) («menos infinito») quiere decir: para todo \(K\gt 0\) existe \(\delta\gt 0\) tal que, si \(a\lt x\lt a+\delta\), entonces \(f(x)\lt -K\). Los valores bajan por debajo de \(-K\), el opuesto de cualquier tope \(K\). Eso es lo que en esta hoja se llama «bajar sin tope».</li>
+      <li>Por la izquierda, \(x\to a^{-}\), los \(x\) que se miran son los que cumplen \(a-\delta\lt x\lt a\): están a la izquierda de \(a\), a menos de \(\delta\) de \(a\). \(\lim_{x\to a^{-}}f(x)=+\infty\) quiere decir: para todo \(K\gt 0\) existe \(\delta\gt 0\) tal que, si \(a-\delta\lt x\lt a\), entonces \(f(x)\gt K\). \(\lim_{x\to a^{-}}f(x)=-\infty\) quiere decir: para todo \(K\gt 0\) existe \(\delta\gt 0\) tal que, si \(a-\delta\lt x\lt a\), entonces \(f(x)\lt -K\).</li>
+      <li>Por los dos lados, los \(x\) que se miran son los que cumplen \(0\lt |x-a|\lt \delta\). \(\lim_{x\to a}f(x)=+\infty\) quiere decir: para todo \(K\gt 0\) existe \(\delta\gt 0\) tal que, si \(0\lt |x-a|\lt \delta\), entonces \(f(x)\gt K\). \(\lim_{x\to a}f(x)=-\infty\) quiere decir: para todo \(K\gt 0\) existe \(\delta\gt 0\) tal que, si \(0\lt |x-a|\lt \delta\), entonces \(f(x)\lt -K\).</li>
+    </ol>
+    <p><b>Demostración: cuándo se puede escribir \(+\infty\) o \(-\infty\).</b> <b>Qué se demuestra:</b> con las condiciones del recuadro anterior (\(N\) tiende a \(b\ne 0\), \(D\) tiende a \(0\) y \(D(x)\ne 0\) para \(0\lt |x-a|\lt r\)), si \(f(x)\gt 0\) para todo \(x\) con \(a\lt x\lt a+r\), entonces \(\lim_{x\to a^{+}}f(x)=+\infty\); y si \(f(x)\lt 0\) para todos esos \(x\), entonces \(\lim_{x\to a^{+}}f(x)=-\infty\). Por la izquierda: si \(f(x)\gt 0\) para todo \(x\) con \(a-r\lt x\lt a\), entonces \(\lim_{x\to a^{-}}f(x)=+\infty\); y si \(f(x)\lt 0\) para todos esos \(x\), entonces \(\lim_{x\to a^{-}}f(x)=-\infty\). Por los dos lados: si \(f(x)\gt 0\) para todo \(x\) con \(0\lt |x-a|\lt r\), entonces \(\lim_{x\to a}f(x)=+\infty\); y si \(f(x)\lt 0\) para todos esos \(x\), entonces \(\lim_{x\to a}f(x)=-\infty\). <b>Cómo funciona el método:</b> la primera parte del recuadro anterior ya dice que el tamaño \(|f(x)|\) supera el tope. Solo falta el signo: un número positivo es igual a su valor absoluto, y un número negativo es el opuesto de su valor absoluto.</p>
+    <ol class="steps">
+      <li>Se fija un tope \(K\gt 0\). La primera parte entrega \(\delta\gt 0\), con \(\delta\) menor o igual que \(r\), tal que, si \(0\lt |x-a|\lt \delta\), entonces \(|f(x)|\gt K\).</li>
+      <li>Se toma un \(x\) del lado elegido, a menos de \(\delta\) de \(a\). Por la derecha: \(a\lt x\lt a+\delta\); se resta \(a\) a los tres: \(0\lt x-a\lt \delta\); como \(x-a\) es positivo, \(|x-a|=x-a\). Por la izquierda: \(a-\delta\lt x\lt a\); se resta \(a\) a los tres: \(-\delta\lt x-a\lt 0\); como \(x-a\) es negativo, \(|x-a|=-(x-a)\); se multiplican los tres por \(-1\), que es negativo e invierte las desigualdades: \(\delta\gt -(x-a)\gt 0\), así que \(|x-a|\) está entre \(0\) y \(\delta\). Por los dos lados: se toma directamente un \(x\) con \(0\lt |x-a|\lt \delta\). En los tres casos \(0\lt |x-a|\lt \delta\), y por el paso 1, \(|f(x)|\gt K\). Además, como \(\delta\) es menor o igual que \(r\), ese \(x\) está también a menos de \(r\) de \(a\): es uno de los \(x\) en los que se conoce el signo de \(f(x)\).</li>
+      <li>Si \(f(x)\gt 0\): \(f(x)=|f(x)|\), y entonces \(f(x)\gt K\). Es lo que pide la definición de \(+\infty\).</li>
+      <li>Si \(f(x)\lt 0\): \(|f(x)|=-f(x)\), y entonces \(-f(x)\gt K\). Se multiplican los dos lados por \(-1\), que es negativo e invierte la desigualdad: \(f(x)\lt -K\). Es lo que pide la definición de \(-\infty\).</li>
+      <li><b>Con números</b> (la \(f\) del encabezado, \(K=10\), \(\delta=0{,}15\)): los lugares \(2{,}1\) y \(1{,}9\) están a \(0{,}1\) de \(2\), y \(0{,}1\lt 0{,}15\). A la derecha, en \(2{,}1\), \(f(2{,}1)=31\), positivo, y \(31\gt 10\). A la izquierda, en \(1{,}9\), \(f(1{,}9)=-29\), negativo, y \(-29\lt -10\).</li>
+    </ol>
+    <p><b>Cómo se halla el signo del cociente.</b> Por la regla de los signos, basta el signo del numerador y el del denominador a ese lado de \(a\). El del denominador se obtiene resolviendo una desigualdad; por ejemplo, \(x-2\gt 0\) exactamente cuando \(x\gt 2\) (se suma \(2\) a los dos lados). El del numerador es el signo de \(b\) para todo \(x\) con \(0\lt |x-a|\lt \delta_{1}\), donde \(\delta_{1}\) es la distancia del paso 2 de la demostración anterior: para esos \(x\), \(|N(x)-b|\lt \dfrac{|b|}{2}\), es decir, \(b-\dfrac{|b|}{2}\lt N(x)\lt b+\dfrac{|b|}{2}\) (última regla del orden del aviso de rigor, con \(N(x)\) en el lugar de \(x\), \(b\) en el de \(a\) y \(\dfrac{|b|}{2}\) en el de \(c\)). Si \(b\) es positivo, \(|b|=b\) y la parte izquierda dice \(N(x)\gt b-\dfrac{b}{2}\). La resta, desarrollada: \(b-\dfrac{b}{2}=\dfrac{2b}{2}-\dfrac{b}{2}=\dfrac{2b-b}{2}=\dfrac{b}{2}\). Entonces \(N(x)\gt \dfrac{b}{2}\), que es positivo (la mitad de un positivo). Si \(b\) es negativo, \(|b|=-b\) y la parte derecha dice \(N(x)\lt b+\dfrac{-b}{2}\). Sumar \(\dfrac{-b}{2}\) es restar \(\dfrac{b}{2}\): \(b+\dfrac{-b}{2}=b-\dfrac{b}{2}\). La resta, desarrollada otra vez: \(b-\dfrac{b}{2}=\dfrac{2b}{2}-\dfrac{b}{2}=\dfrac{2b-b}{2}=\dfrac{b}{2}\). Entonces \(N(x)\lt \dfrac{b}{2}\), que es negativo (la mitad de un negativo). <b>Ajuste de \(r\).</b> Ese signo está garantizado solo a menos de \(\delta_{1}\) de \(a\), y la demostración de arriba pide el signo de \(f(x)\) en todo el lado, hasta la distancia \(r\). Por eso, si \(\delta_{1}\) es menor que \(r\), se achica \(r\): se usa como nuevo \(r\) el menor entre \(r\) y \(\delta_{1}\). Las condiciones del recuadro anterior siguen valiendo con el \(r\) nuevo, porque todo \(x\) que está a menos del \(r\) nuevo de \(a\) está también a menos del \(r\) de antes. Con el \(r\) nuevo, el numerador tiene el signo de \(b\) en todos los \(x\) con \(0\lt |x-a|\lt r\). Con el denominador se procede igual: si su signo a un lado se conoce solo hasta cierta distancia de \(a\), se usa como \(r\) el menor entre \(r\) y esa distancia. Con números: \(b=3\) y \(\delta_{1}=1{,}5\); para todo \(x\) con \(0\lt |x-2|\lt 1{,}5\), el numerador queda entre \(3-1{,}5=1{,}5\) y \(3+1{,}5=4{,}5\), positivo; como \(r=1\) es menor que \(\delta_{1}=1{,}5\), no hace falta achicar \(r\). Hay cuatro casos:</p>
+    <ol class="steps">
+      <li><b>Numerador positivo y denominador positivo:</b> cociente positivo, y el lateral es \(+\infty\). Ejemplo: \(f(x)=\dfrac{x+1}{x-2}\) a la derecha de \(2\); \(\lim_{x\to 2^{+}}f(x)=+\infty\).</li>
+      <li><b>Numerador positivo y denominador negativo:</b> cociente negativo, y el lateral es \(-\infty\). Ejemplo: la misma \(f\) a la izquierda de \(2\); \(\lim_{x\to 2^{-}}f(x)=-\infty\).</li>
+      <li><b>Numerador negativo y denominador positivo:</b> cociente negativo, y el lateral es \(-\infty\). Ejemplo: \(k(x)=\dfrac{x-5}{2x-6}\) a la derecha de \(3\) (ejemplo 4).</li>
+      <li><b>Numerador negativo y denominador negativo:</b> cociente positivo, y el lateral es \(+\infty\). Ejemplo: la misma \(k\) a la izquierda de \(3\) (ejemplo 4).</li>
+    </ol>
+    <p><b>Para tener en cuenta.</b> Uno: escribir «\(=+\infty\)» <b>no</b> dice que el límite exista. \(\infty\) no es un número; en esta hoja, «el límite existe» quiere decir que es un número. El símbolo solo describe cómo se comportan los valores. (Algunos libros llaman a esto «límite infinito»; aun así, no es un número.) Dos: si un lateral es \(+\infty\) y el otro \(-\infty\), como en la \(f\) del encabezado, para los dos lados juntos no se escribe ni \(+\infty\) ni \(-\infty\): solo «no existe». Por qué: escribir \(+\infty\) para los dos lados pide que los valores superen cada tope \(K\) también a la izquierda, y a la izquierda de \(2\), cerca de \(2\), los valores de \(f\) son negativos (ejemplo 1, más abajo): un número negativo no supera ningún tope \(K\), porque \(K\) es positivo (por ejemplo, \(f(1{,}9)=-29\), y \(-29\) no es mayor que \(10\)). Escribir \(-\infty\) pide que los valores queden por debajo de \(-K\) también a la derecha, y a la derecha de \(2\) los valores son positivos: un número positivo no baja de \(-K\), porque \(-K\) es negativo (por ejemplo, \(f(2{,}1)=31\), y \(31\) no es menor que \(-10\)). Tres: cuando algún lateral en \(a\) es \(+\infty\) o \(-\infty\), la recta vertical \(x=a\) se llama <b>asíntota vertical</b> de la gráfica. Esa es la definición: la dan los laterales, no el dibujo. En los cocientes de esta hoja, además, la gráfica no tiene ningún punto sobre esa recta, porque el denominador vale \(0\) en \(a\) y \(f(a)\) no existe; eso no vale para toda función: una función que sí tiene valor en \(a\) tiene un punto de su gráfica sobre la recta, y la recta sigue siendo asíntota si algún lateral es \(+\infty\) o \(-\infty\). En las animaciones es la vertical punteada gris. Cuatro: \(\dfrac{3}{0}\) no «es» infinito. La sustitución queda indefinida; el símbolo \(\infty\) habla de los valores cercanos, no del valor en el lugar.</p>
+  </div>
+</section>
+
+<section>
+  <h2>Paso a paso</h2>
+  <p>En cada ejemplo se reemplaza primero en el numerador y en el denominador, por separado, y se dice cuál de los tres casos es. Los límites del numerador y del denominador se obtienen reemplazando, porque son polinomios (ver el aviso de rigor).</p>
+
+  <div class="prop p1">
+  <h3>Ejemplo 1: la función de la animación, completa</h3>
+  <div class="body">
+  <p>Dato: \(f(x)=\dfrac{x+1}{x-2}\). Se pide el límite de \(f\) en \(2\) y, si no existe, decir cómo se comportan los valores a cada lado.</p>
+  <ol class="steps">
+    <li>Numerador. Se reemplaza \(x\) por \(2\): \(2+1\). Suma: \(2+1=3\).</li>
+    <li>Denominador. Se reemplaza \(x\) por \(2\): \(2-2\). Resta: \(2-2=0\).</li>
+    <li>Queda \(\dfrac{3}{0}\): indefinido. Es el caso 2: numerador \(3\ne 0\) y denominador \(0\).</li>
+    <li>El denominador en los lugares vecinos. \(x-2=0\) solo si \(x=2\) (se suma \(2\) a los dos lados). Para todo \(x\ne 2\), el denominador no vale \(0\).</li>
+    <li>Conclusión: \(f\) no tiene límite en \(2\) (recuadro de la demostración).</li>
+    <li>Signo a la derecha (\(x\gt 2\)). Denominador: se resta \(2\) a los dos lados de \(x\gt 2\) y queda \(x-2\gt 0\), positivo. Numerador: como \(x\gt 2\), se suma \(1\) a los dos lados y \(x+1\gt 3\), positivo. Positivo entre positivo: \(f(x)\gt 0\). Entonces \(\lim_{x\to 2^{+}}f(x)=+\infty\).</li>
+    <li>Signo a la izquierda, con \(1\lt x\lt 2\). Denominador: se resta \(2\) a los dos lados de \(x\lt 2\) y queda \(x-2\lt 0\), negativo. Numerador: como \(x\gt 1\), se suma \(1\) a los dos lados y \(x+1\gt 2\), positivo. Positivo entre negativo: \(f(x)\lt 0\). Entonces \(\lim_{x\to 2^{-}}f(x)=-\infty\).</li>
+    <li>Comprobación con valores (encabezado): \(f(2{,}1)=31\) y \(f(2{,}01)=301\), positivos y cada vez mayores; \(f(1{,}9)=-29\) y \(f(1{,}99)=-299\), negativos y cada vez más abajo.</li>
+    <li>Interpretación: el límite en \(2\) no existe. Por la derecha los valores suben sin tope y por la izquierda bajan sin tope. La recta \(x=2\) es una asíntota vertical de la gráfica.</li>
+  </ol>
+  </div>
+  </div>
+
+  <div class="prop p2">
+  <h3>Ejemplo 2: los dos lados hacia abajo</h3>
+  <div class="body">
+  <p>Sea \(g(x)=\dfrac{x-4}{(x-1)^{2}}\). Se pide el límite de \(g\) en \(1\).</p>
+  <ol class="steps">
+    <li>Numerador. Se reemplaza \(x\) por \(1\): \(1-4\). Resta: \(1-4=-3\).</li>
+    <li>Denominador. Se reemplaza \(x\) por \(1\): \((1-1)^{2}\). Resta: \(1-1=0\). Potencia: \(0^{2}=0\cdot 0=0\).</li>
+    <li>Queda \(\dfrac{-3}{0}\): indefinido. Es el caso 2: numerador \(-3\ne 0\) y denominador \(0\).</li>
+    <li>El denominador en los lugares vecinos. \((x-1)^{2}=(x-1)\cdot(x-1)\) es un producto, y un producto vale \(0\) solo si alguno de sus factores vale \(0\): aquí, solo si \(x-1=0\). Se despeja \(x\) (despejar \(x\) es dejarla sola a un lado del signo igual), línea por línea:
+      <br>\(x-1=0\) — el factor vale \(0\)
+      <br>\(x-1+1=0+1\) — se suma \(1\) a los dos lados
+      <br>\(x=0+1\) — suma de la izquierda: \(-1+1=0\), y queda \(x\)
+      <br>\(x=1\) — suma de la derecha: \(0+1=1\)
+      <br>En la tercera línea, a la izquierda, \(x-1+1\) es \(x+0\), porque \(-1+1=0\), y sumar \(0\) no cambia un número: queda \(x\). El denominador vale \(0\) solo si \(x=1\). Para todo \(x\ne 1\) no vale \(0\). Conclusión: \(g\) no tiene límite en \(1\).</li>
+    <li>Signo del denominador, para todo \(x\ne 1\): es el cuadrado de \(x-1\), un número distinto de \(0\); es positivo, a los dos lados.</li>
+    <li>Signo del numerador, para todo \(x\lt 4\): \(x-4\lt 0\) (se resta \(4\) a los dos lados de \(x\lt 4\)). Los lugares cercanos a \(1\), por ejemplo los \(x\) con \(0\lt x\lt 2\), son menores que \(4\): ahí el numerador es negativo.</li>
+    <li>Negativo entre positivo: \(g(x)\lt 0\) a los dos lados de \(1\), cerca de \(1\) (con \(0\lt x\lt 2\) y \(x\ne 1\)). Entonces \(\lim_{x\to 1^{+}}g(x)=-\infty\), \(\lim_{x\to 1^{-}}g(x)=-\infty\) y, por los dos lados, \(\lim_{x\to 1}g(x)=-\infty\).</li>
+    <li>Comprobación en \(1{,}1\). Numerador: \(1{,}1-4=-2{,}9\). Denominador: \(1{,}1-1=0{,}1\) y \(0{,}1\cdot 0{,}1=0{,}01\). Cociente: \(g(1{,}1)=\dfrac{-2{,}9}{0{,}01}=-290\).</li>
+    <li>Comprobación en \(0{,}9\). Numerador: \(0{,}9-4=-3{,}1\). Denominador: \(0{,}9-1=-0{,}1\) y \((-0{,}1)\cdot(-0{,}1)=0{,}01\). Cociente: \(g(0{,}9)=\dfrac{-3{,}1}{0{,}01}=-310\).</li>
+    <li>Más cerca: \(g(1{,}01)=\dfrac{-2{,}99}{0{,}0001}=-29900\) y \(g(0{,}99)=\dfrac{-3{,}01}{0{,}0001}=-30100\) (las cuentas: en \(1{,}01\), numerador \(1{,}01-4=-2{,}99\); denominador \(1{,}01-1=0{,}01\) y \(0{,}01\cdot 0{,}01=0{,}0001\). En \(0{,}99\), numerador \(0{,}99-4=-3{,}01\); denominador \(0{,}99-1=-0{,}01\) y \((-0{,}01)\cdot(-0{,}01)=0{,}0001\)).</li>
+    <li>Interpretación: los valores bajan sin tope por los dos lados, y se escribe \(\lim_{x\to 1}g(x)=-\infty\). Aun así el límite no existe: \(-\infty\) no es un número.</li>
+  </ol>
+  </div>
+  </div>
+
+  <div class="prop p3">
+  <h3>Ejemplo 3: una función, tres lugares, los tres casos</h3>
+  <div class="body">
+  <p>Sea \(h(x)=\dfrac{3x-3}{x^{2}-x}\). Se pide estudiar el límite de \(h\) en \(3\), en \(0\) y en \(1\).</p>
+  <ol class="steps">
+    <li>En \(3\). Numerador: \(3\cdot 3-3\); producto \(3\cdot 3=9\); resta \(9-3=6\). Denominador: \(3^{2}-3\); potencia \(3^{2}=3\cdot 3=9\); resta \(9-3=6\).</li>
+    <li>El denominador no dio \(0\): caso 1. División: \(\dfrac{6}{6}=1\). Entonces \(\lim_{x\to 3}h(x)=1\).</li>
+    <li>En \(0\). Numerador: \(3\cdot 0-3\); producto \(3\cdot 0=0\); resta \(0-3=-3\). Denominador: \(0^{2}-0\); potencia \(0^{2}=0\cdot 0=0\); resta \(0-0=0\).</li>
+    <li>Queda \(\dfrac{-3}{0}\): caso 2. El denominador en los lugares vecinos: \(x^{2}-x=x\cdot(x-1)\), porque al repartir la \(x\) queda \(x\cdot x-x\cdot 1=x^{2}-x\). Ese producto vale \(0\) solo si alguno de sus dos factores vale \(0\): si \(x=0\), o si \(x-1=0\). En la segunda se despeja \(x\), línea por línea:
+      <br>\(x-1=0\) — el factor vale \(0\)
+      <br>\(x-1+1=0+1\) — se suma \(1\) a los dos lados
+      <br>\(x=0+1\) — suma de la izquierda: \(-1+1=0\), y queda \(x\)
+      <br>\(x=1\) — suma de la derecha: \(0+1=1\)
+      <br>En la tercera línea, a la izquierda, \(x-1+1\) es \(x+0\), porque \(-1+1=0\), y sumar \(0\) no cambia un número: queda \(x\). El denominador vale \(0\) solo en \(0\) y en \(1\). Para todo \(x\) con \(0\lt |x|\lt 1\) no vale \(0\): esos \(x\) no son \(0\), y están a menos de \(1\) de \(0\), así que tampoco son \(1\). Conclusión: \(h\) no tiene límite en \(0\).</li>
+    <li>Signos cerca de \(0\). Numerador: se busca dónde es negativo, línea por línea.
+      <br>\(3x-3\lt 0\) — lo que se busca
+      <br>\(3x\lt 3\) — se suma \(3\) a los dos lados
+      <br>\(x\lt 1\) — se divide por \(3\), positivo
+      <br>Las operaciones: en la segunda línea, a la izquierda, \(3x-3+3=3x\), y a la derecha, \(0+3=3\); en la tercera, a la izquierda, \(\dfrac{3x}{3}=x\), y a la derecha, \(\dfrac{3}{3}=1\). Cada línea vale exactamente cuando vale la anterior (sumar \(3\) se deshace restando \(3\), y dividir por \(3\) se deshace multiplicando por \(3\)). Los lugares cercanos a \(0\), los \(x\) con \(-1\lt x\lt 1\), son menores que \(1\): el numerador es negativo a los dos lados de \(0\). Denominador \(x\cdot(x-1)\): a la derecha (\(0\lt x\lt 1\)), \(x\) es positivo y \(x-1\) es negativo (se resta \(1\) a los dos lados de \(x\lt 1\) y queda \(x-1\lt 0\)), y el producto es negativo; a la izquierda (\(-1\lt x\lt 0\)), \(x\) es negativo y \(x-1\) también (se resta \(1\) a los dos lados de \(x\lt 0\) y queda \(x-1\lt -1\)), y el producto es positivo.</li>
+    <li>A la derecha de \(0\), cerca de \(0\) (con \(0\lt x\lt 1\)): negativo entre negativo, positivo; \(\lim_{x\to 0^{+}}h(x)=+\infty\). A la izquierda, cerca de \(0\) (con \(-1\lt x\lt 0\)): negativo entre positivo, negativo; \(\lim_{x\to 0^{-}}h(x)=-\infty\).</li>
+    <li>Comprobación en \(0{,}1\). Numerador: \(3\cdot 0{,}1=0{,}3\) y \(0{,}3-3=-2{,}7\). Denominador: \(0{,}1\cdot 0{,}1=0{,}01\) y \(0{,}01-0{,}1=-0{,}09\). Cociente: \(h(0{,}1)=\dfrac{-2{,}7}{-0{,}09}=30\).</li>
+    <li>Comprobación en \(-0{,}1\). Numerador: \(3\cdot(-0{,}1)=-0{,}3\) y \(-0{,}3-3=-3{,}3\). Denominador: \((-0{,}1)\cdot(-0{,}1)=0{,}01\) y \(0{,}01-(-0{,}1)=0{,}01+0{,}1=0{,}11\). Cociente: \(h(-0{,}1)=\dfrac{-3{,}3}{0{,}11}=-30\).</li>
+    <li>En \(1\). Numerador: \(3\cdot 1-3\); producto \(3\cdot 1=3\); resta \(3-3=0\). Denominador: \(1^{2}-1\); potencia \(1^{2}=1\cdot 1=1\); resta \(1-1=0\). Queda \(\dfrac{0}{0}\): caso 3, forma indeterminada. La sustitución no decide.</li>
+    <li>En breve (el método se estudia en la caja «Límites por manejo algebraico»): el numerador es \(3\cdot(x-1)\), porque \(3\cdot x-3\cdot 1=3x-3\). Para \(x\ne 0\) y \(x\ne 1\), \(h(x)=\dfrac{3\cdot(x-1)}{x\cdot(x-1)}\); se simplifica el factor \(x-1\), que no vale \(0\), y queda \(h(x)=\dfrac{3}{x}\).</li>
+    <li>La nueva expresión, en \(1\): numerador \(3\); denominador \(1\); no da \(0\) (caso 1). División: \(\dfrac{3}{1}=3\). Entonces \(\lim_{x\to 1}h(x)=3\).</li>
+    <li>Comprobación con valores. En \(1{,}2\): numerador \(3\cdot 1{,}2=3{,}6\) y \(3{,}6-3=0{,}6\); denominador \(1{,}2\cdot 1{,}2=1{,}44\) y \(1{,}44-1{,}2=0{,}24\); \(h(1{,}2)=\dfrac{0{,}6}{0{,}24}=2{,}5\). En \(0{,}8\): numerador \(3\cdot 0{,}8=2{,}4\) y \(2{,}4-3=-0{,}6\); denominador \(0{,}8\cdot 0{,}8=0{,}64\) y \(0{,}64-0{,}8=-0{,}16\); \(h(0{,}8)=\dfrac{-0{,}6}{-0{,}16}=3{,}75\). Los dos valores rodean a \(3\).</li>
+    <li>Interpretación: el denominador de \(h\) da \(0\) en dos lugares, y pasan cosas distintas. En \(0\) el numerador da \(-3\), distinto de \(0\): es el caso 2, y eso sí decide: no hay límite. En \(1\) el numerador da \(0\): es el caso 3, la forma \(\dfrac{0}{0}\), y la sustitución no decide. Hubo que transformar la expresión, y recién entonces se vio que aquí el límite existe y vale \(3\). Con otra función, la forma \(\dfrac{0}{0}\) puede esconder un límite que no existe, como pasó con la \(w\) del recuadro de los tres casos. En resumen: denominador \(0\) con numerador distinto de \(0\), no hay límite; denominador \(0\) con numerador \(0\), hay que transformar, y puede haber límite o no.</li>
+  </ol>
+  </div>
+  </div>
+
+  <div class="prop p4">
+  <h3>Ejemplo 4: «por la derecha» no siempre es \(+\infty\)</h3>
+  <div class="body">
+  <p>Sea \(k(x)=\dfrac{x-5}{2x-6}\). Se pide el límite de \(k\) en \(3\) y el comportamiento a cada lado.</p>
+  <ol class="steps">
+    <li>Numerador. Se reemplaza \(x\) por \(3\): \(3-5\). Resta: \(3-5=-2\).</li>
+    <li>Denominador. Se reemplaza \(x\) por \(3\): \(2\cdot 3-6\). Producto: \(2\cdot 3=6\). Resta: \(6-6=0\).</li>
+    <li>Queda \(\dfrac{-2}{0}\): caso 2. El denominador en los lugares vecinos: se busca dónde vale \(0\), línea por línea.
+      <br>\(2x-6=0\) — lo que se busca
+      <br>\(2x=6\) — se suma \(6\) a los dos lados
+      <br>\(x=3\) — se divide por \(2\) a los dos lados
+      <br>Las cuentas: \(-6+6=0\), \(0+6=6\) y \(\dfrac{6}{2}=3\). El denominador vale \(0\) solo si \(x=3\). Conclusión: \(k\) no tiene límite en \(3\).</li>
+    <li>Signo del numerador: \(x-5\lt 0\) exactamente cuando \(x\lt 5\) (se suma \(5\) a los dos lados). Los \(x\) con \(1\lt x\lt 5\), que rodean al \(3\), lo cumplen: numerador negativo a los dos lados.</li>
+    <li>Signo del denominador: se busca dónde es positivo, línea por línea.
+      <br>\(2x-6\gt 0\) — lo que se busca
+      <br>\(2x\gt 6\) — se suma \(6\) a los dos lados
+      <br>\(x\gt 3\) — se divide por \(2\), positivo
+      <br>Las operaciones: a la izquierda, \(2x-6+6=2x\) y después \(\dfrac{2x}{2}=x\); a la derecha, \(0+6=6\) y después \(\dfrac{6}{2}=3\). Cada línea vale exactamente cuando vale la anterior (sumar \(6\) se deshace restando \(6\), y dividir por \(2\) se deshace multiplicando por \(2\)): el denominador es positivo exactamente cuando \(x\gt 3\), es decir, a la derecha de \(3\) y solo ahí. Ahora se busca dónde es negativo, línea por línea.
+      <br>\(2x-6\lt 0\) — lo que se busca
+      <br>\(2x\lt 6\) — se suma \(6\) a los dos lados
+      <br>\(x\lt 3\) — se divide por \(2\), positivo
+      <br>Las operaciones: a la izquierda, \(2x-6+6=2x\) y después \(\dfrac{2x}{2}=x\); a la derecha, \(0+6=6\) y después \(\dfrac{6}{2}=3\). Cada línea vale exactamente cuando vale la anterior: el denominador es negativo exactamente cuando \(x\lt 3\), es decir, a la izquierda de \(3\) y solo ahí.</li>
+    <li>A la derecha de \(3\), cerca de \(3\) (con \(3\lt x\lt 5\)): negativo entre positivo, negativo. Entonces \(\lim_{x\to 3^{+}}k(x)=-\infty\).</li>
+    <li>A la izquierda de \(3\), cerca de \(3\) (con \(1\lt x\lt 3\)): negativo entre negativo, positivo. Entonces \(\lim_{x\to 3^{-}}k(x)=+\infty\).</li>
+    <li>Comprobación a la derecha. En \(3{,}1\): numerador \(3{,}1-5=-1{,}9\); denominador \(2\cdot 3{,}1=6{,}2\) y \(6{,}2-6=0{,}2\); \(k(3{,}1)=\dfrac{-1{,}9}{0{,}2}=-9{,}5\). En \(3{,}01\): numerador \(3{,}01-5=-1{,}99\); denominador \(2\cdot 3{,}01=6{,}02\) y \(6{,}02-6=0{,}02\); \(k(3{,}01)=\dfrac{-1{,}99}{0{,}02}=-99{,}5\).</li>
+    <li>Comprobación a la izquierda. En \(2{,}9\): numerador \(2{,}9-5=-2{,}1\); denominador \(2\cdot 2{,}9=5{,}8\) y \(5{,}8-6=-0{,}2\); \(k(2{,}9)=\dfrac{-2{,}1}{-0{,}2}=10{,}5\). En \(2{,}99\): numerador \(2{,}99-5=-2{,}01\); denominador \(2\cdot 2{,}99=5{,}98\) y \(5{,}98-6=-0{,}02\); \(k(2{,}99)=\dfrac{-2{,}01}{-0{,}02}=100{,}5\).</li>
+    <li>Interpretación: aquí los valores bajan sin tope por la derecha y suben sin tope por la izquierda, al revés que en el ejemplo 1. El lado no decide el signo: hay que mirar el signo del numerador y el del denominador.</li>
+  </ol>
+  </div>
+  </div>
+
+  <div class="why">
+    <p><b>Seis errores frecuentes.</b> Uno: <b>escribir que \(\dfrac{3}{0}\) «es \(0\)» o «es infinito».</b> La división por \(0\) no da \(0\) ni da infinito: es indefinida. Dos: <b>responder «no existe» apenas el denominador da \(0\).</b> Hay que mirar también el numerador: si da \(0\), la forma es indeterminada y el límite puede existir. Tres: <b>confundir \(\dfrac{0}{4}\) con \(\dfrac{4}{0}\).</b> El primero vale \(0\); el segundo es indefinido. Cuatro: <b>escribir \(+\infty\) sin mirar los signos,</b> o creer que «por la derecha» siempre da \(+\infty\) (ejemplo 4). Cinco: <b>creer que «\(=+\infty\)» significa que el límite existe.</b> Dice cómo se comportan los valores, no que haya un número. Seis: <b>escribir un solo símbolo para los dos lados cuando los laterales son distintos.</b> Si uno es \(+\infty\) y el otro \(-\infty\), solo se dice «no existe».</p>
+  </div>
+</section>
+
+<section>
+  <h2>Ahora tú</h2>
+  <div class="ex">
+    <p><span class="n">A</span>Sea \(m(x)=\dfrac{2x+1}{x-3}\). a) Reemplaza \(x\) por \(3\) en el numerador y en el denominador. ¿Qué caso es? b) ¿Existe \(\lim_{x\to 3}m(x)\)? c) Calcula \(m(3{,}1)\), \(m(3{,}01)\), \(m(2{,}9)\) y \(m(2{,}99)\). d) Di cómo se comportan los valores a cada lado de \(3\), con los símbolos \(+\infty\) y \(-\infty\). e) Calcula \(\lim_{x\to 4}m(x)\).</p>
+    <details><summary>Pista</summary><div><p>Reemplaza por separado arriba y abajo. Si abajo da \(0\) y arriba no, es el caso 2. Para d), mira el signo de \(x-3\) a cada lado de \(3\). En e), el denominador no da \(0\).</p></div></details>
+    <details><summary>Solución paso a paso</summary><div>
+      <ol class="steps">
+        <li>a) Numerador. Se reemplaza \(x\) por \(3\): \(2\cdot 3+1\). Producto: \(2\cdot 3=6\). Suma: \(6+1=7\). Denominador. Se reemplaza \(x\) por \(3\): \(3-3\). Resta: \(3-3=0\). Queda \(\dfrac{7}{0}\), indefinido: caso 2, porque \(7\ne 0\).</li>
+        <li>b) El denominador \(x-3\) vale \(0\) solo si \(x=3\) (se suma \(3\) a los dos lados). Numerador que tiende a \(7\ne 0\) y denominador que tiende a \(0\) sin valer \(0\) en los lugares vecinos: \(m\) no tiene límite en \(3\).</li>
+        <li>c) En \(3{,}1\). Numerador: \(2\cdot 3{,}1=6{,}2\) y \(6{,}2+1=7{,}2\). Denominador: \(3{,}1-3=0{,}1\). Cociente: \(m(3{,}1)=\dfrac{7{,}2}{0{,}1}=72\).</li>
+        <li>En \(3{,}01\). Numerador: \(2\cdot 3{,}01=6{,}02\) y \(6{,}02+1=7{,}02\). Denominador: \(3{,}01-3=0{,}01\). Cociente: \(m(3{,}01)=\dfrac{7{,}02}{0{,}01}=702\).</li>
+        <li>En \(2{,}9\). Numerador: \(2\cdot 2{,}9=5{,}8\) y \(5{,}8+1=6{,}8\). Denominador: \(2{,}9-3=-0{,}1\). Cociente: \(m(2{,}9)=\dfrac{6{,}8}{-0{,}1}=-68\).</li>
+        <li>En \(2{,}99\). Numerador: \(2\cdot 2{,}99=5{,}98\) y \(5{,}98+1=6{,}98\). Denominador: \(2{,}99-3=-0{,}01\). Cociente: \(m(2{,}99)=\dfrac{6{,}98}{-0{,}01}=-698\).</li>
+        <li>d) Signo del numerador: se busca dónde es positivo, línea por línea.
+      <br>\(2x+1\gt 0\) — lo que se busca
+      <br>\(2x\gt -1\) — se resta \(1\) a los dos lados
+      <br>\(x\gt -0{,}5\) — se divide por \(2\), positivo
+      <br>Las operaciones: en la segunda línea, a la izquierda, \(2x+1-1=2x\), y a la derecha, \(0-1=-1\); en la tercera, a la izquierda, \(\dfrac{2x}{2}=x\), y a la derecha, la división: \(\dfrac{-1}{2}=-0{,}5\). Cada línea vale exactamente cuando vale la anterior (restar \(1\) se deshace sumando \(1\), y dividir por \(2\) se deshace multiplicando por \(2\)): el numerador es positivo exactamente cuando \(x\gt -0{,}5\). Los \(x\) con \(2\lt x\lt 4\), que rodean al \(3\), son mayores que \(-0{,}5\): ahí el numerador es positivo.</li>
+        <li>Signo del denominador: \(x-3\gt 0\) exactamente cuando \(x\gt 3\) (se suma \(3\) a los dos lados). A la derecha de \(3\), cerca de \(3\) (con \(3\lt x\lt 4\)), positivo entre positivo: \(\lim_{x\to 3^{+}}m(x)=+\infty\). A la izquierda, cerca de \(3\) (con \(2\lt x\lt 3\)), positivo entre negativo: \(\lim_{x\to 3^{-}}m(x)=-\infty\). Coincide con c): \(72\) y \(702\) a la derecha, \(-68\) y \(-698\) a la izquierda.</li>
+        <li>e) Numerador. Se reemplaza \(x\) por \(4\): \(2\cdot 4+1\). Producto: \(2\cdot 4=8\). Suma: \(8+1=9\). Denominador: \(4-3=1\). No dio \(0\): caso 1. División: \(\dfrac{9}{1}=9\). Entonces \(\lim_{x\to 4}m(x)=9\).</li>
+        <li>Interpretación: la misma función tiene límite en \(4\) y no lo tiene en \(3\). La diferencia está en el denominador: en \(4\) vale \(1\); en \(3\) vale \(0\), y ahí el numerador vale \(7\), distinto de \(0\).</li>
+      </ol>
+    </div></details>
+  </div>
+  <div class="ex">
+    <p><span class="n">B</span>a) Sea \(n(x)=\dfrac{x-6}{(x+2)^{2}}\). Estudia el límite de \(n\) en \(-2\): sustitución, caso, signo a cada lado, y los valores \(n(-1{,}9)\) y \(n(-2{,}1)\). b) Sea \(v(x)=\dfrac{x+1}{x-3}\). Reemplaza en \(5\), en \(3\) y en \(-1\), y di en cada lugar qué caso es y qué pasa con el límite. c) Un compañero escribe: «\(\lim_{x\to 2}\dfrac{7x-14}{x-2}\) no existe, porque el denominador da \(0\)». ¿Está bien?</p>
+    <details><summary>Pista</summary><div><p>En a), el denominador es un cuadrado: su signo es el mismo a los dos lados. En b), ojo con el lugar \(-1\): el que da \(0\) ahí es el numerador. En c), reemplaza también en el numerador antes de decidir.</p></div></details>
+    <details><summary>Solución paso a paso</summary><div>
+      <ol class="steps">
+        <li>a) Numerador. Se reemplaza \(x\) por \(-2\): \(-2-6\). Resta: \(-2-6=-8\). Denominador: \((-2+2)^{2}\). Suma: \(-2+2=0\). Potencia: \(0^{2}=0\cdot 0=0\). Queda \(\dfrac{-8}{0}\), indefinido: caso 2.</li>
+        <li>El denominador \((x+2)\cdot(x+2)\) vale \(0\) solo si \(x+2=0\), es decir, solo si \(x=-2\) (se resta \(2\) a los dos lados: \(x+2-2=0-2\)). Conclusión: \(n\) no tiene límite en \(-2\).</li>
+        <li>Signos. El denominador es el cuadrado de un número distinto de \(0\): positivo a los dos lados. El numerador: \(x-6\lt 0\) exactamente cuando \(x\lt 6\) (se suma \(6\) a los dos lados); los \(x\) con \(-3\lt x\lt -1\), que rodean al \(-2\), lo cumplen: negativo. Negativo entre positivo, negativo, a los dos lados de \(-2\), cerca de \(-2\) (con \(-3\lt x\lt -1\) y \(x\ne -2\)): \(\lim_{x\to -2}n(x)=-\infty\).</li>
+        <li>En \(-1{,}9\). Numerador: \(-1{,}9-6=-7{,}9\). Denominador: \(-1{,}9+2=0{,}1\) y \(0{,}1\cdot 0{,}1=0{,}01\). Cociente: \(n(-1{,}9)=\dfrac{-7{,}9}{0{,}01}=-790\).</li>
+        <li>En \(-2{,}1\). Numerador: \(-2{,}1-6=-8{,}1\). Denominador: \(-2{,}1+2=-0{,}1\) y \((-0{,}1)\cdot(-0{,}1)=0{,}01\). Cociente: \(n(-2{,}1)=\dfrac{-8{,}1}{0{,}01}=-810\).</li>
+        <li>b) En \(5\). Numerador: \(5+1=6\). Denominador: \(5-3=2\). No dio \(0\): caso 1. División: \(\dfrac{6}{2}=3\). Entonces \(\lim_{x\to 5}v(x)=3\).</li>
+        <li>En \(3\). Numerador: \(3+1=4\). Denominador: \(3-3=0\). Queda \(\dfrac{4}{0}\): caso 2. El denominador \(x-3\) vale \(0\) solo en \(3\) (se suma \(3\) a los dos lados de \(x-3=0\)). \(v\) no tiene límite en \(3\).</li>
+        <li>En \(-1\). Numerador: \(-1+1=0\). Denominador: \(-1-3=-4\). El denominador no dio \(0\): caso 1. División: \(\dfrac{0}{-4}=0\). Entonces \(\lim_{x\to -1}v(x)=0\). Que el numerador dé \(0\) no es ningún problema.</li>
+        <li>c) No está bien. Numerador en \(2\): \(7\cdot 2-14\); producto \(7\cdot 2=14\); resta \(14-14=0\). Denominador: \(2-2=0\). Queda \(\dfrac{0}{0}\): caso 3, forma indeterminada. La sustitución no decide, y no se puede escribir «no existe».</li>
+        <li>De hecho, el numerador es \(7\cdot(x-2)\), porque \(7\cdot x-7\cdot 2=7x-14\). Para \(x\ne 2\) se simplifica el factor \(x-2\) y la expresión vale \(7\). El límite existe y es \(7\). Comprobación en \(2{,}1\): numerador \(7\cdot 2{,}1=14{,}7\) y \(14{,}7-14=0{,}7\); denominador \(2{,}1-2=0{,}1\); cociente \(\dfrac{0{,}7}{0{,}1}=7\).</li>
+      </ol>
+    </div></details>
+  </div>
+  <div class="ex">
+    <p><span class="n">C</span><b>De la vida cotidiana.</b> Don Ramón llena un estanque de \(600\) litros, que parte vacío, con una manguera que entrega \(12\) litros por minuto. El estanque tiene una fuga por la que se pierden \(x\) litros por minuto. <b>Modelo</b> (un modelo es una descripción simplificada de una situación real, hecha con una fórmula; aquí los números son inventados para el ejercicio y se supone que la manguera y la fuga entregan y pierden siempre lo mismo): cada minuto entran \(12\) litros y se pierden \(x\), así que el agua del estanque aumenta en \(12-x\) litros por minuto. El tiempo para llenarlo, en minutos, es lo que cabe en el estanque dividido por lo que el agua aumenta cada minuto: \(T(x)=\dfrac{600}{12-x}\), con \(0\le x\lt 12\) (\(x\) desde \(0\) hasta menos de \(12\)). Por qué esas dos restricciones: \(x\) no puede ser menor que \(0\), porque \(x\) es una cantidad de litros que se pierde, y una pérdida no puede ser negativa (\(x=0\) sí se acepta: es el estanque sin fuga); y \(x\) tiene que ser menor que \(12\), porque con \(x=12\) el agua aumenta en \(12-12=0\) litros por minuto, y con \(x\) mayor que \(12\) se pierde más de lo que entra: en los dos casos el agua no aumenta y el estanque, que parte vacío, no se llena. En la fórmula, \(600\) son los litros que caben, \(12\) son los litros por minuto que entrega la manguera y \(x\) son los litros por minuto que se pierden por la fuga. Un caso con números: con una fuga de \(2\) litros por minuto, el agua aumenta en \(12-2=10\) litros por minuto y el estanque se llena en \(\dfrac{600}{10}=60\) minutos, es decir, \(T(2)=60\); comprobación: \(60\cdot 10=600\) litros. a) Calcula \(\lim_{x\to 6}T(x)\). b) Reemplaza \(x\) por \(12\) en el numerador y en el denominador. ¿Qué caso es? c) Calcula \(T(11)\), \(T(11{,}9)\) y \(T(11{,}99)\). d) ¿Con qué fugas el llenado tarda más de \(1000\) minutos? e) Explica qué le pasa al tiempo de llenado cuando la fuga se acerca a \(12\) litros por minuto, y por qué aquí solo se mira un lado.</p>
+    <details><summary>Pista</summary><div><p>En a), el denominador no da \(0\). En d), plantea \(\dfrac{600}{12-x}\gt 1000\) y multiplica los dos lados por \(12-x\), que es positivo. En e), recuerda que el modelo solo acepta \(x\) menores que \(12\).</p></div></details>
+    <details><summary>Solución paso a paso</summary><div>
+      <ol class="steps">
+        <li>a) Numerador: \(600\), no depende de \(x\). Denominador. Se reemplaza \(x\) por \(6\): \(12-6\). Resta: \(12-6=6\). No dio \(0\): caso 1. División: \(\dfrac{600}{6}=100\). Entonces \(\lim_{x\to 6}T(x)=100\) minutos.</li>
+        <li>b) Numerador: \(600\). Denominador. Se reemplaza \(x\) por \(12\): \(12-12\). Resta: \(12-12=0\). Queda \(\dfrac{600}{0}\), indefinido: caso 2, porque \(600\ne 0\).</li>
+        <li>c) \(T(11)\). Denominador: \(12-11=1\). Cociente: \(T(11)=\dfrac{600}{1}=600\) minutos.</li>
+        <li>\(T(11{,}9)\). Denominador: \(12-11{,}9=0{,}1\). Cociente: \(T(11{,}9)=\dfrac{600}{0{,}1}=6000\) minutos. Comprobación: \(6000\cdot 0{,}1=600\).</li>
+        <li>\(T(11{,}99)\). Denominador: \(12-11{,}99=0{,}01\). Cociente: \(T(11{,}99)=\dfrac{600}{0{,}01}=60000\) minutos. Comprobación: \(60000\cdot 0{,}01=600\).</li>
+        <li>d) Se plantea la desigualdad y se despeja \(x\), línea por línea. Primero, el signo de \(12-x\): como \(x\lt 12\), se resta \(x\) a los dos lados y queda \(0\lt 12-x\); el número \(12-x\) es positivo.
+      <br>\(\dfrac{600}{12-x}\gt 1000\) — lo que se pide
+      <br>\(600\gt 1000\cdot(12-x)\) — se multiplica por \(12-x\), positivo
+      <br>\(0{,}6\gt 12-x\) — se divide por \(1000\), positivo
+      <br>\(x+0{,}6\gt 12\) — se suma \(x\)
+      <br>\(x\gt 11{,}4\) — se resta \(0{,}6\)
+      <br>Multiplicar o dividir los dos lados por un número positivo mantiene la desigualdad (aviso de rigor). En la segunda línea, a la izquierda, \(\dfrac{600}{12-x}\cdot(12-x)=600\): el factor \(12-x\) se simplifica, porque no vale \(0\). En la tercera, a la derecha, se simplifica el \(1000\). En la cuarta, a la derecha, \(12-x+x=12\). En la quinta, a la izquierda, \(x+0{,}6-0{,}6=x\). Las cuentas: \(\dfrac{600}{1000}=0{,}6\) y \(12-0{,}6=11{,}4\). Cada línea vale exactamente cuando vale la anterior, porque cada operación se deshace con la contraria: multiplicar por \(12-x\), con dividir por \(12-x\); dividir por \(1000\), con multiplicar por \(1000\); sumar \(x\), con restar \(x\); restar \(0{,}6\), con sumar \(0{,}6\). Por eso la conclusión vale en los dos sentidos: dentro del modelo, el llenado tarda más de \(1000\) minutos exactamente cuando \(x\gt 11{,}4\). Respuesta: con fugas de más de \(11{,}4\) y menos de \(12\) litros por minuto.</li>
+        <li>Comprobación. En el borde: \(12-11{,}4=0{,}6\) y \(T(11{,}4)=\dfrac{600}{0{,}6}=1000\), justo \(1000\). Con una fuga mayor: \(12-11{,}5=0{,}5\) y \(T(11{,}5)=\dfrac{600}{0{,}5}=1200\), más de \(1000\). Con una menor: \(T(11)=600\), menos de \(1000\).</li>
+        <li>e) El modelo solo acepta \(x\lt 12\): solo tiene sentido acercarse a \(12\) por la izquierda. Ahí el numerador, \(600\), es positivo, y el denominador, \(12-x\), también. El cociente es positivo.</li>
+        <li>El tiempo supera cualquier tope. Se repiten las operaciones de d), ahora con un tope cualquiera \(K\gt 0\) en lugar de \(1000\), línea por línea:
+      <br>\(\dfrac{600}{12-x}\gt K\) — lo que se quiere
+      <br>\(600\gt K\cdot(12-x)\) — se multiplica por \(12-x\)
+      <br>\(\dfrac{600}{K}\gt 12-x\) — se divide por \(K\)
+      <br>\(\dfrac{600}{K}+x\gt 12\) — se suma \(x\)
+      <br>\(x\gt 12-\dfrac{600}{K}\) — se resta \(\dfrac{600}{K}\)
+      <br>Por qué se puede cada operación: en la segunda línea se multiplican los dos lados por \(12-x\), que es positivo porque \(x\lt 12\), como se vio en la parte d, y multiplicar por un positivo mantiene la desigualdad; a la izquierda se simplifica el factor \(12-x\). En la tercera se dividen los dos lados por \(K\), que es positivo, y dividir por un positivo mantiene la desigualdad; a la derecha se simplifica \(K\). En la cuarta se suma \(x\) a los dos lados; a la derecha, \(12-x+x=12\). En la quinta se resta \(\dfrac{600}{K}\) a los dos lados; a la izquierda queda \(x\). Cada línea vale exactamente cuando vale la anterior, porque cada operación se deshace con la contraria.</li>
+        <li>Lo que dice la última línea: para todo \(x\) del modelo que sea mayor que \(12-\dfrac{600}{K}\) (y menor que \(12\)), el tiempo es mayor que \(K\). La definición de \(+\infty\) por la izquierda pide una distancia \(\delta\gt 0\) tal que todo \(x\) con \(12-\delta\lt x\lt 12\) cumpla \(T(x)\gt K\); y esos \(x\) tienen que ser del modelo, porque fuera de él la fórmula no describe el estanque. Se elige \(\delta\) igual al menor entre \(\dfrac{600}{K}\) y \(12\). Es positivo, porque los dos lo son, y no supera a ninguno de los dos. Por qué no basta \(\delta=\dfrac{600}{K}\): con un tope chico, como \(K=40\), \(\dfrac{600}{40}=15\) y \(12-15=-3\), y entre \(-3\) y \(12\) hay fugas negativas, que el modelo no acepta. Con el menor de los dos, todo \(x\) con \(12-\delta\lt x\lt 12\) es del modelo, línea por línea:
+      <br>\(\delta\le 12\) — el menor de dos números no supera a ninguno
+      <br>\(-\delta\ge -12\) — se multiplica por \(-1\), negativo: se invierte
+      <br>\(12-\delta\ge 0\) — se suma \(12\) a los dos lados
+      <br>\(x\gt 12-\delta\) — el \(x\) que se mira
+      <br>\(x\gt 0\) — se encadenan las líneas cuarta y tercera
+      <br>En la tercera línea, a la izquierda, \(-\delta+12\) se escribe \(12-\delta\), y a la derecha, \(-12+12=0\). En la quinta: si \(p\gt q\) y \(q\ge s\), entonces \(p\gt s\) (regla del orden, aviso de rigor). Como además \(x\lt 12\), ese \(x\) cumple \(0\le x\lt 12\): es del modelo. Y el tiempo de ese \(x\) supera el tope, línea por línea:
+      <br>\(\delta\le \dfrac{600}{K}\) — el menor de dos números no supera a ninguno
+      <br>\(-\delta\ge -\dfrac{600}{K}\) — se multiplica por \(-1\), negativo: se invierte
+      <br>\(12-\delta\ge 12-\dfrac{600}{K}\) — se suma \(12\) a los dos lados
+      <br>\(x\gt 12-\delta\) — el \(x\) que se mira
+      <br>\(x\gt 12-\dfrac{600}{K}\) — se encadenan las líneas cuarta y tercera
+      <br>Entonces, por lo que dice la última línea del desarrollo anterior, \(T(x)\gt K\). Es lo que pide la definición de \(+\infty\) por la izquierda, con \(\delta\) igual al menor entre \(\dfrac{600}{K}\) y \(12\). Entonces \(\lim_{x\to 12^{-}}T(x)=+\infty\). Con números, para el tope \(K=6000\): \(\dfrac{600}{6000}=0{,}1\) y \(12-0{,}1=11{,}9\); el menor entre \(0{,}1\) y \(12\) es \(0{,}1\), así que \(\delta=0{,}1\); toda fuga mayor que \(11{,}9\) y menor que \(12\) da un tiempo mayor que \(6000\) minutos. Por ejemplo, con \(11{,}95\): \(12-11{,}95=0{,}05\) y \(T(11{,}95)=\dfrac{600}{0{,}05}=12000\), y \(12000\gt 6000\). Con el tope chico \(K=40\): el menor entre \(15\) y \(12\) es \(12\), así que \(\delta=12\), y \(12-12=0\); toda fuga mayor que \(0\) y menor que \(12\) da un tiempo mayor que \(40\) minutos. Por ejemplo, con \(6\): \(12-6=6\) y \(T(6)=\dfrac{600}{6}=100\), y \(100\gt 40\).</li>
+        <li>Interpretación: mientras más se acerca la fuga a lo que entrega la manguera, más tarda el estanque en llenarse, sin tope: \(600\), \(6000\), \(60000\) minutos. No hay un «tiempo límite». Y con una fuga de justo \(12\) litros por minuto, el agua no sube y el estanque no se llena nunca: por eso \(T(12)\) no existe.</li>
+      </ol>
+    </div></details>
+  </div>
+</section>
+
+<footer>
+  <span class="status">CD-L30-H10 · v002 · Pendiente de APR</span>
+  <span class="oa-credito" style="display:block;text-align:right;font-size:.82em;color:#6b6b6b;margin:.35em 0 0">Creado por Oscar Morales León asistido por IA.</span>
+</footer>
+</article>
+</div>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(','\\)']], displayMath: [['\\[','\\]']] },
+  svg: { fontCache: 'local' },
+  startup: { typeset: false, ready: function(){ MathJax.startup.defaultReady(); MathJax.startup.promise.then(function(){ window.__mjReady = true; if (window.OA && OA.insts.length) OA.mathReady(); }); } }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+<script>
+/* Motor de animaciones de Oscar Academy: una escena = mundo + etiquetas + deslizadores + draw(). */
+(function(){
+  var OA = window.OA = { scenes:{}, insts:[], mj:false };
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  OA.scene = function(name, def){ OA.scenes[name] = def; };
+  OA.num = function(v, d){ var s = v.toFixed(d); if (Number(s) === 0) s = (0).toFixed(d); return s.replace('.', '{,}'); };
+  OA.ease = function(p){ return 1 - Math.pow(1 - p, 2.2); };
+  OA.smooth = function(p){ return p <= 0 ? 0 : p >= 1 ? 1 : p*p*(3 - 2*p); };
+  /* Nivel fraccionario para pasar de una etapa a la siguiente sin saltos: pausa breve y luego transición suave. */
+  OA.level = function(p, K){ if (p >= 1) return K; var u = p*K, j = Math.floor(u), fr = u - j; return j + (fr < 0.3 ? 0 : OA.smooth((fr - 0.3)/0.7)); };
+
+  function cssv(n){ return getComputedStyle(document.documentElement).getPropertyValue(n).trim(); }
+  function el(tag, cls){ var e = document.createElement(tag); if (cls) e.className = cls; return e; }
+  function setTex(node, tex, fb){
+    if (OA.mj && window.MathJax && MathJax.tex2svg) node.replaceChildren(MathJax.tex2svg(tex, {display:false}));
+    else node.textContent = fb != null ? fb : tex.replace(/\{,\}/g, ',');
+  }
+
+  function Inst(stage, name, def){
+    var I = this; I.def = def; I.v = {}; I.labels = {}; I.inputs = {};
+    I.playing = false; I.auto = false; I.elapsed = 0; /* regla de Óscar (23-nov): no parte sola fuera de la vista; parte desde el paso 1 cuando el alumno llega a ella */ I.t0 = null; I.lastR = 0; I.w = 600; I.h = 600;
+    var W = def.world, aspect = def.aspect || 1;
+
+    var plot = el('div', 'plot');
+    I.cv = el('canvas'); I.cv.width = 800; I.cv.height = Math.round(800*aspect);
+    I.cv.style.aspectRatio = '1 / ' + aspect;
+    I.cv.setAttribute('role', 'img'); I.cv.setAttribute('aria-label', def.aria || 'Animación');
+    I.ctx = I.cv.getContext('2d'); plot.appendChild(I.cv);
+    (def.labels || []).forEach(function(l){
+      var s = el('span', 'lab' + (l[3] ? ' ' + l[3] : '')); s.dataset.tex = l[1]; s.dataset.fb = l[2];
+      s.textContent = l[2]; I.labels[l[0]] = s; plot.appendChild(s);
+    });
+    I.cap = el('div', 'caption'); I.cap.setAttribute('aria-live', 'polite');
+    I.ro = el('div', 'readout');
+    var legend = el('div', 'legend'); legend.innerHTML = def.legend || '';
+    var controls = el('div', 'controls');
+    (def.sliders || []).forEach(function(s){
+      var lab = el('label'), inp = el('input'), id = 'oa-' + name + '-' + s.id;
+      lab.setAttribute('for', id); lab.appendChild(document.createTextNode('\\(' + s.tex + '\\) '));
+      inp.type = 'range'; inp.id = id; inp.min = s.min; inp.max = s.max; inp.step = s.step; inp.value = s.value;
+      I.v[s.id] = s.value; I.inputs[s.id] = inp; lab.appendChild(inp); controls.appendChild(lab);
+      inp.addEventListener('input', function(){ I.pause(); I.v[s.id] = parseFloat(inp.value); if (def.onInput) def.onInput(I.v, s.id); I.elapsed = 0; I.render(true); });
+    });
+    var btns = el('div', 'btns');
+    I.playBtn = el('button'); I.playBtn.type = 'button'; I.playBtn.id = 'oa-' + name + '-play';
+    var resetBtn = el('button', 'ghost'); resetBtn.type = 'button'; resetBtn.id = 'oa-' + name + '-reset'; resetBtn.textContent = 'Reiniciar';
+    btns.appendChild(I.playBtn); btns.appendChild(resetBtn); controls.appendChild(btns);
+    stage.replaceChildren(plot, I.cap, I.ro, legend, controls);
+
+    var c = I.ctx;
+    var S = I.S = {
+      W: W, C: {}, w: I.w, h: I.h, ctx: c,
+      X: function(x){ return (x - W.x0)/(W.x1 - W.x0)*I.w; },
+      Y: function(y){ return I.h - (y - W.y0)/(W.y1 - W.y0)*I.h; },
+      style: function(o){ o = o || {}; c.strokeStyle = o.color || S.C.ink; c.lineWidth = o.width || 1.5; c.setLineDash(o.dash || []); },
+      line: function(x1,y1,x2,y2,o){ S.style(o); c.beginPath(); c.moveTo(S.X(x1),S.Y(y1)); c.lineTo(S.X(x2),S.Y(y2)); c.stroke(); },
+      pline: function(x1,y1,x2,y2,o){ S.style(o); c.beginPath(); c.moveTo(x1,y1); c.lineTo(x2,y2); c.stroke(); },
+      curve: function(fn, x0, x1, o){
+        o = o || {}; S.style(o); var n = o.n || 400, first = true; c.beginPath();
+        for (var i = 0; i <= n; i++){ var x = x0 + (x1 - x0)*i/n, y = fn(x); if (!isFinite(y)){ first = true; continue; }
+          if (first){ c.moveTo(S.X(x),S.Y(y)); first = false; } else c.lineTo(S.X(x),S.Y(y)); }
+        c.stroke();
+      },
+      dot: function(x,y,color){ c.setLineDash([]); c.beginPath(); c.arc(S.X(x),S.Y(y),6,0,Math.PI*2); c.fillStyle = color; c.fill(); c.lineWidth = 2; c.strokeStyle = S.C.bg; c.stroke(); },
+      ring: function(x,y,color){ c.setLineDash([]); c.beginPath(); c.arc(S.X(x),S.Y(y),6,0,Math.PI*2); c.fillStyle = S.C.bg; c.fill(); c.lineWidth = 2.5; c.strokeStyle = color; c.stroke(); },
+      guide: function(x,y){ var o = {color:S.C.muted, width:1, dash:[3,4]}; S.line(x,y,x,0,o); S.line(x,y,0,y,o); },
+      bracketX: function(xa, xb, off){ var by = S.Y(0) + (off || 36), o = {color:S.C.rise, width:1.5};
+        S.pline(S.X(xa),by,S.X(xb),by,o); S.pline(S.X(xa),by-5,S.X(xa),by+1,o); S.pline(S.X(xb),by-5,S.X(xb),by+1,o); },
+      poly: function(pts, o){
+        o = o || {}; c.beginPath();
+        pts.forEach(function(p, i){ if (i) c.lineTo(S.X(p[0]),S.Y(p[1])); else c.moveTo(S.X(p[0]),S.Y(p[1])); });
+        if (!o.open) c.closePath();
+        if (o.fill){ c.globalAlpha = o.alpha || 0.25; c.fillStyle = o.fill; c.fill(); c.globalAlpha = 1; }
+        if (o.color){ S.style(o); c.stroke(); }
+      },
+      area: function(fn, x0, x1, o){
+        o = o || {}; var n = o.n || 200, base = o.base || function(){ return 0; }, pts = [], i, x;
+        for (i = 0; i <= n; i++){ x = x0 + (x1 - x0)*i/n; pts.push([x, fn(x)]); }
+        for (i = n; i >= 0; i--){ x = x0 + (x1 - x0)*i/n; pts.push([x, base(x)]); }
+        S.poly(pts, o);
+      },
+      arc: function(x, y, rpx, a0, a1, o){ S.style(o); c.beginPath(); c.arc(S.X(x), S.Y(y), rpx, -a0, -a1, true); c.stroke(); },
+      out: function(id, px, py, dx, dy, show, gap){
+        gap = gap || 8; var lw = S.labW(id);
+        if (dx >= 0) px = Math.min(px, I.w - lw - gap - 4); else px = Math.max(px, lw + gap + 4);
+        S.lab(id, px + (dx >= 0 ? gap : -gap), py + (dy >= 0 ? -gap : gap), dx >= 0 ? 0 : -100, dy >= 0 ? -100 : 0, show);
+      },
+      axes: function(a){
+        var i, g = {color:S.C.grid, width:1};
+        if (a.full){
+          (a.gx || []).forEach(function(x){ S.line(x,W.y0,x,W.y1,g); });
+          (a.gy || []).forEach(function(y){ S.line(W.x0,y,W.x1,y,g); });
+          c.fillStyle = S.C.muted; c.font = '11px "Source Sans 3", system-ui, sans-serif';
+          c.textAlign = 'center'; c.textBaseline = 'bottom';
+          (a.gx || []).forEach(function(x){ c.fillText(String(x), S.X(x), I.h - 3); });
+          c.textAlign = 'left'; c.textBaseline = 'middle';
+          (a.gy || []).forEach(function(y){ c.fillText(String(y), 4, S.Y(y)); });
+          var af = {color:S.C.muted, width:1.5};
+          S.line(W.x0,0,W.x1,0,af); S.line(0,W.y0,0,W.y1,af); return;
+        }
+        (a.gx || []).forEach(function(x){ S.line(x,0,x,W.y1,g); });
+        (a.gy || []).forEach(function(y){ S.line(W.x0,y,W.x1,y,g); });
+        c.fillStyle = S.C.muted; c.font = '11px "Source Sans 3", system-ui, sans-serif';
+        c.textAlign = 'center'; c.textBaseline = 'bottom';
+        (a.gx || []).forEach(function(x){ c.fillText(String(x), S.X(x), I.h - 3); });
+        c.textAlign = 'left'; c.textBaseline = 'middle';
+        (a.gy || []).forEach(function(y){ c.fillText(String(y), 4, S.Y(y)); });
+        var ax = {color:S.C.muted, width:1.5};
+        S.line(W.x0,0,W.x1,0,ax); S.line(0,0,0,W.y1,ax); S.pline(S.X(0),S.Y(0),S.X(0),S.Y(0)+6,ax);
+      },
+      lab: function(id, px, py, ax, ay, show){
+        var e = I.labels[id]; if (!e) return;
+        e.style.transform = 'translate(' + px.toFixed(1) + 'px,' + py.toFixed(1) + 'px) translate(' + ax + '%,' + ay + '%)';
+        e._op = show ? 1 : 0; /* la visibilidad se aplica una sola vez, al final del dibujo: así un rótulo no titila si en el mismo cuadro se oculta y se vuelve a mostrar */
+      },
+      labW: function(id){ return I.labels[id] ? I.labels[id].offsetWidth : 0; }
+    };
+
+    I.resize = function(){
+      var r = I.cv.getBoundingClientRect(); if (!r.width) return;
+      var dpr = window.devicePixelRatio || 1; I.w = r.width; I.h = r.width*aspect;
+      I.cv.width = Math.round(I.w*dpr); I.cv.height = Math.round(I.h*dpr);
+      c.setTransform(dpr,0,0,dpr,0,0); I.render(true);
+    };
+    I.render = function(force){
+      S.C = {bg:cssv('--bg'), ink:cssv('--ink'), muted:cssv('--muted'), grid:cssv('--line'),
+             sec:cssv('--secant'), rise:cssv('--rise'), tan:cssv('--tangent'), alt:cssv('--alt')};
+      S.w = I.w; S.h = I.h; c.setLineDash([]); c.lineCap = 'butt';
+      c.clearRect(0,0,I.w,I.h); c.fillStyle = S.C.bg; c.fillRect(0,0,I.w,I.h);
+      def.draw(S, I.v);
+      Object.keys(I.labels).forEach(function(k){ var e = I.labels[k]; if (e._op != null && e._op !== e._cur){ e._cur = e._op; e.style.transition = 'none'; e.style.opacity = e._op; } });
+      var now = performance.now(); if (!force && now - I.lastR < 100) return; I.lastR = now;
+      if (def.caption){
+        var cp = def.caption(I.v), ck = (typeof cp === 'string' ? cp : cp.join('|')) + (OA.mj ? '#1' : '#0');
+        if (I.capKey !== ck){
+          I.capKey = ck;
+          if (typeof cp === 'string'){ if (cp.indexOf('\\(') < 0) I.cap.textContent = cp; /* regla E1: las expresiones de la frase van dibujadas; se escriben entre \( y \) */
+            else { I.cap.textContent = ''; cp.split(/\\\((.+?)\\\)/).forEach(function(t, i){ if (i % 2){ var cx = document.createElement('span'); cx.className = 'captex'; setTex(cx, t, t.replace(/\\[a-zA-Z]+|[{}]/g, '')); I.cap.appendChild(cx); } else if (t) I.cap.appendChild(document.createTextNode(t)); }); } }
+          else { I.cap.textContent = cp[0]; var cs = document.createElement('span'); cs.className = 'captex'; setTex(cs, cp[1], cp[2]); I.cap.appendChild(cs); if (cp[3]) I.cap.appendChild(document.createTextNode(cp[3])); }
+        }
+      }
+      var rows = def.readout ? def.readout(I.v) : [], rk = JSON.stringify(rows) + (OA.mj ? '#1' : '#0');
+      if (rk !== I.roKey && (force || !I.playing || !I.roT || now - I.roT > 600)){ I.roKey = rk; I.roT = now; /* la cuenta de abajo solo se vuelve a escribir cuando cambia: no titila */
+        I.ro.replaceChildren.apply(I.ro, rows.map(function(t){ var d = el('div', t[0]); setTex(d, t[1]); return d; })); }
+    };
+    I.typesetLabels = function(){ Object.keys(I.labels).forEach(function(k){ var e = I.labels[k]; setTex(e, e.dataset.tex, e.dataset.fb); }); };
+    I.pause = function(){ I.playing = false; I.t0 = null; I.playBtn.textContent = 'Reproducir'; };
+    I.play = function(){ I.playing = true; I.t0 = null; I.playBtn.textContent = 'Pausar'; };
+    I.apply = function(p){ def.anim.apply(p, I.v); Object.keys(I.inputs).forEach(function(k){ I.inputs[k].value = I.v[k]; }); };
+    I.tick = function(ts){
+      if (!I.playing || !I.cv.offsetParent) { I.t0 = null; return; }
+      if (I.t0 === null) I.t0 = ts - I.elapsed;
+      I.elapsed = ts - I.t0;
+      /* regla de Óscar (23-nov): al terminar, la animación se queda en su estado final, con todo a la vista; no se borra ni vuelve a empezar sola */
+      if (I.elapsed >= def.anim.run){ I.apply(1); I.render(true); I.elapsed = 0; I.pause(); return; }
+      I.apply(I.elapsed/def.anim.run); I.render(false);
+    };
+    I.playBtn.addEventListener('click', function(){ if (I.playing) I.pause(); else I.play(); });
+    resetBtn.addEventListener('click', function(){ I.elapsed = 0; I.t0 = null; I.apply(0); I.render(true); });
+    I.playBtn.textContent = I.playing ? 'Pausar' : 'Reproducir';
+    I.apply(reduce ? (def.anim.still || 0.3) : 0);
+    if (window.ResizeObserver) new ResizeObserver(I.resize).observe(I.cv); else window.addEventListener('resize', I.resize);
+    if (!reduce && window.IntersectionObserver) new IntersectionObserver(function(es){ es.forEach(function(e){
+      if (e.isIntersecting && e.intersectionRatio >= 0.5){ if (!I.auto){ I.auto = true; I.elapsed = 0; I.apply(0); I.play(); } else if (I.away){ I.away = false; I.play(); } }
+      else if (I.playing && !e.isIntersecting){ I.away = true; I.pause(); } }); }, {threshold:[0, 0.5]}).observe(I.cv);
+    else if (!reduce) I.playing = true;
+  }
+
+  function renderAll(){ OA.insts.forEach(function(i){ i.render(true); }); }
+  function showSheet(a){
+    a.hidden = false;
+    if (OA.mj && !a.dataset.ts){ a.dataset.ts = '1'; MathJax.typesetPromise([a]).then(function(){ OA.insts.forEach(function(i){ i.resize(); }); }); }
+    OA.insts.forEach(function(i){ i.resize(); });
+  }
+  function route(){
+    var sheets = [].slice.call(document.querySelectorAll('article.sheet'));
+    var id = location.hash.slice(1), target = null;
+    sheets.forEach(function(a){ if (a.id === id) target = a; });
+    if (!target) target = sheets[0];
+    sheets.forEach(function(a){ if (a !== target) a.hidden = true; });
+    [].forEach.call(document.querySelectorAll('.lote a'), function(l){
+      if (l.getAttribute('href') === '#' + target.id) l.setAttribute('aria-current', 'page'); else l.removeAttribute('aria-current');
+    });
+    showSheet(target); window.scrollTo(0, 0);
+  }
+  OA.mathReady = function(){
+    OA.mj = true;
+    OA.insts.forEach(function(i){ i.typesetLabels(); });
+    var nav = document.querySelector('.lote'); if (nav) MathJax.typesetPromise([nav]);
+    [].forEach.call(document.querySelectorAll('article.sheet'), function(a){ if (!a.hidden) showSheet(a); });
+    renderAll();
+  };
+  OA.boot = function(){
+    [].forEach.call(document.querySelectorAll('.stage[data-scene]'), function(st){
+      var name = st.dataset.scene, def = OA.scenes[name]; if (def) OA.insts.push(new Inst(st, name, def));
+    });
+    if (document.querySelectorAll('article.sheet').length > 1){ route(); window.addEventListener('hashchange', route); }
+    else [].forEach.call(document.querySelectorAll('article.sheet'), showSheet);
+    if (window.matchMedia) window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', renderAll);
+    new MutationObserver(renderAll).observe(document.documentElement, {attributes:true, attributeFilter:['data-theme']});
+    (function loop(ts){ OA.insts.forEach(function(i){ i.tick(ts || 0); }); requestAnimationFrame(loop); })();
+    if (window.__mjReady) OA.mathReady();
+  };
+})();
+
+/* utilidades comunes del lote 23 */
+function oaTxt(S){ var c = S.ctx, C = S.C; return function(tx, px, py, al, cc){ c.font = '600 12px "Source Sans 3", system-ui, sans-serif'; var w = c.measureText(tx).width + 8, xb = al === 'left' ? px - 4 : al === 'right' ? px - w + 4 : px - w/2; c.fillStyle = 'rgba(255,255,255,0.88)'; c.fillRect(xb, py - 9, w, 18); c.fillStyle = cc || C.ink; c.textAlign = al || 'center'; c.textBaseline = 'middle'; c.fillText(tx, px, py); }; }
+function oaDec(x, d){ return x.toFixed(d).replace('.', ',').replace('-', '−'); }
+function oaPar(S, fx, fy, a, b, col, w){ var c = S.ctx, i, t, n = 240; c.strokeStyle = col; c.lineWidth = w || 2.6; c.setLineDash([]); c.beginPath(); for (i = 0; i <= n; i++){ t = a + (b - a)*i/n; if (i) c.lineTo(S.X(fx(t)), S.Y(fy(t))); else c.moveTo(S.X(fx(t)), S.Y(fy(t))); } c.stroke(); }
+/* utilidades del lote 28 (determinantes) */
+function dtSuave(t){ t = Math.max(0, Math.min(1, t)); return t*t*(3 - 2*t); }
+function dtFlecha(S, x0, y0, x1, y1, col, w){ var c = S.ctx, ax = S.X(x0), ay = S.Y(y0), bx = S.X(x1), by = S.Y(y1), d = Math.hypot(bx - ax, by - ay), ux, uy; if (d < 2) return; ux = (bx - ax)/d; uy = (by - ay)/d;
+  c.strokeStyle = col; c.lineWidth = w || 2; c.setLineDash([]); c.beginPath(); c.moveTo(ax, ay); c.lineTo(bx - ux*6, by - uy*6); c.stroke();
+  c.fillStyle = col; c.beginPath(); c.moveTo(bx, by); c.lineTo(bx - ux*9 - uy*4, by - uy*9 + ux*4); c.lineTo(bx - ux*9 + uy*4, by - uy*9 - ux*4); c.closePath(); c.fill(); }
+function dtEtq(S, PZ){ var on = {}; return { L:function(id, x, y, ax, dx, dy){ on[id] = 1; S.lab(id, S.X(x) + (dx || 0), S.Y(y) + (dy || 0), ax == null ? -50 : ax, -50, true); }, fin:function(){ PZ.forEach(function(e){ if (!on[e[0]]) S.lab(e[0], 0, 0, 0, 0, false); }); } }; }
+/* registro acumulado: la expresión de cada paso queda escrita, numerada, y se acumula hacia abajo */
+function oaReg(S, k, n, xw, yw, FILA){ var c = S.ctx, C = S.C, x0 = S.X(xw), y0 = S.Y(yw), i, act;
+  c.font = '600 11.5px "Source Sans 3", system-ui, sans-serif'; c.fillStyle = C.muted || '#6b6b6b'; c.textAlign = 'left'; c.textBaseline = 'middle'; c.fillText('Paso a paso, lo que se va obteniendo:', x0, y0 - 26);
+  for (i = 0; i < n; i++){ if (i >= k){ S.lab('R' + (i + 1), 0, 0, 0, 0, false); continue; } act = i === k - 1;
+    c.beginPath(); c.arc(x0 + 9, y0 + FILA[i], 9, 0, 6.2832); c.fillStyle = act ? C.rise : 'rgba(0,0,0,0.08)'; c.fill();
+    c.font = '700 11px "Source Sans 3", system-ui, sans-serif'; c.fillStyle = act ? '#fff' : C.ink; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('' + (i + 1), x0 + 9, y0 + FILA[i] + 0.5);
+    S.lab('R' + (i + 1), x0 + 25, y0 + FILA[i], 0, -50, true); } }
+/* lectura con todos los pasos, uno bajo el otro, en un solo bloque (no se reparte en columnas) */
+function dtPasos(ls){ return [['', '\\begin{aligned}' + ls.map(function(l, i){ return '&\\textbf{' + (i + 1) + '.}\\ \\ ' + l; }).join('\\\\[5pt]') + '\\end{aligned}']]; }
+/* franja superior «Qué muestra»: toda animación dice, arriba, qué quiere mostrar (ley de Óscar, 22-nov) */
+function dtQue(S, l1, l2){ var c = S.ctx, C = S.C, x = S.X(S.world ? S.world.x0 : 0), F = '"Source Sans 3", system-ui, sans-serif', x0 = 8, y0 = 6, w = c.canvas.clientWidth ? c.canvas.clientWidth - 16 : 324, h = l2 ? 44 : 26;
+  c.fillStyle = 'rgba(31,93,134,0.08)'; c.fillRect(x0, y0, w, h); c.fillStyle = C.sec; c.fillRect(x0, y0, 3, h);
+  c.textAlign = 'left'; c.textBaseline = 'middle'; c.font = '700 12px ' + F; c.fillStyle = C.sec; c.fillText('Qué muestra:', x0 + 9, y0 + 13); var tw = c.measureText('Qué muestra: ').width;
+  c.font = '600 12px ' + F; c.fillStyle = C.ink; c.fillText(l1, x0 + 9 + tw, y0 + 13); if (l2) c.fillText(l2, x0 + 9, y0 + 31); }
+/* utilidades del lote 29 (límites): gráficas de funciones dentro de un marco del lienzo */
+/* marco: el rectángulo del mundo [wx, wx+ww] × [wy, wy+wh] muestra la ventana matemática [x0, x1] × [y0, y1] */
+function lmMarco(wx, wy, ww, wh, x0, x1, y0, y1){ return { x0:x0, x1:x1, y0:y0, y1:y1, gx:function(x){ return wx + (x - x0)*ww/(x1 - x0); }, gy:function(y){ return wy + (y - y0)*wh/(y1 - y0); } }; }
+/* redondeo a 2 decimales (los datos de una lectura numérica se redondean primero y se calcula con esos) */
+function lmR2(z){ return Math.round(z*100)/100; }
+/* número en TeX con coma decimal y sin ceros de relleno (hasta d decimales); lmP lo pone entre paréntesis si es negativo */
+function lmN(z, d){ var s = (Math.round(z*Math.pow(10, d == null ? 2 : d))/Math.pow(10, d == null ? 2 : d)).toFixed(d == null ? 2 : d); if (s.indexOf('.') >= 0) s = s.replace(/0+$/, '').replace(/\.$/, ''); if (Number(s) === 0) s = '0'; return s.replace('.', '{,}'); }
+function lmP(z, d){ var s = lmN(z, d); return s.charAt(0) === '-' ? '(' + s + ')' : s; }
+/* el mismo número como texto plano para el lienzo (coma decimal, signo menos tipográfico) */
+function lmT(z, d){ return lmN(z, d).replace('{,}', ',').replace('-', '−'); }
+/* frase en el lienzo (solo frases y números; las expresiones van como etiquetas TeX) */
+function lmTxt(S, t, xw, yw, col, al, peso){ var c = S.ctx; c.font = (peso || '600') + ' 12.5px "Source Sans 3", system-ui, sans-serif'; c.fillStyle = col || S.C.ink; c.textAlign = al || 'left'; c.textBaseline = 'middle'; c.fillText(t, S.X(xw), S.Y(yw)); }
+/* número chico junto a un eje, en coordenadas del marco, corrido (dx, dy) píxeles */
+function lmNum(S, M, t, x, y, dx, dy, col, al){ var c = S.ctx; c.font = '600 10.5px "Source Sans 3", system-ui, sans-serif'; c.fillStyle = col || S.C.muted || '#6b6b6b'; c.textAlign = al || 'center'; c.textBaseline = 'middle'; c.fillText(t, S.X(M.gx(x)) + (dx || 0), S.Y(M.gy(y)) + (dy || 0)); }
+/* ejes finos con marcas y números; o = {dx, dy: paso de las marcas (1 por defecto), sx, sy: listas de valores que NO se numeran} */
+function lmEjes(S, M, o){ o = o || {}; var c = S.ctx, C = S.C, dx = o.dx || 1, dy = o.dy || 1, i, sx = o.sx || [], sy = o.sy || [], X0 = S.X(M.gx(M.x0)), X1 = S.X(M.gx(M.x1)), Y0 = S.Y(M.gy(M.y0)), Y1 = S.Y(M.gy(M.y1)), ox = S.X(M.gx(0)), oy = S.Y(M.gy(0));
+  c.setLineDash([]); c.strokeStyle = C.ink; c.lineWidth = 1; c.beginPath(); c.moveTo(X0, oy); c.lineTo(X1, oy); c.moveTo(ox, Y0); c.lineTo(ox, Y1); c.stroke();
+  c.fillStyle = C.ink; c.beginPath(); c.moveTo(X1 + 5, oy); c.lineTo(X1 - 2, oy - 3); c.lineTo(X1 - 2, oy + 3); c.closePath(); c.fill(); c.beginPath(); c.moveTo(ox, Y1 - 5); c.lineTo(ox - 3, Y1 + 2); c.lineTo(ox + 3, Y1 + 2); c.closePath(); c.fill();
+  for (i = Math.ceil(M.x0/dx - 1e-9); i*dx <= M.x1 - dx*0.2; i++) if (i){ c.beginPath(); c.moveTo(S.X(M.gx(i*dx)), oy - 3); c.lineTo(S.X(M.gx(i*dx)), oy + 3); c.stroke(); if (sx.indexOf(i*dx) < 0) lmNum(S, M, lmT(i*dx, 2), i*dx, 0, 0, 11); }
+  for (i = Math.ceil(M.y0/dy - 1e-9); i*dy <= M.y1 - dy*0.2; i++) if (i){ c.beginPath(); c.moveTo(ox - 3, S.Y(M.gy(i*dy))); c.lineTo(ox + 3, S.Y(M.gy(i*dy))); c.stroke(); if (sy.indexOf(i*dy) < 0) lmNum(S, M, lmT(i*dy, 2), 0, i*dy, -7, 0, null, 'right'); } }
+/* curva y = f(x) entre a y b, recortada al marco; dash opcional */
+function lmCurva(S, M, f, a, b, col, w, dash){ var c = S.ctx, i, n = 200, x, y, pen = false; if (b <= a) return; c.strokeStyle = col; c.lineWidth = w || 2; c.setLineDash(dash || []); c.beginPath();
+  for (i = 0; i <= n; i++){ x = a + (b - a)*i/n; y = f(x); if (!isFinite(y) || y < M.y0 - 1e-9 || y > M.y1 + 1e-9){ pen = false; continue; } if (pen) c.lineTo(S.X(M.gx(x)), S.Y(M.gy(y))); else { c.moveTo(S.X(M.gx(x)), S.Y(M.gy(y))); pen = true; } }
+  c.stroke(); c.setLineDash([]); }
+/* punto de la gráfica: lleno (la función vale eso) o hueco (ahí la gráfica no tiene punto); r en píxeles */
+function lmPunto(S, M, x, y, col, hueco, r){ var c = S.ctx; c.setLineDash([]); c.beginPath(); c.arc(S.X(M.gx(x)), S.Y(M.gy(y)), r || 3.2, 0, 6.2832); if (hueco){ c.fillStyle = S.C.bg || '#fff'; c.fill(); c.lineWidth = 1.6; c.strokeStyle = col; c.stroke(); } else { c.fillStyle = col; c.fill(); } }
+/* segmento punteado en coordenadas del marco (guías hacia los ejes, rectas x = a, y = L) */
+function lmSeg(S, M, xa, ya, xb, yb, col, w, dash){ var c = S.ctx; c.strokeStyle = col; c.lineWidth = w || 1; c.setLineDash(dash === 0 ? [] : (dash || [3, 3])); c.beginPath(); c.moveTo(S.X(M.gx(xa)), S.Y(M.gy(ya))); c.lineTo(S.X(M.gx(xb)), S.Y(M.gy(yb))); c.stroke(); c.setLineDash([]); }
+/* guías punteadas de un punto (x, y) a los dos ejes; al = cuánto han aparecido (0 a 1) */
+function lmGuia(S, M, x, y, col, al){ al = al == null ? 1 : al; if (al <= 0) return; lmSeg(S, M, x, 0, x, y*al, col, 1); if (al >= 1) lmSeg(S, M, x, y, 0, y, col, 1); }
+/* flecha en coordenadas del marco, corrida (dx, dy) píxeles (para «acercarse» a lo largo de un eje) */
+function lmFlecha(S, M, xa, ya, xb, yb, col, w, dx, dy){ var kx = (S.W.x1 - S.W.x0)/S.w, ky = (S.W.y1 - S.W.y0)/S.h; dx = (dx || 0)*kx; dy = -(dy || 0)*ky; dtFlecha(S, M.gx(xa) + dx, M.gy(ya) + dy, M.gx(xb) + dx, M.gy(yb) + dy, col, w || 1.6); }
+/* etiqueta TeX en coordenadas del marco (T = dtEtq(S, PZ)) */
+function lmEtq(T, M, id, x, y, ax, dx, dy){ T.L(id, M.gx(x), M.gy(y), ax, dx, dy); }
+/* fondo bajo una etiqueta TeX (tapa las guías que le pasen por detrás); mismos argumentos que lmEtq, se llama antes */
+function lmFondo(S, M, id, x, y, ax, dx, dy){ var c = S.ctx, w = S.labW(id), px = S.X(M.gx(x)) + (dx || 0), py = S.Y(M.gy(y)) + (dy || 0), l = px + (ax == null ? -50 : ax)/100*w; if (!w) return; c.globalAlpha = 0.88; c.fillStyle = S.C.bg || '#fff'; c.fillRect(l - 3, py - 9, w + 6, 18); c.globalAlpha = 1; }
+/* utilidades del lote 30 (propiedades de límites): dos marcos lado a lado, frases con fondo y notas bajo los marcos */
+/* frase corta con fondo, en coordenadas del marco M, corrida (dx, dy) píxeles */
+function prFr(S, M, t, x, y, dx, dy, col, al){ var c = S.ctx; c.font = '600 11px "Source Sans 3", system-ui, sans-serif'; c.textBaseline = 'middle'; c.textAlign = al || 'left'; var w = c.measureText(t).width, px = S.X(M.gx(x)) + (dx || 0), py = S.Y(M.gy(y)) + (dy || 0), l = al === 'right' ? px - w : (al === 'center' ? px - w/2 : px); c.globalAlpha = 0.9; c.fillStyle = S.C.bg || '#fff'; c.fillRect(l - 2, py - 7, w + 4, 14); c.globalAlpha = 1; c.fillStyle = col; c.fillText(t, px, py); }
+/* nota bajo los marcos, en coordenadas del mundo; devuelve su ancho en píxeles (para poner una etiqueta TeX a continuación) */
+function prNota(S, t, xw, yw, col){ var c = S.ctx; c.font = '600 12px "Source Sans 3", system-ui, sans-serif'; c.textBaseline = 'middle'; c.textAlign = 'left'; c.fillStyle = col; c.fillText(t, S.X(xw), S.Y(yw)); return c.measureText(t).width; }
+/* anillo alrededor de un punto del marco (para destacar un punto sin taparlo) */
+function prAnillo(S, M, x, y, col, r){ var c = S.ctx; c.setLineDash([]); c.strokeStyle = col; c.lineWidth = 1.4; c.beginPath(); c.arc(S.X(M.gx(x)), S.Y(M.gy(y)), r || 7, 0, 6.2832); c.stroke(); }
+/* las dos líneas de texto del paso y el contador «paso k de N», sobre el registro */
+function prPie(S, k, N, TXT, yT, yR){ var c = S.ctx; lmTxt(S, TXT[k - 1][0], -1.2, yT); lmTxt(S, TXT[k - 1][1], -1.2, yT - 21/(S.X(1) - S.X(0))); c.font = '600 11px "Source Sans 3", system-ui, sans-serif'; c.fillStyle = S.C.muted || '#6b6b6b'; c.textAlign = 'right'; c.textBaseline = 'middle'; c.fillText('paso ' + k + ' de ' + N, S.X(5.2), S.Y(yR) - 26); }
+/* L30 H10 · límites indefinidos por sustitución directa: f(x) = (x + 1)/(x − 2) en el lugar 2. Al reemplazar, el numerador da 3 y el denominador da 0: la división queda indefinida. Cerca de 2 los valores superan cualquier tope (a la derecha suben, a la izquierda bajan) y no hay límite. Tres escenas: la idea por pasos (ind-idea), el tope K y su banda (ind-tope) y x que se mueve hacia el 2 (ind-vivo, número ↔ figura) */
+function inF(x){ return (x + 1)/(x - 2); }
+/* vista ampliada 1,5 ≤ x ≤ 2,5: eje x con una marca por décima y, a la izquierda, una escala de alturas (el eje y de verdad, x = 0, queda fuera de la vista). Los números del eje x van sobre el eje a la izquierda de 2 y bajo el eje a la derecha: así no los cruza la curva. o = {dy: paso de la escala de alturas, xn: décimas que se numeran} */
+function inEjes(S, M, o){ o = o || {}; var c = S.ctx, C = S.C, i, y, dy = o.dy || 10, X0 = S.X(M.gx(M.x0)), X1 = S.X(M.gx(M.x1)), Y0 = S.Y(M.gy(M.y0)), Y1 = S.Y(M.gy(M.y1)), oy = S.Y(M.gy(0));
+  c.setLineDash([]); c.strokeStyle = C.ink; c.lineWidth = 1; c.beginPath(); c.moveTo(X0, oy); c.lineTo(X1, oy); c.moveTo(X0, Y0); c.lineTo(X0, Y1); c.stroke();
+  c.fillStyle = C.ink; c.beginPath(); c.moveTo(X1 + 5, oy); c.lineTo(X1 - 2, oy - 3); c.lineTo(X1 - 2, oy + 3); c.closePath(); c.fill(); c.beginPath(); c.moveTo(X0, Y1 - 5); c.lineTo(X0 - 3, Y1 + 2); c.lineTo(X0 + 3, Y1 + 2); c.closePath(); c.fill();
+  for (i = 16; i <= 24; i++){ c.strokeStyle = C.ink; c.beginPath(); c.moveTo(S.X(M.gx(i/10)), oy - 3); c.lineTo(S.X(M.gx(i/10)), oy + 3); c.stroke(); if (i !== 20 && (!o.xn || o.xn.indexOf(i) >= 0)) lmNum(S, M, lmT(i/10, 1), i/10, 0, 0, i < 20 ? -10 : 11); }
+  for (y = Math.ceil(M.y0/dy + 1e-9)*dy; y <= M.y1 - dy*0.2; y += dy){ c.strokeStyle = C.ink; c.beginPath(); c.moveTo(X0 - 3, S.Y(M.gy(y))); c.lineTo(X0 + 3, S.Y(M.gy(y))); c.stroke(); lmNum(S, M, lmT(y, 0), M.x0, y, -6, 0, null, 'right'); } }
+/* banda sobre el eje x (los lugares entre xa y xb), con extremos abiertos opcionales */
+function inBanda(S, M, xa, xb, col, ea, eb){ var c = S.ctx, y = S.Y(M.gy(0)); if (xb - xa < 1e-9) return; c.setLineDash([]); c.globalAlpha = 0.4; c.strokeStyle = col; c.lineWidth = 6; c.beginPath(); c.moveTo(S.X(M.gx(xa)), y); c.lineTo(S.X(M.gx(xb)), y); c.stroke(); c.globalAlpha = 1; if (ea) lmPunto(S, M, xa, 0, col, true, 2.6); if (eb) lmPunto(S, M, xb, 0, col, true, 2.6); }
+/* las dos partes de la gráfica dentro del marco: cada una llega justo hasta el borde (alturas ±ym); pa y pb dicen cuánto se ha dibujado de cada una (0 a 1) */
+function inGraf(S, M, ym, col, w, pa, pb){ var xr = 2 + 3/(ym - 1), xl = 2 - 3/(ym + 1); pa = pa == null ? 1 : pa; pb = pb == null ? 1 : pb;
+  if (pa > 0) lmCurva(S, M, inF, M.x0, M.x0 + (xl - M.x0)*pa, col, w); if (pb > 0) lmCurva(S, M, inF, xr + (M.x1 - xr)*(1 - pb), M.x1, col, w); }
+/* cota horizontal entre xa y xb, a la altura y: línea fina con una punta de flecha en cada extremo y dos líneas auxiliares cortas */
+function inCota(S, M, xa, xb, y, col){ var c = S.ctx, X0 = S.X(M.gx(xa)), X1 = S.X(M.gx(xb)), Y = S.Y(M.gy(y)), h = Math.min(4.5, (X1 - X0)/3); if (X1 - X0 < 3) return; c.setLineDash([]); c.strokeStyle = col; c.fillStyle = col; c.lineWidth = 1; c.beginPath(); c.moveTo(X0, Y); c.lineTo(X1, Y); c.moveTo(X0, Y - 5); c.lineTo(X0, Y + 5); c.moveTo(X1, Y - 5); c.lineTo(X1, Y + 5); c.stroke(); c.beginPath(); c.moveTo(X0, Y); c.lineTo(X0 + h, Y - h*0.55); c.lineTo(X0 + h, Y + h*0.55); c.closePath(); c.fill(); c.beginPath(); c.moveTo(X1, Y); c.lineTo(X1 - h, Y - h*0.55); c.lineTo(X1 - h, Y + h*0.55); c.closePath(); c.fill(); }
+/* número del eje x con un fondo claro (se dibuja al final, para que las líneas de la figura no lo crucen) */
+function inNumF(S, M, t, x, dx, dy){ var c = S.ctx, px = S.X(M.gx(x)) + dx, py = S.Y(M.gy(0)) + dy, w; c.font = '600 10.5px "Source Sans 3", system-ui, sans-serif'; w = c.measureText(t).width; c.globalAlpha = 0.88; c.fillStyle = S.C.bg || '#fff'; c.fillRect(px - w/2 - 1.5, py - 6, w + 3, 12); c.globalAlpha = 1; lmNum(S, M, t, x, 0, dx, dy); }
+/* nota bajo el marco: una frase y, a continuación, su expresión como rótulo TeX */
+function inNota(S, T, t, id, y, col){ var w = prNota(S, t, -1.2, y, col); T.L(id, -1.2, y, 0, w + 6, 0); }
+
+OA.scene('ind-idea', (function(){
+  var N = 7, Q = '\\\\&\\quad ', A = 2, YM = 35;
+  /* un solo marco: vista ampliada 1,5 ≤ x ≤ 2,5 y alturas entre −35 y 35 */
+  var M = lmMarco(-0.6, 2.3, 5.2, 4.5, 1.5, 2.5, -YM, YM);
+  var PZ = [['Q', '\\text{¿}\\lim_{x\\to 2}\\dfrac{x+1}{x-2}\\text{?}', '¿lím x→2 (x + 1)/(x − 2)?', 'pt'], ['F', '\\Longrightarrow\\ \\text{no existe}', '⟹ no existe', 'c-tan'],
+    ['EX', 'x', 'x', ''], ['EY', 'y', 'y', ''], ['XA', 'x=2', 'x = 2', ''], ['CF', 'y=\\dfrac{x+1}{x-2}', 'y = (x + 1)/(x − 2)', ''],
+    ['N1', '2+1=3', '2 + 1 = 3', 'diff'], ['N2', '2-2=0', '2 − 2 = 0', 'diff'], ['N3', '\\dfrac{3}{0}\\text{: indefinido}', '3/0: indefinido', 'diff'],
+    ['PD1', '(2{,}2;\\ 16)', '(2,2; 16)', 'c-alt'], ['PD2', '(2{,}1;\\ 31)', '(2,1; 31)', 'c-alt'],
+    ['PI1', '(1{,}8;\\ {-14})', '(1,8; −14)', 'c-sec'], ['PI2', '(1{,}9;\\ {-29})', '(1,9; −29)', 'c-sec'],
+    ['BL', '1{,}85', '1,85', 'c-tan'], ['BR', '2{,}15', '2,15', 'c-tan'], ['T10', '\\text{tope }10', 'tope 10', 'c-tan'], ['TM10', '-10', '−10', 'c-tan'],
+    ['N4', '0\\lt |x-2|\\lt 0{,}15\\ \\Rightarrow\\ |f(x)|\\gt 10', '0 < |x − 2| < 0,15 ⇒ |f(x)| > 10', 'c-tan'],
+    ['N5', '\\lim_{x\\to 2^{+}}f(x)=+\\infty', 'lím x→2⁺ f(x) = +∞', 'c-alt'], ['N6', '\\lim_{x\\to 2^{-}}f(x)=-\\infty', 'lím x→2⁻ f(x) = −∞', 'c-sec'],
+    ['N7', '\\text{no hay límite en }2', 'no hay límite en 2', 'c-tan'],
+    ['R1', 'f(x)=\\dfrac{x+1}{x-2};\\ \\ \\text{lugar: }2', 'f(x) = (x + 1)/(x − 2); lugar: 2', ''],
+    ['R2', '2+1=3;\\ \\ 2-2=0;\\ \\ \\dfrac{3}{0}\\text{ indefinido}', '2 + 1 = 3; 2 − 2 = 0; 3/0 indefinido', 'diff'],
+    ['R3', 'f(2{,}2)=16;\\ \\ f(2{,}1)=31:\\ \\text{sube}', 'f(2,2) = 16; f(2,1) = 31: sube', 'c-alt'],
+    ['R4', 'f(1{,}8)=-14;\\ \\ f(1{,}9)=-29:\\ \\text{baja}', 'f(1,8) = −14; f(1,9) = −29: baja', 'c-sec'],
+    ['R5', '0\\lt |x-2|\\lt 0{,}15\\ \\Rightarrow\\ |f(x)|\\gt 10', '0 < |x − 2| < 0,15 ⇒ |f(x)| > 10', 'c-tan'],
+    ['R6', '\\lim_{x\\to 2^{+}}f(x)=+\\infty;\\ \\ \\lim_{x\\to 2^{-}}f(x)=-\\infty', 'lím x→2⁺ f(x) = +∞; lím x→2⁻ f(x) = −∞', ''],
+    ['R7', '\\text{ningún número sirve: no hay límite en }2', 'ningún número sirve: no hay límite en 2', 'c-tan']];
+  var TXT = [['La gráfica tiene dos partes. Sobre el 2', 'no hay gráfica: ahí va la recta punteada.'],
+    ['Al reemplazar por 2, el numerador da 3', 'y el denominador da 0: no se puede dividir.'],
+    ['A la derecha del 2, mientras más cerca,', 'más alta la gráfica: sube sin tope.'],
+    ['A la izquierda del 2, mientras más cerca,', 'más abajo la gráfica: baja sin tope.'],
+    ['Se elige un tope, el 10. Dentro de la banda', 'burdeo, la gráfica pasa más allá del tope.'],
+    ['Por la derecha se escribe más infinito;', 'por la izquierda, menos infinito.'],
+    ['Los valores no se acercan a ningún número:', 'el límite en 2 no existe.']];
+  return {
+    world:{x0:-1.3, x1:5.3, y0:-8.0, y1:8.8}, aspect:16.8/6.6,
+    aria:'Arriba, una franja dice qué muestra: numerador 3 y denominador 0 en el 2; los valores no tienen tope y no hay límite. Animación en siete pasos con una gráfica en vista ampliada, para x entre 1,5 y 2,5 y alturas entre menos 35 y 35. Uno: la gráfica de f de x igual a x más 1, partido por x menos 2, tiene dos partes separadas por la recta vertical punteada x igual a 2; sobre esa recta no hay gráfica. Dos: bajo el dibujo se reemplaza x por 2: el numerador da 2 más 1, igual a 3; el denominador da 2 menos 2, igual a 0; queda 3 partido por 0, indefinido; un anillo naranjo marca el lugar 2 sobre el eje x. Tres: a la derecha de 2 aparecen los puntos 2,2 coma 16 y 2,1 coma 31, con una flecha verde hacia arriba: sube sin tope. Cuatro: a la izquierda aparecen los puntos 1,8 coma menos 14 y 1,9 coma menos 29, con una flecha azul hacia abajo: baja sin tope. Cinco: dos horizontales punteadas burdeo marcan las alturas 10 y menos 10, y una banda burdeo sobre el eje x marca los lugares entre 1,85 y 2,15: ahí el valor absoluto de f de x es mayor que 10. Seis: queda escrito que el límite por la derecha es más infinito y por la izquierda menos infinito. Siete: ningún número sirve, no hay límite en 2, y junto a la pregunta de arriba queda la respuesta: no existe. Bajo la figura, un registro numerado guarda lo obtenido en cada paso, sin borrar lo anterior.',
+    labels:PZ,
+    sliders:[{id:'paso', tex:'\\text{paso}', min:1, max:N, step:1, value:1}],
+    legend:'<span><i class="sw rise"></i> la sustitución directa en \\(2\\)</span><span><i class="sw alt"></i> a la derecha de \\(2\\)</span><span><i class="sw sec"></i> a la izquierda de \\(2\\)</span><span><i class="sw tan"></i> el tope, su banda y la conclusión</span>',
+    anim:{run:56000, hold:3000, still:1, apply:function(p, v){ var t = Math.min(N - 1e-6, p*N); v.q = p; v.paso = 1 + Math.floor(t); v.u = dtSuave((t - Math.floor(t))*1.4); }},
+    onInput:function(v){ v.q = null; v.u = 1; },
+    draw:function(S, v){
+      var k = Math.round(v.paso || 1), u = v.u == null ? 1 : v.u, C = S.C, T = dtEtq(S, PZ), a, b, mu = C.muted || '#6b6b6b';
+      function ap(n){ return k > n ? 1 : (k === n ? u : 0); } /* cuánto ha aparecido lo del paso n; nada se borra después */
+      function frase(t, x, y, dx, dy, col, al){ prFr(S, M, t, x, y, dx, dy, col, al); }
+      dtQue(S, 'numerador 3 y denominador 0 en el 2:', 'los valores no tienen tope y no hay límite.');
+      /* marco: eje x, escala de alturas y la vertical punteada x = 2, donde el denominador vale 0 */
+      inEjes(S, M); lmSeg(S, M, A, -YM, A, YM, mu, 1, [2, 4]);
+      lmEtq(T, M, 'EX', 2.5, 0, 0, 9, 0); lmEtq(T, M, 'EY', 1.5, YM, -50, 0, -13);
+      lmNum(S, M, '2', A, 0, -7, -10); lmNum(S, M, '0', 1.5, 0, -6, 0, null, 'right');
+      /* paso 5 (va debajo de la curva): el tope 10, con sus dos horizontales, y la banda de los lugares a menos de 0,15 de 2 */
+      a = ap(5);
+      if (a > 0){ lmSeg(S, M, 1.5, 10, 1.5 + Math.min(1, a*1.6), 10, C.tan, 1, [4, 3]); lmSeg(S, M, 1.5, -10, 1.5 + Math.min(1, a*1.6), -10, C.tan, 1, [4, 3]); }
+      if (a > 0.3){ b = Math.min(1, (a - 0.3)/0.5); inBanda(S, M, A - 0.15*b, A + 0.15*b, C.tan, b >= 1, b >= 1); }
+      if (a > 0.6){ lmEtq(T, M, 'T10', 1.5, 10, 0, 6, -9); lmEtq(T, M, 'TM10', 2.5, -10, -100, -3, 9); }
+      if (a > 0.85){ lmEtq(T, M, 'BL', A - 0.15, 0, -100, -2, 12); lmEtq(T, M, 'BR', A + 0.15, 0, 0, 2, -12); inNota(S, T, 'con el tope 10:', 'N4', 0.15, C.tan); }
+      /* paso 1: las dos partes de la gráfica, con su fórmula, y el rótulo de la vertical */
+      a = Math.min(1, ap(1)*1.6); inGraf(S, M, YM, C.ink, 2, a, a);
+      if (ap(1) > 0.6){ lmEtq(T, M, 'CF', 1.56, 27, 0); lmEtq(T, M, 'XA', A, YM, -100, -6, 10); frase('sobre el 2', A, 21, -6, 0, mu, 'right'); frase('no hay gráfica', A, 16.5, -6, 0, mu, 'right'); }   /* en dos líneas cortas: en un teléfono, una sola línea llegaba hasta la escala de alturas */
+      /* paso 2: la sustitución directa: numerador 3, denominador 0, cociente indefinido; el anillo marca el lugar 2 */
+      a = ap(2);
+      if (a > 0.15) inNota(S, T, 'numerador en 2:', 'N1', 1.8, C.rise);
+      if (a > 0.4) inNota(S, T, 'denominador en 2:', 'N2', 1.35, C.rise);
+      if (a > 0.7){ inNota(S, T, 'sustitución directa:', 'N3', 0.75, C.rise); prAnillo(S, M, A, 0, C.rise, 6); }
+      /* paso 3: a la derecha de 2, más cerca es más alto */
+      a = ap(3);
+      if (a > 0.1){ lmPunto(S, M, 2.2, 16, C.alt, false, 3.2); lmEtq(T, M, 'PD1', 2.2, 16, 0, 8, -9); }
+      if (a > 0.45){ lmPunto(S, M, 2.1, 31, C.alt, false, 3.2); lmEtq(T, M, 'PD2', 2.1, 31, 0, 8, 0); }
+      if (a > 0.6){ lmFlecha(S, M, 2.47, 20, 2.47, 20 + 13*Math.min(1, (a - 0.6)/0.4), C.alt, 1.5); frase('sube sin tope', 2.44, 25, 0, 0, C.alt, 'right'); }
+      /* paso 4: a la izquierda de 2, más cerca es más abajo */
+      a = ap(4);
+      if (a > 0.1){ lmPunto(S, M, 1.8, -14, C.sec, false, 3.2); lmEtq(T, M, 'PI1', 1.8, -14, -100, -8, 8); }
+      if (a > 0.45){ lmPunto(S, M, 1.9, -29, C.sec, false, 3.2); lmEtq(T, M, 'PI2', 1.9, -29, -100, -8, 6); }
+      if (a > 0.6){ lmFlecha(S, M, 1.54, -21, 1.54, -21 - 12*Math.min(1, (a - 0.6)/0.4), C.sec, 1.5); frase('baja sin tope', 1.57, -24.5, 0, 0, C.sec); }
+      /* paso 6: cómo se escribe el comportamiento de cada lado */
+      a = ap(6);
+      if (a > 0.2) inNota(S, T, 'por la derecha:', 'N5', -0.4, C.alt);
+      if (a > 0.6) inNota(S, T, 'por la izquierda:', 'N6', -0.95, C.sec);
+      /* paso 7: la conclusión; la respuesta queda junto a la pregunta */
+      a = ap(7);
+      if (a > 0.3) inNota(S, T, 'ningún número sirve:', 'N7', -1.45, C.tan);
+      T.L('Q', -1.2, 7.42, 0); if (k >= 7 && a > 0.5) T.L('F', 5.2, 7.42, -100);
+      prPie(S, k, N, TXT, -2.05, -3.6);
+      T.fin();
+      oaReg(S, k, N, -1.2, -3.6, [0, 34, 68, 102, 136, 170, 204]);
+    },
+    caption:function(v){ var k = Math.round(v.paso || 1); return 'Paso ' + k + '. ' + TXT[k - 1][0] + ' ' + TXT[k - 1][1]; },
+    readout:function(v){ var k = Math.round(v.paso || 1), R = [
+      'f(x)=\\dfrac{x+1}{x-2}' + Q + '\\text{numerador: }x+1' + Q + '\\text{denominador: }x-2' + Q + '\\text{lugar: }2' + Q + '\\text{pregunta: ¿hay límite en }2\\text{?}',
+      '\\text{sustitución directa:}' + Q + '\\text{se reemplaza }x\\text{ por }2' + Q + '\\text{numerador: }2+1=3' + Q + '\\text{denominador: }2-2=0' + Q + '\\text{queda }\\dfrac{3}{0}\\text{: no es ningún número,}' + Q + '\\text{porque todo número por }0\\text{ da }0' + Q + 'f(2)\\text{ no existe:}' + Q + '\\text{la sustitución queda indefinida}',
+      '\\text{a la derecha de }2\\text{, en }2{,}2:' + Q + '\\text{numerador: }2{,}2+1=3{,}2' + Q + '\\text{denominador: }2{,}2-2=0{,}2' + Q + 'f(2{,}2)=\\dfrac{3{,}2}{0{,}2}=16' + Q + '\\text{más cerca, en }2{,}1:' + Q + '\\text{numerador: }2{,}1+1=3{,}1' + Q + '\\text{denominador: }2{,}1-2=0{,}1' + Q + 'f(2{,}1)=\\dfrac{3{,}1}{0{,}1}=31' + Q + '\\text{más cerca de }2\\text{, más alto: sube}',
+      '\\text{a la izquierda de }2\\text{, en }1{,}8:' + Q + '\\text{numerador: }1{,}8+1=2{,}8' + Q + '\\text{denominador: }1{,}8-2=-0{,}2' + Q + 'f(1{,}8)=\\dfrac{2{,}8}{-0{,}2}=-14' + Q + '\\text{más cerca, en }1{,}9:' + Q + '\\text{numerador: }1{,}9+1=2{,}9' + Q + '\\text{denominador: }1{,}9-2=-0{,}1' + Q + 'f(1{,}9)=\\dfrac{2{,}9}{-0{,}1}=-29' + Q + '\\text{más cerca de }2\\text{, más abajo: baja}',
+      '\\text{se elige un tope: }K=10' + Q + '\\text{distancia: sale de la demostración}' + Q + '\\text{(recuadro de más abajo): }\\dfrac{b}{2\\cdot K}' + Q + 'b=3\\text{: el número al que}' + Q + '\\text{va el numerador (}2+1=3\\text{)}' + Q + '\\text{se reemplaza: }\\dfrac{3}{2\\cdot 10}' + Q + '\\text{producto: }2\\cdot 10=20' + Q + '\\text{división: }\\dfrac{3}{20}=0{,}15' + Q + '\\text{banda: }0\\lt |x-2|\\lt 0{,}15' + Q + '\\text{desde }2-0{,}15=1{,}85' + Q + '\\text{hasta }2+0{,}15=2{,}15' + Q + '\\text{dentro de la banda: }|f(x)|\\gt 10' + Q + '\\text{prueba en }2{,}1:\\ 2{,}1-2=0{,}1' + Q + '0{,}1\\lt 0{,}15\\text{: dentro de la banda}' + Q + 'f(2{,}1)=31\\text{ y }31\\gt 10' + Q + '\\text{prueba en }1{,}9:\\ 2-1{,}9=0{,}1' + Q + '0{,}1\\lt 0{,}15\\text{: dentro de la banda}' + Q + 'f(1{,}9)=-29\\text{; }|{-29}|=29' + Q + '29\\gt 10',
+      '\\text{a la derecha de }2:' + Q + '\\text{denominador }x-2\\gt 0\\text{, positivo}' + Q + '\\text{numerador cerca de }3\\text{, positivo}' + Q + '\\text{positivo entre positivo: }f(x)\\gt 0' + Q + '\\text{sube sobre todo tope }K:' + Q + '\\lim_{x\\to 2^{+}}f(x)=+\\infty' + Q + '\\text{a la izquierda de }2\\text{, cerca de }2:' + Q + '\\text{denominador }x-2\\lt 0\\text{, negativo}' + Q + '\\text{numerador cerca de }3\\text{, positivo}' + Q + '\\text{positivo entre negativo: }f(x)\\lt 0' + Q + '\\text{baja bajo }{-K}\\text{, el opuesto}' + Q + '\\text{de todo tope }K:' + Q + '\\lim_{x\\to 2^{-}}f(x)=-\\infty',
+      '{+\\infty}\\text{ y }{-\\infty}\\text{ no son números:}' + Q + '\\text{dicen cómo se comportan los valores}' + Q + '\\text{los valores no se acercan}' + Q + '\\text{a ningún número}' + Q + '\\text{respuesta: no hay límite en }2' + Q + '\\text{la señal: numerador }3\\ne 0' + Q + '\\text{sobre denominador }0']; return dtPasos(R.slice(0, k)); }
+  };
+})());
+
+/* la demostración, en una figura: para cada tope K hay una banda de lugares alrededor de 2 (a menos de δ = 3/(2K)) donde |f(x)| > K */
+OA.scene('ind-tope', (function(){
+  var Q = '\\\\&\\quad ', A = 2, YM = 80, KS = [10, 15, 20, 25, 30], i, o;
+  /* vista ampliada 1,5 ≤ x ≤ 2,5 y alturas entre −80 y 80 */
+  var M = lmMarco(-0.6, 1.25, 5.2, 5.2, 1.5, 2.5, -YM, YM);
+  /* todo en milésimas enteras: δ = 1500/K; los lugares de prueba están a 1200/K de 2 (dentro de la banda) */
+  function dat(K){ var d = 1500/K, e = 1200/K; return {K:K, d:d/1000, lo:(2000 - d)/1000, hi:(2000 + d)/1000, e:e/1000, xr:(2000 + e)/1000, xl:(2000 - e)/1000, nr:(3000 + e)/1000, nl:(3000 - e)/1000, yr:(3000 + e)/e, yl:-(3000 - e)/e}; }
+  function tope(v){ var K = v.K == null ? 10 : +v.K; return Math.max(10, Math.min(30, Math.round(K/5)*5)); }   /* el tope, en uno de sus cinco valores */
+  var PZ = [['EX', 'x', 'x', ''], ['EY', 'y', 'y', ''], ['XA', 'x=2', 'x = 2', ''], ['CF', 'y=\\dfrac{x+1}{x-2}', 'y = (x + 1)/(x − 2)', '']];
+  for (i = 0; i < KS.length; i++){ o = dat(KS[i]);
+    PZ.push(['TK' + o.K, 'K=' + o.K, 'K = ' + o.K, 'c-tan'], ['TM' + o.K, '-K=-' + o.K, '−K = −' + o.K, 'c-tan'],
+      ['BL' + o.K, '2-\\delta=' + lmN(o.lo, 3), '2 − δ = ' + lmT(o.lo, 3), 'diff'], ['BR' + o.K, '2+\\delta=' + lmN(o.hi, 3), '2 + δ = ' + lmT(o.hi, 3), 'diff'],
+      ['PR' + o.K, '(' + lmN(o.xr, 3) + ';\\ ' + lmN(o.yr, 1) + ')', '(' + lmT(o.xr, 3) + '; ' + lmT(o.yr, 1) + ')', 'diff'], ['PL' + o.K, '(' + lmN(o.xl, 3) + ';\\ {' + lmN(o.yl, 1) + '})', '(' + lmT(o.xl, 3) + '; ' + lmT(o.yl, 1) + ')', 'diff'],
+      ['CD' + o.K, '\\delta=' + lmN(o.d, 3), 'δ = ' + lmT(o.d, 3), 'diff'], ['NB' + o.K, '0\\lt |x-2|\\lt ' + lmN(o.d, 3), '0 < |x − 2| < ' + lmT(o.d, 3), 'diff'], ['NF' + o.K, '|f(x)|\\gt ' + o.K, '|f(x)| > ' + o.K, 'c-tan']); }
+  return {
+    world:{x0:-1.3, x1:5.3, y0:-0.3, y1:7.95}, aspect:8.25/6.6,
+    aria:'Arriba, una franja dice qué muestra: para cada tope K hay una banda alrededor del 2 donde la gráfica supera ese tope. Bajo el eje x, una cota naranja con una flecha en cada extremo marca la distancia delta entre el 2 y el borde derecho de la banda, con su valor. Gráfica de f de x igual a x más 1, partido por x menos 2, en vista ampliada, para x entre 1,5 y 2,5 y alturas entre menos 80 y 80, con la recta vertical punteada x igual a 2. Un deslizador cambia el tope K entre 10 y 30. Una franja horizontal burdeo cubre las alturas entre menos K y K. Una banda vertical naranja cubre los lugares a menos de delta de 2, con delta igual a 3 partido por 2 K; sus extremos, 2 menos delta y 2 más delta, están rotulados abajo. Dentro de la banda, la gráfica, en trazo naranjo grueso, queda fuera de la franja horizontal: arriba a la derecha de 2 y abajo a la izquierda. Dos puntos naranjos, uno a cada lado, muestran lugares de prueba con sus coordenadas. Bajo el dibujo se desarrolla la cuenta, paso a paso.',
+    labels:PZ,
+    sliders:[{id:'K', tex:'\\text{tope }K', min:10, max:30, step:5, value:10}],
+    legend:'<span><i class="sw tan"></i> el tope \\(K\\): alturas entre \\(-K\\) y \\(K\\)</span><span><i class="sw rise"></i> la banda de los lugares a menos de \\(\\delta\\) de \\(2\\), la cota de \\(\\delta\\), la gráfica dentro de la banda y los puntos de prueba</span>',
+    /* el tope se detiene en cada uno de sus cinco valores y pasa al siguiente con una transición suave; termina en 30 */
+    anim:{run:32000, hold:3000, still:1, apply:function(p, v){ var t = Math.min(5 - 1e-6, p*5), j = Math.floor(t), fr = t - j; v.q = p; v.K = 10 + 5*j + (j < 4 && fr > 0.72 ? 5*dtSuave((fr - 0.72)/0.28) : 0); }},
+    onInput:function(v){ v.q = null; },
+    draw:function(S, v){
+      var C = S.C, T = dtEtq(S, PZ), K = tope(v), Kc = v.q == null ? K : Math.max(10, Math.min(30, +v.K)), dc = 1.5/Kc, ec = 1.2/Kc, c = S.ctx, mu = C.muted || '#6b6b6b', xr = A + 3/(YM - 1), xl = A - 3/(YM + 1), i,
+        par = Math.abs(Kc - K) < 1e-9;   /* el tope está detenido en uno de sus cinco valores: solo entonces van los rótulos con números (mientras se mueve, la figura cambia y los números todavía no corresponden) */
+      dtQue(S, 'para cada tope hay una banda alrededor', 'del 2 donde la gráfica supera ese tope.');
+      /* franja horizontal: las alturas entre −K y K (las que no superan el tope) */
+      S.poly([[M.gx(1.5), M.gy(-Kc)], [M.gx(2.5), M.gy(-Kc)], [M.gx(2.5), M.gy(Kc)], [M.gx(1.5), M.gy(Kc)]], {fill:C.tan, alpha:0.1});
+      /* banda vertical: los lugares a menos de δ de 2 */
+      S.poly([[M.gx(A - dc), M.gy(-YM)], [M.gx(A + dc), M.gy(-YM)], [M.gx(A + dc), M.gy(YM)], [M.gx(A - dc), M.gy(YM)]], {fill:C.rise, alpha:0.12});
+      inEjes(S, M, {dy:20, xn:[]});   /* los números del eje x van al final, con fondo, sobre las líneas de la franja y de la banda */ lmSeg(S, M, A, -YM, A, YM, mu, 1, [2, 4]);
+      lmEtq(T, M, 'EX', 2.5, 0, 0, 9, 0); lmEtq(T, M, 'EY', 1.5, YM, -50, 0, -13); lmNum(S, M, '0', 1.5, 0, -6, 0, null, 'right');
+      lmSeg(S, M, 1.5, Kc, 2.5, Kc, C.tan, 1, [4, 3]); lmSeg(S, M, 1.5, -Kc, 2.5, -Kc, C.tan, 1, [4, 3]);
+      lmSeg(S, M, A - dc, -YM, A - dc, YM, C.rise, 1, [3, 3]); lmSeg(S, M, A + dc, -YM, A + dc, YM, C.rise, 1, [3, 3]);
+      inGraf(S, M, YM, C.ink, 2);
+      /* la parte de la gráfica que está dentro de la banda */
+      lmCurva(S, M, inF, A - dc, xl, C.rise, 3.2); lmCurva(S, M, inF, xr, A + dc, C.rise, 3.2);
+      lmEtq(T, M, 'CF', 1.54, 62, 0); lmEtq(T, M, 'XA', A, -YM, 0, 6, -10);
+      /* el eje x numerado: una marca por décima; se salta el número que queda justo bajo un borde de la banda (ese valor lo dice el rótulo del borde) */
+      for (i = 16; i <= 24; i++) if (i !== 20 && Math.abs(Math.abs(i/10 - A) - dc) > 0.012) inNumF(S, M, lmT(i/10, 1), i/10, 0, i < 20 ? -10 : 11);
+      inNumF(S, M, '2', A, -7, -10);
+      /* la cota de δ: la distancia entre el 2 y el borde derecho de la banda, bajo el eje */
+      inCota(S, M, A, A + dc, -56, C.rise);
+      /* un lugar de prueba a cada lado, dentro de la banda */
+      lmPunto(S, M, A + ec, inF(A + ec), C.rise, false, 3.4); lmPunto(S, M, A - ec, inF(A - ec), C.rise, false, 3.4);
+      if (par){ lmEtq(T, M, 'TK' + K, 1.5, Kc, 0, 6, -10); lmEtq(T, M, 'TM' + K, 2.5, -Kc, -100, -4, 10);
+        lmEtq(T, M, 'BL' + K, A - dc, -YM, -100, 0, 12); lmEtq(T, M, 'BR' + K, A + dc, -YM, 0, 0, 12); lmEtq(T, M, 'CD' + K, A + dc, -56, 0, 6, 0);
+        lmEtq(T, M, 'PR' + K, A + ec, inF(A + ec), 0, 8, 0); lmEtq(T, M, 'PL' + K, A - ec, inF(A - ec), -100, -8, 0);
+        inNota(S, T, 'banda:', 'NB' + K, 0.5, C.rise); inNota(S, T, 'dentro de la banda:', 'NF' + K, 0.05, C.tan); }
+      T.fin();
+    },
+    caption:function(v){ var o = dat(tope(v)); return 'Tope \\(K=' + o.K + '\\): dentro de la banda \\(0\\lt |x-2|\\lt ' + lmN(o.d, 3) + '\\), todos los valores cumplen \\(|f(x)|\\gt ' + o.K + '\\).'; },
+    readout:function(v){ var o = dat(tope(v)), n = function(z){ return lmN(z, 3); };
+      return dtPasos([
+        'f(x)=\\dfrac{x+1}{x-2}' + Q + '\\text{lugar: }2' + Q + '\\text{numerador en }2:\\ b=2+1=3' + Q + '\\text{tope elegido: }K=' + o.K,
+        '\\text{distancia de la demostración:}' + Q + '\\dfrac{b}{2K}=\\dfrac{3}{2\\cdot ' + o.K + '}' + Q + '\\text{producto: }2\\cdot ' + o.K + '=' + 2*o.K + Q + '\\text{división: }\\dfrac{3}{' + 2*o.K + '}=' + n(o.d) + Q + '\\delta=\\min\\{1{,}5;\\ ' + n(o.d) + ';\\ 1\\}=' + n(o.d),
+        '\\text{banda: }0\\lt |x-2|\\lt ' + n(o.d) + Q + '\\text{desde }2-' + n(o.d) + '=' + n(o.lo) + Q + '\\text{hasta }2+' + n(o.d) + '=' + n(o.hi),
+        '\\text{prueba a la derecha de }2:' + Q + '\\text{en }x=' + n(o.xr) + Q + '\\text{distancia a }2:\\ ' + n(o.xr) + '-2=' + n(o.e) + Q + n(o.e) + '\\lt ' + n(o.d) + '\\text{: dentro de la banda}' + Q + '\\text{numerador: }' + n(o.xr) + '+1=' + n(o.nr) + Q + '\\text{denominador: }' + n(o.xr) + '-2=' + n(o.e) + Q + 'f(' + n(o.xr) + ')=\\dfrac{' + n(o.nr) + '}{' + n(o.e) + '}' + Q + '\\text{división: }\\dfrac{' + n(o.nr) + '}{' + n(o.e) + '}=' + n(o.yr) + Q + n(o.yr) + '\\gt ' + o.K + '\\text{: supera el tope}',
+        '\\text{prueba a la izquierda de }2:' + Q + '\\text{en }x=' + n(o.xl) + Q + '\\text{distancia a }2:\\ 2-' + n(o.xl) + '=' + n(o.e) + Q + n(o.e) + '\\lt ' + n(o.d) + '\\text{: dentro de la banda}' + Q + '\\text{numerador: }' + n(o.xl) + '+1=' + n(o.nl) + Q + '\\text{denominador: }' + n(o.xl) + '-2=' + n(-o.e) + Q + 'f(' + n(o.xl) + ')=\\dfrac{' + n(o.nl) + '}{' + n(-o.e) + '}' + Q + '\\text{división: }\\dfrac{' + n(o.nl) + '}{' + n(-o.e) + '}=' + n(o.yl) + Q + '|{' + n(o.yl) + '}|=' + n(-o.yl) + Q + n(-o.yl) + '\\gt ' + o.K + '\\text{: supera el tope}',
+        '\\text{qué significa:}' + Q + '\\text{a menos de }' + n(o.d) + '\\text{ de }2\\text{,}' + Q + '\\text{la gráfica queda fuera}' + Q + '\\text{de la franja del tope}' + Q + '\\text{con un tope mayor,}' + Q + '\\text{la banda se angosta,}' + Q + '\\text{pero siempre hay una banda:}' + Q + '\\text{ningún tope sirve}']); }
+  };
+})());
+
+/* número ↔ figura: x se mueve hacia el 2 por quince posiciones; cambian el numerador, el denominador y el cociente; en x = 2 (caso especial: el único lugar sin valor) la división queda indefinida */
+OA.scene('ind-vivo', (function(){
+  var Q = '\\\\&\\quad ', A = 2, YM = 35, D = [0, 10, 20, 50, 100, 150, 200, 300], i, o, sx;
+  var M = lmMarco(-0.6, 1.75, 5.2, 4.5, 1.5, 2.5, -YM, YM);
+  /* posición n (de −7 a 7): x está a D[|n|] milésimas de 2, a la derecha si n > 0 y a la izquierda si n < 0; todo en milésimas enteras */
+  function dat(n){ var s = n < 0 ? -1 : 1, d = D[Math.abs(n)]; return {n:n, s:s, d:d/1000, x:(2000 + s*d)/1000, nu:(3000 + s*d)/1000, de:s*d/1000, y:n ? (3000 + s*d)/(s*d) : null}; }
+  function pos(v){ return Math.max(-7, Math.min(7, Math.round(v.n == null ? 4 : +v.n))); }
+  /* el mismo recorrido, sin escalones, para el movimiento del punto */
+  function xcont(s){ var a = Math.min(7, Math.abs(s)), j = Math.min(6, Math.floor(a)); return A + (s < 0 ? -1 : 1)*(D[j] + (D[j + 1] - D[j])*(a - j))/1000; }
+  var PZ = [['EX', 'x', 'x', ''], ['EY', 'y', 'y', ''], ['CF', 'y=\\dfrac{x+1}{x-2}', 'y = (x + 1)/(x − 2)', '']];
+  for (i = -7; i <= 7; i++){ o = dat(i); sx = lmN(o.x, 2);
+    PZ.push(['XV' + (i + 7), 'x=' + sx, 'x = ' + lmT(o.x, 2), i ? 'diff' : 'c-tan'],
+      ['DI' + (i + 7), i > 0 ? sx + '-2=' + lmN(o.d, 2) : '2-' + sx + '=' + lmN(o.d, 2), i > 0 ? lmT(o.x, 2) + ' − 2 = ' + lmT(o.d, 2) : '2 − ' + lmT(o.x, 2) + ' = ' + lmT(o.d, 2), i ? 'diff' : 'c-tan'],
+      ['NU' + (i + 7), sx + '+1=' + lmN(o.nu, 2), lmT(o.x, 2) + ' + 1 = ' + lmT(o.nu, 2), i ? 'diff' : 'c-tan'],
+      ['DE' + (i + 7), sx + '-2=' + lmN(o.de, 2), lmT(o.x, 2) + ' − 2 = ' + lmT(o.de, 2), i ? 'diff' : 'c-tan'],
+      ['CO' + (i + 7), i ? 'f(' + sx + ')=\\dfrac{' + lmN(o.nu, 2) + '}{' + lmN(o.de, 2) + '}=' + lmN(o.y, 1) : '\\dfrac{3}{0}\\text{: indefinido; }f(2)\\text{ no existe}', i ? 'f(' + lmT(o.x, 2) + ') = ' + lmT(o.nu, 2) + '/' + lmT(o.de, 2) + ' = ' + lmT(o.y, 1) : '3/0: indefinido; f(2) no existe', i ? 'diff' : 'c-tan']);
+    if (i) PZ.push(['PP' + (i + 7), '(' + sx + ';\\ ' + (i < 0 ? '{' + lmN(o.y, 1) + '}' : lmN(o.y, 1)) + ')', '(' + lmT(o.x, 2) + '; ' + lmT(o.y, 1) + ')', 'diff']); }
+  return {
+    world:{x0:-1.3, x1:5.3, y0:-0.75, y1:7.75}, aspect:8.5/6.6,
+    aria:'Arriba, una franja dice qué muestra: al acercar x al 2, el numerador va a 3, el denominador a 0 y el cociente no tiene tope. Gráfica de f de x igual a x más 1, partido por x menos 2, en vista ampliada, para x entre 1,5 y 2,5 y alturas entre menos 35 y 35, con la recta vertical punteada x igual a 2. Un deslizador mueve x por quince posiciones, de 1,7 a 2,3, pasando por 2. Para cada posición, un trazo naranjo sobre el eje marca la distancia de x al 2 y un punto naranjo sobre la gráfica, con sus coordenadas, marca el cociente; si la altura no cabe en el dibujo, una punteada con punta de flecha sale por el borde y las coordenadas quedan escritas en una esquina. Bajo el dibujo, cuatro líneas dan la distancia al 2, el numerador, el denominador y el cociente. Con x igual a 2, el numerador es 3, el denominador es 0, el cociente 3 partido por 0 es indefinido y un anillo burdeo marca que sobre el 2 no hay punto. Bajo el dibujo se desarrolla la cuenta, paso a paso.',
+    labels:PZ,
+    sliders:[{id:'n', tex:'\\text{posición de }x', min:-7, max:7, step:1, value:4}],
+    legend:'<span><i class="sw rise"></i> el valor \\(x\\), su distancia al \\(2\\), el punto de la gráfica y sus cuentas</span><span><i class="sw tan"></i> el caso \\(x=2\\): cociente indefinido</span>',
+    /* x se acerca al 2 por la derecha (de 2,3 a 2,01), deteniéndose en cada posición; cruza al otro lado y se aleja hasta 1,7; se acerca por la izquierda (hasta 1,99), deteniéndose en cada posición; termina en el 2 */
+    anim:{run:56000, hold:3000, still:1, apply:function(p, v){ v.q = p;
+      /* de la posición a a la b, con una parada en cada posición: 62 % del tiempo quieto y 38 % en pasar, suave, a la siguiente */
+      function esc(t, a, b){ var m = Math.abs(b - a), z = Math.max(0, Math.min(m - 1e-9, t*m)), i = Math.floor(z), f = z - i; return a + (b > a ? 1 : -1)*(i + (f > 0.62 ? dtSuave((f - 0.62)/0.38) : 0)); }
+      v.n = p < 0.33 ? esc(p/0.33, 7, 1) : (p < 0.38 ? 1 : (p < 0.47 ? 1 - 8*dtSuave((p - 0.38)/0.09) : (p < 0.51 ? -7 : (p < 0.84 ? esc((p - 0.51)/0.33, -7, -1) : (p < 0.89 ? -1 : (p < 0.95 ? -1 + dtSuave((p - 0.89)/0.06) : 0)))))); }},
+    onInput:function(v){ v.q = null; },
+    draw:function(S, v){
+      var C = S.C, T = dtEtq(S, PZ), n = pos(v), o = dat(n), j = n + 7, mu = C.muted || '#6b6b6b', xa = n === 0 ? A : (v.q == null ? o.x : xcont(+v.n)), ya, fu, col = n ? C.rise : C.tan,
+        par = v.q == null || Math.abs(+v.n - n) < 1e-9;   /* x está detenido en una de las quince posiciones: solo entonces van los rótulos con números (mientras el punto se mueve, los números todavía no le corresponden) */
+      function frase(t, x, y, dx, dy, c2, al){ prFr(S, M, t, x, y, dx, dy, c2, al); }
+      if (n !== 0 && Math.abs(xa - A) < 0.004) xa = o.x;
+      dtQue(S, 'al acercar x al 2, el numerador va a 3,', 'el denominador a 0 y el cociente no tiene tope.');
+      inEjes(S, M); lmSeg(S, M, A, -YM, A, YM, mu, 1, [2, 4]);
+      lmEtq(T, M, 'EX', 2.5, 0, 0, 9, 0); lmEtq(T, M, 'EY', 1.5, YM, -50, 0, -13); lmNum(S, M, '2', A, 0, n > 0 ? -7 : 7, n > 0 ? -10 : 11); lmNum(S, M, '0', 1.5, 0, -6, 0, null, 'right');
+      inGraf(S, M, YM, C.ink, 2); lmEtq(T, M, 'CF', 1.56, 27, 0);
+      if (n !== 0){ ya = inF(xa); fu = Math.abs(ya) > YM;
+        inBanda(S, M, Math.min(xa, A), Math.max(xa, A), C.rise, false, false);
+        if (!fu){ lmSeg(S, M, xa, 0, xa, ya, C.rise, 1); lmPunto(S, M, xa, ya, C.rise, false, 3.4);
+          if (!par){ }
+          else if (n > 0){ if (o.y >= 16) lmEtq(T, M, 'PP' + j, xa, ya, 0, 8, -9); else lmEtq(T, M, 'PP' + j, xa, ya, -100, -5, 13); }
+          else { if (o.y <= -14) lmEtq(T, M, 'PP' + j, xa, ya, -100, -8, 8); else lmEtq(T, M, 'PP' + j, xa, ya, 0, 7, -12); } }
+        else { /* la altura no cabe: la punteada sale por el borde, con punta de flecha, y las coordenadas van en la esquina libre */
+          lmSeg(S, M, xa, 0, xa, n > 0 ? YM - 4 : -YM + 4, C.rise, 1); lmFlecha(S, M, xa, n > 0 ? YM - 8 : -YM + 8, xa, n > 0 ? YM : -YM, C.rise, 1.4);
+          /* la frase va en dos líneas cortas, en la esquina que la curva no cruza */
+          if (!par){ }
+          else if (n > 0){ frase('punto fuera', 2.5, 32, -2, 0, C.rise, 'right'); frase('del dibujo:', 2.5, 28, -2, 0, C.rise, 'right'); lmEtq(T, M, 'PP' + j, 2.5, 23, -100, -2, 0); }
+          else { frase('punto fuera', 1.5, -21.5, 8, 0, C.rise); frase('del dibujo:', 1.5, -25.5, 8, 0, C.rise); lmEtq(T, M, 'PP' + j, 1.5, -31, 0, 8, 0); } }
+        lmPunto(S, M, xa, 0, C.rise, false, 2.6); }
+      else { prAnillo(S, M, A, 0, C.tan, 6); if (par){ frase('sobre el 2', A, 17, -6, 0, C.tan, 'right'); frase('no hay punto', A, 13, -6, 0, C.tan, 'right'); } }
+      /* el valor de x junto al eje: a la derecha de 2 va bajo el eje y a la izquierda, sobre el eje (lejos de la curva) */
+      if (par){ lmEtq(T, M, 'XV' + j, xa, 0, n >= 0 ? (n > 4 ? -50 : 0) : (n < -4 ? -50 : -100), n >= 0 ? (n > 4 ? 0 : 2) : (n < -4 ? 0 : -2), n >= 0 ? 26 : -25);
+        inNota(S, T, 'distancia al 2:', 'DI' + j, 1.3, col); inNota(S, T, 'numerador:', 'NU' + j, 0.88, col); inNota(S, T, 'denominador:', 'DE' + j, 0.46, col); inNota(S, T, 'cociente:', 'CO' + j, -0.15, col); }
+      T.fin();
+    },
+    caption:function(v){ var o = dat(pos(v)); return o.n ? 'Con \\(x=' + lmN(o.x, 2) + '\\), a \\(' + lmN(o.d, 2) + '\\) de \\(2\\): numerador \\(' + lmN(o.nu, 2) + '\\), denominador \\(' + lmN(o.de, 2) + '\\) y cociente \\(' + lmN(o.y, 1) + '\\).' : 'Con \\(x=2\\): numerador \\(3\\) y denominador \\(0\\). La división por \\(0\\) no está definida: \\(f(2)\\) no existe.'; },
+    readout:function(v){ var o = dat(pos(v)), n = function(z){ return lmN(z, 2); }, x = n(o.x), y = lmN(o.y == null ? 0 : o.y, 1), DAT = 'f(x)=\\dfrac{x+1}{x-2}' + Q + '\\text{lugar: }2' + Q + '\\text{valor elegido: }x=' + x;
+      if (o.n === 0) return dtPasos([DAT + Q + '\\text{(el lugar mismo)}',
+        '\\text{numerador: }2+1=3' + Q + '\\text{denominador: }2-2=0',
+        '\\text{cociente: }\\dfrac{3}{0}' + Q + '\\text{sería un número }c\\text{ con }c\\cdot 0=3' + Q + '\\text{pero todo número por }0\\text{ da }0' + Q + '\\text{y }0\\ne 3\\text{: no hay tal número}',
+        'f(2)\\text{ no existe:}' + Q + '\\text{la sustitución queda indefinida}' + Q + '\\text{en la gráfica no hay punto}' + Q + '\\text{sobre }x=2',
+        '\\text{el límite mira los valores}' + Q + '\\text{cercanos, no }f(2)' + Q + '\\text{a la derecha suben sin tope}' + Q + '\\text{a la izquierda bajan sin tope}' + Q + '\\text{ningún número sirve:}' + Q + '\\text{no hay límite en }2']);
+      return dtPasos([DAT,
+        (o.s > 0 ? x + '\\gt 2\\text{: está a la derecha de }2' + Q + '\\text{distancia a }2:\\ ' + x + '-2=' + n(o.d) : x + '\\lt 2\\text{: está a la izquierda de }2' + Q + '\\text{distancia a }2:\\ 2-' + x + '=' + n(o.d)),
+        '\\text{numerador: }x+1' + Q + '\\text{se reemplaza }x\\text{ por }' + x + ':' + Q + x + '+1=' + n(o.nu) + Q + '\\text{distancia a }3:\\ ' + (o.s > 0 ? n(o.nu) + '-3=' : '3-' + n(o.nu) + '=') + n(o.d) + Q + '\\text{es positivo y está cerca de }3',
+        '\\text{denominador: }x-2' + Q + '\\text{se reemplaza }x\\text{ por }' + x + ':' + Q + x + '-2=' + n(o.de) + Q + '\\text{es ' + (o.s > 0 ? 'positivo' : 'negativo') + ' y está a }' + n(o.d) + '\\text{ de }0',
+        '\\text{cociente: }f(' + x + ')=\\dfrac{' + n(o.nu) + '}{' + n(o.de) + '}' + Q + '\\text{división: }\\dfrac{' + n(o.nu) + '}{' + n(o.de) + '}=' + y + Q + '\\text{comprobación:}' + Q + y + '\\cdot ' + (o.s > 0 ? n(o.de) : '(' + n(o.de) + ')') + '=' + n(o.nu),
+        '\\text{qué significa: a }' + n(o.d) + '\\text{ de }2\\text{,}' + Q + '\\text{la altura es }{' + y + '}' + (Math.abs(o.y) > YM ? Q + '\\text{no cabe en el dibujo,}' + Q + '\\text{que llega hasta }' + (o.s > 0 ? '35' : '{-35}') : '') + Q + '\\text{más cerca de }2\\text{,}' + Q + (o.s > 0 ? '\\text{el valor sube sin tope}' : '\\text{el valor baja sin tope}')]); }
+  };
+})());
+OA.boot();
+</script>
+</body>
+</html>

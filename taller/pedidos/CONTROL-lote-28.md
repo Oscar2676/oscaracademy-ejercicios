@@ -223,3 +223,37 @@ Fuentes: **ninguna leída** (mismo rechazo de permiso). No se pudo comprobar: mo
 5. Pregunta 14 en H02: cuando el resaltado pasa de una columna a la siguiente en la matriz grande, ¿basta con que quede la matriz chica de cada aporte, o el resaltado debe quedar también en la grande?
 6. Preguntas 23 y 24: ¿las fuentes y lo no contrastado van también dentro de la hoja publicada, o basta la ficha de control? Dos revisores las contaron como «no» por no estar en la hoja.
 7. La lectura de páginas web está bloqueada en las corridas programadas: ninguna hoja puede cumplir M1 y M2 con fuentes leídas mientras no se permitan esos dominios (openstax.org, math.libretexts.org, es.khanacademy.org y los demás de la Parte 7).
+
+
+## Ficha de control · H02 «Determinante de tercer orden» · v008 (corrida del 1-dic-2026, 20:25–23:40 UTC)
+
+Archivo: `determinantes/lote28/H02_determinante_de_tercer_orden.html` · AL-L28-H02 · v008 · Pendiente de APR · sin enlazar.
+
+**Estado: LISTA PARA APR** (régimen del 1-dic: 0 errores matemáticos y preguntas 1 a 10 en «sí» o «no aplica»).
+
+Puntaje del revisor independiente (cuarta vuelta, preguntas 1 a 10): 1 sí · 2 sí · 3 no aplica · 4 sí · 5 sí · 6 sí · 7 sí · 8 sí · 9 sí · 10 sí. Errores matemáticos: 0. Su única imprecisión («cambiar de lugar dos columnas cambia siempre el signo», que no vale con determinante 0) se corrigió en cinco lugares («el determinante pasa a su opuesto; si vale 0, sigue en 0»), y un quinto revisor independiente revisó solo esos cambios: 0 errores; señaló una imprecisión nueva («solo quedan dos direcciones distintas») y dos puntos leves (porqué de «el opuesto de 0 es 0»; «términos centrales»). **Letra chica:** esos tres ajustes de redacción los aplicó el coordinador con la redacción que propuso el revisor y no volvieron a un revisor. Preguntas 11 a 24 (segunda vuelta): 11, 13, 15, 18, 19, 20, 21 sí; 12 y 14 no; 16 y 17 no aplica; 22, 23 y 24 no (no bloquean).
+
+Vueltas en esta corrida: cinco revisores independientes distintos. Primera: 3 imprecisiones y «no» en 4 y 10. Segunda: 1 error (el signo «cambia con cualquier otro orden»: falso, corregido con los seis órdenes calculados), 4 imprecisiones y «no» en 6. Tercera: 3 imprecisiones y «no» en 5 y 10. Cuarta: 0 «no».
+
+Las dos imprecisiones de la ficha anterior quedaron corregidas: el área de la base del ejercicio C va con valor absoluto, y la frase del signo quedó atada al orden u, v, w, con un recuadro nuevo «Para tener en cuenta: el signo depende del orden de las columnas».
+
+Comprobación por código: bloque «H02 v008» de `verificar_lote_28.py`, 103 072 comprobaciones (29 313 igualdades leídas de la hoja y de las escenas), 0 errores; `latex_crudo.py` 0. Cuentas rehechas aparte por cada revisor (120 a 650): todas coinciden.
+
+### Observaciones (para que Óscar decida)
+- Pregunta 14: en `det3-idea` y `det3-num` las franjas grises y las casillas azules de la matriz grande se quitan al pasar de paso; queda su copia en la matriz chica de cada aporte, el registro y la lectura (duda 5 de la ficha anterior).
+- Pregunta 12: «diagonal principal» y «la otra diagonal» no están dibujadas; «cara opuesta» y «paralelepípedo» no llevan rótulo en `det3-vol`; sin figura propia la caja 2·3·4, el cuerpo plano, la triangular y los ejemplos 2 y 4.
+- Pregunta 18 (`det3-vol`): con h < 0 los números del eje x y «u = (2,0,0)» quedan sobre aristas del cuerpo; con h > 0 las marcas 1, 2 y la «y» quedan dentro del cuerpo; arreglarlo pide cambiar la proyección. Las coordenadas de w van bajo la figura, no junto a su punta.
+- El recuadro «Para tener en cuenta» adelanta la propiedad del intercambio de columnas, que es de H04 (aquí comprobada en los seis órdenes con h = 2 y avisada).
+- El ejercicio C idealiza la jardinera (capacidad = volumen del cuerpo, sin espesor de paredes) y lo dice.
+
+### Fuentes realmente leídas (a través del resumen de la herramienta web)
+- OpenStax, Calculus Volume 3, §2.4 «The Cross Product» · https://openstax.org/books/calculus-volume-3/pages/2-4-the-cross-product · desarrollo 3×3 por la primera fila; teorema 2.10 (volumen = valor absoluto del producto triple); intercambiar filas cambia el signo; ejemplo 2.42 (volumen 0 ⇒ coplanares). Coincide. Leída por tramos, no entera.
+- LibreTexts, Nicholson, 3.1 «The Cofactor Expansion» · https://math.libretexts.org/Bookshelves/Linear_Algebra/Linear_Algebra_with_Applications_(Nicholson)/03%3A_Determinants_and_Diagonalization/3.01%3A_The_Cofactor_Expansion · signos +, −, +; triangular = producto de la diagonal; intercambio de columnas. Coincide.
+- Margalit y Rabinoff, Interactive Linear Algebra, §4.2 · https://textbooks.math.gatech.edu/ila/1553/determinants-cofactors.html · menor, cofactor y fórmula de seis productos. Coincide.
+
+### No se pudo comprobar
+Las animaciones en movimiento; modo oscuro e impresión; que las hojas citadas demuestren lo que se les atribuye. Sin logotipo y sin lista de fuentes dentro de la hoja.
+
+### Dudas para Óscar (nuevas)
+8. ¿Está bien que H02 adelante «intercambiar columnas cambia el signo» (de H04), comprobado en casos?
+9. ¿«Diagonal principal» necesita dibujo propio en esta hoja, o basta el de H01?
