@@ -18,3 +18,5 @@ function dtQue(S, l1, l2){ var c = S.ctx, C = S.C, x = S.X(S.world ? S.world.x0 
   c.fillStyle = 'rgba(31,93,134,0.08)'; c.fillRect(x0, y0, w, h); c.fillStyle = C.sec; c.fillRect(x0, y0, 3, h);
   c.textAlign = 'left'; c.textBaseline = 'middle'; c.font = '700 12px ' + F; c.fillStyle = C.sec; c.fillText('Qué muestra:', x0 + 9, y0 + 13); var tw = c.measureText('Qué muestra: ').width;
   c.font = '600 12px ' + F; c.fillStyle = C.ink; c.fillText(l1, x0 + 9 + tw, y0 + 13); if (l2) c.fillText(l2, x0 + 9, y0 + 31); }
+/* rótulo con valor que cambia: se vuelve a dibujar como fórmula solo cuando su texto cambia (regla E1: ningún número del lienzo como texto plano) */
+function dtDin(S, PZ, id, tex, fb){ var i, e = null, ch = S.ctx.canvas.parentNode.children; for (i = 0; i < PZ.length; i++) if (PZ[i][0] === id) e = ch[i + 1]; if (!e || (e.dataset.tex === tex && e.dataset.mj === (OA.mj ? '1' : '0'))) return; e.dataset.tex = tex; e.dataset.fb = fb; e.dataset.mj = OA.mj ? '1' : '0'; if (OA.mj && window.MathJax && MathJax.tex2svg) e.replaceChildren(MathJax.tex2svg(tex, {display:false})); else e.textContent = fb; }

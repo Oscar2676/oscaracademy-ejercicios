@@ -1,6 +1,6 @@
 # Control del prompt maestro · Lote 28 · Determinantes
 
-Fecha: 25-nov-2026. Estado: **en curso**. Ninguna hoja tiene APR.
+Fecha: 25-nov-2026 (última corrida: 1-dic-2026). Estado: **en curso**. Ninguna hoja tiene APR. Ninguna hoja tiene 24 de 24. H01 controlada el 1-dic: 17 de 24 (ficha al final). Sigue H02.
 
 ## Resultado del primer control (3 revisores independientes)
 
@@ -69,3 +69,82 @@ El puntaje «ahora» **no está medido**: falta el segundo control independiente
 - **H01–H08, H10, H11 · entrega E-0002** (10 fichas en `intercambio/entregas/`): 157 de 157 cuentas coinciden. Dictamen en las diez: devolver a producción.
 - Defecto común hallado por ChatGPT y **corregido** (30-nov): en las animaciones de deslizador de H01, H02, H04, H05, H06, H08, H10 y H11 el lienzo declaraba «determinante cero» por un umbral (0,02 o 0,05) mientras la lectura mostraba un valor distinto de cero. Ahora dibujo, clasificación y lectura usan el mismo valor redondeado a 2 decimales y «cero» solo cuando ese valor es 0. Versiones nuevas: H01 v006, H02 v006, H04 v007, H05 v006, H06 v006, H08 v006, H09 v005, H10 v005, H11 v005. Verificador: 0 errores.
 - Sigue pendiente, por hoja, lo que cada ficha E-0002 lista: figuras con base, altura y cotas; coordenadas en las puntas; pasos de una sola operación; dominios declarados; diagonal secundaria (H07); segunda animación numérica (H03); fuentes en la ficha; logotipo.
+
+## Ficha de control · H01 «Determinante de segundo orden» · v007 (corrida del 1-dic-2026)
+
+Archivo: `determinantes/lote28/H01_determinante_de_segundo_orden.html` · código AL-L28-H01 · v007 · Pendiente de APR.
+
+**Estado: NO pasa la puerta. No está lista para Óscar.** Dos revisores independientes (agentes que no vieron la producción):
+
+| Vuelta | Puntaje | Errores de cálculo |
+|---|---|---|
+| Primera (v007, primera redacción) | 12 de 24 | 0 (81 comprobaciones rehechas, 81 coinciden) |
+| Segunda (v007 corregida) | 17 de 24 | 0 (unas 130 líneas rehechas, todas coinciden) |
+
+Después de la segunda vuelta se corrigieron cuatro cosas más (abajo) y **esa última versión no ha sido revisada de nuevo**: su puntaje no está medido.
+
+### Qué se corrigió respecto de v006 (primer control, entrega E-0002-H01 de ChatGPT y las dos vueltas de esta corrida)
+
+| Hallazgo | Qué se hizo |
+|---|---|
+| Falta la figura con el ángulo, la base, la altura y el triángulo rectángulo; caso del ángulo obtuso | Animación nueva `det2-area` (8 pasos): ángulo agudo y ángulo obtuso, con arco, base acotada, catetos 3 y 1 de Pitágoras, altura con marca de ángulo recto, triángulo, prolongación de la base y arco de 180° − θ. |
+| Las diagonales se nombran y no se dibujan | Animación nueva `det2-diag` (4 pasos), con letras y con números. |
+| Pasos con más de una operación | Encabezado, cuentas del área, demostraciones, ejemplo 4 y ejercicios A, B y C reescritos con una operación por línea y la nota de lo que se hizo. |
+| Despejes comentados y no hechos | Hechos línea por línea: cos θ, h, b = ka, d = kc. |
+| No se declara el dominio; casos omitidos | Entradas reales. Altura para θ agudo, obtuso, 90°, 0°, 180° y flecha nula. Ida del «múltiplo» en las dos direcciones. «Sin su signo» en la frase del encabezado. |
+| Números del lienzo como texto plano; coordenadas y giro sin marcar | En `det2-vivo`: graduaciones, coordenadas, área y sentido de giro como fórmulas y trazos dibujados; ejes x, y, O rotulados. |
+| La reproducción de `det2-vivo` nunca mostraba el determinante 0 | Ahora llega exactamente a (−2,1; −0,7) y a (2,1; 0,7), donde vale 0, y se detiene 3 segundos en cada uno. |
+| Usado sin demostrar, sin avisar | Aviso ampliado (lista abajo); (p + q)², (p − q)² y (pq)² derivados en la hoja. |
+| Símbolos sin lectura, términos sin explicar | Recuadro «Símbolos de esta hoja y cómo se leen»; términos explicados donde aparecen (también «cota»). |
+| Texto largo sin recuadros | Encabezado en tres recuadros; «Las letras» como lista; la demostración en su propio recuadro. |
+| Fórmulas cortadas a lo ancho | En escritorio (820 px): 0 cortadas. En teléfono: quedan 5 (abajo). |
+| **Afirmación falsa introducida en esta corrida** («el triángulo queda dentro del paralelogramo»), hallada por el segundo revisor | Quitada. La fórmula de la altura no dependía de ella. |
+
+### Lo que falta para 24 de 24 (segunda vuelta; lo no corregido)
+
+| Pregunta | Qué falta |
+|---|---|
+| 22 | Logotipo: no hay archivo oficial en el repositorio. No se inventó ni se redibujó. |
+| 14 | La frase del lienzo de cada paso se reemplaza por la del paso siguiente (piezas, rótulos, registro y lectura sí se acumulan). Pasa en todas las animaciones por pasos del taller: es duda para Óscar. |
+| 15 | Ritmo: 5 a 5,5 segundos por paso; nadie lo vio en movimiento. |
+| 18 | En `det2-vivo`, en las dos detenciones y cuando la flecha naranja apunta abajo a la izquierda, los rótulos b, d y v quedan sobre las flechas. En teléfono, la franja «Qué muestra» tapa el extremo del eje y. |
+| 6 | Quedan pasos con dos operaciones: «√5 · 1/√2 = √(5/2)», «(x + p)(x + q) = x² + (p + q)x + pq» sin desarrollar, y el paso 6 del ejercicio B. |
+| 2 y 10 | Corregidos después de la segunda vuelta (frase falsa, flecha nula en la demostración, signos en Pitágoras, «cota»); sin revisar de nuevo. |
+| Teléfono (390 px) | 5 fórmulas todavía necesitan desplazarse a lo ancho (dos del encabezado, paso 4 de la demostración, una línea de lectura y una de las claves), y en tres líneas con fracciones seguidas el renglón queda apretado. |
+
+### Comprobación por código
+
+- `qa/rigor/verificar_lote_28.py`, bloque «H01 v007»: 0 errores. Cubre el encabezado operación por operación, el segundo caso, las diagonales, los dos casos de base y altura (cos²θ = 1/2, h² = 2,5, Área² = 25, pie de la altura perpendicular), el método con números, binomios, factorizaciones, comprobaciones del ejemplo 4, múltiplos, ejercicios, las dos detenciones de `det2-vivo` y la demostración «determinante 0 ⇔ columna múltiplo» en rejilla de enteros.
+- `qa/rigor/barrido_animaciones_lote_28.py`: `det2-vivo`, 4 001 estados, 854 con determinante 0, 0 discrepancias entre dibujo, clasificación y lectura.
+- No es exacto (coma flotante): que los ángulos sean 45° y 135°, y los redondeos √10 ≈ 3,16 y √2,5 ≈ 1,58.
+
+### Fuentes
+
+Leídas en corridas anteriores para este lote (lista completa en «Fuentes leídas para el contraste», más arriba); las que tocan esta hoja:
+
+- Math Insight, «The relationship between determinants and area or volume» · https://cse-docker-mathinsight-prd-01.cse.umn.edu/relationship_determinants_area_volume · se comparó: el área del paralelogramo es el valor absoluto del determinante 2×2 y el signo va con la orientación.
+- OpenStax, Calculus Volume 3, §2.4 · https://openstax.org/books/calculus-volume-3/pages/2-4-the-cross-product · se comparó: área del paralelogramo como producto de los largos por el seno del ángulo.
+- OpenStax, Algebra and Trigonometry 2e, §11.8 · https://openstax.org/books/algebra-and-trigonometry-2e/pages/11-8-solving-systems-with-cramers-rule · se comparó: definición del determinante 2×2 como ad − bc.
+
+**En esta corrida (1-dic) no se pudo leer ninguna fuente:** la lectura de páginas web no estuvo disponible (se intentó con Math Insight, OpenStax Calculus 3 §2.4 y OpenStax College Algebra 2e §7.8; ninguna cargó). Lo agregado en v007 (figura de base y altura, ángulo obtuso, ángulos de 45° y 135°, casos de 90°, 0° y 180°) **no está contrastado con una fuente leída**; está comprobado solo por código y por los dos revisores. Los revisores tampoco pudieron abrir los enlaces.
+
+### Usado sin demostrar (avisado en la hoja)
+
+Áreas del rectángulo, del triángulo y del paralelogramo; teorema de Pitágoras; definición del seno en el triángulo rectángulo y de seno y coseno entre 90° y 180°; seno no negativo y unicidad del ángulo entre 0° y 180°; u·v = |u||v| cos θ; sen²θ + cos²θ = 1; sen(180° − θ) = sen θ; sen 0° = sen 180° = 0, sen 90° = 1, cos 45° = sen 45° = 1/√2, cos 135° = −1/√2; producto y cociente de raíces; propiedad del producto nulo; relación entre el signo del determinante y el sentido del giro. Sin aviso todavía: las reglas de signos («negativo por negativo da positivo»).
+
+### No se pudo comprobar
+
+- El movimiento en tiempo real (fluidez y ritmo): solo capturas en 12 instantes por animación, con las fórmulas dibujadas, y cálculo de la trayectoria.
+- El contraste con fuentes de lo agregado en v007.
+- La última versión (posterior a la segunda vuelta) con un revisor independiente.
+- Lector de pantalla, modo oscuro y otros navegadores.
+
+### Dudas para Óscar
+
+1. D2 pide demostrar toda propiedad que aparece; K4 pide cada materia en su hoja. Esta hoja usa Pitágoras, el producto punto y las identidades trigonométricas con aviso (B3), sin demostrarlas aquí. ¿Basta el aviso con remisión, o se demuestran dentro de esta hoja?
+2. G-2: ¿la frase del lienzo que cambia en cada paso cuenta como algo que «desaparece», aunque el registro numerado conserve la expresión de cada paso? Si cuenta, hay que cambiar todas las animaciones por pasos del taller.
+3. Falta el archivo oficial del logotipo; sin él ninguna hoja puede llegar a 24 de 24.
+
+### Para las demás hojas del lote (H02–H11)
+
+Lo aprendido en H01 que se repite: notas de cada línea bajo la línea (no a la derecha) para que no se corten; `dtDin` en `_det.js` para valores del lienzo como fórmula; la reproducción de las animaciones de deslizador debe pasar exactamente por el caso cero y detenerse; recuadro de símbolos; casos límite en cada demostración.

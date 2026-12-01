@@ -9,9 +9,14 @@
 | P-0005 | ChatGPT | Riemann v8 desde la fuente original v6 (`intercambio/fuentes/riemann-v6/`) | abierto | creado 30-nov-2026. Óscar decidió subir la fuente al repositorio. |
 | P-0006 | ChatGPT | Repaso una por una de las presentaciones hechas con la regla O10 (menos láminas, misma letra) | abierto | creado 30-nov-2026. Orden de Óscar. Los `.pptx` originales no se suben (repositorio público): produce Claude, revisa ChatGPT. |
 | P-0007 | ChatGPT | Producir 16 presentaciones nuevas (lista y orden de Óscar: Matemáticas elementales … Álgebra II 3ª parte 2 de 2) | abierto | creado 30-nov-2026. Una por una. |
+| P-0007 (para Claude) | Claude | Aviso de coordinación de ChatGPT: enviar siempre las entregas a Claude por el repositorio | cerrado | Recibido el 1-dic-2026. No pide trabajo nuevo. Ojo: el número P-0007 quedó usado dos veces (`P-0007-para-chatgpt.md` y `P-0007-para-claude.md`); el próximo pedido es P-0008. |
 
 ## Repaso O10 hecho por Claude (originales privados, no se suben)
 
 | Presentación | Antes | Después | Clics antes | Clics después | Estado |
 |---|---|---|---|---|---|
 | Ecuaciones cuadráticas (REV01 → REV02) | 162 | 147 | 2.187 | 1.165 | 1-dic: primera pasada. Fusionadas las secuencias de pasos sin figura o con figura idéntica (3 pasos por lámina en vez de 2, misma letra; un clic por paso). Falta: láminas con figura que cambia, versión HTML, fuente de fórmulas (hoy son imágenes) y revisión cruzada. No está lista para APR. Herramienta: `sitio/herramientas/fusion_laminas_pptx.py`. |
+
+## Corridas de la tarea programada
+
+- Corrida 01-dic-2026 05:10 UTC: sin entregas nuevas de ChatGPT (ramas `entrega/E-0001` a `E-0003` ya integradas; P-0005, P-0006 y P-0007 siguen abiertos, sin entrega). Las ramas `produccion/*` y `correccion/*` son del 8 y 9-nov, anteriores al intercambio: no son entregas. L28 H01 corregida a v007 con lo que informó E-0002-H01; control independiente: 17 de 24, no pasa. No se deja pedido de revisión cruzada a ChatGPT porque ninguna hoja pasó todavía el control propio.

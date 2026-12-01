@@ -514,4 +514,43 @@ for a_, b_, c_, d_ in itertools.product((-2, 0, 1, 3), repeat=4):
 ok(det2(2, 1, 0, 3) == 2*3 - 1*0 == 6 and _T11(_A11, (2, 0)) == (1*2 + 1*0, 0*2 + 2*0) == (2, 0) and _T11(_A11, (1, 3)) == (1*1 + 1*3, 0*1 + 2*3) == (1 + 3, 0 + 6) == (4, 6) and det2(2, 4, 0, 6) == 2*6 - 4*0 == 12 and 2*6 == 12, 'H11 v003 comprobación con números')
 ok(all(det2(2, 0, 0, k_) == 2*k_ - 0*0 == 2*k_ for k_ in _G) and 2*Fr(1, 2) == 1 and 2*0 == 0 and 2*(-1) == -2 and abs(-2) == 2, 'H11 v003 k3')
 ok(1 + 4 == 5 and -1 + 4 == 3 and abs(2.24**2 - 5) < 0.02 and abs(1.73**2 - 3) < 0.01 and 2*2 == 4 == (-2)*(-2) and 2*2 - 1*4 == 0, 'H11 v003 ejercicio B')
+# >>> H01 v007 · control del prompt maestro (1-dic): encabezado por operaciones, segundo caso, diagonales, base y altura (θ agudo y obtuso), ejemplos y ejercicios
+ok(3 + 1 == 4 and 1 + 2 == 3 and 4*3 == 12 and 1*1 == 1 and 2*1 == 2 and Fr(3*1, 2) == Fr(3, 2) and 2*Fr(3, 2) == 3 and Fr(1*2, 2) == 1 and 2 + 3 + 2 == 7 and 12 - 7 == 5 == det2(3, 1, 1, 2), 'H01 v007 encabezado, una operación por línea')
+ok((2 + 1)*(1 + 3) == 3*4 == 12 and 2*(1*1) == 2 and 2*Fr(2*1, 2) == 2 and 2*Fr(1*3, 2) == 3 and 2 + 2 + 3 == 7 and 12 - 7 == 5 == det2(2, 1, 1, 3) == 2*3 - 1*1 == 6 - 1, 'H01 v007 encabezado, segundo caso')
+ok(3*4 == 12 and 5*2 == 10 and 12 - 10 == 2 == det2(3, 5, 2, 4), 'H01 v007 escena det2-diag')
+def _area2(u, v):
+    """(|u|^2, |v|^2, u·v, cos^2 θ, h^2, Área^2) exactos; h = |v| sen θ, sen^2 = 1 - cos^2"""
+    uu, vv, uv = u[0]**2 + u[1]**2, v[0]**2 + v[1]**2, u[0]*v[0] + u[1]*v[1]
+    c2 = Fr(uv*uv, uu*vv); h2 = vv*(1 - c2); return uu, vv, uv, c2, h2, uu*h2
+_r = _area2((3, 1), (1, 2))
+ok(_r == (10, 5, 5, Fr(1, 2), Fr(5, 2), 25) and 9 + 1 == 10 and 1 + 4 == 5 and 3*1 + 1*2 == 3 + 2 == 5 and 10*5 == 50 == 25*2 and Fr(5, 2) == Fr(25, 10) and 10*Fr(5, 2) == 25 == 5*5 and abs(det2(3, 1, 1, 2)) == abs(6 - 1) == 5, 'H01 v007 caso θ agudo: cos²θ = 1/2, h² = 2,5, Área = 5')
+_r = _area2((3, 1), (-2, 1))
+ok(_r == (10, 5, -5, Fr(1, 2), Fr(5, 2), 25) and (-2)**2 + 1 == 4 + 1 == 5 and 3*(-2) + 1*1 == -6 + 1 == -5 and 180 - 135 == 45 and abs(det2(3, -2, 1, 1)) == abs(3*1 - (-2)*1) == abs(3 + 2) == 5, 'H01 v007 caso θ obtuso: cos θ < 0, cos²θ = 1/2, Área = 5')
+import math as _m
+ok(abs(_m.degrees(_m.acos(5/_m.sqrt(50))) - 45) < 1e-9 and abs(_m.degrees(_m.acos(-5/_m.sqrt(50))) - 135) < 1e-9 and abs(_m.sin(_m.radians(45)) - 1/_m.sqrt(2)) < 1e-12 and round(_m.sqrt(10), 2) == 3.16 and round(_m.sqrt(2.5), 2) == 1.58, 'H01 v007 ángulos 45° y 135°, y redondeos (coma flotante: no exacto)')
+# pie de la altura en la figura: P = ((u·v)/|u|²) u; el triángulo O, P, punta de v es rectángulo en P
+for _v in ((1, 2), (-2, 1)):
+    _k = Fr(3*_v[0] + 1*_v[1], 10); _P = (_k*3, _k*1); ok((_v[0] - _P[0])*3 + (_v[1] - _P[1])*1 == 0 and (_v[0] - _P[0])**2 + (_v[1] - _P[1])**2 == Fr(5, 2), 'H01 v007 pie de la altura y h² = 2,5')
+ok(10*5 - 5**2 == 50 - 25 == 25, 'H01 v007 método con números')
+for _p, _q in itertools.product(range(-3, 4), repeat=2):
+    ok((_p + _q)**2 == _p*_p + _p*_q + _q*_p + _q*_q == _p*_p + 2*_p*_q + _q*_q and (_p - _q)**2 == _p*_p - 2*_p*_q + _q*_q, 'H01 v007 cuadrado de binomio')
+    ok(all((x_ + _p)*(x_ + _q) == x_*x_ + (_p + _q)*x_ + _p*_q for x_ in range(-4, 5)), 'H01 v007 (x + p)(x + q)')
+ok(all((x_ - 3)*(x_ + 2) == x_*x_ + 2*x_ - 3*x_ - 6 == x_*x_ - x_ - 6 and (x_ - 6)*(x_ + 6) == x_*x_ + 6*x_ - 6*x_ - 36 == x_*x_ - 36 for x_ in range(-9, 10)) and -3 + 2 == -1 and -3*2 == -6, 'H01 v007 ej4 y B: factorizaciones')
+ok([x_ for x_ in range(-50, 51) if det2(x_, 2, 3, x_ - 1) == 0] == [-2, 3] and [k_ for k_ in range(-50, 51) if det2(k_, 4, 9, k_) == 0] == [-6, 6], 'H01 v007 ej4 y B: no hay otras raíces enteras (y un polinomio de grado 2 tiene a lo más 2)')
+ok(det2(3, 2, 3, 2) == 3*2 - 2*3 == 6 - 6 == 0 and det2(-2, 2, 3, -3) == (-2)*(-3) - 2*3 == 6 - 6 == 0 and 3 - 1 == 2 and -2 - 1 == -3, 'H01 v007 ej4 comprobaciones')
+ok(Fr(9, 6) == Fr(3, 2) and Fr(3, 2)*6 == Fr(18, 2) == 9 and Fr(3, 2)*4 == Fr(12, 2) == 6 and Fr(6, 4) == Fr(3, 2) and Fr(-6, 4) == -Fr(3, 2) and -Fr(3, 2)*4 == -Fr(12, 2) == -6 and -Fr(3, 2)*(-6) == Fr(18, 2) == 9, 'H01 v007 ej3 y B: múltiplos')
+ok(20 - (-6) == 20 + 6 == 26 and (30 + 10, 10 + 40) == (40, 50) and 30*40 == 1200 and 10*10 == 100 and 1200 - 100 == 1100 and 1*4 - 2*3 == 4 - 6 == -2, 'H01 v007 A, C y error frecuente')
+for a_, c_, k_ in itertools.product((-2, 0, 1, 3), (-1, 0, 2), (Fr(-3, 2), 0, 2)):
+    ok(det2(a_, k_*a_, c_, k_*c_) == 0, 'H01 v007 k3 ida: columna múltiplo ⇒ determinante 0')
+for a_, b_, c_, d_ in itertools.product(range(-3, 4), repeat=4):
+    if det2(a_, b_, c_, d_) == 0:
+        if a_ != 0: k_ = Fr(b_, a_); ok((k_*a_, k_*c_) == (b_, d_), 'H01 v007 k3 vuelta, caso a ≠ 0')
+        elif c_ != 0: k_ = Fr(d_, c_); ok(b_ == 0 and (k_*0, k_*c_) == (b_, d_), 'H01 v007 k3 vuelta, caso a = 0, c ≠ 0')
+        else: ok((0*b_, 0*d_) == (a_, c_), 'H01 v007 k3 vuelta, caso a = c = 0')
+_h01 = open(__file__.replace('qa/rigor/verificar_lote_28.py', 'taller/src/l28/partes/01.art.html'), encoding='utf-8').read()
+ok('AL-L28-H01 · v007 · Pendiente de APR' in _h01 and _h01.count('data-scene=') == 4, 'H01 v007 pie y cuatro animaciones')
+ok(3*Fr(-7, 10) - Fr(-21, 10)*1 == 0 and 3*Fr(7, 10) - Fr(21, 10)*1 == 0 and (Fr(21, 10), Fr(7, 10)) == (Fr(7, 10)*3, Fr(7, 10)*1), 'H01 v007 det2-vivo: detenciones en (−2,1; −0,7) y (2,1; 0,7), determinante 0')
+for _p, _q in itertools.product(range(-3, 4), repeat=2): ok((_p*_q)**2 == _p*_p*_q*_q and (_p - _q)*(_p - _q) == _p*_p - _p*_q - _q*_p + _q*_q, 'H01 v007 (pq)² y (p − q)²')
+for _b, _d, k_ in itertools.product((-2, 0, 3), (-1, 0, 2), (Fr(-1, 2), 0, 3)): ok(det2(k_*_b, _b, k_*_d, _d) == 0, 'H01 v007 k3 ida con u = k v')
+# <<< H01 v007
 print('Lote 28 H01–H11: sin errores' if not err else 'ERRORES: ' + '; '.join(sorted(set(err)))); sys.exit(1 if err else 0)
