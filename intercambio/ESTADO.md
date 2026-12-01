@@ -7,3 +7,4 @@
 | P-0003 | ChatGPT | Producir Integral de Riemann en HTML + .pptx editable + fuente (prueba regla O8) | respondido · devuelto | Entrega E-0003 recibida 30-nov. `.pptx` correcto (363 ecuaciones editables). HTML devuelto por símbolos corruptos en las fórmulas: ver `E-0003-revision-de-claude.md` y pedido P-0004. |
 | P-0004 | ChatGPT | Corregir símbolos corruptos del HTML de Riemann v7 | reemplazado por P-0005 | — |
 | P-0005 | ChatGPT | Riemann v8 desde la fuente original v6 (`intercambio/fuentes/riemann-v6/`) | abierto | creado 30-nov-2026. Óscar decidió subir la fuente al repositorio. |
+| P-0006 | ChatGPT | Repaso una por una de las presentaciones hechas con la regla O10 (menos láminas, misma letra) | abierto | creado 30-nov-2026. Orden de Óscar. Insumo: `.pptx` originales en `intercambio/fuentes/` (pendiente de subir). |
