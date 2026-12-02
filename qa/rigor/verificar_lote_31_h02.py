@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Lote 31 · H02 «Límites por medio de racionalización» (v002): comprobación de las cuentas de la hoja y de las lecturas de sus tres escenas. Autocontenido
+"""Lote 31 · H02 «Límites por medio de racionalización» (v003): comprobación de las cuentas de la hoja y de las lecturas de sus tres escenas. Autocontenido
 (usa además las funciones limpiar/evaluar de qa/rigor/verificar_tex.py para leer TeX numérico).
 
 1) Datos exactos de la hoja con fractions.Fraction: raíces exactas (t·t = x), tablas, comprobaciones de los ejemplos y ejercicios, valores de los límites.
@@ -43,8 +43,9 @@ for x, t, nu, de, q in (('3,61', '1,9', '-0,1', '-0,39', '0,256'), ('3,9601', '1
     ok(sq(D(x)) == D(t) and D(t) - 2 == D(nu) and D(x) - 4 == D(de), 'tabla, fila %s' % x)
     ok(r3(D(nu)/D(de)) == float(D(q)) and D(nu)/D(de) != D(q), 'tabla, cociente %s' % x)
     ok(r3(Fr(1)/(D(t) + 2)) == float(D(q)), 'tabla: cociente = 1/(√x + 2) en %s' % x)
-    fila = '<tr><td>\\(%s\\)</td><td>\\(%s\\)</td><td>\\(%s\\)</td><td>\\(%s\\)</td><td>\\(\\dfrac{%s}{%s}\\approx %s\\)</td></tr>' % tuple(z.replace(',', '{,}') for z in (x, t, nu, de, nu, de, q))
-    ok(fila in A, 'la hoja no trae la fila de la tabla ' + x)
+    fila = '<tr><td>\\(%s\\)</td><td>\\(%s\\)</td><td>\\(%s\\)</td><td>\\(%s\\)</td></tr>' % tuple(z.replace(',', '{,}') for z in (x, t, nu, de))
+    fila2 = '<tr><td>\\(%s\\)</td><td>\\(\\dfrac{%s}{%s}\\approx %s\\)</td></tr>' % tuple(z.replace(',', '{,}') for z in (x, nu, de, q))   # v003: la tabla en dos, para que quepa a 390 px
+    ok(fila in A and fila2 in A, 'la hoja no trae la fila de la tabla ' + x)
 for a, b, c in (('0,256', '0,25', '0,006'), ('0,251', '0,25', '0,001'), ('0,25', '0,249', '0,001'), ('0,25', '0,244', '0,006')): ok(D(a) - D(b) == D(c), 'distancias de la tabla')
 # valores de los límites (con la función simplificada, reemplazando)
 LIM = [('ej1', Fr(1)/(sq(4) + 2), Fr(1, 4)), ('ej2', Fr(1)/(sq(9) + 3), Fr(1, 6)), ('ej3', sq(9) + 3, Fr(6)), ('ej4', Fr(-1)/(sq(4) + sq(4)), Fr(-1, 4)),
@@ -267,6 +268,24 @@ for m in re.finditer(r'\\begin\{aligned\}(.+?)\\end\{aligned\}', AERR, re.S):
                 ok(all((float(v) == float(vs[0])) if isinstance(v, float) or isinstance(vs[0], float) else v == vs[0] for v in vs) or all(math.isclose(float(v), float(vs[0]), rel_tol=1e-9, abs_tol=1e-12) for v in vs), 'cadena con letras %s: «%s»' % (env, ln)); NLET[0] += 1
             prev = vs[-1] if vs else None
 ok(NS[0] >= 4, 'v002: bloques con S sin comprobar (%d)' % NS[0]); ok(NLET[0] > 200, 'pocas cadenas con letras comprobadas: %d' % NLET[0])
+def lmN_(q):
+    s = ('%.4f' % float(q)).rstrip('0').rstrip('.'); return s.replace('.', '{,}')
+# v003: «primero el límite del denominador»: cada cadena del cociente termina en (arriba)/N, con N el límite de abajo calculado justo antes
+NDEN = [0]
+for m in re.finditer(r'Da \\\((-?\d+)\\\), que no es \\\(0\\\)\. Ahora el cociente:\s*\\\[(.+?)\\\]', A, re.S):
+    N_ = int(m.group(1)); fin = re.split(r'\\\\', m.group(2).split('\\end{aligned}')[0])
+    lin = [l.strip().lstrip('&').strip() for l in fin if not re.match(r'\s*&\s*\\q?quad', l)]
+    ok(lin[-1] in ('=\\dfrac{1}{%d}' % N_, '=\\dfrac{-1}{%d}' % N_), 'cociente tras «Da %d»: termina en %s' % (N_, lin[-1])); NDEN[0] += 1
+    pre = A[:m.start()]; blk = pre[pre.rfind('\\begin{aligned}'):]; ult = [l.strip().lstrip('&').strip() for l in re.split(r'\\\\', blk.split('\\end{aligned}')[0]) if not re.match(r'\s*&\s*\\q?quad', l)][-1]
+    ok(ult == '=%d' % N_, 'límite de abajo: la cadena anterior termina en %s y no en %d' % (ult, N_))
+ok(NDEN[0] == 6, 'v003: seis cocientes con el límite de abajo calculado antes (%d)' % NDEN[0])
+# v003: comprobaciones nuevas de la hoja: r de cada ejemplo y ejercicio (a ± r), x − 2x = (1 − 2)·x, 3,01², alturas de rac-vivo
+for a_, r_, lo, hi in ((0, 9, -9, 9), (3, 2, 1, 5), (1, 1, 0, 2), (0, 4, -4, 4), (2, 4, -2, 6), (0, 1, -1, 1), (16, 16, 0, 32), (4, 4, 0, 8), (9, 9, 0, 18)):
+    ok(a_ - r_ == lo and a_ + r_ == hi, 'r: %d ± %d' % (a_, r_))
+ok(1 - 2 == -1 and 1 + 1 == 2 and D('3,01')*D('3,01') == D('9,0601'), 'v003: distributiva y 3,01²')
+ro_vivo = ''.join(f[1] for p in res['rac-vivo']['pasos'] if p['k'] == 4 for f in p['ro'])
+for t in ('2,5', '2,8', '2,9', '2,95', '3,1', '3,2', '3,3', '3,5'):
+    ok(('\\text{suma: }%s+3=%s' % (t.replace(',', '{,}'), lmN_(D(t) + 3))) in ro_vivo, 'rac-vivo: altura con su cuenta, t = %s' % t)
 # rac-vivo: rótulos V (coordenadas exactas) y la cuenta de cada posición
 TT = [D(z) for z in ('2,5', '2,8', '2,9', '2,95', '3', '3,1', '3,2', '3,3', '3,5')]
 labs = {l[0]: l[1] for l in res['rac-vivo']['labels']}
@@ -286,7 +305,10 @@ for t, q in (('1,5', '0,286'), ('1,8', '0,263'), ('1,9', '0,256'), ('2,5', '0,22
     x = D(t)*D(t); ok(r3((D(t) - 2)/(x - 4)) == float(D(q)) and q.replace(',', '{,}') in R8, 'rac-idea: punto x = %s' % x)
 # v002: rótulos de la última parada de rac-idea y el dibujo de rac-cuad con p = 3, q = 2
 li = {l[0]: l[1] for l in res['rac-idea']['labels']}
-ok(li['PI'] == 'f(3{,}61)\\approx 0{,}256' and r3(Fr(1)/(D('1,9') + 2)) == 0.256 and li['PD'] == 'f(4{,}41)\\approx 0{,}244' and r3(Fr(1)/(D('2,1') + 2)) == 0.244, 'rac-idea: rótulos PI y PD')
+# v003: el valor de cada una de las seis paradas, rotulado en el lienzo (raíz exacta t, x = t·t, f(x) = (t − 2)/(t·t − 4) = 1/(t + 2))
+for id_, t_, v_ in (('Q0', '1,5', '0,286'), ('Q1', '1,8', '0,263'), ('PI', '1,9', '0,256'), ('Q5', '2,5', '0,222'), ('Q4', '2,2', '0,238'), ('PD', '2,1', '0,244')):
+    tt_ = D(t_); ok(li.get(id_) == '\\approx ' + v_.replace(',', '{,}') and r3((tt_ - 2)/(tt_*tt_ - 4)) == float(D(v_)) and r3(Fr(1)/(tt_ + 2)) == float(D(v_)), 'rac-idea: rótulo %s' % id_)
+ok('hueco' in li.get('HU', ''), 'rac-idea: el hueco rotulado')
 ok(Fr(1, 4) == D('0,25') and "a2Tx(S, '0,25'" in js and "'tfrac" not in ''.join(l[1] for n in res for l in res[n]['labels']).replace('\\tfrac', "'tfrac"), 'rac-idea: 0,25 en el eje y; sin \\tfrac en los rótulos del lienzo')
 ok('P = 3, QQ = 2' in js, 'rac-cuad: el dibujo usa p = 3 y q = 2')
 # rac-cuad: números p = 3, q = 2
@@ -294,7 +316,7 @@ ok(3*3 == 9 and 2*2 == 4 and 9 - 4 == 5 and 3 - 2 == 1 and 3*1 == 3 and 1*2 == 2
 
 # ───────── 7) forma y lectura de símbolos ─────────
 ok('<h1>Límites por medio de racionalización</h1>' in A and 'data-hoja="L31 H02"' in A and '<!--file:H02_limites_por_medio_de_racionalizacion.html-->' in A, 'título, data-hoja o archivo')
-ok('<span class="status">CD-L31-H02 · v002 · Pendiente de APR</span>' in A, 'pie')
+ok('<span class="status">CD-L31-H02 · v003 · Pendiente de APR</span>' in A, 'pie')
 ok('<li>Límites por manejo algebraico</li>' in A and '<li><b>Límites por medio de racionalización</b></li>' in A and '<li>Cálculo diferencial 1ª parte</li>' in A, 'ruta')
 ok('se multiplica por su conjugado' in A, 'regla J6: «se multiplica por su conjugado»')
 for sc in ('rac-idea', 'rac-cuad', 'rac-vivo'): ok(('data-scene="%s"' % sc) in A, 'falta la escena ' + sc)

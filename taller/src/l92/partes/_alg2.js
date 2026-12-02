@@ -70,6 +70,10 @@ function a2Dibuja(S, v, vf, clave, DIB, PZ, nog){ var c = S.ctx, cv = c.canvas, 
       puestos.push(caja(q, o[0], o[1])); if (g) guias.push(g); res[q.id] = {dx:o[0], dy:o[1], g:g}; });
     A2C[clave] = res; c.clearRect(0, 0, S.w, S.h); c.fillStyle = S.C.bg; c.fillRect(0, 0, S.w, S.h); }
   DIB(S, v, clave); }
+/* (v003) alto y ancho, en píxeles, del rótulo id (para ubicarlo a mano junto a lo que nombra) */
+function a2Lab(S, PZ, id){ var cv = S.ctx.canvas, plot = cv.parentNode, labs = plot ? plot.querySelectorAll('.lab') : [], n; for (n = 0; n < PZ.length; n++) if (PZ[n][0] === id) return labs[n] || null; return null; }
+function a2Alto(S, PZ, id){ var e = a2Lab(S, PZ, id); return e && e.offsetHeight ? e.offsetHeight : a2Fs(S)*3; }
+function a2Ancho(S, PZ, id){ var e = a2Lab(S, PZ, id); return e && e.offsetWidth ? e.offsetWidth : a2Fs(S)*6; }
 /* lo que ha aparecido del paso n (0 a 1); nada se borra después */
 function a2Ap(k, u, n){ return k > n ? 1 : (k === n ? u : 0); }
 function a2Tr(k, u, n, lo, hi){ var z = a2Ap(k, u, n); return z <= lo ? 0 : (z >= hi ? 1 : (z - lo)/(hi - lo)); }

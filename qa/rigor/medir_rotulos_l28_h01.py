@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""L28 H01 (v010), adaptado de medir_rotulos_l30_h11.py (L30 H11): mide en el navegador, en cada paso (mitad y final) de las siete escenas de H01 y en diez posiciones de det2-vivo, que ningún rótulo quede a menos de 6 px de un trazo ni de otro rótulo, que cada rótulo quede a 12 px o menos de lo que nombra o tenga línea guía, que ninguna guía cruce un trazo ni un rótulo, y la letra (15 px a 820; 13 px a 390). Los rellenos de las piezas no cuentan como trazo (H1MIDE los apaga). Uso: python3 qa/rigor/medir_rotulos_l28_h01.py taller/out/hojas/lote28/H01_determinante_de_segundo_orden.html 820 (y 390)."""
+"""L28 H01 (v011), adaptado de medir_rotulos_l30_h11.py (L30 H11): mide en el navegador, en cada paso (mitad y final) de las siete escenas de H01 y en diez posiciones de det2-vivo, que ningún rótulo quede a menos de 6 px de un trazo ni de otro rótulo, que cada rótulo quede a 12 px o menos de lo que nombra o tenga línea guía, que ninguna guía cruce un trazo ni un rótulo, y la letra (15 px a 820; 13 px a 390). Los rellenos de las piezas no cuentan como trazo (H1MIDE los apaga). Uso: python3 qa/rigor/medir_rotulos_l28_h01.py taller/out/hojas/lote28/H01_determinante_de_segundo_orden.html 820 (y 390)."""
 import asyncio, sys, os, json
 from playwright.async_api import async_playwright
 f, W = sys.argv[1], int(sys.argv[2]); GAP = 6; CERCA = 12
-VIVO = [[1, 2], [-2.1, -0.7], [2.1, 0.7], [-1.5, 1.8], [0.5, -2.3], [2.3, 0.2], [-2.4, -2.4], [0, 0], [-2.3, 0.8], [1.2, -0.2]]
-TODAS = [('det2-idea', 6, [None]), ('det2-diag', 4, [None]), ('det2-area', 8, [None]), ('det2-casos', 4, [None]), ('det2-vivo', 1, VIVO), ('det2-ej2', 4, [None]), ('det2-terreno', 4, [None])]
+VIVO = [[1, 2], [-2.1, -0.7], [2.1, 0.7], [-1.5, 1.8], [0.5, -2.3], [2.3, 0.2], [-2.4, -2.4], [0, 0], [-2.3, 0.8], [1.2, -0.2], [2.3, 0.5], [0, 2.5], [-2.5, -2.5], [-2.5, 1], [-1, -2], [1.5, -2], [2.5, -2.5], [0.3, 0.1]]
+TODAS = [('det2-idea', 6, [None]), ('det2-diag', 4, [None]), ('det2-area', 5, [None]), ('det2-obtuso', 3, [None]), ('det2-casos', 4, [None]), ('det2-vivo', 1, VIVO), ('det2-ej2', 4, [None]), ('det2-terreno', 4, [None])]
 SPECS = [s for s in TODAS if s[0] in os.environ.get('ESC', ','.join(t[0] for t in TODAS))]
 MJ = '/home/claude/oscaracademy-ejercicios/taller/vendor/mathjax-3.2.2/tex-svg.js'
 JS = r"""(function(A){var sc=A[0],k=A[1],pos=A[2],u=A[3],GAP=A[4], CERCA=A[5]; var el=document.querySelector('.stage[data-scene="'+sc+'"]'); var I=null; OA.insts.forEach(function(i){ if(el.contains(i.cv)) I=i; });

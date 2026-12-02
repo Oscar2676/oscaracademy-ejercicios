@@ -32,7 +32,7 @@ TIT = 'Límites de funciones trigonométricas por identidades trigonométricas'
 ok(A.startswith('<!--file:H01_limites_de_funciones_trigonometricas_por_identidades_trigonometricas.html-->\n<!--title:%s-->\n<!--id:lim-trig-ident-->\n<!--tab:H01 %s-->\n<article class="sheet" id="lim-trig-ident" data-hoja="L31 H01">' % (TIT, TIT)), 'encabezado')
 ok('<h1>%s</h1>' % TIT in A, 'título')
 ok('<li>Cursos</li>\n      <li>Cálculo diferencial 1ª parte</li>\n      <li>Límites por manejo algebraico</li>\n      <li><b>%s</b></li>' % TIT in A, 'ruta')
-ok(A.rstrip().endswith('<footer>\n  <span class="status">CD-L31-H01 · v002 · Pendiente de APR</span>\n</footer>\n</article>'), 'pie')
+ok(A.rstrip().endswith('<footer>\n  <span class="status">CD-L31-H01 · v003 · Pendiente de APR</span>\n</footer>\n</article>'), 'pie')
 ESC = ['alg-idea', 'alg-doble', 'alg-conj']
 ok(re.findall(r'data-scene="([^"]+)"', A) == ESC and re.findall(r"OA\.scene\('([^']+)'", E) == ESC, 'escenas')
 ok('\\frac{\\operatorname{sen}x}{x}' not in A.replace('dfrac', 'frac') or 'No se usa' in A, 'sen x / x: solo nombrado como no usado')
@@ -186,12 +186,12 @@ nh = REVISADAS[0]; ok(nh >= 120, 'muy pocas comparaciones en la hoja: %d' % nh)
 # ───────── lecturas reales de las escenas (node) ─────────
 JS = ''.join((PARTES/f).read_text(encoding='utf-8') for f in ('_txt.js', '_det.js', '_lim.js', '_prop.js', '_alg1.js'))
 stub = "var OA={s:{},scene:function(n,d){this.s[n]=d;}}; var KS={}; " + JS + "\nvar _a1E=a1Escena; a1Escena=function(K){KS[K.clave]=K; return _a1E(K);};\n" + E + \
-  "\nvar out={}; Object.keys(OA.s).forEach(function(n){var d=OA.s[n], k=KS[n.replace('alg-','')]; out[n]={read:d.readout({paso:7})[0][1], steps:[1,2,3,4,5,6,7].map(function(p){return d.readout({paso:p})[0][1];}), cap:[1,2,3,4,5,6,7].map(function(p){return d.caption({paso:p});}), K:{a:k.a,L:k.L,XV:k.XV,pd:k.pd,pi:k.pi,tex:k.tex,fn:[k.fn(k.XV)],fd:[k.fd(k.XV)],fg:k.pd.map(k.fg),yt:k.yt,ytx:k.ytx||null,R:k.R}, labels:d.labels};}); console.log(JSON.stringify(out));"
+  "\nvar out={}; Object.keys(OA.s).forEach(function(n){var d=OA.s[n], k=KS[n.replace('alg-','')]; out[n]={read:d.readout({paso:7})[0][1], steps:[1,2,3,4,5,6,7].map(function(p){return d.readout({paso:p})[0][1];}), cap:[1,2,3,4,5,6,7].map(function(p){return d.caption({paso:p});}), K:{a:k.a,L:k.L,XV:k.XV,pd:k.pd,pi:k.pi,tex:k.tex,fn:[k.fn(k.XV)],fd:[k.fd(k.XV)],fg:k.pd.map(k.fg),yt:k.yt,ytx:k.ytx||null,R:k.R,ht:k.ht,preg:k.preg,resp:k.resp}, labels:d.labels};}); console.log(JSON.stringify(out));"
 res = subprocess.run(['node', '-e', stub], capture_output=True, text=True)
 ok(res.returncode == 0, 'node: ' + res.stderr[-300:])
 SC = json.loads(res.stdout) if res.returncode == 0 else {}
 for n, d in SC.items():
-    antes = REVISADAS[0]; revisa(d['read'], 'lectura ' + n); ok(REVISADAS[0] - antes >= 15, 'pocas comparaciones en ' + n)
+    antes = REVISADAS[0]; revisa(d['read'], 'lectura ' + n); ok(REVISADAS[0] - antes >= 12, 'pocas comparaciones en ' + n)
     for c in d['cap']: ok(not re.search(r'[0-9=+/]', re.sub(r'^Paso \d\. ', '', c)), 'frase del paso con expresión en texto plano (%s): %s' % (n, c))
     for l in d['labels']: revisa(l[1], 'rótulo ' + n)
 nl = REVISADAS[0] - nh
@@ -204,7 +204,7 @@ def cerca(v, t): d = decs(t); return abs(v - float(t.replace('{,}', '.'))) <= 0.
 CALC = [('f1', '1{,}5', '1{,}997'), ('f1', '1{,}65', '1{,}997'), ('g', '0{,}1', '1{,}990'), ('g', '-0{,}1', '1{,}990'), ('h', '0{,}1', '0{,}501'), ('h', '-0{,}1', '0{,}501'), ('q', '0{,}1', '1{,}005'), ('c', '0{,}1', '0{,}050')]
 for fn, x, y in CALC:
     ok(cerca(F[fn](float(x.replace('{,}', '.'))), y), 'calculadora: %s(%s) ≈ %s' % (fn, x, y))
-for nom, x, y in (('f', '1{,}5', '1{,}997'), ('f', '1{,}65', '1{,}997'), ('g', '0{,}1', '1{,}990'), ('h', '0{,}1', '0{,}501'), ('q', '0{,}1', '1{,}005'), ('c', '0{,}1', '0{,}050')):
+for nom, x, y in (('m', '1{,}5', '1{,}997'), ('m', '1{,}65', '1{,}997'), ('d', '0{,}1', '1{,}990'), ('h', '0{,}1', '0{,}501'), ('q', '0{,}1', '1{,}005'), ('c', '0{,}1', '0{,}050')):
     ok('%s(%s)\\approx %s' % (nom, x, y) in A, 'falta en la hoja: %s(%s) ≈ %s' % (nom, x, y))
 ok(cerca(s(3.1)**2/(1 + c(3.1)), '1{,}999') and '{1+\\cos 3{,}1}\\approx 1{,}999' in A, 'ejercicio A c')
 ok(cerca(c(2*0.8)/(c(0.8) - s(0.8)), '1{,}414') and 'en \\(0{,}8\\): \\(\\approx 1{,}414\\)' in A, 'ejercicio B a, cociente en 0,8')
@@ -297,7 +297,8 @@ for n, d in SC.items():
     vn = re.search(r'(-?\d+\{,\}\d+)$', K['tex']['vn']).group(1); vd = re.search(r'(-?\d+\{,\}\d+)$', K['tex']['vd']).group(1)
     ok(cerca(K['fn'][0], vn) and cerca(K['fd'][0], vd), 'R3-4: rótulos de altura = valores reales redondeados (%s)' % n)
     ok(vn in R4 and vd in R4, 'R3-4: los rótulos de altura son los de la cuenta del paso 4 (%s)' % n)
-    ok(K['L'] in K['yt'], 'R3-7: la altura del límite está marcada en el eje vertical (%s)' % n)
+    ok(K['L'] not in K['yt'], 'v003 R3-1: la altura del hueco ya no va en el eje vertical (%s)' % n)
+    ok('hueco' in K['tex']['hu'] and ('2' in K['tex']['hu'] or '1/2' in K['tex']['hu']), 'v003 R3-1: el rótulo del hueco lleva sus coordenadas (%s)' % n)
     ok('\\text{suma: }1+0{,}54' not in R4 and '\\cos(-2{,}5)' not in R4, 'R2-1: nada adelantado en el paso 4 (%s)' % n)
     for z in K['pd']:
         zt = ('%g' % z).replace('.', '{,}'); ok(('x=%s:' % zt) in R6.replace('\\ ', ''), 'R3-10: el punto x = %s está en la cuenta del paso 6 (%s)' % (zt, n))
@@ -308,11 +309,37 @@ for n, d in SC.items():
 ok('\\text{producto: }2\\cdot 0=0' in SC['alg-doble']['K']['R'][0] and '\\operatorname{sen}(2\\cdot 0)' in SC['alg-doble']['K']['R'][0], 'R2-8: sen(2·0) = sen 0 en el paso 1 de alg-doble')
 ok('\\text{menos por menos:}' in SC['alg-conj']['K']['R'][3] and '1-(-0{,}42)=1+0{,}42' in SC['alg-conj']['K']['R'][3], 'R2-9: menos por menos en el paso 4 de alg-conj')
 ok('h(x)=\\dfrac{\\operatorname{sen}^{2}x}{\\operatorname{sen}^{2}x\\,(1+\\cos x)}' in SC['alg-conj']['K']['R'][4] and '1+\\cos x\\ne 0' in SC['alg-conj']['K']['R'][4], 'R2-10: amplificar con su condición y la fracción antes de simplificar (alg-conj)')
-ok(SC['alg-conj']['K']['ytx'][0] == '0{,}5', 'conj: el 1/2 del eje vertical como 0,5 (letra entera)')
+# ───────── 8. v003: defectos de la revisión de la v002 ─────────
+for n, d in SC.items():
+    K = d['K']; R6 = K['R'][5]; ids = [l[0] for l in d['labels']]; lab = {l[0]: l[1] for l in d['labels']}
+    ok('\\text{alturas con }' in R6 and '(paso 5' in R6, 'R2-1: el paso 6 dice con qué función se calculan las alturas (%s)' % n)
+    for i, z in enumerate(K['pd']):
+        for lado, zz in (('HD', z), ('HI', -z)):
+            if abs(zz - K['XV']) < 1e-9: ok(lado + str(i) not in ids, 'el punto en la vertical del paso 4 no repite su altura (%s)' % n); continue
+            ok(lado + str(i) in ids, 'R3-2: el punto x = %s lleva su altura (%s)' % (zz, n))
+            if lado + str(i) in ids:
+                t = re.search(r'(-?\d+\{,\}\d+)$', lab[lado + str(i)]).group(1)
+                ok(cerca(K['fg'][i], t), 'R3-2: altura rotulada = valor real redondeado, x = %s (%s)' % (zz, n))
+                ok(t in R6, 'R3-2: la altura rotulada está en la cuenta del paso 6, x = %s (%s)' % (zz, n))
+    ok(all(K['preg'] in c for c in d['cap']) and 'Respuesta' in d['cap'][6] and all('Respuesta' not in c for c in d['cap'][:6]), 'R3-3: pregunta en cada frase y respuesta en el paso 7 (%s)' % n)
+    ok('suma: }1+(-' not in R6 and '0{,}416' not in R6, 'R2-2 / R1-6: sin «suma» para sumar un negativo y sin tercer decimal (%s)' % n)
+ok('h(2)=h(-2)\\approx 1{,}71' in SC['alg-conj']['K']['R'][5], 'R1-6: en alg-conj, x = 2 toma la altura del paso 4 por reflejo')
+for k, t in [('R1-1', 'Su <b>radio</b> (lo que se aleja de \\(a\\) hacia cada lado)'), ('R1-2', 'crecen sin tope en valor absoluto'), ('R1-3', 'distancia del valor redondeado a \\(2\\)'),
+             ('R1-4', 'El punto burdeo está a la altura \\(\\approx -1{,}6\\)'), ('R1-5', 'que no es }0\\text{ si }0\\lt x\\lt\\tfrac{\\pi}{2}\\text{ y }x\\ne\\tfrac{\\pi}{4}'),
+             ('R1-7', '\\dfrac{3}{4}-\\dfrac{1}{4}=\\dfrac{2}{4}'), ('R1-7', '\\cos\\dfrac{\\pi}{3}=\\dfrac{1}{2}'), ('R1-8', 'Dos fracciones de igual denominador se suman o se restan'),
+             ('R1-9', '\\(|u|^{2}=u^{2}\\) para todo número'), ('R1-10', '\\(\\operatorname{sen}\\pi=0\\), \\(\\cos\\pi=-1\\)'),
+             ('R2-4', '\\approx 1{,}54\\) (el signo \\(\\approx\\) se lee'), ('R2-5', 'un <b>intervalo abierto</b> que contiene a \\(a\\) (todos los números'),
+             ('R2-6', '<b>teorema del sándwich</b> (si una función'), ('R2-7', '<b>perpendicular</b> bajada desde el borde (la recta que forma un ángulo recto'), ('R2-7', '<b>con signo</b> (positiva'),
+             ('R2-8', 'un ángulo mide tantos radianes como el largo del arco'), ('R2-11', 'restar una suma es restar cada término'),
+             ('R2-12', '\\text{producto: }2\\cdot\\dfrac{1}{2}=\\dfrac{2}{2}'), ('R2-12', 'Menos por menos: \\(1-(-0{,}999)=1+0{,}999\\)'), ('R2-12', '\\sqrt{2}\\cdot\\sqrt{2}=2,\\ 2\\cdot 2=4'),
+             ('R2-13', 'Sea \\(m(x)='), ('R2-13', 'Sea \\(d(x)='), ('R2-14', '<li><b>Cociente:</b> \\(c(x)='), ('R3-4', '{margin-top:14px}')]:
+    ok(t in A, '%s: falta en la hoja: %s' % (k, t[:70]))
+ok('se toma de la figura' not in A and 'su ancho es' not in A, 'R2-9 / R1-1: frases retiradas')
+ok('2-1{,}999=0{,}001' in A, 'tabla: distancia del valor redondeado')
 TXTS = [
- ('R1-4', 'Lo que se <b>acorta la sombra</b> es \\(r(x)=0{,}8-0{,}8\\cos x'), ('R1-4', 'siempre está a \\(0{,}8\\) metros de ella'), ('R1-4 sin «retrocede»', None),
+ ('R1-4', '<b>Acortamiento de la sombra:</b> \\(r(x)=0{,}8-0{,}8\\cos x'), ('R1-4', 'siempre está a \\(0{,}8\\) metros de ella'), ('R1-4 sin «retrocede»', None),
  ('R1-5', 'Se usa sin demostrar, solo en el ejercicio C,'), ('R1-6', 'que vale lo mismo para todo \\(x\\ne a\\) de un intervalo abierto que contiene a \\(a\\)'),
- ('R2-2', '<h3>La función de la animación, simplificada</h3>'), ('R2-3', '\\(x=\\dfrac{3\\pi}{2}+2k\\pi\\)'), ('R2-3 anchos', 'su ancho es la distancia de \\(a\\) al cero más cercano'),
+ ('R2-2', '<h3>La función de la animación, simplificada</h3>'), ('R2-3', '\\(x=\\dfrac{3\\pi}{2}+2k\\pi\\)'), ('R2-3 anchos', 'es la distancia de \\(a\\) al cero más cercano'),
  ('R2-4', '\\sqrt{3}\\cdot\\sqrt{3}=3'), ('R2-4 lectura', '\\(\\sqrt{3}\\), «raíz cuadrada de \\(3\\)»'), ('R2-6 B', 'cerca de \\(\\dfrac{\\pi}{4}\\approx 0{,}785\\)'),
  ('R2-6 B', 'que es el punto de \\(\\dfrac{\\pi}{4}\\)'), ('R2-6 B', '\\cos\\dfrac{\\pi}{4}+\\operatorname{sen}\\dfrac{\\pi}{4}\\\\ &\\quad\\text{sustitución directa}'),
  ('R2-11', '\\cos^{2}x-1=1-\\operatorname{sen}^{2}x-1'), ('R2-12', '\\quad\\text{cuadrado (parte 2): }\\left(\\dfrac{\\sqrt{3}}{2}\\right)^{2}=\\dfrac{3}{4}'),

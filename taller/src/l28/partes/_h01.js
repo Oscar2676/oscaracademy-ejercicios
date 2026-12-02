@@ -1,4 +1,4 @@
-/* L28 H01 v010 · ayudantes propios de esta hoja (prefijo h1). Regla H17 (1-dic): el lienzo lleva solo el gráfico, a todo el ancho, con letra de 15 px (13 px en teléfono) y trazos de 3 px; «Qué muestra», la frase de cada paso y la cuenta numerada van fuera del lienzo, debajo. Ubicación de rótulos por medición, adaptada de L30 H11 v006 (tgEtq, tgDibuja) */
+/* L28 H01 v011 · ayudantes propios de esta hoja (prefijo h1). Regla H17 (1-dic): el lienzo lleva solo el gráfico, a todo el ancho, con letra de 15 px (13 px en teléfono) y trazos de 3 px; «Qué muestra», la frase de cada paso y la cuenta numerada van fuera del lienzo, debajo. Ubicación de rótulos por medición, adaptada de L30 H11 v006 (tgEtq, tgDibuja) */
 var H1ANCHO = typeof window === 'undefined' || !window.innerWidth || window.innerWidth >= 600;
 function h1Fs(S){ return S.w >= 600 ? 15 : 13; }
 /* flecha de trazo w (3 px) con punta proporcionada */
@@ -10,9 +10,11 @@ function h1Seg(S, x0, y0, x1, y1, col, w, dash){ var c = S.ctx; c.strokeStyle = 
 function h1Pt(S, x, y, col, r){ var c = S.ctx; c.fillStyle = col; c.beginPath(); c.arc(S.X(x), S.Y(y), r || 3, 0, 6.2832); c.fill(); }
 /* relleno de una pieza (o banda de resaltado): no es un trazo; al ubicar y al medir los rótulos (H1REC, H1MIDE) no se dibuja, para que el rótulo de una pieza pueda ir encima de ella */
 function h1Rel(S, pts, col, alpha){ if (H1REC || (typeof window !== 'undefined' && window.H1MIDE)) return; S.poly(pts, {fill:col, alpha:alpha}); }
-/* cota: línea fina con una marca en cada extremo (regla H4) */
-function h1Cota(S, x0, y0, x1, y1, col){ var c = S.ctx, ax = S.X(x0), ay = S.Y(y0), bx = S.X(x1), by = S.Y(y1), d = Math.hypot(bx - ax, by - ay), nx, ny; if (d < 1) return; nx = -(by - ay)/d*4; ny = (bx - ax)/d*4;
-  c.strokeStyle = col || S.C.ink; c.lineWidth = 1; c.setLineDash([]); c.beginPath(); c.moveTo(ax, ay); c.lineTo(bx, by); c.moveTo(ax - nx, ay - ny); c.lineTo(ax + nx, ay + ny); c.moveTo(bx - nx, by - ny); c.lineTo(bx + nx, by + ny); c.stroke(); }
+/* cota: línea fina con una punta de flecha en cada extremo y una marca corta que cierra cada extremo (regla H4; v011) */
+function h1Cota(S, x0, y0, x1, y1, col){ var c = S.ctx, ax = S.X(x0), ay = S.Y(y0), bx = S.X(x1), by = S.Y(y1), d = Math.hypot(bx - ax, by - ay), nx, ny, ux, uy, L = 7, Hh = 2.8; if (d < 1) return; ux = (bx - ax)/d; uy = (by - ay)/d; nx = -uy*4; ny = ux*4; if (d < 2*L + 4){ L = d*0.3; Hh = L*0.4; }
+  c.strokeStyle = col || S.C.ink; c.fillStyle = col || S.C.ink; c.lineWidth = 1; c.setLineDash([]); c.beginPath(); c.moveTo(ax, ay); c.lineTo(bx, by); c.moveTo(ax - nx, ay - ny); c.lineTo(ax + nx, ay + ny); c.moveTo(bx - nx, by - ny); c.lineTo(bx + nx, by + ny); c.stroke();
+  c.beginPath(); c.moveTo(ax, ay); c.lineTo(ax + ux*L - uy*Hh, ay + uy*L + ux*Hh); c.lineTo(ax + ux*L + uy*Hh, ay + uy*L - ux*Hh); c.closePath(); c.fill();
+  c.beginPath(); c.moveTo(bx, by); c.lineTo(bx - ux*L - uy*Hh, by - uy*L + ux*Hh); c.lineTo(bx - ux*L + uy*Hh, by - uy*L - ux*Hh); c.closePath(); c.fill(); }
 /* ejes finos con punta de flecha */
 function h1Ejes(S, xa, xb, ya, yb){ var c = S.ctx, C = S.C, X0 = S.X(xa), X1 = S.X(xb), Y0 = S.Y(ya), Y1 = S.Y(yb), ox = S.X(0), oy = S.Y(0);
   c.strokeStyle = C.ink; c.lineWidth = 1; c.setLineDash([]); c.beginPath(); c.moveTo(X0, oy); c.lineTo(X1, oy); c.moveTo(ox, Y0); c.lineTo(ox, Y1); c.stroke();
@@ -43,6 +45,8 @@ function h1Etq(S, PZ, clave, NOG){ var on = {}, esc = String(clave).split('|')[0
 function h1GuiaS(S, g){ var c = S.ctx; if (typeof window !== 'undefined' && window.H1MIDE) return; c.strokeStyle = S.C.muted || '#6b6b6b'; c.lineWidth = 0.9; c.setLineDash([]); c.beginPath(); c.moveTo(g[0], g[1]); c.lineTo(g[2], g[3]); c.stroke(); c.fillStyle = S.C.muted || '#6b6b6b'; c.beginPath(); c.arc(g[0], g[1], 1.8, 0, 6.2832); c.fill(); }   /* v010: la guía lleva un punto en el extremo que apunta a lo nombrado (no se confunde con un signo menos) */
 /* v010: cambia el texto de un rótulo (det2-vivo: el determinante escrito dentro del paralelogramo, distinto en cada posición) */
 function h1Tex(S, PZ, id, tex, clase){ if (typeof document === 'undefined') return; var cv = S.ctx.canvas, plot = cv.parentNode, labs = plot ? plot.querySelectorAll('.lab') : [], n; for (n = 0; n < PZ.length; n++) if (PZ[n][0] === id) break; var e = labs[n]; if (!e) return; if (clase){ e.classList.remove('c-tan', 'c-alt', 'pt'); e.classList.add(clase); } if (e.dataset.h1 === tex) return; e.dataset.h1 = tex; e.dataset.tex = tex; if (window.MathJax && MathJax.tex2svg) e.replaceChildren(MathJax.tex2svg(tex, {display:false})); else e.textContent = tex; }
+function h1DSeg(p, q){ var m = 1e9, k, t, x, y, dx = q[2] - q[0], dy = q[3] - q[1], L2 = dx*dx + dy*dy || 1; for (k = 0; k <= 20; k++){ x = p[0] + (p[2] - p[0])*k/20; y = p[1] + (p[3] - p[1])*k/20; t = Math.max(0, Math.min(1, ((x - q[0])*dx + (y - q[1])*dy)/L2)); m = Math.min(m, Math.hypot(x - q[0] - t*dx, y - q[1] - t*dy)); } return m; }
+function h1Cruza(p, q){ function o(ax, ay, bx, by, cx, cy){ return (bx - ax)*(cy - ay) - (by - ay)*(cx - ax); } var d1 = o(q[0], q[1], q[2], q[3], p[0], p[1]), d2 = o(q[0], q[1], q[2], q[3], p[2], p[3]), d3 = o(p[0], p[1], p[2], p[3], q[0], q[1]), d4 = o(p[0], p[1], p[2], p[3], q[2], q[3]); return d1*d2 < 0 && d3*d4 < 0; }
 function h1Dibuja(S, v, vf, clave, DIB, PZ, NOG){ var c = S.ctx, cv = c.canvas, plot = cv.parentNode, labs = plot ? plot.querySelectorAll('.lab') : [], firma = 0, i;
   for (i = 0; i < labs.length; i++) firma += labs[i].offsetWidth*7 + labs[i].offsetHeight;
   clave = clave + '|' + Math.round(S.w) + '|' + firma; if (!H1C[clave] && Object.keys(H1C).length > 400) H1C = {};   /* det2-vivo guarda una ubicación por posición de la flecha: se limpia cada tanto */
@@ -63,7 +67,9 @@ function h1Dibuja(S, v, vf, clave, DIB, PZ, NOG){ var c = S.ctx, cv = c.canvas, 
       if (L < 21) return null; ux = (x1 - x0)/L; uy = (y1 - y0)/L; A = [x0 + ux*7, y0 + uy*7];
       for (k = 0; k <= L; k += 0.7){ gx = A[0] + ux*k; gy = A[1] + uy*k; if (k > L - 4) break; var px = Math.round(gx*dpr), py = Math.round(gy*dpr); if (px < 1 || py < 1 || px >= W - 1 || py >= H - 1) return null; if (INK[py*W + px] || (HOLG && (INK[py*W + px - 1] || INK[py*W + px + 1] || INK[(py - 1)*W + px] || INK[(py + 1)*W + px]))) return null;   /* 1 px de holgura a cada lado (si no se puede, sin holgura) */
         for (n = 0; n < puestos.length; n++){ p = puestos[n]; if (gx > p[0] - 2 && gx < p[2] + 2 && gy > p[1] - 2 && gy < p[3] + 2) return null; } }
-      return [A[0], A[1], x1 - ux*4, y1 - uy*4]; }
+      var Gq = [A[0], A[1], x1 - ux*4, y1 - uy*4];
+      for (n = 0; n < guias.length; n++) if (h1Cruza(Gq, guias[n]) || h1DSeg(Gq, guias[n]) < 10) return null;   /* v011: una guía no cruza otra guía ni pasa a menos de 10 px de ella */
+      return Gq; }
     var CAND = []; for (var ry = -90; ry <= 90; ry += 2) for (var rx = -120; rx <= 120; rx += 2) CAND.push([rx, ry]); CAND.sort(function(a, b){ return (a[0]*a[0] + 1.3*a[1]*a[1]) - (b[0]*b[0] + 1.3*b[1]*b[1]); });
     var vistos = {}; req = req.filter(function(q){ if (vistos[q.id] || idx[q.id] == null) return false; vistos[q.id] = 1; return true; });
     req.sort(function(a, b){ return idx[a.id] - idx[b.id]; });
