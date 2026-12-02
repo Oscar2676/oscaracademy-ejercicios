@@ -229,13 +229,30 @@ def main():
     cursos += f'<div class="scroll"><table>{cab_p}<tbody>' + ''.join(fila_p(c) for c in sorted(completas + avance, key=lambda c: (-pct(c[1], c[2]), c[0]))) + '</tbody></table></div>\n'
     cursos += f'<details><summary>Páginas sin empezar ({len(cero)})</summary><div class="scroll"><table>{cab_p}<tbody>' + ''.join(fila_p(c) for c in sorted(cero, key=lambda c: (-c[2], c[0]))) + '</tbody></table></div></details>\n'
     cursos += f'<p class="sub">Por página: títulos sin hoja divididos por {nmc(r_in, 2)}, que es lo que hoy abre una hoja dentro de una misma página. Para el sitio: una hoja suele servir a varias páginas, y en total abre {nmc(t_prom, 2)} títulos en promedio (mediana {nmc(t_med, 0)}); por eso el total del sitio es menor que la suma de las páginas. Los totales por página vienen de la copia del árbol del 13-nov.</p>\n' + fuente('sitio/arbol-sitio.json', 'sitio/enlaces.json') + '\n'
+    # página Cursos: qué títulos están marcados (raya, dos rayas, punteada)
+    TITULOS_CURSOS = 86   # títulos de la página Cursos
+    mc, err_m = leer_csv('marcas-cursos.csv', ['Título en la página Cursos', 'Títulos enlazados a hojas', 'Tiene PPT', 'Marca'])
+    marcas_html = '<section class="marcas"><h2>Página Cursos: qué títulos están marcados</h2>\n'
+    if err_m: marcas_html += aviso('sitio/datos/marcas-cursos.csv', err_m)
+    else:
+        def clase(m):
+            m = m.lower()
+            return 'p' if 'puntead' in m else ('d' if 'dos raya' in m else ('u' if 'raya' in m else ''))
+        k = collections.Counter(clase(x['Marca']) for x in mc); marc = k['u'] + k['d'] + k['p']
+        marcas_html += '<div class="tiles">' + tile(k['u'], 'una raya (hojas)', 'títulos con hojas enlazadas') + tile(k['d'], 'dos rayas (hojas y PPT)', 'hojas y presentación') + tile(k['p'], 'raya punteada (solo PPT)', 'solo presentación') + tile(max(0, TITULOS_CURSOS - marc), 'sin marca', f'{TITULOS_CURSOS} títulos de la página menos {marc} marcados') + '</div>\n'
+        icono = {'u': '<span class="mk mu" aria-hidden="true"></span>', 'd': '<span class="mk md" aria-hidden="true"></span>', 'p': '<span class="mk mp" aria-hidden="true"></span>', '': ''}
+        marcas_html += '<div class="scroll" style="margin-top:12px"><table class="orden"><thead><tr><th><button type="button" data-c="0">Título en la página Cursos</button></th><th><button type="button" data-c="1" data-n="1">Títulos enlazados a hojas</button></th><th><button type="button" data-c="2">Tiene PPT</button></th><th><button type="button" data-c="3">Marca</button></th></tr></thead><tbody>' + ''.join(
+            f"<tr><td data-l='Título en la página Cursos'><b>{e(x['Título en la página Cursos'])}</b></td><td class='num' data-l='Títulos enlazados a hojas'>{e(x['Títulos enlazados a hojas'])}</td><td data-l='Tiene PPT'>{e(x['Tiene PPT'])}</td><td data-l='Marca'>{icono[clase(x['Marca'])]}{e(x['Marca'])}</td></tr>"
+            for x in sorted(mc, key=lambda x: x['Título en la página Cursos'].lower())) + '</tbody></table></div>\n<p class="sub" style="margin:6px 0 0">Pulsa un encabezado para ordenar; vuelve a pulsarlo para invertir el orden.</p>\n'
+    marcas_html += fuente('sitio/datos/marcas-cursos.csv') + '</section>\n'
     # presentaciones publicadas y avance de presentaciones
     pres, err_p = leer_csv('presentaciones.csv', ['Presentación', 'Página de curso', 'Dirección de la página', 'Presentación completa (URL)', 'PDF (URL)', 'Versión', 'Publicada (fecha)'])
     pres_html = '<h2>Presentaciones publicadas</h2>\n'
     if err_p: pres_html += aviso('sitio/datos/presentaciones.csv', err_p)
     else:
+        pres_html += '<div class="tiles">' + tile(len(pres), 'Publicadas', 'presentaciones en el sitio') + tile(len({x['Página de curso'] for x in pres}), 'Páginas de curso con presentación', 'donde están publicadas') + tile(sum(int(x.get('Clases (número)', '0') or 0) for x in pres if (x.get('Clases (número)', '') or '0').isdigit()), 'Clases en total', 'suma de las presentaciones publicadas') + '</div>\n'
         lk = lambda u, t: f'<a href="{e(u)}" target="_blank" rel="noopener">{e(t)}</a>' if u else '—'
-        pres_html += '<div class="scroll"><table class="apil"><thead><tr><th>Presentación</th><th>Dónde está publicada</th><th>Clases</th><th>Ver</th><th>Versión</th><th>Publicada</th></tr></thead><tbody>' + ''.join(
+        pres_html += '<div class="scroll"><table class="apil" style="margin-top:12px"><thead><tr><th>Presentación</th><th>Dónde está publicada</th><th>Clases</th><th>Ver</th><th>Versión</th><th>Publicada</th></tr></thead><tbody>' + ''.join(
             f"<tr><td data-l='Presentación'><b>{e(x['Presentación'])}</b></td><td data-l='Dónde está publicada'>{lk(x['Dirección de la página'], x['Página de curso'])}<span class='det'>{e(x.get('Caja en la página', ''))}</span></td><td class='num' data-l='Clases'>{e(x.get('Clases (número)', ''))}</td><td class='num' data-l='Ver'>{lk(x['Presentación completa (URL)'], 'Presentación')} · {lk(x['PDF (URL)'], 'PDF')}</td><td class='num' data-l='Versión'>{e(x['Versión'])}</td><td class='num' data-l='Publicada'>{e(x['Publicada (fecha)'])}</td></tr>"
             for x in pres) + '</tbody></table></div>\n'
     pres_html += fuente('sitio/datos/presentaciones.csv')
@@ -302,13 +319,17 @@ table{{border-collapse:collapse;width:100%;font-size:.9rem}} th,td{{text-align:l
 .noed{{font-style:italic}} .error{{color:#fff;background:#a0281e;padding:8px 12px;border-radius:8px;font-size:.9rem}} .det{{display:block;color:var(--muted);font-size:.8rem}} .arch{{overflow-wrap:anywhere;min-width:160px}}
 .fuente .f1{{display:block}} .fuente .f1::before{{content:"· "}}
 @media (max-width:640px){{table.apil thead{{display:none}} table.apil tr{{display:block;border-bottom:2px solid var(--line);padding:6px 0}} table.apil td{{display:block;border:0;padding:3px 4px;white-space:normal}} table.apil td::before{{content:attr(data-l);display:block;color:var(--muted);font-size:.74rem;font-weight:600}} table.apil td.arch{{min-width:0}}}}
+.marcas{{border:2px solid var(--brand);border-radius:14px;padding:4px 16px 14px;margin:14px 0 8px}} .marcas h2{{margin:14px 0 10px;font-size:1.25rem;color:var(--brand)}} .marcas .tile .v{{font-size:2.6rem}}
+.orden th button{{all:unset;cursor:pointer;color:var(--muted);font-weight:600;font-size:.8rem}} .orden th button:focus-visible{{outline:3px solid var(--azul)}} .orden th button::after{{content:" ↕";opacity:.5}} .orden th button[data-s="1"]::after{{content:" ▲";opacity:1}} .orden th button[data-s="-1"]::after{{content:" ▼";opacity:1}}
+@media (max-width:640px){{.marcas{{padding:2px 10px 12px}} .marcas .tiles{{grid-template-columns:1fr 1fr;gap:8px}} .marcas .tile{{padding:10px 12px}} .marcas .tile .v{{font-size:2.1rem}} .orden th,.orden td{{padding:6px 5px}} .orden .mk{{display:block;margin:0 0 5px}}}}
+.mk{{display:inline-block;width:26px;margin-right:8px;vertical-align:middle;border-top:3px solid var(--brand)}} .mk.md{{height:7px;border-bottom:3px solid var(--brand)}} .mk.mp{{border-top-style:dashed}}
 .como{{margin:0 0 12px;padding-left:22px}} .como li{{margin:2px 0}}
 details{{margin-top:8px}} summary{{cursor:pointer;font-weight:600;padding:6px 0}} .scroll{{overflow-x:auto}} .pie{{color:var(--muted);font-size:.82rem;margin-top:26px}}
 </style></head><body><main>
 <h1>Tablero de Oscar Academy</h1>
 <p class="sub"><a href="selector.html"><b>Elegir qué producir →</b></a> · <a href="#fuentes"><b>De dónde sale este tablero</b></a></p>
 <p class="sub">De dónde vengo · dónde estoy · adónde voy. Actualizado el {ahora} (hora de Chile). Enlaces del sitio leídos el {e(en.get('actualizado', '—'))}.</p>
-<div class="tiles">
+{marcas_html}<div class="tiles">
 {tile(n, 'Hojas publicadas', 'versión vigente de cada una')}
 {tile(con_apr, 'Con APR de Óscar', f'{pct(con_apr, n):.0f} % de las publicadas')}
 {tile(enlaz, 'Enlazadas en el sitio', 'al menos un título las abre')}
@@ -331,6 +352,12 @@ details{{margin-top:8px}} summary{{cursor:pointer;font-weight:600;padding:6px 0}
 {fuente('HOJAS', 'sitio/enlaces.json')}
 {pres_html}{fuentes_html}
 <p class="pie">Se arma solo con <code>sitio/tablero.py</code> a partir del repositorio, de la <a href="enlaces.html">vista de enlaces</a>, del <a href="index.html">árbol del sitio</a> y de los archivos de <code>sitio/datos/</code>. Ver <a href="#fuentes">De dónde sale este tablero</a>.</p>
+<script>
+document.querySelectorAll('table.orden').forEach(function(t){{t.querySelectorAll('th button').forEach(function(b){{b.addEventListener('click',function(){{
+var c=+b.dataset.c,n=b.dataset.n,s=b.dataset.s==='1'?-1:1,tb=t.tBodies[0];t.querySelectorAll('th button').forEach(function(x){{delete x.dataset.s}});b.dataset.s=s;
+var f=Array.from(tb.rows);f.sort(function(a,z){{var x=a.cells[c].textContent.trim(),y=z.cells[c].textContent.trim();return s*(n?(parseFloat(x)||0)-(parseFloat(y)||0):x.localeCompare(y,'es',{{sensitivity:'base'}}))}});f.forEach(function(r){{tb.appendChild(r)}})}})}})}});
+document.querySelectorAll('table.orden th button[data-c="0"]').forEach(function(b){{b.dataset.s=1}});
+</script>
 </main></body></html>'''
     (AQUI / 'tablero.html').write_text(doc, encoding='utf-8')
     # copia para guardar en el computador: enlaces completos y aviso de dónde está la versión al día
