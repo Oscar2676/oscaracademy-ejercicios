@@ -21,7 +21,7 @@ def armar(pdf, md, carpeta, curso, nombre, pdfname, pie, clases, res=100):
         h = re.sub(r'<h1>.*?</h1><p class="sub">.*?</p>', '<h1>%s</h1><p class="sub">%s</p>' % (titulo, sub), h)
         h = h.replace('Integral_de_Riemann_v6.pdf', pdfname)
         h = re.sub(r'<nav class="clases" aria-label="Clases">.*?</nav>', '<nav class="clases" aria-label="Clases">%s</nav>' % nav(act), h)
-        h = re.sub(r'<footer>.*?</footer>', '<footer>Creado por Oscar Morales León asistido por IA. · %s · Pendiente de APR</footer>' % pie, h)
+        h = re.sub(r'<footer>.*?</footer>', '<footer>Creado por Óscar Morales León asistido por IA. · %s</footer>' % pie, h)
         L = [{"f": fs[k - 1], "t": tit[k - 1]} for k in range(a, b + 1)]
         h = re.sub(r'var L=\[.*?\],i=0', lambda m: 'var L=' + json.dumps(L, ensure_ascii=False) + ',i=0', h, flags=re.S)
         open(os.path.join(D, fn), 'w', encoding='utf-8').write(h)
@@ -32,7 +32,7 @@ def armar(pdf, md, carpeta, curso, nombre, pdfname, pie, clases, res=100):
     return n
 if __name__ == '__main__':
     M = '/home/claude/mat/'
-    print(armar(M + 'comb.pdf', M + 'comb.md', 'materia/numeros-combinatorios/numeros-combinatorios', 'Números combinatorios', 'Números combinatorios', 'OA_Numeros_combinatorios_REV01.pdf', 'Números combinatorios REV01',
+    print(armar(M + 'comb.pdf', M + 'comb.md', 'materia/numeros-combinatorios/numeros-combinatorios', 'Números combinatorios', 'Números combinatorios', 'OA_Numeros_combinatorios_REV02.pdf', 'Números combinatorios REV02',
         [('Principios de conteo', 'Regla del producto, regla de la suma y árbol de resultados', 1, 8), ('Variaciones y permutaciones', 'Con y sin repetición, objetos iguales y ordenamientos en círculo', 9, 17), ('El número combinatorio', 'Cuándo no importa el orden, cómo se calcula y sus casos', 18, 25), ('Stifel, Pascal y aplicaciones', 'La fórmula de Stifel, el triángulo de Pascal y problemas', 26, 37)]))
-    print(armar(M + 'cuad.pdf', M + 'cuad.md', 'materia/algebra/ecuaciones-cuadraticas', 'Álgebra', 'Ecuaciones cuadráticas', 'OA_Ecuaciones_Cuadraticas_REV01.pdf', 'Ecuaciones cuadráticas REV01',
+    print(armar(M + 'cuad.pdf', M + 'cuad.md', 'materia/algebra/ecuaciones-cuadraticas', 'Álgebra', 'Ecuaciones cuadráticas', 'OA_Ecuaciones_Cuadraticas_REV02.pdf', 'Ecuaciones cuadráticas REV02',
         [('Reconocer y resolver por métodos directos', 'Forma de la ecuación, producto nulo, cuadrado aislado e incompletas', 1, 31), ('Ejercicios de métodos directos', 'Ejercicios A, B y C resueltos paso a paso', 32, 52), ('Completar el cuadrado y la fórmula', 'De dónde sale la fórmula y sus tres casos', 53, 89), ('Ejercicios con la fórmula', 'Ejercicios A, B y C resueltos paso a paso', 90, 117), ('Raíces, vértice y gráfica', 'Vértice, eje de simetría y ejercicios', 118, 162)], res=90))
