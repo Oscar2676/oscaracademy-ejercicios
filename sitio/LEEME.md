@@ -21,7 +21,29 @@ Se regenera completo después de cada cambio en Wix; el historial de git muestra
 ## Tablero «de dónde vengo, dónde estoy, adónde voy»
 - `tablero.html`: se ve en https://oscar2676.github.io/oscaracademy-ejercicios/sitio/tablero.html
 - `tablero.py` lo arma a partir de las hojas del repositorio, de `enlaces.json`, de `arbol-sitio.json` y de `plan.json`. GitHub lo ejecuta junto con `enlaces.py` (todos los días y cuando cambia `sitio/` o una carpeta de lote).
-- `plan.json`: lo que no se puede leer de los archivos («en curso», «lo que sigue» y las APR que no están escritas en la hoja). Se edita a mano.
+- `plan.json`: reemplazado por `datos/plan.csv` desde el 01-12-2026; solo se usa si el CSV no existe.
+
+## Fuentes del tablero
+Cada panel del tablero muestra una línea «Se alimenta de: archivo · actualizado fecha · ver / editar». Al pie, la sección «De dónde sale este tablero» lista todas las fuentes (sale de `datos/fuentes.csv`).
+
+| Archivo | Qué contiene | Quién lo actualiza |
+|---|---|---|
+| `enlaces.json` | qué títulos del sitio abren cada hoja | automático a diario (no editar a mano) |
+| `arbol-sitio.json` | páginas, cajas y títulos del sitio | Claude, desde el editor de Wix |
+| `datos/presentaciones.csv` | presentaciones publicadas: página, caja, enlaces, PDF, versión, fecha, archivo en el Mac | Claude después de cada publicación |
+| `datos/presentaciones-pendientes.csv` | presentaciones hechas y por hacer, una fila por página de curso | Óscar a mano |
+| `datos/plan.csv` | «En curso», «Lo que sigue», «APR anotada a mano» y «Ajuste» (corridas cada horas, techo semanal) | Óscar a mano |
+| `datos/fuentes.csv` | la tabla de fuentes | Óscar a mano |
+| carpetas `*/lote*/` | hojas publicadas; el estado y la APR se leen de cada hoja | Claude después de cada publicación |
+
+Los CSV van en UTF-8 con BOM (Excel los abre bien), separador «;», primera fila con los encabezados (no cambiarles el nombre).
+
+Cómo editar:
+1. En GitHub, abrir el archivo con «editar» (https://github.com/Oscar2676/oscaracademy-ejercicios/edit/main/sitio/datos/<archivo>).
+2. Cambiar, agregar o borrar la fila.
+3. «Commit changes». El workflow `enlaces.yml` se dispara con cualquier cambio en `sitio/` y rehace el tablero en 1–2 minutos.
+
+Si un CSV queda con un error de formato, el tablero no se cae: el panel muestra «No pude leer <archivo>: <motivo>» y el resto sigue.
 
 ## Selector de producción
 - `selector.html`: https://oscar2676.github.io/oscaracademy-ejercicios/sitio/selector.html — página por página, caja por caja, se marca con un clic qué títulos producir; «Copiar pedido» deja el texto listo para pegar en el chat (con los identificadores de página y de título).

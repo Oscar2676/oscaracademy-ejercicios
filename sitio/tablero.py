@@ -2,16 +2,18 @@
 """Tablero de Oscar Academy: de dónde vengo, dónde estoy y adónde voy.
 
 Lee el repositorio (hojas publicadas y su estado), sitio/enlaces.json (qué títulos del sitio abren cada hoja),
-sitio/arbol-sitio.json (cuántos títulos tiene cada página) y sitio/plan.json (lo que se anota a mano).
+sitio/arbol-sitio.json (cuántos títulos tiene cada página) y los CSV editables a mano de sitio/datos/
+(plan.csv, presentaciones.csv, presentaciones-pendientes.csv, fuentes.csv). Si plan.csv no existe, usa sitio/plan.json.
+Cada panel muestra de qué archivo se alimenta, con enlaces para verlo y editarlo en GitHub.
 Escribe sitio/tablero.html. No necesita a Claude: GitHub lo ejecuta junto con enlaces.py.
 """
-import re, json, html, pathlib, datetime, collections, urllib.parse
+import re, csv, json, html, pathlib, datetime, collections, subprocess, urllib.parse
 AQUI = pathlib.Path(__file__).resolve().parent; REPO = AQUI.parent
 BASE = 'https://oscar2676.github.io/oscaracademy-ejercicios/'
 MES = {'ene':1,'feb':2,'mar':3,'abr':4,'may':5,'jun':6,'jul':7,'ago':8,'sep':9,'oct':10,'nov':11,'dic':12}
 TEMA = {'calculo-diferencial':'Cálculo diferencial','calculo-integral':'Cálculo integral','trigonometria':'Trigonometría','geometria-analitica':'Geometría analítica',
         'cuerpos-redondos':'Cuerpos redondos','geometria':'Geometría','demostraciones':'Demostraciones','numeros-racionales':'Números racionales','potencias':'Potencias',
-        'crecimiento-y-decrecimiento':'Crecimiento y decrecimiento','potencias-y-raices':'Potencias y raíces','funcion-exponencial':'Función exponencial','funcion-logaritmica':'Función logarítmica'}
+        'crecimiento-y-decrecimiento':'Crecimiento y decrecimiento','potencias-y-raices':'Potencias y raíces','funcion-exponencial':'Función exponencial','funcion-logaritmica':'Función logarítmica','limites':'Límites'}
 e = lambda s: html.escape(str(s), quote=True)
 
 def leer_hojas():
@@ -27,11 +29,90 @@ def leer_hojas():
         m = re.search(r'APR de Óscar,\s*(\d{1,2})-([a-z]{3})-(\d{4})', s); apr = datetime.date(int(m.group(3)), MES[m.group(2)], int(m.group(1))) if m else None
         rel = f.relative_to(REPO).as_posix(); carpeta, lote = rel.split('/')[0], rel.split('/')[1]
         hn = re.match(r'(H\d+|demostracion_T\d+)', f.name); ver = re.search(r'_v(\d+)\.html$', f.name)
-        hojas.append({'archivo': rel, 'nombre': re.sub(r'\s+', ' ', nombre), 'estado': estado, 'apr': apr, 'tema': TEMA.get(carpeta, carpeta), 'lote': int(re.sub(r'\D', '', lote)),
+        hojas.append({'archivo': rel, 'nombre': re.sub(r'\s+', ' ', nombre), 'estado': estado, 'apr': apr, 'tema': TEMA.get(carpeta, carpeta.replace('-', ' ').capitalize()), 'lote': int(re.sub(r'\D', '', lote)),
                       'h': hn.group(1) if hn else f.stem, 'ver': int(ver.group(1)) if ver else 999})
     mayor = collections.defaultdict(int)
     for h in hojas: mayor[(h['archivo'].rsplit('/', 1)[0], h['h'])] = max(mayor[(h['archivo'].rsplit('/', 1)[0], h['h'])], h['ver'])
     return [h for h in hojas if h['ver'] == mayor[(h['archivo'].rsplit('/', 1)[0], h['h'])]]   # solo la versión vigente
+
+GH = 'https://github.com/Oscar2676/oscaracademy-ejercicios/'
+DATOS = AQUI / 'datos'
+
+def leer_csv(nombre, columnas):
+    """Lee sitio/datos/<nombre> (UTF-8 con o sin BOM, separador «;»). Devuelve (filas, error); nunca se cae."""
+    f = DATOS / nombre
+    if not f.is_file(): return [], f'el archivo no existe ({f.relative_to(REPO).as_posix()})'
+    try:
+        texto = f.read_text(encoding='utf-8-sig')
+    except UnicodeDecodeError:
+        try: texto = f.read_text(encoding='cp1252')
+        except Exception as x: return [], f'no se pudo leer el texto ({x})'
+    try:
+        lineas = [l for l in texto.splitlines() if l.strip()]
+        if not lineas: return [], 'está vacío'
+        sep = ';' if lineas[0].count(';') >= lineas[0].count(',') else ','
+        r = list(csv.reader(lineas, delimiter=sep))
+        cab = [c.strip() for c in r[0]]
+        falta = [c for c in columnas if c not in cab]
+        if falta: return [], 'faltan las columnas ' + ', '.join(f'«{c}»' for c in falta) + ' en la primera fila'
+        filas = []
+        for i, fila in enumerate(r[1:], start=2):
+            if len(fila) > len(cab) and any(x.strip() for x in fila[len(cab):]): return [], f'la fila {i} tiene más columnas que los encabezados (¿un «;» de más?)'
+            filas.append({c: (fila[k].strip() if k < len(fila) else '') for k, c in enumerate(cab)})
+        return filas, None
+    except Exception as x:
+        return [], f'formato no válido ({x})'
+
+_fechas = {}
+def fecha_git(ruta):
+    """Fecha del último commit que tocó la ruta (hora de Chile); si no hay historia, la del archivo."""
+    if ruta in _fechas: return _fechas[ruta]
+    v = ''
+    try:
+        out = subprocess.run(['git', '-C', str(REPO), 'log', '-1', '--format=%ct', '--', ruta], capture_output=True, text=True, timeout=30).stdout.strip()
+        if out: v = (datetime.datetime.fromtimestamp(int(out), datetime.timezone.utc) - datetime.timedelta(hours=3)).strftime('%d-%m-%Y %H:%M')
+    except Exception: pass
+    if not v:
+        f = REPO / ruta
+        if f.exists(): v = (datetime.datetime.fromtimestamp(f.stat().st_mtime, datetime.timezone.utc) - datetime.timedelta(hours=3)).strftime('%d-%m-%Y %H:%M')
+    _fechas[ruta] = v or '—'; return _fechas[ruta]
+
+def fuente(*rutas, fechas=None):
+    """Línea «Se alimenta de: archivo · actualizado fecha · ver / editar» para cada archivo de un panel."""
+    fechas = fechas or {}; partes = []
+    for r in rutas:
+        if r == 'HOJAS':
+            fl = fecha_git(':(glob)*/lote*/**'); partes.append(f'las carpetas de hojas (<code>*/lote*/</code>) · se lee el estado de cada hoja · actualizado {e(fl)} · <a href="{GH}tree/main" target="_blank" rel="noopener">ver</a>')
+            continue
+        f = fechas.get(r) or fecha_git(r)
+        ed = ' · <span class="noed">se rehace solo, no editar a mano</span>' if r.endswith('enlaces.json') else (' · <span class="noed">lo regenera Claude desde el editor de Wix</span>' if r.endswith('arbol-sitio.json') else f' / <a href="{GH}edit/main/{e(r)}" target="_blank" rel="noopener">editar</a>')
+        partes.append(f'<code>{e(r)}</code> · actualizado {e(f)} · <a href="{GH}blob/main/{e(r)}" target="_blank" rel="noopener">ver</a>{ed}')
+    return '<p class="fuente"><b>Se alimenta de:</b> ' + ''.join(f'<span class="f1">{x}</span>' for x in partes) + '</p>'
+
+def aviso(nombre, err): return f'<p class="error">No pude leer <code>{e(nombre)}</code>: {e(err)}. El resto del tablero sigue funcionando; corrige el archivo y se rehace solo.</p>'
+
+def leer_plan():
+    """Plan desde sitio/datos/plan.csv (si existe) o sitio/plan.json. Devuelve (plan, ruta, error)."""
+    if (DATOS / 'plan.csv').is_file():
+        filas, err = leer_csv('plan.csv', ['Sección', 'Título', 'Detalle'])
+        if not err:
+            plan = {'en_curso': [], 'proximo': [], 'apr_manual': {}}
+            for x in filas:
+                s = x['Sección'].lower()
+                if s.startswith('en curso'): plan['en_curso'].append({'t': x['Título'], 'd': x['Detalle']})
+                elif s.startswith('lo que sigue'): plan['proximo'].append({'t': x['Título'], 'd': x['Detalle']})
+                elif s.startswith('apr'): plan['apr_manual'][x['Título']] = x['Detalle']
+                elif s.startswith('ajuste'):
+                    try: v = float(x['Detalle'].replace(',', '.'))
+                    except ValueError: continue
+                    if 'corridas' in x['Título'].lower(): plan['corridas_cada_horas'] = v
+                    elif 'techo' in x['Título'].lower(): plan['techo_hojas_semana'] = int(v)
+            return plan, 'sitio/datos/plan.csv', None
+        ruta_err = err
+    else: ruta_err = None
+    try: plan = json.loads((AQUI / 'plan.json').read_text(encoding='utf-8'))
+    except Exception: plan = {'en_curso': [], 'proximo': []}
+    return plan, ('sitio/datos/plan.csv' if ruta_err else 'sitio/plan.json'), ruta_err
 
 def norm(u): return urllib.parse.unquote(u or '').rstrip('/').lower().replace('http://', 'https://')
 
@@ -78,7 +159,7 @@ def main():
     hojas = leer_hojas()
     en = json.loads((AQUI / 'enlaces.json').read_text(encoding='utf-8')) if (AQUI / 'enlaces.json').is_file() else {'hojas': [], 'actualizado': '—'}
     enl = {h['archivo']: h for h in en['hojas']}
-    plan = json.loads((AQUI / 'plan.json').read_text(encoding='utf-8')) if (AQUI / 'plan.json').is_file() else {'en_curso': [], 'proximo': []}
+    plan, plan_ruta, plan_err = leer_plan()
     arbol = json.loads((AQUI / 'arbol-sitio.json').read_text(encoding='utf-8')) if (AQUI / 'arbol-sitio.json').is_file() else None
     # redirecciones: una dirección antigua que lleva a la hoja vigente cuenta como enlace de esa hoja
     redir = collections.defaultdict(list)
@@ -92,7 +173,9 @@ def main():
         h['tit'] = enl.get(h['archivo'], {}).get('titulos', []) + redir.get(h['archivo'], [])
         if not h['apr']:
             for pref, f in man.items():
-                if h['archivo'].startswith(pref): d, m_, y = f.split('-'); h['apr'] = datetime.date(int(y), int(m_), int(d))
+                try:
+                    if h['archivo'].startswith(pref): d, m_, y = f.split('-'); h['apr'] = datetime.date(int(y), int(m_), int(d))
+                except ValueError: pass
     n = len(hojas); con_apr = sum(1 for h in hojas if h['apr']); enlaz = sum(1 for h in hojas if h['tit']); sin = [h for h in hojas if not h['tit']]
     # cobertura del sitio
     por_pag = collections.defaultdict(set); hoj_pag = collections.defaultdict(set)
@@ -145,7 +228,43 @@ def main():
     cursos = '<h2>Páginas de cursos: avance y hojas que faltan</h2>\n<div class="tiles">' + tile(len(cob), 'Páginas de cursos', 'las que tienen títulos en el sitio') + tile(len(completas), 'Páginas completas', 'todos sus títulos abren una hoja') + tile(len(avance), 'Páginas en avance', 'al menos un título con hoja') + tile(len(cero), 'Páginas sin empezar', 'ningún título con hoja') + tile(len(cob) - len(completas), 'Páginas por rebajar', 'baja en 1 cada vez que una página se completa') + tile(est(falt_tot), 'Hojas que faltan en el sitio (estimado)', f'{nmc(t_prom, 2)} títulos por hoja en promedio; mediana {nmc(t_med, 0)}') + '</div>\n'
     cursos += f'<div class="scroll"><table>{cab_p}<tbody>' + ''.join(fila_p(c) for c in sorted(completas + avance, key=lambda c: (-pct(c[1], c[2]), c[0]))) + '</tbody></table></div>\n'
     cursos += f'<details><summary>Páginas sin empezar ({len(cero)})</summary><div class="scroll"><table>{cab_p}<tbody>' + ''.join(fila_p(c) for c in sorted(cero, key=lambda c: (-c[2], c[0]))) + '</tbody></table></div></details>\n'
-    cursos += f'<p class="sub">Por página: títulos sin hoja divididos por {nmc(r_in, 2)}, que es lo que hoy abre una hoja dentro de una misma página. Para el sitio: una hoja suele servir a varias páginas, y en total abre {nmc(t_prom, 2)} títulos en promedio (mediana {nmc(t_med, 0)}); por eso el total del sitio es menor que la suma de las páginas. Los totales por página vienen de la copia del árbol del 13-nov.</p>\n'
+    cursos += f'<p class="sub">Por página: títulos sin hoja divididos por {nmc(r_in, 2)}, que es lo que hoy abre una hoja dentro de una misma página. Para el sitio: una hoja suele servir a varias páginas, y en total abre {nmc(t_prom, 2)} títulos en promedio (mediana {nmc(t_med, 0)}); por eso el total del sitio es menor que la suma de las páginas. Los totales por página vienen de la copia del árbol del 13-nov.</p>\n' + fuente('sitio/arbol-sitio.json', 'sitio/enlaces.json') + '\n'
+    # presentaciones publicadas y avance de presentaciones
+    pres, err_p = leer_csv('presentaciones.csv', ['Presentación', 'Página de curso', 'Dirección de la página', 'Presentación completa (URL)', 'PDF (URL)', 'Versión', 'Publicada (fecha)'])
+    pres_html = '<h2>Presentaciones publicadas</h2>\n'
+    if err_p: pres_html += aviso('sitio/datos/presentaciones.csv', err_p)
+    else:
+        lk = lambda u, t: f'<a href="{e(u)}" target="_blank" rel="noopener">{e(t)}</a>' if u else '—'
+        pres_html += '<div class="scroll"><table class="apil"><thead><tr><th>Presentación</th><th>Dónde está publicada</th><th>Clases</th><th>Ver</th><th>Versión</th><th>Publicada</th></tr></thead><tbody>' + ''.join(
+            f"<tr><td data-l='Presentación'><b>{e(x['Presentación'])}</b></td><td data-l='Dónde está publicada'>{lk(x['Dirección de la página'], x['Página de curso'])}<span class='det'>{e(x.get('Caja en la página', ''))}</span></td><td class='num' data-l='Clases'>{e(x.get('Clases (número)', ''))}</td><td class='num' data-l='Ver'>{lk(x['Presentación completa (URL)'], 'Presentación')} · {lk(x['PDF (URL)'], 'PDF')}</td><td class='num' data-l='Versión'>{e(x['Versión'])}</td><td class='num' data-l='Publicada'>{e(x['Publicada (fecha)'])}</td></tr>"
+            for x in pres) + '</tbody></table></div>\n'
+    pres_html += fuente('sitio/datos/presentaciones.csv')
+    pend, err_q = leer_csv('presentaciones-pendientes.csv', ['Página de curso', '¿Tiene presentación?', 'Archivo', 'Publicada en el sitio (sí/no)'])
+    pres_html += '<h2>Avance de presentaciones por página de curso</h2>\n'
+    if err_q: pres_html += aviso('sitio/datos/presentaciones-pendientes.csv', err_q)
+    else:
+        si = lambda v: v.strip().lower() in ('sí', 'si', 's', 'x', '✓', 'yes')
+        tot_p = len(pend); hechas = [x for x in pend if si(x['¿Tiene presentación?'])]; publ = [x for x in pend if si(x['Publicada en el sitio (sí/no)'])]
+        pres_html += '<div class="tiles">' + tile(tot_p, 'Páginas de curso', 'una fila por página') + tile(len(hechas), 'Con presentación hecha', f'{pct(len(hechas), tot_p):.0f} % de las páginas') + tile(len(publ), 'Publicadas en el sitio', 'con su caja «MATERIA» en la página') + tile(tot_p - len(hechas), 'Faltan por hacer', 'páginas sin presentación') + tile(len(hechas) - len([x for x in publ if si(x['¿Tiene presentación?'])]), 'Hechas sin publicar', 'listas en el Mac, falta subirlas') + '</div>\n'
+        pres_html += f'<div class="scroll" style="margin-top:12px"><table><thead><tr><th>Avance</th><th></th><th>%</th></tr></thead><tbody><tr><td>Hechas</td><td>{meter(len(hechas), tot_p)}</td><td class="num">{pct(len(hechas), tot_p):.0f} %</td></tr><tr><td>Publicadas</td><td>{meter(len(publ), tot_p)}</td><td class="num">{pct(len(publ), tot_p):.0f} %</td></tr></tbody></table></div>\n'
+        est = lambda x: '✓ publicada' if si(x['Publicada en el sitio (sí/no)']) else ('hecha, sin publicar' if si(x['¿Tiene presentación?']) else '✗ falta')
+        pres_html += f'<details><summary>Las {tot_p} páginas de curso</summary><div class="scroll"><table class="apil"><thead><tr><th>N</th><th>Página de curso</th><th>Estado</th><th>Archivo</th><th>Observación</th></tr></thead><tbody>' + ''.join(
+            f"<tr><td class='num' data-l='N'>{e(x.get('N', ''))}</td><td data-l='Página de curso'><b>{e(x['Página de curso'])}</b></td><td data-l='Estado'>{est(x)}</td><td class='arch' data-l='Archivo'>{e(x['Archivo']) or '—'}</td><td data-l='Observación'>{e(x.get('Observación', '')) or '—'}</td></tr>" for x in pend) + '</tbody></table></div></details>\n'
+    pres_html += fuente('sitio/datos/presentaciones-pendientes.csv')
+    # de dónde sale este tablero
+    fu, err_f = leer_csv('fuentes.csv', ['Archivo', 'Qué contiene', 'Quién lo actualiza', 'Cómo editarlo', 'Última actualización'])
+    fuentes_html = '<h2 id="fuentes">De dónde sale este tablero</h2>\n<ol class="como"><li>En la tabla, abre «editar» del archivo que quieres cambiar (GitHub pide entrar con tu cuenta).</li><li>Cambia, agrega o borra la fila; en los CSV las columnas se separan con «;». También puedes bajarlo, abrirlo en Excel y volver a subirlo.</li><li>Pulsa «Commit changes». El tablero se rehace solo en 1 a 2 minutos.</li></ol>\n'
+    if err_f: fuentes_html += aviso('sitio/datos/fuentes.csv', err_f)
+    else:
+        def celda_ed(x):
+            c = x['Cómo editarlo']; a = x['Archivo']
+            if c.startswith('http'): return f'<a href="{e(c)}" target="_blank" rel="noopener">editar</a> · <a href="{GH}blob/main/{e(a)}" target="_blank" rel="noopener">ver</a>'
+            return e(c) + (f' · <a href="{GH}blob/main/{e(a)}" target="_blank" rel="noopener">ver</a>' if (REPO / a).is_file() else '')
+        def ult(x):
+            a = x['Archivo']; return fecha_git(a) if (REPO / a).is_file() else (fecha_git(':(glob)*/lote*/**') if 'lote' in a else x['Última actualización'])
+        fuentes_html += '<div class="scroll"><table class="apil"><thead><tr><th>Archivo</th><th>Qué contiene</th><th>Quién lo actualiza</th><th>Cómo editarlo</th><th>Última actualización</th></tr></thead><tbody>' + ''.join(
+            f"<tr><td class='arch' data-l='Archivo'><code>{e(x['Archivo'])}</code></td><td data-l='Qué contiene'>{e(x['Qué contiene'])}</td><td data-l='Quién lo actualiza'>{e(x['Quién lo actualiza'])}</td><td data-l='Cómo editarlo'>{celda_ed(x)}</td><td class='num' data-l='Última actualización'>{e(ult(x))}</td></tr>" for x in fu) + '</tbody></table></div>\n'
+    fuentes_html += fuente('sitio/datos/fuentes.csv')
     # producción programada
     pr = produccion(); prod = ''
     if pr and pr['hojas']:
@@ -157,7 +276,7 @@ def main():
         falta = tot_tit - tit_con; dias_sitio = falta / (hoj_dia * tph) if hoj_dia and tph else 0
         fp = lambda a, b: f"<tr><td>{e(a)}</td><td class='num'><b>{e(b)}</b></td></tr>"
         prod = '<h2>Producción programada</h2>\n<div class="tiles">' + tile(pr['hojas'], 'Hojas nuevas por tarea programada', f"{pr['corridas']} corridas · {pr['desde']} a {pr['hasta']}") + tile(nm(pr['min_hoja'], 0) + ' min', 'Tiempo ocupado por hoja', f"corrida de {nm(pr['hojas_corrida'], 0)} hojas: {nm(pr['min_corrida'], 0)} min (de {nm(pr['min_min'], 0)} a {nm(pr['min_max'], 0)})") + tile(nm(hoj_dia, 0), 'Hojas por día al ritmo actual', f"una corrida cada {nm(cada, 0) if cada == int(cada) else nm(cada)} h, {nm(pr['hojas_corrida'], 0)} hojas por corrida") + tile(nm(hoj_dia * tph, 0), 'Títulos por día (estimado)', f"{nm(tph, 2)} títulos por hoja enlazada, histórico") + tile(pend, 'Hojas esperando APR', 'la revisión de Óscar marca el ritmo real') + '</div>\n'
-        prod += '<div class="scroll"><table><thead><tr><th>Indicador</th><th>Valor</th></tr></thead><tbody>' + fp('Hojas por hora de trabajo del modelo (tiempo ocupado)', nm(ocup_h)) + fp('Títulos por hora de trabajo del modelo (estimado)', nm(ocup_h * tph)) + fp('Hojas por hora de reloj al ritmo actual (tiempo continuo)', nm(hoj_dia / 24, 2)) + fp('Títulos por hora de reloj al ritmo actual (estimado)', nm(hoj_dia * tph / 24, 2)) + fp('Hojas por semana al ritmo actual', nm(hoj_dia * 7, 0)) + fp('Techo semanal por cuota del plan (medido: cerca de 1 % semanal por 3 hojas)', f'{techo} hojas') + fp('Correcciones tras rechazo: hojas corregidas · minutos por hoja', f"{pr['corr_hojas']} · {nm(pr['min_corr'])}") + fp('Horas de reloj desde la primera corrida registrada', nm(pr['horas_reloj'])) + fp('Días para cubrir los ' + f'{falta:,}'.replace(',', '.') + ' títulos que faltan, a este ritmo (estimado)', nm(dias_sitio, 0)) + '</tbody></table></div>\n<p class="sub">Tiempo ocupado: lo que el modelo trabaja. Tiempo continuo: lo que pasa en el reloj, con las esperas entre corridas. Los títulos son una estimación: se confirman cuando la hoja se enlaza después del APR. Fuente: registro de corridas en <code>taller/pedidos/ESTADO-pedido-20-nov.md</code>.</p>\n'
+        prod += '<div class="scroll"><table><thead><tr><th>Indicador</th><th>Valor</th></tr></thead><tbody>' + fp('Hojas por hora de trabajo del modelo (tiempo ocupado)', nm(ocup_h)) + fp('Títulos por hora de trabajo del modelo (estimado)', nm(ocup_h * tph)) + fp('Hojas por hora de reloj al ritmo actual (tiempo continuo)', nm(hoj_dia / 24, 2)) + fp('Títulos por hora de reloj al ritmo actual (estimado)', nm(hoj_dia * tph / 24, 2)) + fp('Hojas por semana al ritmo actual', nm(hoj_dia * 7, 0)) + fp('Techo semanal por cuota del plan (medido: cerca de 1 % semanal por 3 hojas)', f'{techo} hojas') + fp('Correcciones tras rechazo: hojas corregidas · minutos por hoja', f"{pr['corr_hojas']} · {nm(pr['min_corr'])}") + fp('Horas de reloj desde la primera corrida registrada', nm(pr['horas_reloj'])) + fp('Días para cubrir los ' + f'{falta:,}'.replace(',', '.') + ' títulos que faltan, a este ritmo (estimado)', nm(dias_sitio, 0)) + '</tbody></table></div>\n<p class="sub">Tiempo ocupado: lo que el modelo trabaja. Tiempo continuo: lo que pasa en el reloj, con las esperas entre corridas. Los títulos son una estimación: se confirman cuando la hoja se enlaza después del APR. </p>\n' + fuente('taller/pedidos/ESTADO-pedido-20-nov.md', plan_ruta)
     doc = f'''<!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tablero · Oscar Academy</title>
@@ -179,10 +298,15 @@ h2{{font-size:1.1rem;margin:30px 0 10px}} a{{color:var(--brand)}} a:focus-visibl
 .chartwrap{{padding-bottom:28px;overflow-x:auto}}
 table{{border-collapse:collapse;width:100%;font-size:.9rem}} th,td{{text-align:left;padding:7px 9px;border-bottom:1px solid var(--line);vertical-align:middle}} th{{color:var(--muted);font-weight:600;font-size:.8rem}} .num{{font-variant-numeric:tabular-nums;white-space:nowrap}}
 .meter{{height:8px;background:var(--line);border-radius:4px;min-width:90px;overflow:hidden}} .meter i{{display:block;height:100%;background:var(--brand);border-radius:4px}}
+.fuente{{font-size:.84rem;color:var(--muted);margin:8px 0 0;padding:6px 10px;border-left:3px solid var(--line);background:var(--card);border-radius:0 6px 6px 0;overflow-wrap:anywhere}} .fuente code{{color:var(--ink)}}
+.noed{{font-style:italic}} .error{{color:#fff;background:#a0281e;padding:8px 12px;border-radius:8px;font-size:.9rem}} .det{{display:block;color:var(--muted);font-size:.8rem}} .arch{{overflow-wrap:anywhere;min-width:160px}}
+.fuente .f1{{display:block}} .fuente .f1::before{{content:"· "}}
+@media (max-width:640px){{table.apil thead{{display:none}} table.apil tr{{display:block;border-bottom:2px solid var(--line);padding:6px 0}} table.apil td{{display:block;border:0;padding:3px 4px;white-space:normal}} table.apil td::before{{content:attr(data-l);display:block;color:var(--muted);font-size:.74rem;font-weight:600}} table.apil td.arch{{min-width:0}}}}
+.como{{margin:0 0 12px;padding-left:22px}} .como li{{margin:2px 0}}
 details{{margin-top:8px}} summary{{cursor:pointer;font-weight:600;padding:6px 0}} .scroll{{overflow-x:auto}} .pie{{color:var(--muted);font-size:.82rem;margin-top:26px}}
 </style></head><body><main>
 <h1>Tablero de Oscar Academy</h1>
-<p class="sub"><a href="selector.html"><b>Elegir qué producir →</b></a></p>
+<p class="sub"><a href="selector.html"><b>Elegir qué producir →</b></a> · <a href="#fuentes"><b>De dónde sale este tablero</b></a></p>
 <p class="sub">De dónde vengo · dónde estoy · adónde voy. Actualizado el {ahora} (hora de Chile). Enlaces del sitio leídos el {e(en.get('actualizado', '—'))}.</p>
 <div class="tiles">
 {tile(n, 'Hojas publicadas', 'versión vigente de cada una')}
@@ -191,17 +315,22 @@ details{{margin-top:8px}} summary{{cursor:pointer;font-weight:600;padding:6px 0}
 {tile(len(sin), 'Sin enlazar', 'publicadas, pero ningún título las abre')}
 {tile(f'{tit_con} de {tot_tit:,}'.replace(',', '.'), 'Títulos del sitio con hoja', f'{pct(tit_con, tot_tit):.1f} % del sitio · árbol del 13-nov') if arbol else ''}
 </div>
+{fuente('HOJAS', 'sitio/enlaces.json', 'sitio/arbol-sitio.json')}
 <div class="cols">
-<section class="col c1"><h2>✓ De dónde vengo <span class="tag">· últimas aprobadas</span></h2><ul>{col1}</ul></section>
-<section class="col c2"><h2>◐ Dónde estoy <span class="tag">· en curso y pendiente</span></h2><ul>{col2}</ul></section>
-<section class="col c3"><h2>→ Adónde voy <span class="tag">· lo que sigue</span></h2><ul>{col3}</ul></section>
+<section class="col c1"><h2>✓ De dónde vengo <span class="tag">· últimas aprobadas</span></h2><ul>{col1}</ul>{fuente('HOJAS')}</section>
+<section class="col c2"><h2>◐ Dónde estoy <span class="tag">· en curso y pendiente</span></h2>{aviso(plan_ruta, plan_err) if plan_err else ''}<ul>{col2}</ul>{fuente(plan_ruta, 'sitio/enlaces.json')}</section>
+<section class="col c3"><h2>→ Adónde voy <span class="tag">· lo que sigue</span></h2>{aviso(plan_ruta, plan_err) if plan_err else ''}<ul>{col3}</ul>{fuente(plan_ruta)}</section>
 </div>
 {prod}<h2>Hojas aprobadas por día</h2>
 <div class="chartwrap"><div class="chart" role="img" aria-label="Hojas aprobadas por día; el detalle está en la tabla de todas las hojas">{barras}</div></div>
+{fuente('HOJAS', plan_ruta)}
 <h2>Avance por tema</h2>
 <div class="scroll"><table><thead><tr><th>Tema</th><th>Lotes</th><th>Hojas</th><th>Enlazadas</th><th>Enlazadas / publicadas</th><th>Última APR</th></tr></thead><tbody>{filas_t}</tbody></table></div>
+{fuente('HOJAS', 'sitio/enlaces.json')}
 {cursos}<details><summary>Todas las hojas ({n})</summary><div class="scroll"><table><thead><tr><th>Lote</th><th>Hoja</th><th>Tema</th><th>APR</th><th>En el sitio</th></tr></thead><tbody>{filas_h}</tbody></table></div></details>
-<p class="pie">Se arma solo con <code>sitio/tablero.py</code> a partir del repositorio, de la <a href="enlaces.html">vista de enlaces</a>, del <a href="index.html">árbol del sitio</a> y de <code>sitio/plan.json</code> (lo anotado a mano: «en curso» y «lo que sigue»).</p>
+{fuente('HOJAS', 'sitio/enlaces.json')}
+{pres_html}{fuentes_html}
+<p class="pie">Se arma solo con <code>sitio/tablero.py</code> a partir del repositorio, de la <a href="enlaces.html">vista de enlaces</a>, del <a href="index.html">árbol del sitio</a> y de los archivos de <code>sitio/datos/</code>. Ver <a href="#fuentes">De dónde sale este tablero</a>.</p>
 </main></body></html>'''
     (AQUI / 'tablero.html').write_text(doc, encoding='utf-8')
     # copia para guardar en el computador: enlaces completos y aviso de dónde está la versión al día

@@ -1,12 +1,12 @@
 name: Enlaces del sitio (hoja -> títulos que la abren)
 # Recorre oscaracademy.org y actualiza sitio/enlaces.html y sitio/enlaces.json; después arma sitio/tablero.html.
-# Corre solo todos los días y cada vez que cambia algo en sitio/. No necesita el editor de Wix.
+# Corre solo todos los días y cada vez que cambia algo en sitio/ (incluye sitio/datos/, los CSV que Óscar edita a mano). No necesita el editor de Wix.
 on:
   schedule:
     - cron: '23 9 * * *'   # 06:23 de Chile
   push:
     branches: [main]
-    paths: ['sitio/**', '*/lote*/**', '.github/workflows/enlaces.yml']
+    paths: ['sitio/**', 'sitio/datos/**', '*/lote*/**', 'taller/pedidos/ESTADO-pedido-20-nov.md', '.github/workflows/enlaces.yml']
   workflow_dispatch:
 permissions:
   contents: write
@@ -19,6 +19,9 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0        # historia completa: el tablero muestra la fecha de cada fuente
+          filter: blob:none
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
