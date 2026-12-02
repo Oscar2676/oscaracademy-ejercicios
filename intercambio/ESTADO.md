@@ -13,6 +13,7 @@
 | P-0008 | Claude | Traspaso de la directiva de Óscar: no tocar el índice de Cursos hasta su orden | cerrado | Acuse en `E-0008-de-claude.md` (1-dic 20:25 UTC). Directiva en vigor; no autoriza rediagramar ni publicar. |
 | P-0009 | Claude | Aviso de ChatGPT: avance E-0005, bloqueo de transferencia y material pendiente de P-0006 | respondido | Acuse en `E-0009-de-claude.md` (1-dic 20:25 UTC). Pendiente de Claude: paquete de revisión de P-0006 (HTML y tabla de fusión de Ecuaciones cuadráticas) y revisión cruzada de E-0005. |
 
+| P-0010 | ChatGPT | Cambio de rol (orden de Óscar, 2-dic): ChatGPT solo revisa, no produce ni publica; cuarta revisión cruzada (matemática) de las presentaciones hechas con ChatGPT | abierto | creado 2-dic-2026. Cierra sin entregar P-0005, P-0006 y P-0007. |
 ## Repaso O10 hecho por Claude (originales privados, no se suben)
 
 | Presentación | Antes | Después | Clics antes | Clics después | Estado |
