@@ -156,7 +156,7 @@ OA.scene('trig-idea', (function(){
       a = ap(6);
       if (a > 0.2){ prAnillo(S, TG0, cx(AA), cy(AA), C.rise, 7); prAnillo(S, M, AA, 0.5, C.rise, 7); }
       /* los límites: en pantalla ancha, en la gráfica, abajo a la derecha (bajo la curva); en teléfono, arriba a la derecha del círculo y abajo en la gráfica */
-      if (TGANCHO){ if (a > 0.5) lmEtq(T, M, 'LM', 1.76, 0.5, -100); if (ap(7) > 0.4) lmEtq(T, M, 'LS', 1.76, 0.31, -100); if (ap(7) > 0.7) lmEtq(T, M, 'LC', 1.76, 0.12, -100); }
+      if (TGANCHO){ if (a > 0.5) lmEtq(T, M, 'LM', 1.76, 0.6, -100); if (ap(7) > 0.4) lmEtq(T, M, 'LS', 1.76, 0.42, -100); if (ap(7) > 0.7) lmEtq(T, M, 'LC', 1.76, 0.24, -100); }
       else { if (a > 0.5) T.L('LM', 5.2, OY + R + 0.6, -100); if (ap(7) > 0.4) T.L('LS', 5.2, OY + R + 0.1, -100); if (ap(7) > 0.7) T.L('LC', 5.2, 1.8, -100); }
       T.fin();
   }
@@ -255,7 +255,7 @@ OA.scene('trig-cota', (function(){
   };
 })());
 
-/* Escena 3 (trig-vivo, número ↔ figura): el círculo goniométrico completo. Deslizador a (nueve ángulos notables, de 0 a π): sen a en el eje vertical (azul), cos a en el eje horizontal (verde) y tan a como ordenada (altura con signo: negativa en el II cuadrante, con T bajo el eje horizontal) del punto T, donde la recta por O y A corta a la vertical de abscisa 1 (burdeo). Caso límite: a = π/2, sin punto T y sin límite de la tangente (por pasos) */
+/* Escena 3 (trig-vivo, número ↔ figura): el círculo goniométrico completo. Deslizador a (nueve ángulos notables, de 0 a π): sen a en el eje vertical (azul), cos a en el eje horizontal (verde) y tan a como ordenada (altura con signo: negativa en el II cuadrante, con T bajo el eje horizontal) del punto T, donde la recta por O y A corta a la vertical de abscisa 1 (burdeo). Caso límite: a = π/2, no hay punto T y sin límite de la tangente (por pasos) */
 OA.scene('trig-vivo', (function(){
   var N = 5, Q = '\\\\&\\qquad ', SEN = '\\operatorname{sen}', PI = Math.PI;
   var CX = TGANCHO ? 3.7 : 1.3, CY = TGANCHO ? 4.4 : 4.5, R = TGANCHO ? 2.2 : 2.0, LV = 1.81*R;   /* v005: en teléfono, círculo más grande (radio 2), para que cada rótulo quepa junto a lo que nombra; LV: media altura de la vertical de abscisa 1 */   /* v003: en pantalla ancha, el círculo al centro de un lienzo apaisado */
@@ -300,7 +300,7 @@ OA.scene('trig-vivo', (function(){
   function tf(z){ return z.replace(/\\dfrac/g, '\\tfrac'); }                       /* fracción chica, para los rótulos del lienzo */
   function pl(z){ return z.replace(/\\[a-z]?frac\{([^{}]*(?:\{[^{}]*\})?)\}\{(\d)\}/g, '$1/$2').replace(/\\sqrt\{(\d)\}/g, '√$1').replace(/\\pi/g, 'π').replace(/-/g, '−').replace(/\{,\}/g, ','); }   /* texto de respaldo */
   var PZ = [['PA', 'A', 'A', ''], ['PT', 'T', 'T', 'c-tan'], ['RV', '\\text{recta vertical de abscisa }1', 'recta vertical de abscisa 1', ''],
-    ['TN', '\\text{sin punto }T', 'sin punto T', 'c-tan']];
+    ['TN', TGANCHO ? '\\text{no hay punto }T' : '\\begin{array}{l}\\text{no hay}\\\\ \\text{punto }T\\end{array}', 'no hay punto T', 'c-tan']   /* v006: en teléfono, en dos renglones (en uno no cabe a la derecha de la vertical) */];
   AS.forEach(function(A, i){
     PZ.push(['Q' + i, '\\text{ángulo elegido: }a=' + tf(A.a), 'ángulo elegido: a = ' + pl(A.a), 'pt']);
     PZ.push(['SA' + i, SEN + 'a=' + tf(A.s), 'sen a = ' + pl(A.s), 'c-sec']);
