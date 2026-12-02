@@ -39,6 +39,14 @@ Las animaciones en movimiento (solo cuadros fijos y tiempos del código); modo o
 2. El título dice «indefinidos»: se interpretó como «la sustitución queda indefinida (división por 0)»; el caso 0/0 solo se reconoce.
 3. La vista ampliada usa «escala de alturas» en vez del eje y real.
 
+## H11 · v005 en taller (2-dic-2026) · Pendiente de APR · NO copiada a limites/lote30/
+
+Corrige las 11 observaciones de la segunda vuelta de R1, R2 y R3 (0 errores de cálculo):
+- Ejercicio C: «fórmula de g»; tan π/4 en dos líneas nombradas.
+- Rótulos: ahora se ubican midiendo lo que nombran (punto, anillo o trazo entero): quedan a 6 px o más de todo trazo y rótulo y a 12 px o menos de lo que nombran; si no cabe, llevan una guía corta que no cruza ningún trazo ni rótulo. «r = 1», la letra a y la O sobre el anillo se omiten donde no caben (la hoja lo dice).
+- trig-vivo: círculo más grande (radio 2,2 a 820 y 2 en teléfono); «sin punto T». trig-idea: la gráfica es más ancha, los tres límites van juntos sobre el eje y se quitaron las punteadas y los rótulos (x, sen x) de los puntos que se mueven. trig-cota: el texto explica las filas de la derecha (en el teléfono, lo mismo está en la cuenta).
+- Verificadores: `verificar_lote_30_h11.py` sin errores (sección 9 nueva); `medir_rotulos_l30_h11.py` (6 px a trazos y rótulos, 12 px a lo que nombra o guía, guías sin cruces) 0 casos a 820 y 390 px; `latex_crudo.py` 0; `verificar_tex.py` 0 falsas.
+
 ## H11 · v004 en taller (2-dic-2026) · Pendiente de APR · NO copiada a limites/lote30/
 
 Corrige todo lo de R1, R2 y R3 sobre la v003 (0 errores de cálculo en las tres):
