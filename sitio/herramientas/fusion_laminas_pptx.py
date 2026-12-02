@@ -119,15 +119,45 @@ def move(e,src,dst):
         rid_n[0]+=1; new='rF%d'%rid_n[0]
         n=copy.deepcopy(tgt); n.set('Id',new); dst.rels.getroot().append(n); bl.set(q(R,'embed'),new)
     return e
-def timing(spids):
+def timing(groups):
+    groups=[g if isinstance(g,list) else [g] for g in groups]
     n=[2]
     def nid(): n[0]+=1; return n[0]
+    def eff(sp,node):
+        c,d,e=nid(),nid(),nid()
+        return f'<p:par><p:cTn id="{c}" presetID="10" presetClass="entr" presetSubtype="0" fill="hold" nodeType="{node}"><p:stCondLst><p:cond delay="0"/></p:stCondLst><p:childTnLst><p:set><p:cBhvr><p:cTn id="{d}" dur="1" fill="hold"><p:stCondLst><p:cond delay="0"/></p:stCondLst></p:cTn><p:tgtEl><p:spTgt spid="{sp}"/></p:tgtEl><p:attrNameLst><p:attrName>style.visibility</p:attrName></p:attrNameLst></p:cBhvr><p:to><p:strVal val="visible"/></p:to></p:set><p:animEffect transition="in" filter="fade"><p:cBhvr><p:cTn id="{e}" dur="500"/><p:tgtEl><p:spTgt spid="{sp}"/></p:tgtEl></p:cBhvr></p:animEffect></p:childTnLst></p:cTn></p:par>'
     pars=''
-    for sp in spids:
-        a,b,c,d,e=nid(),nid(),nid(),nid(),nid()
-        pars+=f'<p:par><p:cTn id="{a}" fill="hold"><p:stCondLst><p:cond delay="indefinite"/></p:stCondLst><p:childTnLst><p:par><p:cTn id="{b}" fill="hold"><p:stCondLst><p:cond delay="0"/></p:stCondLst><p:childTnLst><p:par><p:cTn id="{c}" presetID="10" presetClass="entr" presetSubtype="0" fill="hold" nodeType="clickEffect"><p:stCondLst><p:cond delay="0"/></p:stCondLst><p:childTnLst><p:set><p:cBhvr><p:cTn id="{d}" dur="1" fill="hold"><p:stCondLst><p:cond delay="0"/></p:stCondLst></p:cTn><p:tgtEl><p:spTgt spid="{sp}"/></p:tgtEl><p:attrNameLst><p:attrName>style.visibility</p:attrName></p:attrNameLst></p:cBhvr><p:to><p:strVal val="visible"/></p:to></p:set><p:animEffect transition="in" filter="fade"><p:cBhvr><p:cTn id="{e}" dur="500"/><p:tgtEl><p:spTgt spid="{sp}"/></p:tgtEl></p:cBhvr></p:animEffect></p:childTnLst></p:cTn></p:par></p:childTnLst></p:cTn></p:par></p:childTnLst></p:cTn></p:par>'
+    for g in groups:
+        a,b=nid(),nid()
+        inner=''.join(eff(sp,'clickEffect' if i==0 else 'withEffect') for i,sp in enumerate(g))
+        pars+=f'<p:par><p:cTn id="{a}" fill="hold"><p:stCondLst><p:cond delay="indefinite"/></p:stCondLst><p:childTnLst><p:par><p:cTn id="{b}" fill="hold"><p:stCondLst><p:cond delay="0"/></p:stCondLst><p:childTnLst>{inner}</p:childTnLst></p:cTn></p:par></p:childTnLst></p:cTn></p:par>'
     return etree.fromstring(f'<p:timing xmlns:p="{P}"><p:tnLst><p:par><p:cTn id="1" dur="indefinite" restart="never" nodeType="tmRoot"><p:childTnLst><p:seq concurrent="1" nextAc="seek"><p:cTn id="2" dur="indefinite" nodeType="mainSeq"><p:childTnLst>{pars}</p:childTnLst></p:cTn><p:prevCondLst><p:cond evt="onPrev" delay="0"><p:tgtEl><p:sldTgt/></p:tgtEl></p:cond></p:prevCondLst><p:nextCondLst><p:cond evt="onNext" delay="0"><p:tgtEl><p:sldTgt/></p:tgtEl></p:cond></p:nextCondLst></p:seq></p:childTnLst></p:cTn></p:par></p:tnLst></p:timing>')
+def notes_of(sl):
+    for r in sl.rels.getroot():
+        if r.get('Type','').endswith('/notesSlide'):
+            t=r.get('Target'); p=X+t if t.startswith('/') else os.path.normpath(os.path.join(X,os.path.dirname(sl.path),t))
+            tr=etree.parse(p)
+            for sp in tr.getroot().iter(q(P,'sp')):
+                ph=sp.find('.//p:ph',ns)
+                if ph is not None and ph.get('type')=='body': return p,tr,sp.find('p:txBody',ns)
+    return None,None,None
+def ptext(p): return ''.join(t.text or '' for t in p.iter(q(A,'t')))
+HEAD=6
+def note_triples(sl):
+    p,tr,tb=notes_of(sl)
+    if tb is None: return [],[]
+    ps=[ptext(x) for x in tb.findall(q(A,'p'))]
+    return ps[:HEAD],ps[HEAD:]
+def set_notes(sl,lines):
+    p,tr,tb=notes_of(sl)
+    if tb is None: return
+    old=tb.findall(q(A,'p'))
+    for x in old: tb.remove(x)
+    for ln in lines:
+        e=etree.SubElement(tb,q(A,'p'),nsmap={'a':A}); r=etree.SubElement(e,q(A,'r')); t=etree.SubElement(r,q(A,'t')); t.text=ln
+    tr.write(p,xml_declaration=True,encoding='UTF-8',standalone=True)
 GAP=int(0.05*EMU); BOTTOM=int(5.34*EMU)
+VER=sys.argv[3] if len(sys.argv)>3 else 'REV02'
 SCALES=[float(v) for v in (sys.argv[2].split(',') if len(sys.argv)>2 else ['1.0'])]
 report=[]; remove=[]
 for (i,j) in groups:
@@ -135,7 +165,8 @@ for (i,j) in groups:
     raw=[]
     for sl in src:
         st,ex=steps_of(sl)
-        for k,(b,mem) in enumerate(st): raw.append(dict(sl=sl,b=b,mem=mem,ex=ex if k==len(st)-1 else []))
+        hd,body=note_triples(sl); nst=len(st)
+        for k,(b,mem) in enumerate(st): raw.append(dict(sl=sl,b=b,mem=mem,ex=ex if k==len(st)-1 else [],note=body[3*k:3*k+3],tail=body[3*nst:] if k==nst-1 else []))
     top=box(raw[0]['b'])[1]
     def plan(sc):
         chunks=[[]]; y=top
@@ -178,11 +209,18 @@ for (i,j) in groups:
                     if nm(e).startswith('reason') and etree.QName(e).localname=='sp': setpos(e,cx=cx0,cy=textheight(e))
                 else: setpos(b,y=y,cy=it['H'])
                 move(e,it['sl'],dst); e.find('.//p:cNvPr',ns).set('id',str(newid())); grp.append(e)
-            spids.append(gid); y+=it['H']+GAP
+            cur=[gid]; spids.append(cur); y+=it['H']+GAP
             for e in it['ex']:
-                move(e,it['sl'],dst); e.find('.//p:cNvPr',ns).set('id',str(newid())); anchor.addprevious(e); spids.append(int(e.find('.//p:cNvPr',ns).get('id')))
+                move(e,it['sl'],dst); e.find('.//p:cNvPr',ns).set('id',str(newid())); anchor.addprevious(e); cur.append(int(e.find('.//p:cNvPr',ns).get('id')))
         vf=[e for e in dst.shapes() if nm(e).startswith('visual_frame')]
-        if vf and spids: spids.insert(1,int(vf[0].find('.//p:cNvPr',ns).get('id')))
+        if vf and spids: spids[0].append(int(vf[0].find('.//p:cNvPr',ns).get('id')))
+        hd,_=note_triples(dst); nl=list(hd)
+        tails=[]
+        for it in ch:
+            nl+= (it['note'] if it['note'] else [])
+            for t in it['tail']:
+                if t and t not in tails: tails.append(t)
+        set_notes(dst,nl+tails)
 
         # timing va después de clrMapOvr / transition
         t=timing(spids)
@@ -208,19 +246,57 @@ def regroup(sl):
         grp.append(etree.fromstring(f'<p:nvGrpSpPr xmlns:p="{P}"><p:cNvPr id="{gid}" name="paso_{text(num[0]) if num else ""}"/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr>'))
         grp.append(etree.fromstring(f'<p:grpSpPr xmlns:p="{P}" xmlns:a="{A}"><a:xfrm><a:off x="{bx[0]}" y="{bx[1]}"/><a:ext cx="{bx[2]}" cy="{bx[3]}"/><a:chOff x="{bx[0]}" y="{bx[1]}"/><a:chExt cx="{bx[2]}" cy="{bx[3]}"/></a:xfrm></p:grpSpPr>'))
         for e in [b]+mem: grp.append(e)
-        spids.append(gid)
+        spids.append([gid])
     vf=[e for e in sl.shapes() if nm(e).startswith('visual_frame')]
-    if vf: spids.insert(1,int(vf[0].find('.//p:cNvPr',ns).get('id')))
-    for e in ex: spids.append(int(e.find('.//p:cNvPr',ns).get('id')))
+    if vf: spids[0].append(int(vf[0].find('.//p:cNvPr',ns).get('id')))
+    for e in ex: spids[-1].append(int(e.find('.//p:cNvPr',ns).get('id')))
     tm=sl.root.find('p:timing',ns)
     if tm is not None: sl.root.remove(tm)
     t=timing(spids); ext=sl.root.find('p:extLst',ns)
+    if ext is not None: ext.addprevious(t)
+    else: sl.root.append(t)
+
+def compact_clicks(sl):
+    tm=sl.root.find('p:timing',ns)
+    if tm is None: return
+    txt=etree.tostring(tm).decode()
+    if txt.count('nodeType="clickEffect"')<=2: return
+    if 'presetClass="exit"' in txt or 'presetClass="emph"' in txt or 'presetClass="path"' in txt or '<p:anim ' in txt: return
+    order=[]
+    for x in re.findall(r'spid="(\d+)"',txt):
+        if x not in order: order.append(x)
+    byid={}
+    for e in sl.sp.iter(q(P,'sp'),q(P,'pic'),q(P,'grpSp'),q(P,'cxnSp'),q(P,'graphicFrame')):
+        c=e.find('.//p:cNvPr',ns)
+        if c is not None: byid[c.get('id')]=e
+    bands=[e for e in sl.shapes() if nm(e).startswith(('step_band','focus_band'))]
+    def unit(x):
+        e=byid.get(x)
+        if e is None: return ('x',x)
+        n=nm(e)
+        if n.startswith(FIG): return ('fig',)
+        try: bx=box(e)
+        except Exception: return ('x',x)
+        cy=bx[1]+bx[3]/2
+        for b in bands:
+            bb=box(b)
+            if bb[1]-1000<=cy<=bb[1]+bb[3]+1000 and n.startswith(('step','focus','formula','reason')): return ('band',nm(b))
+        return ('x',x)
+    groups=[];last=None
+    for x in order:
+        u=unit(x)
+        if groups and u==last and u[0]!='x': groups[-1].append(int(x))
+        else: groups.append([int(x)])
+        last=u
+    if len(groups)>=txt.count('nodeType="clickEffect"'): return
+    sl.root.remove(tm); t=timing(groups); ext=sl.root.find('p:extLst',ns)
     if ext is not None: ext.addprevious(t)
     else: sl.root.append(t)
 for sl in remove: sldIdLst.remove(sl.el)
 for sl in slides:
     if sl in remove: continue
     if kind(sl)=='pasos' and not any(etree.QName(e).localname=='grpSp' and nm(e).startswith('paso_') for e in sl.shapes()): regroup(sl)
+    elif not any(etree.QName(e).localname=='grpSp' and nm(e).startswith('paso_') for e in sl.shapes()): compact_clicks(sl)
 keep=[s for s in slides if s not in remove]; n=len(keep)
 # renumerar «Título · k» por título base
 from collections import defaultdict
@@ -237,7 +313,7 @@ for k,sl in enumerate(keep,1):
     for e in sl.shapes():
         if nm(e).startswith('status'):
             for t in e.iter(q(A,'t')):
-                if t.text: t.text=re.sub(r'REV01','REV02',re.sub(r'\d+/\d+$',f'{k}/{n}',t.text))
+                if t.text: t.text=re.sub(r'REV\d+',VER,re.sub(r'\d+/\d+$',f'{k}/{n}',t.text))
     sl.tree.write(X+'/'+sl.path,xml_declaration=True,encoding='UTF-8',standalone=True)
     sl.rels.write(sl.relp,xml_declaration=True,encoding='UTF-8',standalone=True)
 pres.write(X+'/ppt/presentation.xml',xml_declaration=True,encoding='UTF-8',standalone=True)

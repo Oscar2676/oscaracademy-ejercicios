@@ -23,6 +23,7 @@
 | Ecuaciones cuadráticas · decisión 2-dic | — | 136 | — | — | Óscar delegó la decisión («lo que mejor sea para Oscar Academy»): no se fusionan las láminas cuya figura cambia (poco ahorro, obliga a apilar figuras y dificulta que Óscar edite). REV03 queda como base. Integridad comprobada por código contra REV01: 735 piezas distintas (fórmulas, textos, figuras), faltan 0 y sobran 0; la secuencia de 879 fórmulas, explicaciones y números de paso está en el mismo orden. Sigue: las 3 revisiones. |
 | Factorización (REV01 → REV02) | 162 | 134 | — | — | 2-dic: fusionada con la O10 (letra hasta 80 % solo donde ahorra láminas). En las 3 revisiones. |
 | Funciones (REV01) | 168 | 168 | — | — | 2-dic: la herramienta no fusiona nada: casi todas sus láminas llevan figura animada trazo a trazo. Pendiente de otro método. |
+| Revisiones R1, R2 y R3 (2-dic) | — | — | — | — | Informes en `taller/pedidos/revisiones-2026-12-02/ppt-ec-rev03-R*.md` y `ppt-fa-rev02-R*.md`. Ecuaciones cuadráticas: 0 errores matemáticos (209 de 209 cuentas); no pasa por pasos y avisos faltantes del original. Factorización: 0 errores matemáticos (242 de 242); no pasa por lo mismo. Ya corregido por programa (EC REV04 y FA REV03, en taller, sin entregar): pie con la versión, notas del orador con el LaTeX de cada paso en su lámina, un clic por paso también en láminas con figura (EC: 2.187 → 363 clics). Falta: redactar los pasos y avisos que piden R1 y R2 y arreglar los rótulos que tapan la curva (EC 128–131). |
 
 ## Corridas de la tarea programada
 
