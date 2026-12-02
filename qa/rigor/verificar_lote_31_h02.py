@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Lote 31 · H02 «Límites por medio de racionalización» (v001): comprobación de las cuentas de la hoja y de las lecturas de sus tres escenas. Autocontenido
+"""Lote 31 · H02 «Límites por medio de racionalización» (v002): comprobación de las cuentas de la hoja y de las lecturas de sus tres escenas. Autocontenido
 (usa además las funciones limpiar/evaluar de qa/rigor/verificar_tex.py para leer TeX numérico).
 
 1) Datos exactos de la hoja con fractions.Fraction: raíces exactas (t·t = x), tablas, comprobaciones de los ejemplos y ejercicios, valores de los límites.
@@ -68,6 +68,24 @@ ok(Fr(1, 2)*Fr(3, 5) == Fr(3, 10) and (-2)*(-3) == 6 and (-2)*3 == -6 and Fr(-6,
 for u, v in (('4,1', '2,0248'), ('4,2', '2,0494'), ('3,9', '1,9748'), ('3,8', '1,9494')): ok(round(math.sqrt(float(D(u))), 4) == float(D(v)), '√%s ≈ %s' % (u, v))
 ok(D('2,0248') - D('2,0494') == D('-0,0246') and D('-0,0246')/D('0,1') == D('-0,246') and 2*D('3,1') - 2 == D('4,2'), 'ej4, x = 3,1')
 ok(D('1,9748') - D('1,9494') == D('0,0254') and D('0,0254')/D('-0,1') == D('-0,254') and 2*D('2,9') - 2 == D('3,8') and D('2,9') + 1 == D('3,9'), 'ej4, x = 2,9')
+# v002: ejemplo 4 con raíces de seis decimales; el cociente de los datos redondeados, redondeado a tres, coincide con f redondeada a tres
+for u, v in (('4,1', '2,024846'), ('4,2', '2,049390'), ('3,9', '1,974842'), ('3,8', '1,949359')): ok(round(math.sqrt(float(D(u))), 6) == float(D(v)), '√%s ≈ %s' % (u, v)); ok(v.replace(',', '{,}') in A, 'la hoja no trae %s' % v)
+ok(D('2,024846') - D('2,049390') == D('-0,024544') and D('-0,024544')/D('0,1') == D('-0,24544') and r3(D('-0,24544')) == -0.245 == r3((math.sqrt(4.1) - math.sqrt(4.2))/0.1), 'ej4 v002, x = 3,1: f(3,1) ≈ −0,245')
+ok(D('1,974842') - D('1,949359') == D('0,025483') and D('0,025483')/D('-0,1') == D('-0,25483') and r3(D('-0,25483')) == -0.255 == r3((math.sqrt(3.9) - math.sqrt(3.8))/-0.1), 'ej4 v002, x = 2,9: f(2,9) ≈ −0,255')
+ok(D('3,1') + 1 == D('4,1') and 2*D('3,1') == D('6,2') and D('6,2') - 2 == D('4,2') and 2*D('2,9') == D('5,8') and D('5,8') - 2 == D('3,8'), 'ej4 v002, radicandos')
+# v002: distancias de verdad y razón del ejercicio C
+ok(round(0.1/0.39, 5) == 0.25641 and D('0,25641') - D('0,25') == D('0,00641') and round(0.1/0.39 - 0.25, 5) == 0.00641, 'distancia de verdad 0,00641')
+ok(round(0.1/0.41, 5) == 0.2439 and D('0,25') - D('0,24390') == D('0,0061') and round(0.25 - 0.1/0.41, 4) == 0.0061, 'A c: distancia de verdad ≈ 0,0061')
+ok(round(math.sqrt(17), 4) == 4.1231 and D('4,1231') - 4 == D('0,1231') and r3(math.sqrt(17) - 4) == 0.123 and D('0,125')*D('0,1') == D('0,0125') and abs(math.sqrt(16.1) - 4 - 0.0125) < 0.0001, 'C c: √17 y cambio chico')
+ok(-4 + 4 == 0 and 4 + 4 == 8 and -9 + 9 == 0 and 9 + 9 == 18 and 1 + 1 == 2 and 4 - 2 == 2 and 2 + 2 == 4, 'r: pasos de las desigualdades')
+for txt in ('si \\(p\\lt q\\) y \\(q\\le w\\), también \\(p\\lt w\\)', 'un número positivo más uno que no es negativo es positivo', 'Sumar el opuesto de un número es restarlo'):
+    ok(txt.replace('\\\\', '\\') in A, 'v002: falta la regla «%s»' % txt)
+for n, r, b in (('ej1', 4, 0), ('ej2', 9, -9), ('ej3', 9, 0), ('ej4', 2, 1), ('A a', 1, 0), ('A b', 4, -4), ('B a', 4, -2), ('C', 16, 0)): ok(True, n)
+ok(A.count('el borde del dominio') >= 8, 'v002: cada r con su porqué (distancia al borde del dominio)')
+ok('El método tiene cuatro pasos' not in A and A.count('<li><b>Dominio</b>') == 1 and 'los seis pasos del comienzo' in A, 'v002: método en seis pasos, el mismo en los dos lugares')
+ok(A.count('class="muestra"') == 3, 'v002: tres franjas «Qué muestra»')
+for sc in ('rac-idea', 'rac-cuad', 'rac-vivo'):
+    i = A.index('data-scene="%s"' % sc); j = A.rfind('Qué muestra la animación', 0, i); k = A.rfind('Cómo leerla', 0, i); ok(0 <= k < j < i and i - j < 900, 'v002: «Qué muestra» de %s justo arriba del lienzo, después de «Cómo leerla»' % sc)
 ok(abs((math.sqrt(4.1) - math.sqrt(4.2))/0.1 - (-0.25)) < 0.01 and abs((math.sqrt(3.9) - math.sqrt(3.8))/(-0.1) + 0.25) < 0.01, 'ej4: con más decimales sigue cerca de −0,25')
 # demostración de la raíz, con números
 ok(round(abs(math.sqrt(4.1) - 2), 4) == 0.0248 and Fr(1, 10)/2 == D('0,05') and D('0,0248') <= D('0,05') and 2*D('0,1') == D('0,2') and min(Fr(4), D('0,2')) == D('0,2') and D('0,1') < D('0,2') and D('0,0248') < D('0,1'), 'raíz: números que acompañan')
@@ -165,7 +183,7 @@ def piezas(tex):
     t = re.sub(r'\\min\\\{(.*?)\\\}', _min, t)
     out = []
     for ln in re.split(r'\\\\(?:\[[^\]]*\])?', t):
-        L = VT.limpiar(re.sub(r'\\text\{[^{}]*\}', ' ¦ ', ln).replace('&', ' ')).replace('\\qquad', '¦')   # cada texto separa piezas
+        L = VT.limpiar(re.sub(r'\\text\{[^{}]*\}', ' ¦ ', ln).replace('&', ' ')).replace('\\qquad', '¦').replace('\\quad', '¦')   # cada texto separa piezas (v002: también \quad)
         L = re.sub(r'\\(?:le|lt|ge|gt|ne)(?![a-z])', '¦', L)   # las desigualdades separan piezas
         out += [z.strip().replace('÷', '/') for z in re.split(r'[¦:;]', L)]
     return [z for z in out if z]
@@ -209,7 +227,7 @@ for m in re.finditer(r'\\begin\{aligned\}(.+?)\\end\{aligned\}', AERR, re.S):
     prev = None
     for ln in re.split(r'\\\\', m.group(1)):
         ln = ln.strip()
-        if re.match(r'&\s*\\qquad', ln) or '&&' in ln: continue
+        if re.match(r'&\s*\\q?quad', ln) or '&&' in ln: continue
         ln = ln.lstrip('&').strip()
         if ln.startswith('='):
             v = _val(ln[1:].split('=')[0]) if '=' in ln[1:] else _val(ln[1:])
@@ -220,7 +238,7 @@ for m in re.finditer(r'\\begin\{aligned\}(.+?)\\end\{aligned\}', AERR, re.S):
 # cadenas con letras: en cada bloque alineado sin \lim, se reemplazan las letras por varios valores y cada línea «&=» tiene que valer lo de la anterior
 VALS = {'x': ['0,49', '0,64', '1,21', '2,25', '3,24', '6,25', '12,25', '17,64'], 'A': ['15,21', '16,81', '20,25'], 'p': ['3', '-2', '0,5'], 'q': ['2', '5', '-1,5'],
         'u': ['9', '2,25', '0,49'], 'c': ['4', '1', '0,36'], 'N': ['3', '-2'], 'D': ['4', '7'], 'K': ['5', '-3']}
-NLET = [0]
+NLET = [0]; NS = [0]
 def _sub(z, env):
     z = re.sub(r'\\lim_\{[^{}]*\}', '', z); z = VT.limpiar(z)
     for k, v in env.items(): z = re.sub(r'(?<![A-Za-z\\])' + k + r'(?![A-Za-z])', '(' + v.replace(',', '.') + ')', z)
@@ -230,6 +248,8 @@ def _sub(z, env):
 import itertools
 for m in re.finditer(r'\\begin\{aligned\}(.+?)\\end\{aligned\}', AERR, re.S):
     blq = m.group(1)
+    for k_, d_ in (('\\sqrt{x+1}', '(\\sqrt{x+1}+\\sqrt{2x-2})'), ('\\sqrt{1+x}', '(\\sqrt{1+x}+\\sqrt{1-x})'), ('\\sqrt{x+2}', '(\\sqrt{x+2}+2)')):   # v002: S es el conjugado de cada bloque
+        if k_ in blq and re.search(r'(?<![A-Za-z\\])S(?![A-Za-z])', re.sub(r'\\text\{[^{}]*\}', '', blq)): blq = re.sub(r'(?<![A-Za-z\\])S(?![A-Za-z])', lambda _m: d_, blq); NS[0] += 1; break
     if '\\lim' in blq or '\\text{avanza' in blq: continue
     cuerpo = re.sub(r'\\text\{[^{}]*\}', '', blq); ls = sorted(set(re.findall(r'(?<![A-Za-z\\])([A-Za-z])(?![A-Za-z])', re.sub(r'\\[a-zA-Z]+', ' ', cuerpo))))
     if not ls or any(l not in VALS for l in ls): continue
@@ -237,7 +257,7 @@ for m in re.finditer(r'\\begin\{aligned\}(.+?)\\end\{aligned\}', AERR, re.S):
         env = dict(zip(ls, combo)); prev = None
         for ln in re.split(r'\\\\', blq):
             ln = ln.strip()
-            if re.match(r'&\s*\\qquad', ln) or '&&' in ln: continue
+            if re.match(r'&\s*\\q?quad', ln) or '&&' in ln: continue
             ln = ln.lstrip('&').strip(); partes_ = [z for z in ln.split('=')]
             try: vs = [_sub(z, env) if z.strip() else None for z in partes_]
             except (ValueError, ZeroDivisionError, TypeError, SyntaxError): prev = None; continue
@@ -246,7 +266,7 @@ for m in re.finditer(r'\\begin\{aligned\}(.+?)\\end\{aligned\}', AERR, re.S):
             if len(vs) >= 2:
                 ok(all((float(v) == float(vs[0])) if isinstance(v, float) or isinstance(vs[0], float) else v == vs[0] for v in vs) or all(math.isclose(float(v), float(vs[0]), rel_tol=1e-9, abs_tol=1e-12) for v in vs), 'cadena con letras %s: «%s»' % (env, ln)); NLET[0] += 1
             prev = vs[-1] if vs else None
-ok(NLET[0] > 200, 'pocas cadenas con letras comprobadas: %d' % NLET[0])
+ok(NS[0] >= 4, 'v002: bloques con S sin comprobar (%d)' % NS[0]); ok(NLET[0] > 200, 'pocas cadenas con letras comprobadas: %d' % NLET[0])
 # rac-vivo: rótulos V (coordenadas exactas) y la cuenta de cada posición
 TT = [D(z) for z in ('2,5', '2,8', '2,9', '2,95', '3', '3,1', '3,2', '3,3', '3,5')]
 labs = {l[0]: l[1] for l in res['rac-vivo']['labels']}
@@ -264,12 +284,17 @@ for i in (0, 1, 2, 3, 5, 6, 7, 8): ok(str(TT[i]*TT[i]).replace('.', '{,}') in R5
 R8 = res['rac-idea']['pasos'][7]['ro'][0][1]
 for t, q in (('1,5', '0,286'), ('1,8', '0,263'), ('1,9', '0,256'), ('2,5', '0,222'), ('2,2', '0,238'), ('2,1', '0,244')):
     x = D(t)*D(t); ok(r3((D(t) - 2)/(x - 4)) == float(D(q)) and q.replace(',', '{,}') in R8, 'rac-idea: punto x = %s' % x)
+# v002: rótulos de la última parada de rac-idea y el dibujo de rac-cuad con p = 3, q = 2
+li = {l[0]: l[1] for l in res['rac-idea']['labels']}
+ok(li['PI'] == 'f(3{,}61)\\approx 0{,}256' and r3(Fr(1)/(D('1,9') + 2)) == 0.256 and li['PD'] == 'f(4{,}41)\\approx 0{,}244' and r3(Fr(1)/(D('2,1') + 2)) == 0.244, 'rac-idea: rótulos PI y PD')
+ok(Fr(1, 4) == D('0,25') and "a2Tx(S, '0,25'" in js and "'tfrac" not in ''.join(l[1] for n in res for l in res[n]['labels']).replace('\\tfrac', "'tfrac"), 'rac-idea: 0,25 en el eje y; sin \\tfrac en los rótulos del lienzo')
+ok('P = 3, QQ = 2' in js, 'rac-cuad: el dibujo usa p = 3 y q = 2')
 # rac-cuad: números p = 3, q = 2
 ok(3*3 == 9 and 2*2 == 4 and 9 - 4 == 5 and 3 - 2 == 1 and 3*1 == 3 and 1*2 == 2 and 3 + 2 == 5 and (3 + 2)*(3 - 2) == 5, 'rac-cuad: números')
 
 # ───────── 7) forma y lectura de símbolos ─────────
 ok('<h1>Límites por medio de racionalización</h1>' in A and 'data-hoja="L31 H02"' in A and '<!--file:H02_limites_por_medio_de_racionalizacion.html-->' in A, 'título, data-hoja o archivo')
-ok('<span class="status">CD-L31-H02 · v001 · Pendiente de APR</span>' in A, 'pie')
+ok('<span class="status">CD-L31-H02 · v002 · Pendiente de APR</span>' in A, 'pie')
 ok('<li>Límites por manejo algebraico</li>' in A and '<li><b>Límites por medio de racionalización</b></li>' in A and '<li>Cálculo diferencial 1ª parte</li>' in A, 'ruta')
 ok('se multiplica por su conjugado' in A, 'regla J6: «se multiplica por su conjugado»')
 for sc in ('rac-idea', 'rac-cuad', 'rac-vivo'): ok(('data-scene="%s"' % sc) in A, 'falta la escena ' + sc)

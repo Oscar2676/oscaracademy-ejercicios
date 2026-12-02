@@ -12,6 +12,7 @@ function a2Ejes(S, M, mx, my, nx, ny){ var c = S.ctx, C = S.C, fs = a2Fs(S), X0 
   mx.forEach(function(x){ c.strokeStyle = C.ink; c.beginPath(); c.moveTo(S.X(M.gx(x)), oy - 3); c.lineTo(S.X(M.gx(x)), oy + 3); c.stroke(); if (nx.indexOf(x) >= 0) a2Tx(S, lmT(x, 2), S.X(M.gx(x)), oy + fs*0.5 + 6); });
   my.forEach(function(y){ c.strokeStyle = C.ink; c.beginPath(); c.moveTo(ox - 3, S.Y(M.gy(y))); c.lineTo(ox + 3, S.Y(M.gy(y))); c.stroke(); if (ny.indexOf(y) >= 0) a2Tx(S, lmT(y, 2), ox - 7, S.Y(M.gy(y)), null, 'right'); }); }
 /* marca corta sobre el eje horizontal de un marco, en la abscisa x */
+function a2MarcaY(S, M, y, col){ var c = S.ctx; c.strokeStyle = col; c.lineWidth = 1.6; c.setLineDash([]); c.beginPath(); c.moveTo(S.X(M.gx(0)) - 5, S.Y(M.gy(y))); c.lineTo(S.X(M.gx(0)) + 5, S.Y(M.gy(y))); c.stroke(); }
 function a2Marca(S, M, x, col){ var c = S.ctx; c.strokeStyle = col; c.lineWidth = 1.6; c.setLineDash([]); c.beginPath(); c.moveTo(S.X(M.gx(x)), S.Y(M.gy(0)) - 5); c.lineTo(S.X(M.gx(x)), S.Y(M.gy(0)) + 5); c.stroke(); }
 
 /* Rótulos ubicados por medición (como tgDibuja de L30 H11): la escena se dibuja primero en su estado final, se mira el lienzo píxel a píxel y cada rótulo
@@ -24,7 +25,7 @@ function a2Etq(S, PZ, clave, nog){ var on = {}, esc = String(clave).split('|')[0
       if (A2REC){ A2REC.push({id:id, px:px, py:py, ax:ax, ox:S.X(x), oy:S.Y(y), r:ro, seg:sg, fijo:!!(ob && ob.fijo)}); return; }
       q = A2C[clave] && A2C[clave][id];
       if (q){ px += q.dx; py += q.dy; if (q.g) a2GuiaS(S, q.g); }
-      if (typeof window !== 'undefined' && window.A2OBJ) window.A2OBJ[esc][id] = {ox:S.X(x), oy:S.Y(y), r:ro, seg:sg, g:q && q.g ? q.g : null, nog:!!(nog && nog[id])};
+      if (typeof window !== 'undefined' && window.A2OBJ) window.A2OBJ[esc][id] = {ox:S.X(x), oy:S.Y(y), r:ro, seg:sg, g:(ob && ob.g) || (q && q.g ? q.g : null), nog:!!(nog && nog[id])};
       on[id] = 1; S.lab(id, px, py, ax, -50, true); },
     fin:function(){ if (A2REC) return; PZ.forEach(function(e){ if (!on[e[0]]) S.lab(e[0], 0, 0, 0, 0, false); }); } }; }
 function a2GuiaS(S, g){ var c = S.ctx; if (typeof window !== 'undefined' && window.A2MIDE) return; c.strokeStyle = S.C.muted || '#6b6b6b'; c.lineWidth = 0.9; c.setLineDash([]); c.beginPath(); c.moveTo(g[0], g[1]); c.lineTo(g[2], g[3]); c.stroke(); }
@@ -45,19 +46,26 @@ function a2Dibuja(S, v, vf, clave, DIB, PZ, nog){ var c = S.ctx, cv = c.canvas, 
     function enGuia(b){ for (var n = 0; n < guias.length; n++){ var g = guias[n], k; for (k = 0; k <= 20; k++){ var gx = g[0] + (g[2] - g[0])*k/20, gy = g[1] + (g[3] - g[1])*k/20; if (gx > b[0] - 3 && gx < b[2] + 3 && gy > b[1] - 3 && gy < b[3] + 3) return true; } } return false; }
     function libre(b){ if (b[0] < 1 || b[1] < 1 || b[2] > S.w - 1 || b[3] > S.h - 1) return false; if (tinta(b[0] - G - 0.5, b[1] - G - 0.5, b[2] + G + 0.5, b[3] + G + 0.5) > 0) return false;
       for (var n = 0; n < puestos.length; n++){ var p = puestos[n]; if (b[0] < p[2] + G && p[0] < b[2] + G && b[1] < p[3] + G && p[1] < b[3] + G) return false; } return !enGuia(b); }
-    function guia(b, x0, y0, r0){ var x1 = Math.max(b[0], Math.min(x0, b[2])), y1 = Math.max(b[1], Math.min(y0, b[3])), L = Math.hypot(x1 - x0, y1 - y0), ux, uy, k, gx, gy, n, p, A, B, e0 = Math.max(5, (r0 || 0) + 3);   /* la guía parte fuera de la marca de lo que nombra (punto, anillo) */
+    var OBJ = [];   /* puntos nombrados (sin trazo): un rótulo queda más cerca del suyo que de cualquier otro, y ninguna guía pasa junto a otro */
+    function masCerca(b, q){ var d = dobj(b, q), n, o; for (n = 0; n < OBJ.length; n++){ o = OBJ[n]; if (o.id === q.id || Math.hypot(o.ox - q.ox, o.oy - q.oy) < 1) continue; if (dobj(b, o) <= d + 3) return false; } return true; }
+    function lejosOtros(b, q){ for (var n = 0; n < OBJ.length; n++){ var o = OBJ[n]; if (o.id === q.id || Math.hypot(o.ox - q.ox, o.oy - q.oy) < 1) continue; if (dobj(b, o) < 8) return false; } return true; }
+    function guia(b, x0, y0, r0, q){ var x1 = Math.max(b[0], Math.min(x0, b[2])), y1 = Math.max(b[1], Math.min(y0, b[3])), L = Math.hypot(x1 - x0, y1 - y0), ux, uy, k, gx, gy, n, p, A, B, e0 = Math.max(5, (r0 || 0) + 3);   /* la guía parte fuera de la marca de lo que nombra (punto, anillo) */
       if (L < e0 + 10) return null; ux = (x1 - x0)/L; uy = (y1 - y0)/L; A = [x0 + ux*e0, y0 + uy*e0]; B = [x1 - ux*4, y1 - uy*4];
       for (k = 0; k <= L - e0; k += 0.7){ gx = A[0] + ux*k; gy = A[1] + uy*k; if (k > L - e0 - 4) break; var px = Math.round(gx*dpr), py = Math.round(gy*dpr); if (px < 0 || py < 0 || px >= W || py >= H) return null; if (INK[py*W + px]) return null;
-        for (n = 0; n < puestos.length; n++){ p = puestos[n]; if (gx > p[0] - 2 && gx < p[2] + 2 && gy > p[1] - 2 && gy < p[3] + 2) return null; } }
+        for (n = 0; n < puestos.length; n++){ p = puestos[n]; if (gx > p[0] - 2 && gx < p[2] + 2 && gy > p[1] - 2 && gy < p[3] + 2) return null; }
+        if (q) for (n = 0; n < OBJ.length; n++){ p = OBJ[n]; if (p.id === q.id || Math.hypot(p.ox - q.ox, p.oy - q.oy) < 1) continue; if (Math.hypot(gx - p.ox, gy - p.oy) < Math.min((p.r || 0) + 7, 0.8*Math.hypot(p.ox - q.ox, p.oy - q.oy))) return null; }
+        for (n = 0; n < guias.length; n++){ var g2 = guias[n], m2; for (m2 = 0; m2 <= 20; m2++) if (Math.hypot(gx - (g2[0] + (g2[2] - g2[0])*m2/20), gy - (g2[1] + (g2[3] - g2[1])*m2/20)) < 5) return null; } }
       return [A[0], A[1], B[0], B[1]]; }
     var CAND = []; for (var ry = -90; ry <= 90; ry += 2) for (var rx = -120; rx <= 120; rx += 2) CAND.push([rx, ry]); CAND.sort(function(a, b){ return (a[0]*a[0] + 1.3*a[1]*a[1]) - (b[0]*b[0] + 1.3*b[1]*b[1]); });
     var vistos = {}; req = req.filter(function(q){ if (vistos[q.id] || idx[q.id] == null) return false; vistos[q.id] = 1; return true; });
     req.sort(function(a, b){ return idx[a.id] - idx[b.id]; });
+    OBJ = req.filter(function(q){ return !nog[q.id] && !q.seg && q.r && !/^E[XY]/.test(q.id); });   /* no cuentan los nombres de los ejes */
     req.filter(function(q){ return q.fijo; }).forEach(function(q){ puestos.push(caja(q, 0, 0)); res[q.id] = {dx:0, dy:0}; });
     function costo(b){ var n, k = 0; if (b[0] < 1 || b[1] < 1 || b[2] > S.w - 1 || b[3] > S.h - 1) return 1e9; k = tinta(b[0] - G, b[1] - G, b[2] + G, b[3] + G)*10; for (n = 0; n < puestos.length; n++){ var p = puestos[n]; if (b[0] < p[2] + G && p[0] < b[2] + G && b[1] < p[3] + G && p[1] < b[3] + G) k += 5000; } return k; }
     req.filter(function(q){ return !q.fijo; }).forEach(function(q){ var n, b, o = null, g = null, mejor = 1e18, kk, ng = !!nog[q.id];
-      for (n = 0; n < CAND.length && !o; n++){ b = caja(q, CAND[n][0], CAND[n][1]); if (libre(b) && (ng || dobj(b, q) <= A2CERCA - 1)) o = CAND[n]; }
-      if (!o && !ng) for (n = 0; n < CAND.length; n++){ b = caja(q, CAND[n][0], CAND[n][1]); if (!libre(b)) continue; var gg = guia(b, q.ox, q.oy, q.r); if (!gg) continue; kk = Math.hypot(gg[2] - gg[0], gg[3] - gg[1]); if (kk < mejor){ mejor = kk; o = CAND[n]; g = gg; } }
+      for (n = 0; n < CAND.length && !o; n++){ b = caja(q, CAND[n][0], CAND[n][1]); if (libre(b) && (ng || (dobj(b, q) <= A2CERCA - 1 && masCerca(b, q)))) o = CAND[n]; }
+      if (!o && !ng) for (n = 0; n < CAND.length; n++){ b = caja(q, CAND[n][0], CAND[n][1]); if (!libre(b) || !lejosOtros(b, q)) continue; var tx = q.ox, ty = q.oy; if (q.seg){ var cx0 = (b[0] + b[2])/2, cy0 = (b[1] + b[3])/2, mm = 1e9, kq; for (kq = 0; kq <= 20; kq++){ var sx = q.seg[0] + (q.seg[2] - q.seg[0])*kq/20, sy = q.seg[1] + (q.seg[3] - q.seg[1])*kq/20, dd2 = Math.hypot(sx - cx0, sy - cy0); if (dd2 < mm){ mm = dd2; tx = sx; ty = sy; } } }   /* un trazo con nombre: la guía va a su punto más cercano */
+        var gg = guia(b, tx, ty, q.r, q); if (!gg) continue; kk = Math.hypot(gg[2] - gg[0], gg[3] - gg[1]); if (kk < mejor){ mejor = kk; o = CAND[n]; g = gg; } }
       if (!o){ mejor = 1e18; for (n = 0; n < CAND.length; n++){ kk = costo(caja(q, CAND[n][0], CAND[n][1])) + Math.abs(CAND[n][0]) + Math.abs(CAND[n][1]); if (kk < mejor){ mejor = kk; o = CAND[n]; } } }
       puestos.push(caja(q, o[0], o[1])); if (g) guias.push(g); res[q.id] = {dx:o[0], dy:o[1], g:g}; });
     A2C[clave] = res; c.clearRect(0, 0, S.w, S.h); c.fillStyle = S.C.bg; c.fillRect(0, 0, S.w, S.h); }

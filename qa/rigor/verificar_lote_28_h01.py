@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verificador propio de L28 H01 «Determinante de segundo orden» v009 (corrida del 2-dic-2026). Aritmética exacta (fractions; sin sympy).
+"""Verificador propio de L28 H01 «Determinante de segundo orden» v010 (corrida del 2-dic-2026; v010 tras las tres revisiones de v009). Aritmética exacta (fractions; sin sympy).
 Tres caminos:
  (1) cada fila de cada bloque «aligned» de la hoja y cada fórmula suelta se lee del archivo y se evalúa (evaluador de TeX con fracciones;
      las raíces no exactas y los senos de 45° con tolerancia 1e-12): cada «= …» de una fila tiene que valer lo mismo que la anterior;
@@ -58,9 +58,13 @@ def ev(s, env):
         if len(f) == 2 and all(len(x) == 2 for x in f): return g(f[0][0]*f[1][1] - f[0][1]*f[1][0])
         raise NoEv()
     s = re.sub(r'\\begin\{vmatrix\}(.*?)\\end\{vmatrix\}', mat, s)
+    # v010: raíces y fracciones, de afuera hacia adentro (el argumento se evalúa entero, así una raíz dentro de una fracción, o una fracción dentro de una raíz, se evalúa bien)
+    AN = r'((?:[^{}]|\{(?:[^{}]|\{[^{}]*\})*\})*)'
+    def rf(mm):
+        if mm.group(1) is not None: return g(raiz(ev(mm.group(1), env)))
+        return g(div(ev(mm.group(2), env), ev(mm.group(3), env)))
     for _ in range(4):
-        s = re.sub(r'\\sqrt\{([^{}]*)\}', lambda mm: g(raiz(ev(mm.group(1), env))), s)
-        s = re.sub(r'\\[dt]?frac\{([^{}]*)\}\{([^{}]*)\}', lambda mm: g(div(ev(mm.group(1), env), ev(mm.group(2), env))), s)
+        s = re.sub(r'\\sqrt\{' + AN + r'\}|\\[dt]?frac\{' + AN + r'\}\{' + AN + r'\}', rf, s)
     s = re.sub(r'\\operatorname\{sen\}\s*\(?(\d+)\^\\circ\)?', lambda mm: g(SEN[int(mm.group(1))]), s)
     s = re.sub(r'\\cos\s*(\d+)\^\\circ', lambda mm: g(COS[int(mm.group(1))]), s)
     s = s.replace('^\\circ', '')
@@ -94,7 +98,7 @@ def con(**kw): return [dict(RAND[0], **{k: Fr(v) for k, v in kw.items()})]
 CAND = [('azar', RAND), ('encabezado', con(a=3, b=1, c=1, d=2)), ('diagonales', con(a=3, b=5, c=2, d=4)),
         ('ad=bc, a≠0', con(a=2, b=3, c=4, d=6, k=Fr(3, 2))), ('a=0, c≠0', con(a=0, b=0, c=2, d=5, k=Fr(5, 2))),
         ('v=ku', con(a=2, c=3, k=5, b=10, d=15)), ('u=kv', con(b=2, d=3, k=5, a=10, c=15)), ('v=(−1,3)', con(a=3, b=-1, c=1, d=3)), ('v=(−2,1)', con(a=3, b=-2, c=1, d=1)), ('v=(6,2)', con(a=3, b=6, c=1, d=2)), ('v=(−3,−1)', con(a=3, b=-3, c=1, d=-1)), ('v=(0,0)', con(a=3, b=0, c=1, d=0)),
-        ('detención 1', con(b=Fr(-21, 10), d=Fr(-7, 10))), ('detención 2', con(b=Fr(21, 10), d=Fr(7, 10))), ('ejemplo 3', con(a=6, b=9, c=4, d=6, k=Fr(3, 2))), ('x=3', con(x=3)), ('x=−2', con(x=-2)), ('k=6', con(k=6)), ('k=−6', con(k=-6))]
+        ('detención 1', con(b=Fr(-21, 10), d=Fr(-7, 10))), ('detención 2', con(b=Fr(21, 10), d=Fr(7, 10))), ('ejemplo 3', con(a=6, b=9, c=4, d=6, k=Fr(3, 2))), ('x=3', con(x=3)), ('x=−2', con(x=-2)), ('k=6', con(k=6)), ('k=−6', con(k=-6)), ('p=−3, q=2', con(p=-3, q=2))]
 
 def cadena(txt, envs, cur):
     """txt: «A = B = C» (puede empezar con «=»); devuelve los valores finales o None; cuenta las desigualdades en fallas[0]"""
@@ -113,6 +117,8 @@ def cadena(txt, envs, cur):
     return cur, fallas, leidas
 def notas(t):
     """igualdades dentro de las notas (fuera de \\text{…})"""
+    t = t.strip(); m_ = re.match(r'^&?\s*(?:\\ \\ )?\{\\small(.*)\}$', t, re.S)   # v010: se quita el envoltorio «{\small …}» de la nota, para que también se evalúen las fórmulas que van después de un texto
+    if m_: t = m_.group(1)
     t = re.sub(r'\\text\{[^{}]*\}', ' ; ', t)
     return [p for p in t.split(';') if '=' in p]
 def filas_de_bloque(b):
@@ -126,7 +132,8 @@ def limpia(t): return re.sub(r'\\\\\s*', ' ', t).replace('&', ' ')
 DEP = os.environ.get('DEP')
 CD = dict(CAND)
 DISPARA = [('encabezado', r'a=3\\?,?\\? ?b=1|ad&=3\\cdot 2'), ('diagonales', r'b=5'), ('a=0, c≠0', r'0\\cdot d&=bc|k&=\\dfrac\{d\}\{c\}|k\\,\(0,c\)'), ('ad=bc, a≠0', r'^ad-bc&=0|^k&=\\dfrac\{b\}\{a\}|^ad&=bc\\\\'),
-    ('v=ku', r'kac|\(ka,kc\)'), ('v=(−2,1)', r'b=-2'), ('u=kv', r'kbd'), ('v=(−1,3)', r'b=-1'), ('v=(6,2)', r'b=6'), ('v=(−3,−1)', r'b=-3'), ('v=(0,0)', r'b=0,'), ('detención 1', r'-0\{,\}7'), ('detención 2', r'3\\cdot 0\{,\}7'), ('ejemplo 3', r'\\dfrac\{9\}\{6\}')]
+    ('v=ku', r'kac|\(ka,kc\)'), ('v=(−2,1)', r'b=-2'), ('u=kv', r'kbd'), ('v=(−1,3)', r'b=-1'), ('v=(6,2)', r'b=6'), ('v=(−3,−1)', r'b=-3'), ('v=(0,0)', r'b=0,'), ('detención 1', r'-0\{,\}7'), ('detención 2', r'3\\cdot 0\{,\}7'), ('ejemplo 3', r'\\dfrac\{9\}\{6\}'),
+    ('x=3', r'^x-3&=0'), ('x=−2', r'^x\+2&=0'), ('k=6', r'^k\^\{2\}-36&=0|^k-6&=0'), ('k=−6', r'^k\+6&=0'), ('p=−3, q=2', r'^x\+p&=x\+\(-3\)')]   # v010: despejes de ecuaciones escritos como cuentas alineadas
 def cands_de(texto):
     """los datos al azar y, además, los entornos que el bloque declara (datos reemplazados, ecuación que se despeja)"""
     return [CAND[0]] + [(n, CD[n]) for n, rx in DISPARA if re.search(rx, texto)]
@@ -268,7 +275,7 @@ for it in V['rejilla'] + V['anim']:
             continue
         nuevo = ln.startswith('\\text{')
         t = re.sub(r'\\text\{[^{}]*\}', '', ln) if nuevo else ln
-        t = t.replace('\\det', 'D')
+        t = t.replace('\\det A', 'D').replace('\\det', 'D')
         if nuevo or not t.startswith('='): cur = None
         if t.startswith('D='): cur = [D]; t = t[1:]
         if t.startswith('\\vec'): cur = None; continue
@@ -313,7 +320,7 @@ ok([x for x in range(-60, 61) if det2(x, 2, 3, x - 1) == 0] == [-2, 3] and [k fo
 ok(det2(3, 5, 2, 4) == 2 and det2(-2, 3, 4, -1) == -10 and det2(6, 9, 4, 6) == 0 and det2(5, -2, 3, 4) == 26 and det2(1, 2, 3, 4) == -2 and det2(30, 10, 10, 40) == 1100, 'a mano: ejemplos y ejercicios')
 ok(Fr(3, 2)*6 == 9 and Fr(3, 2)*4 == 6 and -Fr(3, 2)*(-6) == 9 and -Fr(3, 2)*4 == -6, 'a mano: múltiplos de los ejemplos')
 # ---------- molde de la hoja (H17, preguntas 25–28 y lo pedido en esta corrida) ----------
-ok('AL-L28-H01 · v009 · Pendiente de APR' in H, 'pie v009 · Pendiente de APR')
+ok('AL-L28-H01 · v010 · Pendiente de APR' in H, 'pie v010 · Pendiente de APR')
 ok(H.count('Qué muestra la animación:') == 7 and H.count('Cómo leer la animación:') == 7, 'cada animación con «Qué muestra» y «Cómo leer la animación»')
 ok('dtQue(' not in S and 'oaRegF(' not in S and 'oaReg(' not in S and 'fillText' not in S.split("OA.scene('det2-idea'")[1], 'lienzos sin franja, sin registro y sin texto plano (regla H17 y pregunta 19)')
 ok(all(('H1ANCHO' in S.split("OA.scene('%s'" % n)[1].split('OA.scene(')[0]) or n == 'det2-vivo' or ('h1Para(' in S.split("OA.scene('%s'" % n)[1][:20]) for n in ESC), 'escenas con ventana para pantalla ancha y teléfono')
@@ -323,7 +330,7 @@ ok(H.index('Cómo se leen los signos de esta hoja') < H.index('De dónde sale la
 for pal in ('incógnita', 'ecuación', 'binomio', 'factoriza', 'opuesto', 'agudo', 'obtuso', 'perpendicular', 'producto', 'factor', 'sumando'):
     ok(re.search(r'<b>' + pal, H) is not None, 'término explicado en negrita al primer uso: ' + pal)
 ok(not re.search(r'aprobad|\bAPR de', H, re.I), 'la hoja no declara aprobación')
-print('L28 H01 v009: %d comprobaciones; %d igualdades leídas de la hoja, las escenas y los rótulos; %d filas con letras sin evaluar (despejes con θ, vectores); %d errores' % (N[0], N[1], N[2], len(set(ERR))))
+print('L28 H01 v010: %d comprobaciones; %d igualdades leídas de la hoja, las escenas y los rótulos; %d filas con letras sin evaluar (despejes con θ, vectores); %d errores' % (N[0], N[1], N[2], len(set(ERR))))
 print('entornos usados por los bloques de la hoja:', usados)
 for m in sorted(set(ERR))[:60]: print('   ·', m)
 sys.exit(1 if ERR else 0)

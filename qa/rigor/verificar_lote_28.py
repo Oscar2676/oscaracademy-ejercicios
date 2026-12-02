@@ -549,7 +549,7 @@ for a_, b_, c_, d_ in itertools.product(range(-3, 4), repeat=4):
         elif c_ != 0: k_ = Fr(d_, c_); ok(b_ == 0 and (k_*0, k_*c_) == (b_, d_), 'H01 v007 k3 vuelta, caso a = 0, c ≠ 0')
         else: ok((0*b_, 0*d_) == (a_, c_), 'H01 v007 k3 vuelta, caso a = c = 0')
 _h01 = open(__file__.replace('qa/rigor/verificar_lote_28.py', 'taller/src/l28/partes/01.art.html'), encoding='utf-8').read()
-ok('AL-L28-H01 · v009 · Pendiente de APR' in _h01 and _h01.count('data-scene=') == 7, 'H01 v009 pie y siete animaciones (v009, 2-dic: las cinco de v008 rehechas por la regla H17 y dos nuevas; el detalle está en qa/rigor/verificar_lote_28_h01.py)')
+ok('AL-L28-H01 · v010 · Pendiente de APR' in _h01 and _h01.count('data-scene=') == 7, 'H01 v010 pie y siete animaciones (v010, 2-dic: correcciones de las tres revisiones de v009; v009: las cinco de v008 rehechas por la regla H17 y dos nuevas; el detalle está en qa/rigor/verificar_lote_28_h01.py)')
 ok(3*Fr(-7, 10) - Fr(-21, 10)*1 == 0 and 3*Fr(7, 10) - Fr(21, 10)*1 == 0 and (Fr(21, 10), Fr(7, 10)) == (Fr(7, 10)*3, Fr(7, 10)*1), 'H01 v007 det2-vivo: detenciones en (−2,1; −0,7) y (2,1; 0,7), determinante 0')
 for _p, _q in itertools.product(range(-3, 4), repeat=2): ok((_p*_q)**2 == _p*_p*_q*_q and (_p - _q)*(_p - _q) == _p*_p - _p*_q - _q*_p + _q*_q, 'H01 v007 (pq)² y (p − q)²')
 for _b, _d, k_ in itertools.product((-2, 0, 3), (-1, 0, 2), (Fr(-1, 2), 0, 3)): ok(det2(k_*_b, _b, k_*_d, _d) == 0, 'H01 v007 k3 ida con u = k v')

@@ -1,4 +1,4 @@
-/* L28 H01 v009 · ayudantes propios de esta hoja (prefijo h1). Regla H17 (1-dic): el lienzo lleva solo el gráfico, a todo el ancho, con letra de 15 px (13 px en teléfono) y trazos de 3 px; «Qué muestra», la frase de cada paso y la cuenta numerada van fuera del lienzo, debajo. Ubicación de rótulos por medición, adaptada de L30 H11 v006 (tgEtq, tgDibuja) */
+/* L28 H01 v010 · ayudantes propios de esta hoja (prefijo h1). Regla H17 (1-dic): el lienzo lleva solo el gráfico, a todo el ancho, con letra de 15 px (13 px en teléfono) y trazos de 3 px; «Qué muestra», la frase de cada paso y la cuenta numerada van fuera del lienzo, debajo. Ubicación de rótulos por medición, adaptada de L30 H11 v006 (tgEtq, tgDibuja) */
 var H1ANCHO = typeof window === 'undefined' || !window.innerWidth || window.innerWidth >= 600;
 function h1Fs(S){ return S.w >= 600 ? 15 : 13; }
 /* flecha de trazo w (3 px) con punta proporcionada */
@@ -33,14 +33,16 @@ function h1Ritmo(B){ return dtRitmo(B.map(function(b){ return 4000 + 2200*(b.spl
 var H1C = {}, H1REC = null, H1GAP = 6, H1CERCA = 12;
 function h1Etq(S, PZ, clave, NOG){ var on = {}, esc = String(clave).split('|')[0];
   if (typeof window !== 'undefined' && !H1REC){ window.H1OBJ = window.H1OBJ || {}; window.H1OBJ[esc] = {}; }   /* para la medición (qa): qué nombra cada rótulo y su guía */
-  return { L:function(id, x, y, ax, dx, dy, ob){ var px = S.X(x) + (dx || 0), py = S.Y(y) + (dy || 0), q, sg = ob && ob.seg ? [S.X(ob.seg[0]), S.Y(ob.seg[1]), S.X(ob.seg[2]), S.Y(ob.seg[3])] : null, ro = ob && ob.r ? ob.r : 0; ax = ax == null ? -50 : ax;
+  return { L:function(id, x, y, ax, dx, dy, ob){ var px = S.X(x) + (dx || 0), py = S.Y(y) + (dy || 0), q, sg = ob && ob.seg ? ob.seg.map(function(z, n){ return n % 2 ? S.Y(z) : S.X(z); }) : null,   /* v010: seg puede traer varios trazos seguidos (x0, y0, x1, y1, x0', y0', …) */ ro = ob && ob.r ? ob.r : 0; ax = ax == null ? -50 : ax;
       if (H1REC){ H1REC.push({id:id, px:px, py:py, ax:ax, ox:S.X(x), oy:S.Y(y), r:ro, seg:sg, fijo:!!(ob && ob.fijo)}); return; }
       q = H1C[clave] && H1C[clave][id]; if (q && q.oculto) return;
       if (q){ px += q.dx; py += q.dy; if (q.g) h1GuiaS(S, q.g); }
       if (typeof window !== 'undefined' && window.H1OBJ) window.H1OBJ[esc][id] = {ox:S.X(x), oy:S.Y(y), r:ro, seg:sg, g:q && q.g ? q.g : null, nog:!!NOG[id]};
       on[id] = 1; S.lab(id, px, py, ax, -50, true); },
     fin:function(){ if (H1REC) return; PZ.forEach(function(e){ if (!on[e[0]]) S.lab(e[0], 0, 0, 0, 0, false); }); } }; }
-function h1GuiaS(S, g){ var c = S.ctx; if (typeof window !== 'undefined' && window.H1MIDE) return; c.strokeStyle = S.C.muted || '#6b6b6b'; c.lineWidth = 0.9; c.setLineDash([]); c.beginPath(); c.moveTo(g[0], g[1]); c.lineTo(g[2], g[3]); c.stroke(); }
+function h1GuiaS(S, g){ var c = S.ctx; if (typeof window !== 'undefined' && window.H1MIDE) return; c.strokeStyle = S.C.muted || '#6b6b6b'; c.lineWidth = 0.9; c.setLineDash([]); c.beginPath(); c.moveTo(g[0], g[1]); c.lineTo(g[2], g[3]); c.stroke(); c.fillStyle = S.C.muted || '#6b6b6b'; c.beginPath(); c.arc(g[0], g[1], 1.8, 0, 6.2832); c.fill(); }   /* v010: la guía lleva un punto en el extremo que apunta a lo nombrado (no se confunde con un signo menos) */
+/* v010: cambia el texto de un rótulo (det2-vivo: el determinante escrito dentro del paralelogramo, distinto en cada posición) */
+function h1Tex(S, PZ, id, tex, clase){ if (typeof document === 'undefined') return; var cv = S.ctx.canvas, plot = cv.parentNode, labs = plot ? plot.querySelectorAll('.lab') : [], n; for (n = 0; n < PZ.length; n++) if (PZ[n][0] === id) break; var e = labs[n]; if (!e) return; if (clase){ e.classList.remove('c-tan', 'c-alt', 'pt'); e.classList.add(clase); } if (e.dataset.h1 === tex) return; e.dataset.h1 = tex; e.dataset.tex = tex; if (window.MathJax && MathJax.tex2svg) e.replaceChildren(MathJax.tex2svg(tex, {display:false})); else e.textContent = tex; }
 function h1Dibuja(S, v, vf, clave, DIB, PZ, NOG){ var c = S.ctx, cv = c.canvas, plot = cv.parentNode, labs = plot ? plot.querySelectorAll('.lab') : [], firma = 0, i;
   for (i = 0; i < labs.length; i++) firma += labs[i].offsetWidth*7 + labs[i].offsetHeight;
   clave = clave + '|' + Math.round(S.w) + '|' + firma; if (!H1C[clave] && Object.keys(H1C).length > 400) H1C = {};   /* det2-vivo guarda una ubicación por posición de la flecha: se limpia cada tanto */
@@ -53,12 +55,12 @@ function h1Dibuja(S, v, vf, clave, DIB, PZ, NOG){ var c = S.ctx, cv = c.canvas, 
     var puestos = [], guias = [], res = {}, G = H1GAP;
     function caja(q, ox, oy){ var e = labs[idx[q.id]], w = e.offsetWidth, h = e.offsetHeight, l = q.px + ox + q.ax/100*w, t = q.py + oy - h/2; return [l, t, l + w, t + h]; }
     function dcaja(b, x0, y0){ var dx = Math.max(b[0] - x0, 0, x0 - b[2]), dy = Math.max(b[1] - y0, 0, y0 - b[3]); return Math.hypot(dx, dy); }
-    function dobj(b, q){ var m = dcaja(b, q.ox, q.oy), k; if (q.seg) for (k = 0; k <= 40; k++) m = Math.min(m, dcaja(b, q.seg[0] + (q.seg[2] - q.seg[0])*k/40, q.seg[1] + (q.seg[3] - q.seg[1])*k/40)); return m - (q.r || 0); }
+    function dobj(b, q){ var m = dcaja(b, q.ox, q.oy), k, j; if (q.seg) for (j = 0; j + 3 < q.seg.length; j += 4) for (k = 0; k <= 40; k++) m = Math.min(m, dcaja(b, q.seg[j] + (q.seg[j + 2] - q.seg[j])*k/40, q.seg[j + 1] + (q.seg[j + 3] - q.seg[j + 1])*k/40)); return m - (q.r || 0); }
     function enGuia(b){ for (var n = 0; n < guias.length; n++){ var g = guias[n], k; for (k = 0; k <= 20; k++){ var gx = g[0] + (g[2] - g[0])*k/20, gy = g[1] + (g[3] - g[1])*k/20; if (gx > b[0] - 3 && gx < b[2] + 3 && gy > b[1] - 3 && gy < b[3] + 3) return true; } } return false; }
     function libre(b){ if (b[0] < 1 || b[1] < 1 || b[2] > S.w - 1 || b[3] > S.h - 1) return false; if (tinta(b[0] - G - 0.5, b[1] - G - 0.5, b[2] + G + 0.5, b[3] + G + 0.5) > 0) return false;
       for (var n = 0; n < puestos.length; n++){ var p = puestos[n]; if (b[0] < p[2] + G && p[0] < b[2] + G && b[1] < p[3] + G && p[1] < b[3] + G) return false; } return !enGuia(b); }
     var HOLG = 1; function guia(b, x0, y0){ var x1 = Math.max(b[0], Math.min(x0, b[2])), y1 = Math.max(b[1], Math.min(y0, b[3])), L = Math.hypot(x1 - x0, y1 - y0), ux, uy, k, gx, gy, n, p, A;
-      if (L < 10) return null; ux = (x1 - x0)/L; uy = (y1 - y0)/L; A = [x0 + ux*7, y0 + uy*7];
+      if (L < 21) return null; ux = (x1 - x0)/L; uy = (y1 - y0)/L; A = [x0 + ux*7, y0 + uy*7];
       for (k = 0; k <= L; k += 0.7){ gx = A[0] + ux*k; gy = A[1] + uy*k; if (k > L - 4) break; var px = Math.round(gx*dpr), py = Math.round(gy*dpr); if (px < 1 || py < 1 || px >= W - 1 || py >= H - 1) return null; if (INK[py*W + px] || (HOLG && (INK[py*W + px - 1] || INK[py*W + px + 1] || INK[(py - 1)*W + px] || INK[(py + 1)*W + px]))) return null;   /* 1 px de holgura a cada lado (si no se puede, sin holgura) */
         for (n = 0; n < puestos.length; n++){ p = puestos[n]; if (gx > p[0] - 2 && gx < p[2] + 2 && gy > p[1] - 2 && gy < p[3] + 2) return null; } }
       return [A[0], A[1], x1 - ux*4, y1 - uy*4]; }
@@ -79,19 +81,24 @@ function h1Para(cfg){
   var N = 4, u = cfg.u, w = cfg.v, s = [u[0] + w[0], u[1] + w[1]], D = u[0]*w[1] - w[0]*u[1], NOG = {T4:1};
   var PZ = [['EX', 'x', 'x', ''], ['EY', 'y', 'y', ''], ['EO', 'O', 'O', ''], ['LU', '\\vec u=' + cfg.tu, 'u', 'c-sec'], ['LV', '\\vec v=' + cfg.tv, 'v', 'diff'],
     ['LS', '\\vec u+\\vec v=' + cfg.ts, 'u + v', ''], ['T4', cfg.area[0], cfg.area[1], 'c-tan']];
-  cfg.marcas.forEach(function(m){ PZ.push(['m' + m[0] + m[1], m[2], m[2].replace('-', '−'), '']); });
+  var MC = cfg.marco;   /* v010: escala en un marco (como det2-vivo): cuadrícula gris clara, números en el borde de abajo (x) y en el izquierdo (y), todos del mismo lado; las punteadas llevan cada punta hasta el borde */
+  if (MC){ MC.xs.forEach(function(i){ PZ.push(['gx' + i, '' + i, ('' + i).replace('-', '−'), '']); }); MC.ys.forEach(function(i){ PZ.push(['gy' + i, '' + i, ('' + i).replace('-', '−'), '']); }); }
+  else cfg.marcas.forEach(function(m){ PZ.push(['m' + m[0] + m[1], m[2], m[2].replace('-', '−'), '']); });
   function DIB(S, v, clave){ var k = Math.round(v.paso || 1), uu = v.u == null ? 1 : v.u, C = S.C, T = h1Etq(S, PZ, clave, NOG), c = S.ctx, mu = C.muted || '#6b6b6b', a;
     function ap(n){ return k > n ? 1 : (k === n ? uu : 0); }
     /* paso 1: ejes con escala y la primera flecha, con sus coordenadas llevadas a los ejes */
+    if (MC){ c.strokeStyle = 'rgba(120,120,120,0.22)'; c.lineWidth = 1; c.setLineDash([]);
+      MC.xs.forEach(function(i){ c.beginPath(); c.moveTo(S.X(i), S.Y(MC.YB)); c.lineTo(S.X(i), S.Y(MC.YT)); c.stroke(); T.L('gx' + i, i, MC.YB, -50, 0, h1Fs(S)*0.5 + 12, {fijo:true}); });
+      MC.ys.forEach(function(i){ c.beginPath(); c.moveTo(S.X(MC.XL), S.Y(i)); c.lineTo(S.X(MC.XR), S.Y(i)); c.stroke(); T.L('gy' + i, MC.XL, i, -100, -11, 0, {fijo:true}); }); }
     h1Ejes(S, cfg.ex[0], cfg.ex[1], cfg.ey[0], cfg.ey[1]); T.L('EX', cfg.ex[1], 0, 0, 10, 12); T.L('EY', 0, cfg.ey[1], 0, 10, 4); T.L('EO', 0, 0, -100, -6, 12, {r:3});
-    cfg.marcas.forEach(function(m){ var y0 = m[0] === 0; h1Marca(S, m[0], m[1], y0 ? 1 : 0); T.L('m' + m[0] + m[1], m[0], m[1], m[5] != null ? m[5] : (y0 ? -100 : -50), m[3] != null ? m[3] : (y0 ? -12 : 0), m[4] != null ? m[4] : (y0 ? 0 : 21), {r:3, fijo:true}); });   /* m = [x, y, texto, dx, dy, ax]: el número junto a su marca, por defecto a la izquierda del eje y o bajo el eje x */   /* los números de la escala van fijos junto a su marca */
+    if (!MC) cfg.marcas.forEach(function(m){ var y0 = m[0] === 0; h1Marca(S, m[0], m[1], y0 ? 1 : 0); T.L('m' + m[0] + m[1], m[0], m[1], m[5] != null ? m[5] : (y0 ? -100 : -50), m[3] != null ? m[3] : (y0 ? -12 : 0), m[4] != null ? m[4] : (y0 ? 0 : 21), {r:3, fijo:true}); });   /* m = [x, y, texto, dx, dy, ax]: el número junto a su marca, por defecto a la izquierda del eje y o bajo el eje x */   /* los números de la escala van fijos junto a su marca */
     /* paso 3 (se dibuja debajo): el paralelogramo y las copias de las flechas que llegan a la cuarta esquina */
     a = ap(3); if (a > 0){ h1Rel(S, [[0, 0], u, s, w], C.tan, 0.22*a); h1Seg(S, u[0], u[1], u[0] + w[0]*a, u[1] + w[1]*a, C.rise, 1.6, [6, 4]); h1Seg(S, w[0], w[1], w[0] + u[0]*a, w[1] + u[1]*a, C.sec, 1.6, [6, 4]); }
     if (ap(3) >= 0.9){ h1Pt(S, s[0], s[1], C.ink, 3.4); T.L('LS', s[0], s[1], 0, 10, -10, {r:3.4}); }
-    a = ap(1); if (a > 0){ h1Seg(S, u[0], u[1], u[0], 0, mu, 1, [3, 3]); h1Seg(S, u[0], u[1], 0, u[1], mu, 1, [3, 3]); h1Flecha(S, 0, 0, u[0]*a, u[1]*a, C.sec, 3); if (a > 0.8) T.L('LU', u[0], u[1], 0, 10, 0, {r:4}); }
-    a = ap(2); if (a > 0){ h1Seg(S, w[0], w[1], w[0], 0, mu, 1, [3, 3]); h1Seg(S, w[0], w[1], 0, w[1], mu, 1, [3, 3]); h1Flecha(S, 0, 0, w[0]*a, w[1]*a, C.rise, 3); if (a > 0.8) T.L('LV', w[0], w[1], 0, 10, 0, {r:4}); }
+    a = ap(1); if (a > 0){ h1Seg(S, u[0], u[1], u[0], MC ? MC.YB : 0, mu, 1, [3, 3]); h1Seg(S, u[0], u[1], MC ? MC.XL : 0, u[1], mu, 1, [3, 3]); h1Flecha(S, 0, 0, u[0]*a, u[1]*a, C.sec, 3); if (a > 0.8) T.L('LU', u[0], u[1], 0, 10, 0, {r:4}); }
+    a = ap(2); if (a > 0){ h1Seg(S, w[0], w[1], w[0], MC ? MC.YB : 0, mu, 1, [3, 3]); h1Seg(S, w[0], w[1], MC ? MC.XL : 0, w[1], mu, 1, [3, 3]); h1Flecha(S, 0, 0, w[0]*a, w[1]*a, C.rise, 3); if (a > 0.8) T.L('LV', w[0], w[1], 0, 10, 0, {r:4}); }
     h1Pt(S, 0, 0, C.ink, 3);
-    if (ap(4) > 0.5) T.L('T4', cfg.pt4[0], cfg.pt4[1], cfg.pt4[2] == null ? -50 : cfg.pt4[2], 0, 0);
+    if (ap(4) > 0.5) T.L('T4', cfg.pt4[0], cfg.pt4[1], cfg.pt4[2] == null ? -50 : cfg.pt4[2], 0, 0, cfg.pt4[3] ? {fijo:true} : null);   /* v010: pt4[3] = fijo (el área va dentro del paralelogramo, en el punto dado) */
     T.fin(); }
   var B = cfg.bloques, RT = h1Ritmo(B);
   return {
