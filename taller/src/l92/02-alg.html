@@ -1,0 +1,736 @@
+<!--file:H02_limites_por_medio_de_racionalizacion.html-->
+<!--title:Límites por medio de racionalización-->
+<!--id:lim-rac-->
+<!--tab:H02 Límites por medio de racionalización-->
+<article class="sheet" id="lim-rac" data-hoja="L31 H02">
+<style>
+/* regla H17: cada gráfico a todo el ancho de la hoja, con letra de 15 px (13 px en teléfono); la frase del paso y la cuenta numerada van debajo, fuera del lienzo */
+#lim-rac .stage[data-scene^="rac-"]{margin-left:-15px;margin-right:-15px;padding:0 0 10px;gap:10px}
+#lim-rac .stage[data-scene^="rac-"] .plot{max-width:none}
+#lim-rac .stage[data-scene^="rac-"] .lab{font-size:.94rem}
+#lim-rac .stage[data-scene^="rac-"]>:not(.plot){margin-left:12px;margin-right:12px}
+@media (max-width:599px){#lim-rac .stage[data-scene^="rac-"] .lab{font-size:.82rem}}
+@media (max-width:599px){#lim-rac .card:has(> .stage[data-scene^="rac-"]){overflow-x:visible}#lim-rac .card .stage[data-scene^="rac-"]{margin-left:-39px;margin-right:-33px;border-radius:0}}
+</style>
+<header>
+  <section>
+    <ol class="route" aria-label="Ruta de selección en oscaracademy.org">
+      <li>Cursos</li>
+      <li>Cálculo diferencial 1ª parte</li>
+      <li>Límites por manejo algebraico</li>
+      <li><b>Límites por medio de racionalización</b></li>
+    </ol>
+    <h1>Límites por medio de racionalización</h1>
+    <p class="lede">El <b>límite</b> de una función \(f\) en un lugar \(a\) es el número al que se acercan sus valores cuando \(x\) se acerca a \(a\), sin llegar a él. Se escribe \(\lim_{x\to a}f(x)\) y se lee «límite de \(f\) de \(x\) cuando \(x\) tiende a \(a\)»; \(f(x)\), «\(f\) de \(x\)», es el valor de la función en \(x\), y la flecha \(\to\) se lee «tiende a». En la hoja «Límites indefinidos por sustitución directa» se vio que, al reemplazar \(x\) por \(a\) (eso se llama <b>sustitución directa</b>) en un <b>cociente</b> (una división escrita como fracción), puede quedar \(\dfrac{0}{0}\) (se lee «cero partido por cero»; la raya de fracción se lee «partido por»): es una <b>forma indeterminada</b>, que no dice cuánto vale el límite. Esta hoja resuelve ese caso cuando en el cociente hay una <b>raíz cuadrada</b>: \(\sqrt{u}\) se lee «raíz cuadrada de \(u\)». El método tiene cuatro pasos: <b>se multiplica por su conjugado</b> (el numerador y el denominador se multiplican por el conjugado de la expresión con raíz, que es la misma expresión con el signo del medio cambiado); la <b>diferencia de cuadrados</b> hace desaparecer la raíz:
+    \[(\sqrt{u}-\sqrt{c})(\sqrt{u}+\sqrt{c})=u-c\]
+    (se lee «raíz de \(u\) menos raíz de \(c\), por raíz de \(u\) más raíz de \(c\), es igual a \(u\) menos \(c\)»; dos paréntesis escritos juntos se multiplican; vale si \(u\) y \(c\) no son negativos); se simplifica el <b>factor</b> (cada uno de los números o expresiones que se multiplican) que vale \(0\) en el lugar; y recién entonces se reemplaza. El ejemplo de la animación es
+    \[\lim_{x\to 4}\dfrac{\sqrt{x}-2}{x-4}=\dfrac{1}{4}\]
+    De dónde sale cada paso y por qué está permitido, con números y con letras, está en los recuadros que siguen a la animación.</p>
+  </section>
+</header>
+
+<section>
+  <h2>La idea, en una animación</h2>
+  <p>La función de la animación es \(f(x)=\dfrac{\sqrt{x}-2}{x-4}\), y el lugar es \(a=4\). Cuatro símbolos que aparecen en ella: \(\ne\) se lee «distinto de»; \(\ge\), «mayor o igual que»; el punto \(\cdot\) es el signo de multiplicar, y se lee «por»; y \(u^{2}\) se lee «\(u\) al cuadrado» y es \(u\cdot u\). Un punto del plano se escribe con sus dos coordenadas entre paréntesis, primero la abscisa (la coordenada horizontal, \(x\)) y después la ordenada (la vertical, \(y\)): \((4,\ 0)\) es el punto de abscisa \(4\) y ordenada \(0\).</p>
+  <p><b>Qué muestra la animación:</b> por qué multiplicar por el conjugado quita el \(\dfrac{0}{0}\), y que el límite es la altura del hueco de la gráfica. Pregunta: ¿a qué se acerca \(f(x)\) cuando \(x\) se acerca a \(4\)? En pantalla ancha hay dos gráficas lado a lado; en el teléfono, una sobre la otra. El lienzo lleva solo el dibujo: la frase de cada paso y la cuenta numerada, que se va acumulando, quedan escritas debajo.</p>
+  <p><b>Cómo leerla:</b></p>
+  <ol class="steps">
+    <li><b>Mira primero la gráfica de la izquierda (paso 1):</b> la curva azul es el numerador, \(y=\sqrt{x}-2\); la recta burdeo es el denominador, \(y=x-4\). Las dos pasan por el punto \((4,\ 0)\): en \(x=4\) el numerador y el denominador valen \(0\), y reemplazar da \(\dfrac{0}{0}\).</li>
+    <li><b>Paso 2, la gráfica de la derecha:</b> la curva negra es el cociente \(y=\dfrac{\sqrt{x}-2}{x-4}\). Existe a los dos lados del \(4\), pero en \(x=4\) no hay punto: el círculo sin relleno marca ese <b>hueco</b>.</li>
+    <li><b>Pasos 3 y 4, de vuelta a la izquierda:</b> la curva verde es el conjugado, \(y=\sqrt{x}+2\): parte en el punto \((0,\ 2)\) y sube, así que nunca vale \(0\). La curva naranja segmentada es el producto \((\sqrt{x}-2)(\sqrt{x}+2)\): cae justo sobre la recta burdeo, porque ese producto es \(x-4\).</li>
+    <li><b>Paso 5, a la derecha:</b> la curva verde segmentada es la función simplificada, \(y=\dfrac{1}{\sqrt{x}+2}\). Coincide con la negra en todo \(x\ne 4\), y en \(x=4\) tiene el punto naranjo \(\left(4,\ \dfrac{1}{4}\right)\), que llena el hueco. Las punteadas llevan ese punto a los dos ejes.</li>
+    <li><b>Pasos 6 a 8:</b> un punto azul se acerca a \(4\) por la izquierda y uno burdeo por la derecha; cada uno se detiene en tres valores de \(x\) y deja una marca (un círculo chico sin relleno) en cada uno. Una flecha junto al eje muestra hacia dónde va. Al final, un anillo naranjo rodea el punto \(\left(4,\ \dfrac{1}{4}\right)\) y aparece el límite. Avanza con el deslizador «paso» o con «Reproducir»: nada se borra. Lee la cuenta de abajo línea por línea: cada línea es una operación, con su nombre. Conclusión: el límite es \(\dfrac{1}{4}\), la altura del hueco.</li>
+  </ol>
+  <div class="stage" data-scene="rac-idea"></div>
+  <ul class="keys">
+    <li><b>Azul:</b> el numerador \(\sqrt{x}-2\) (izquierda) y el punto que se acerca por la izquierda (derecha).</li>
+    <li><b>Burdeo:</b> el denominador \(x-4\) (izquierda) y el punto que se acerca por la derecha (derecha).</li>
+    <li><b>Verde:</b> el conjugado \(\sqrt{x}+2\) (izquierda) y la función simplificada \(\dfrac{1}{\sqrt{x}+2}\) (derecha).</li>
+    <li><b>Naranjo:</b> el producto \((\sqrt{x}-2)(\sqrt{x}+2)\), el punto \(\left(4,\ \dfrac{1}{4}\right)\) y el límite.</li>
+    <li><b>Negro:</b> el cociente \(\dfrac{\sqrt{x}-2}{x-4}\), con su hueco en \(x=4\).</li>
+  </ul>
+  <div class="why">
+    <p><b>Aviso de rigor: qué se demuestra en esta hoja y qué no.</b> Las animaciones y las tablas muestran unos pocos valores: sugieren el resultado, no lo demuestran. El desarrollo está en los recuadros.</p>
+    <ol class="steps">
+      <li><b>Se demuestra aquí:</b> la diferencia de cuadrados; que multiplicar el numerador y el denominador por un mismo número distinto de \(0\) no cambia el cociente; que dos funciones iguales cerca de \(a\) (salvo quizá en \(a\)) tienen el mismo límite en \(a\); y el límite de la raíz cuadrada cuando lo de adentro tiende a un número positivo.</li>
+      <li><b>Se usa sin demostrar</b> que todo número \(u\ge 0\) tiene exactamente una raíz cuadrada que no es negativa, y que un número negativo no tiene raíz cuadrada entre los números reales (porque ningún cuadrado es negativo).</li>
+      <li><b>Se usan sin demostrar las propiedades de límites</b> de la hoja «Propiedades de límites»: el límite de una constante (un número fijo) es esa constante; \(\lim_{x\to a}x=a\); el límite de una suma o de una resta es la suma o la resta de los límites; el de un múltiplo constante, \(k\cdot f(x)\), es \(k\) por el límite; y el de un cociente es el cociente de los límites, si el límite del denominador no es \(0\). La definición de límite (épsilon-delta) es la de la hoja «Definición formal de los límites (épsilon-delta)»: es una definición, no se demuestra.</li>
+      <li><b>Se usa sin demostrar,</b> solo en la figura de la diferencia de cuadrados, que el área de un rectángulo es la base por la altura y que mover o girar una figura no cambia su área.</li>
+      <li><b>Se usan sin demostrar estas reglas de las cuentas y del orden:</b>
+      <details><summary>Ver las reglas, una por una, con ejemplos</summary>
+      <ol class="reglas">
+        <li>La propiedad distributiva, \(p\cdot(q+w)=p\cdot q+p\cdot w\), y la de dos paréntesis: \((p+q)(w+z)=p\cdot w+p\cdot z+q\cdot w+q\cdot z\) (cada término por cada término). Aquí \(p\), \(q\), \(w\) y \(z\) son números cualesquiera.</li>
+        <li>Menos por menos da más y menos por más da menos: \((-p)\cdot(-q)=p\cdot q\) y \((-p)\cdot q=-(p\cdot q)\) (con números: \((-2)\cdot(-3)=6\) y \((-2)\cdot 3=-6\)). Un menos delante de un paréntesis cambia el signo de cada término: \(-(q-w)=-q+w\).</li>
+        <li>Dos fracciones se multiplican numerador por numerador y denominador por denominador: si \(q\ne 0\) y \(z\ne 0\), \(\dfrac{p}{q}\cdot\dfrac{w}{z}=\dfrac{p\cdot w}{q\cdot z}\) (con números: \(\dfrac{1}{2}\cdot\dfrac{3}{5}=\dfrac{3}{10}\)). El <b>numerador</b> es el número de arriba de una fracción y el <b>denominador</b>, el de abajo.</li>
+        <li>Un número distinto de \(0\) dividido por sí mismo da \(1\) (\(\dfrac{7}{7}=1\)), y multiplicar o dividir por \(1\) no cambia un número (\(1\cdot p=p\) y \(\dfrac{p}{1}=p\)).</li>
+        <li>Un cociente de dos números negativos es positivo, y uno de un positivo y un negativo es negativo (con números: \(\dfrac{-6}{-3}=2\) y \(\dfrac{6}{-3}=-2\)).</li>
+        <li>En una igualdad, sumar o restar un mismo número a los dos lados, o multiplicarlos o dividirlos por un mismo número distinto de \(0\), la mantiene; y dos números iguales tienen el mismo valor absoluto.</li>
+        <li>El orden de los factores no cambia el producto (\(2\cdot 3=3\cdot 2\)) y el de los sumandos no cambia la suma.</li>
+        <li>Si \(p\le q\) (\(\le\) se lee «menor o igual que»), sumar un mismo número a los dos lados no cambia la desigualdad: \(p+w\le q+w\). Lo mismo con \(\lt\) (se lee «menor que»). Multiplicar o dividir los dos lados por un número positivo tampoco la cambia.</li>
+        <li>Si \(0\lt p\le q\) y \(w\ge 0\), entonces \(\dfrac{w}{q}\le\dfrac{w}{p}\): dividir por un número positivo más grande da un resultado más chico o igual (con números: \(\dfrac{6}{3}=2\), \(\dfrac{6}{2}=3\) y \(2\le 3\)).</li>
+        <li>Valor absoluto: \(|u|\) se lee «valor absoluto de \(u\)» y es la distancia de \(u\) al \(0\) (\(|{-3}|=3\) y \(|3|=3\)); no es negativo; \(\left|\dfrac{p}{q}\right|=\dfrac{|p|}{|q|}\) si \(q\ne 0\); y, si \(c\gt 0\) (\(\gt\) se lee «mayor que»), \(|u|\lt c\) dice lo mismo que \(-c\lt u\lt c\).</li>
+        <li>Si \(p\le q\) y \(q\lt w\), entonces \(p\lt w\) (las desigualdades se encadenan).</li>
+      </ol></details></li>
+      <li><b>Los decimales de calculadora son aproximados:</b> llevan el signo \(\approx\), que se lee «aproximadamente igual a» (como \(\sqrt{4{,}1}\approx 2{,}0248\)), y avisa que el decimal está redondeado. En las tablas se eligieron valores de \(x\) con raíz exacta (como \(\sqrt{3{,}61}=1{,}9\), porque \(1{,}9\cdot 1{,}9=3{,}61\)) para que las cuentas den sin redondear los datos. No se comprueba con números la frase «para todo \(\varepsilon\)» (\(\varepsilon\) se lee «épsilon»: es una tolerancia, y se explica en el recuadro «Por qué se puede simplificar»): eso lo cubren las demostraciones con letras.</li>
+    </ol>
+  </div>
+</section>
+
+<section>
+  <h2>De dónde sale, con números</h2>
+  <div class="prop p5">
+  <h3>Una tabla cerca de \(4\)</h3>
+  <div class="body">
+  <p>Reemplazar \(x=4\) en \(f(x)=\dfrac{\sqrt{x}-2}{x-4}\) da, arriba, \(\sqrt{4}-2\); como \(\sqrt{4}=2\), queda \(2-2=0\) (porque \(\sqrt{4}=2\): \(2\) no es negativo y \(2\cdot 2=4\)) y, abajo, \(4-4=0\). Queda \(\dfrac{0}{0}\): no sirve. Se calcula \(f(x)\) en valores de \(x\) cercanos a \(4\), dos menores y dos mayores, elegidos con raíz exacta. Cada fila hace una operación por columna: la raíz, la resta de arriba, la resta de abajo y la división (redondeada a tres decimales, con \(\approx\)).</p>
+  <div class="tblwrap"><table class="tbl">
+    <tr><th>\(x\)</th><th>\(\sqrt{x}\)</th><th>\(\sqrt{x}-2\)</th><th>\(x-4\)</th><th>\(f(x)\)</th></tr>
+    <tr><td>\(3{,}61\)</td><td>\(1{,}9\)</td><td>\(-0{,}1\)</td><td>\(-0{,}39\)</td><td>\(\dfrac{-0{,}1}{-0{,}39}\approx 0{,}256\)</td></tr>
+    <tr><td>\(3{,}9601\)</td><td>\(1{,}99\)</td><td>\(-0{,}01\)</td><td>\(-0{,}0399\)</td><td>\(\dfrac{-0{,}01}{-0{,}0399}\approx 0{,}251\)</td></tr>
+    <tr><td>\(4{,}0401\)</td><td>\(2{,}01\)</td><td>\(0{,}01\)</td><td>\(0{,}0401\)</td><td>\(\dfrac{0{,}01}{0{,}0401}\approx 0{,}249\)</td></tr>
+    <tr><td>\(4{,}41\)</td><td>\(2{,}1\)</td><td>\(0{,}1\)</td><td>\(0{,}41\)</td><td>\(\dfrac{0{,}1}{0{,}41}\approx 0{,}244\)</td></tr>
+  </table></div>
+  <p>Cada raíz se comprueba multiplicando: \(1{,}9\cdot 1{,}9=3{,}61\); \(1{,}99\cdot 1{,}99=3{,}9601\); \(2{,}01\cdot 2{,}01=4{,}0401\); \(2{,}1\cdot 2{,}1=4{,}41\). Los dos cocientes de las filas de arriba son de dos números negativos: son positivos.</p>
+  </div>
+  </div>
+
+  <div class="prop p6">
+  <h3>La regularidad, y la sospecha</h3>
+  <div class="body">
+  <p>Las distancias de los cocientes a \(0{,}25\) son \(0{,}256-0{,}25=0{,}006\); \(0{,}251-0{,}25=0{,}001\); \(0{,}25-0{,}249=0{,}001\); y \(0{,}25-0{,}244=0{,}006\). Mientras más cerca de \(4\) está \(x\), por los dos lados, más cerca de \(0{,}25=\dfrac{1}{4}\) está \(f(x)\). Y hay otra regularidad: en cada fila, el cociente es \(1\) dividido por \(\sqrt{x}+2\). Con números: \(\dfrac{1}{1{,}9+2}=\dfrac{1}{3{,}9}\approx 0{,}256\) y \(\dfrac{1}{2{,}1+2}=\dfrac{1}{4{,}1}\approx 0{,}244\), igual que en la tabla. La sospecha es
+  \[\dfrac{\sqrt{x}-2}{x-4}=\dfrac{1}{\sqrt{x}+2}\quad\text{si }x\ge 0\text{ y }x\ne 4\]
+  y, en \(x=4\), el lado derecho vale \(\dfrac{1}{\sqrt{4}+2}\); como \(\sqrt{4}=2\), es \(\dfrac{1}{2+2}\), y la suma da \(\dfrac{1}{4}\). Los recuadros que siguen demuestran la igualdad (multiplicando por el conjugado) y que el límite de \(f\) es \(\dfrac{1}{4}\).</p>
+  </div>
+  </div>
+</section>
+
+<section>
+  <div class="card k1">
+    <h3>La raíz cuadrada y dónde existe</h3>
+    <p><b>Definición.</b> Si \(u\ge 0\), la raíz cuadrada \(\sqrt{u}\) es el número que no es negativo y que, multiplicado por sí mismo, da \(u\). En símbolos: \(\sqrt{u}\ge 0\) y \(\sqrt{u}\cdot\sqrt{u}=u\), es decir, \((\sqrt{u})^{2}=u\). Lo que está bajo la raíz se llama <b>radicando</b>. Con números: \(\sqrt{9}=3\), porque \(3\ge 0\) y \(3\cdot 3=9\); \(\sqrt{2{,}25}=1{,}5\), porque \(1{,}5\cdot 1{,}5=2{,}25\).</p>
+    <p><b>Dónde existe.</b> Un cuadrado nunca es negativo (\(3\cdot 3=9\) y \((-3)\cdot(-3)=9\)), así que un número negativo no tiene raíz cuadrada: \(\sqrt{-4}\) no es un número real. Por eso, en cada función con raíz, se pide <b>radicando \(\ge 0\)</b>. En \(\sqrt{x+9}\) se pide \(x+9\ge 0\); se resta \(9\) a los dos lados: \(x\ge -9\).</p>
+    <p><b>Tres hechos que se usan en las cuentas</b> (cada uno con su porqué):</p>
+    <ol class="steps">
+      <li>\((\sqrt{u})^{2}=u\) si \(u\ge 0\): es la definición.</li>
+      <li><b>Si \(u\gt 0\), entonces \(\sqrt{u}\gt 0\).</b> Por la definición, \(\sqrt{u}\ge 0\). Si fuera \(\sqrt{u}=0\), sería \(u=\sqrt{u}\cdot\sqrt{u}=0\cdot 0\) (se reemplaza \(\sqrt{u}\) por \(0\)), y \(0\cdot 0=0\), y \(u\) no es \(0\). Entonces \(\sqrt{u}\) no es \(0\), y como no es negativo, es positivo.</li>
+      <li><b>\(\sqrt{x}=3\) solo cuando \(x=9\)</b> (y lo mismo con otros números). Si \(\sqrt{x}=3\), se multiplica cada lado por sí mismo: \(\sqrt{x}\cdot\sqrt{x}=3\cdot 3\), es decir, \(x=9\). Y al revés, \(\sqrt{9}=3\). Por eso «\(\sqrt{x}-3\ne 0\)» dice lo mismo que «\(x\ne 9\)».</li>
+    </ol>
+  </div>
+
+  <div class="card k2">
+    <h3>El conjugado: se multiplica por su conjugado</h3>
+    <p><b>Definición.</b> El <b>conjugado</b> de una resta \(p-q\) es la suma \(p+q\), y el de \(p+q\) es \(p-q\): se cambia el signo del medio. Con raíces: el conjugado de \(\sqrt{x}-2\) es \(\sqrt{x}+2\); el de \(\sqrt{x}-3\) es \(\sqrt{x}+3\); el de \(\sqrt{x+1}-\sqrt{2x-2}\) es \(\sqrt{x+1}+\sqrt{2x-2}\).</p>
+    <p><b>La regla.</b> Cuando la sustitución directa da \(\dfrac{0}{0}\) y la expresión que vale \(0\) tiene una raíz cuadrada en una resta (o en una suma), <b>se multiplica por su conjugado</b>: el numerador y el denominador del cociente se multiplican por el conjugado de esa expresión. Esto se llama <b>racionalizar</b> (quitar la raíz de esa parte del cociente). <b>Condiciones:</b></p>
+    <ol class="steps">
+      <li><b>Los radicandos no son negativos</b> en todos los \(x\) que se usan (cerca de \(a\)): si no, la función ni siquiera está definida ahí.</li>
+      <li><b>El conjugado no vale \(0\)</b> en esos \(x\): solo se puede multiplicar arriba y abajo por un número distinto de \(0\) (abajo quedaría un \(0\), y no se divide por \(0\)).</li>
+      <li><b>Se usa en los \(x\ne a\)</b>: en \(x=a\) el cociente original no existe; la igualdad que se obtiene vale para los \(x\) cercanos a \(a\), distintos de \(a\), y eso basta para el límite (recuadro «Funciones iguales cerca de \(a\)»).</li>
+    </ol>
+    <p><b>Por qué no cambia el valor.</b> <b>Qué se demuestra:</b> si \(D\ne 0\) y \(K\ne 0\), entonces \(\dfrac{N}{D}=\dfrac{N\cdot K}{D\cdot K}\). <b>Cómo:</b> se escribe el lado derecho como un producto de dos fracciones y una de ellas vale \(1\). Una operación por línea:
+    \[\begin{aligned}&\dfrac{N\cdot K}{D\cdot K}\\ &=\dfrac{N}{D}\cdot\dfrac{K}{K}\\ &\qquad\text{producto de fracciones, leído al revés}\\ &=\dfrac{N}{D}\cdot 1\\ &\qquad K\ne 0\text{: dividido por sí mismo da }1\\ &=\dfrac{N}{D}\\ &\qquad\text{multiplicar por }1\text{ no lo cambia}\end{aligned}\]
+    Con números: \(\dfrac{3\cdot 5}{4\cdot 5}=\dfrac{15}{20}\) (productos), y \(\dfrac{15}{20}=0{,}75\) y \(\dfrac{3}{4}=0{,}75\). Multiplicar arriba y abajo por un mismo número distinto de \(0\) se llama <b>amplificar</b>.</p>
+    <p><b>Que el conjugado no vale \(0\), en cada caso de la hoja.</b> Como \(\sqrt{x}\ge 0\), se suma \(2\) a los dos lados: \(\sqrt{x}+2\ge 0+2=2\). Entonces \(\sqrt{x}+2\) es por lo menos \(2\): no es \(0\). Del mismo modo, \(\sqrt{x}+3\ge 3\) y \(\sqrt{x+9}+3\ge 3\).</p>
+  </div>
+
+  <div class="card k3">
+    <h3>Demostración paso a paso: la diferencia de cuadrados</h3>
+    <p><b>Qué se demuestra.</b> Para todos los números \(p\) y \(q\): \((p-q)(p+q)=p^{2}-q^{2}\). Y, con raíces, si \(u\ge 0\) y \(c\ge 0\): \((\sqrt{u}-\sqrt{c})(\sqrt{u}+\sqrt{c})=u-c\).</p>
+    <p><b>Cómo funciona el método.</b> Se multiplica cada término del primer paréntesis por cada término del segundo (propiedad distributiva), y los dos términos del medio se anulan, porque uno es el opuesto del otro (el <b>opuesto</b> de un número es ese número con el signo cambiado; un número más su opuesto da \(0\)). Después, en lugar de \(p\) y \(q\) se ponen las raíces, y la definición de raíz quita los cuadrados.</p>
+    <p><b>Con letras,</b> una operación por línea:
+    \[\begin{aligned}&(p-q)(p+q)\\ &=p\cdot p+p\cdot q+(-q)\cdot p+(-q)\cdot q\\ &\qquad\text{cada término por cada término}\\ &=p^{2}+p\cdot q+(-q)\cdot p+(-q)\cdot q\\ &\qquad p\cdot p=p^{2}\\ &=p^{2}+p\cdot q-p\cdot q+(-q)\cdot q\\ &\qquad\text{menos por más: }(-q)\cdot p=-p\cdot q\\ &=p^{2}+p\cdot q-p\cdot q-q^{2}\\ &\qquad\text{menos por más: }(-q)\cdot q=-q^{2}\\ &=p^{2}-q^{2}\\ &\qquad p\cdot q-p\cdot q=0\end{aligned}\]
+    <b>Con números,</b> \(p=3\) y \(q=2\): a la izquierda, \((3-2)(3+2)=1\cdot 5\) (resta y suma), y \(1\cdot 5=5\); a la derecha, \(3^{2}-2^{2}=9-4\) (cuadrados), y \(9-4=5\). Los dos lados dan \(5\).</p>
+    <p><b>Con raíces.</b> Se toma \(p=\sqrt{u}\) y \(q=\sqrt{c}\), con \(u\ge 0\) y \(c\ge 0\) (para que las raíces existan):
+    \[\begin{aligned}&(\sqrt{u}-\sqrt{c})(\sqrt{u}+\sqrt{c})\\ &=(\sqrt{u})^{2}-(\sqrt{c})^{2}\\ &\qquad\text{diferencia de cuadrados}\\ &=u-(\sqrt{c})^{2}\\ &\qquad\text{definición de raíz: }(\sqrt{u})^{2}=u\\ &=u-c\\ &\qquad\text{definición de raíz: }(\sqrt{c})^{2}=c\end{aligned}\]
+    <b>Con números,</b> \(u=9\) y \(c=4\): \((\sqrt{9}-\sqrt{4})(\sqrt{9}+\sqrt{4})=(3-2)(3+2)\) (raíces), \((3-2)(3+2)=1\cdot 5\) (resta y suma) y \(1\cdot 5=5\), y \(9-4=5\). La raíz desapareció: por eso funciona el método.</p>
+    <p><b>La diferencia de cuadrados, en una figura.</b> La animación lo muestra con áreas, cuando \(p\gt q\gt 0\) (\(p\) es mayor que \(q\), y \(q\) es mayor que \(0\)). La demostración con letras vale para todos los números; la figura acompaña.</p>
+    <p><b>Qué muestra la animación:</b> que a un cuadrado de lado \(p\) se le saca uno de lado \(q\) y lo que queda, reordenado, es un rectángulo de lados \(p+q\) y \(p-q\). Pregunta: ¿cuánto mide el área de lo que queda? En pantalla ancha, a la derecha del dibujo se escribe, una fila por paso, lo obtenido; en el teléfono, arriba. La frase de cada paso y la cuenta, con \(p=3\) y \(q=2\), van debajo del dibujo.</p>
+    <p><b>Cómo leerla:</b></p>
+    <ol class="steps">
+      <li><b>Paso 1:</b> el cuadrado de lado \(p\), con sus dos <b>cotas</b> \(p\) (una cota es un trazo fino con flechas en las puntas, junto al trazo que mide, con su medida escrita). Su área es \(p\cdot p=p^{2}\).</li>
+      <li><b>Paso 2:</b> de la esquina de arriba a la derecha se saca un cuadrado de lado \(q\): queda dibujado con trazos azules, con \(q^{2}\) adentro y sus cotas \(q\). Lo que queda, en verde, es una figura en forma de L, de área \(p^{2}-q^{2}\).</li>
+      <li><b>Paso 3:</b> una línea de corte burdeo separa la L en dos rectángulos: el de abajo mide \(p\) por \(p-q\), y el de la izquierda, \(p-q\) por \(q\). Sus cotas \(p-q\) están en el borde de arriba y en el de la izquierda.</li>
+      <li><b>Paso 4:</b> el rectángulo de la izquierda gira un cuarto de vuelta, en el sentido de los punteros del reloj, y se pega a la derecha del de abajo. Donde estaba queda su hueco, con trazos.</li>
+      <li><b>Paso 5:</b> el rectángulo naranjo tiene base \(p+q\) y altura \(p-q\), con sus cotas. Su área es la misma de la L. Conclusión: \((p+q)(p-q)=p^{2}-q^{2}\).</li>
+    </ol>
+    <div class="stage" data-scene="rac-cuad"></div>
+    <ul class="keys">
+      <li><b>Negro:</b> el cuadrado de lado \(p\).</li>
+      <li><b>Azul:</b> el cuadrado de lado \(q\), que se saca (su área es \(q^{2}\)).</li>
+      <li><b>Verde:</b> la figura en L, de área \(p^{2}-q^{2}\), y los dos rectángulos en que se corta.</li>
+      <li><b>Naranjo:</b> el rectángulo de lados \(p+q\) y \(p-q\).</li>
+      <li><b>Burdeo segmentado:</b> la línea de corte de la L.</li>
+    </ul>
+    <p>El orden de los factores no cambia el producto: \((p+q)(p-q)=(p-q)(p+q)\), que es lo que se demostró con letras.</p>
+  </div>
+
+  <div class="card k1">
+    <h3>Por qué se puede simplificar, y por qué el límite no cambia</h3>
+    <p><b>Simplificar.</b> En el ejemplo de la animación, después de multiplicar por el conjugado queda \(\dfrac{x-4}{(x-4)(\sqrt{x}+2)}\). <b>Simplificar</b> una fracción es dividir su numerador y su denominador por un mismo número distinto de \(0\); no cambia su valor (es amplificar, leído al revés). Aquí se dividen por \(x-4\), y eso <b>solo se puede si \(x\ne 4\)</b>: en \(x=4\), \(x-4\) vale \(0\). Arriba, \(x-4=(x-4)\cdot 1\). Entonces, si \(x\ge 0\) y \(x\ne 4\):
+    \[\begin{aligned}&\dfrac{x-4}{(x-4)(\sqrt{x}+2)}\\ &=\dfrac{(x-4)\cdot 1}{(x-4)(\sqrt{x}+2)}\\ &\qquad\text{arriba, por }1\\ &=\dfrac{1}{\sqrt{x}+2}\\ &\qquad\text{se simplifica }x-4\text{, distinto de }0\end{aligned}\]
+    La función simplificada, \(g(x)=\dfrac{1}{\sqrt{x}+2}\) (se lee «\(g\) de \(x\)»), es igual a \(f(x)\) en todo \(x\ge 0\) con \(x\ne 4\), y además existe en \(x=4\). Pero \(f\) y \(g\) <b>no son la misma función</b>: \(f(4)\) no existe y \(g(4)=\dfrac{1}{4}\). Lo que sí comparten es el límite en \(4\), y eso se demuestra ahora.</p>
+    <p><b>La definición de límite</b> (forma clásica, la de la hoja «Definición formal de los límites (épsilon-delta)»). Sea \(f\) una función definida en todos los \(x\) de un <b>intervalo abierto</b> que contiene a \(a\) (todos los números entre dos números dados, sin esos dos), salvo quizá en \(a\). \(\lim_{x\to a}f(x)=L\) significa: para todo \(\varepsilon\gt 0\) existe \(\delta\gt 0\) tal que, si \(0\lt |x-a|\lt\delta\), entonces \(|f(x)-L|\lt\varepsilon\). \(\varepsilon\) se lee «épsilon» y es la <b>tolerancia</b>, la distancia máxima que se acepta entre \(f(x)\) y \(L\); \(\delta\) se lee «delta» y dice qué tan cerca de \(a\) tiene que estar \(x\); \(|x-a|\) es la distancia entre \(x\) y \(a\), y \(0\lt|x-a|\) dice que \(x\ne a\).</p>
+    <p><b>Qué se demuestra (funciones iguales cerca de \(a\)).</b> Si hay un número \(r\gt 0\) tal que \(f(x)=g(x)\) para todo \(x\) con \(0\lt |x-a|\lt r\), y \(\lim_{x\to a}g(x)=L\), entonces \(\lim_{x\to a}f(x)=L\). En palabras: lo que pasa justo en \(a\) no cuenta para el límite.</p>
+    <p><b>Cómo funciona el método.</b> Se usa la definición: para una tolerancia cualquiera, el \(\delta\) que sirve para \(g\) se achica, si hace falta, hasta \(r\); así, cerca de \(a\), \(f\) y \(g\) valen lo mismo. Para eso se usa \(\min\{p,\ q\}\), que se lee «el mínimo entre \(p\) y \(q\)» y es el menor de los dos números (con números: \(\min\{0{,}5;\ 4\}=0{,}5\); con decimales, los dos números se separan con punto y coma). El mínimo no supera a ninguno de los dos.</p>
+    <ol class="steps">
+      <li>Se fija una tolerancia cualquiera \(\varepsilon\gt 0\).</li>
+      <li>Como \(\lim_{x\to a}g(x)=L\), por la definición existe \(\delta_{1}\gt 0\) (se lee «delta uno») tal que, si \(0\lt|x-a|\lt\delta_{1}\), entonces \(|g(x)-L|\lt\varepsilon\).</li>
+      <li>Se elige \(\delta=\min\{\delta_{1},\ r\}\), que es positivo porque los dos lo son.</li>
+      <li>Se toma un \(x\) cualquiera con \(0\lt|x-a|\lt\delta\). Como \(\delta\le r\), se encadena \(|x-a|\lt\delta\le r\): queda \(0\lt|x-a|\lt r\), y entonces \(f(x)=g(x)\) (en particular, \(f\) está definida en \(x\)).</li>
+      <li>Como \(\delta\le\delta_{1}\), del mismo modo \(0\lt|x-a|\lt\delta_{1}\), y entonces \(|g(x)-L|\lt\varepsilon\).</li>
+      <li>Se reemplaza \(g(x)\) por \(f(x)\), que es igual: \(|f(x)-L|\lt\varepsilon\). Como \(\varepsilon\) era cualquiera, se cumple la definición: \(\lim_{x\to a}f(x)=L\).</li>
+    </ol>
+    <p><b>En el ejemplo,</b> \(a=4\) y se puede tomar \(r=4\): si \(0\lt|x-4|\lt 4\), entonces \(0\lt x\lt 8\) y \(x\ne 4\), así que \(x\ge 0\), \(x\ne 4\), y \(f(x)=g(x)\). Por eso \(\lim_{x\to 4}f(x)=\lim_{x\to 4}g(x)\). Con números: si para \(g\) sirviera \(\delta_{1}=0{,}5\), se toma \(\delta=\min\{0{,}5;\ 4\}=0{,}5\).</p>
+  </div>
+
+  <div class="card k2">
+    <h3>Demostración paso a paso: el límite de la raíz cuadrada</h3>
+    <p><b>Qué se demuestra.</b> Si \(\lim_{x\to a}h(x)=c\), con \(c\gt 0\), y \(h\) está definida en un intervalo abierto que contiene a \(a\) (salvo quizá en \(a\)), entonces \(\lim_{x\to a}\sqrt{h(x)}=\sqrt{c}\). Por ejemplo, \(\lim_{x\to 4}\sqrt{x}=\sqrt{4}\), y \(\sqrt{4}=2\) (con \(h(x)=x\) y \(c=4\)).</p>
+    <p><b>Cómo funciona el método.</b> Primero, con el mismo conjugado de esta hoja, se acota la distancia entre dos raíces por la distancia entre sus radicandos: \(|\sqrt{u}-\sqrt{c}|\le\dfrac{|u-c|}{\sqrt{c}}\). Después, con la definición de límite, se hace chica la distancia entre \(h(x)\) y \(c\).</p>
+    <p><b>Primera parte: la cota.</b> Sean \(u\ge 0\) y \(c\gt 0\).</p>
+    <ol class="steps">
+      <li>Como \(c\gt 0\), \(\sqrt{c}\gt 0\) (recuadro de la raíz). Como \(\sqrt{u}\ge 0\), se suma \(\sqrt{c}\): \(\sqrt{u}+\sqrt{c}\ge\sqrt{c}\gt 0\). El conjugado \(\sqrt{u}+\sqrt{c}\) no es \(0\).</li>
+      <li>Diferencia de cuadrados: \((\sqrt{u}-\sqrt{c})(\sqrt{u}+\sqrt{c})=u-c\).</li>
+      <li>Se dividen los dos lados por \(\sqrt{u}+\sqrt{c}\), que no es \(0\): \(\sqrt{u}-\sqrt{c}=\dfrac{u-c}{\sqrt{u}+\sqrt{c}}\).</li>
+      <li>Valor absoluto en los dos lados, y \(\left|\dfrac{p}{q}\right|=\dfrac{|p|}{|q|}\): \(|\sqrt{u}-\sqrt{c}|=\dfrac{|u-c|}{\sqrt{u}+\sqrt{c}}\) (el denominador es positivo: es su propio valor absoluto).</li>
+      <li>Como \(0\lt\sqrt{c}\le\sqrt{u}+\sqrt{c}\) y \(|u-c|\ge 0\), dividir por el más grande da menos o igual: \(|\sqrt{u}-\sqrt{c}|\le\dfrac{|u-c|}{\sqrt{c}}\).</li>
+    </ol>
+    <p><b>Con números,</b> \(u=4{,}1\) y \(c=4\): \(\sqrt{4{,}1}\approx 2{,}0248\) (calculadora), \(|2{,}0248-2|=0{,}0248\); y \(\dfrac{|4{,}1-4|}{\sqrt{4}}=\dfrac{0{,}1}{2}\) (resta y raíz), y \(\dfrac{0{,}1}{2}=0{,}05\). Se cumple \(0{,}0248\le 0{,}05\).</p>
+    <p><b>Segunda parte: el límite.</b></p>
+    <ol class="steps">
+      <li>Se fija una tolerancia cualquiera \(\varepsilon\gt 0\). Se llama \(\eta=\min\{c,\ \sqrt{c}\cdot\varepsilon\}\) (\(\eta\) se lee «eta»), que es positivo porque \(c\) y \(\sqrt{c}\cdot\varepsilon\) lo son.</li>
+      <li>Como \(\lim_{x\to a}h(x)=c\), por la definición, con la tolerancia \(\eta\), existe \(\delta\gt 0\) tal que, si \(0\lt|x-a|\lt\delta\), entonces \(|h(x)-c|\lt\eta\).</li>
+      <li>Se toma un \(x\) con \(0\lt|x-a|\lt\delta\). Como \(\eta\le c\), se encadena \(|h(x)-c|\lt\eta\le c\): queda \(|h(x)-c|\lt c\), es decir, \(-c\lt h(x)-c\lt c\). Se suma \(c\) a los dos lados de la primera desigualdad: \(0\lt h(x)\). Entonces \(\sqrt{h(x)}\) existe.</li>
+      <li>La cota de la primera parte, con \(u=h(x)\), y después \(|h(x)-c|\lt\eta\le\sqrt{c}\cdot\varepsilon\), una operación por línea:
+      \[\begin{aligned}&|\sqrt{h(x)}-\sqrt{c}|\le\dfrac{|h(x)-c|}{\sqrt{c}}\\ &\qquad\text{la cota}\\ &\lt\dfrac{\sqrt{c}\cdot\varepsilon}{\sqrt{c}}\\ &\qquad\text{porque }|h(x)-c|\lt\sqrt{c}\cdot\varepsilon\text{; se divide por }\sqrt{c}\gt 0\\ &=\varepsilon\\ &\qquad\text{se simplifica }\sqrt{c}\end{aligned}\]</li>
+      <li>Como \(\varepsilon\) era cualquiera, se cumple la definición: \(\lim_{x\to a}\sqrt{h(x)}=\sqrt{c}\).</li>
+    </ol>
+    <p><b>Con números,</b> \(h(x)=x\), \(a=4\), \(c=4\) y \(\varepsilon=0{,}1\): \(\sqrt{4}\cdot 0{,}1=2\cdot 0{,}1\) (porque \(\sqrt{4}=2\)), y \(2\cdot 0{,}1=0{,}2\), y \(\eta=\min\{4;\ 0{,}2\}=0{,}2\). Como \(|h(x)-4|=|x-4|\), sirve \(\delta=0{,}2\). Con \(x=4{,}1\): \(|4{,}1-4|=0{,}1\lt 0{,}2\), y \(|\sqrt{4{,}1}-2|\approx 0{,}0248\lt 0{,}1\).</p>
+    <p><b>Cómo se usa.</b> En \(\sqrt{x+9}\) con \(x\to 0\): por las propiedades de la suma, de \(x\) y de la constante, \(\lim_{x\to 0}(x+9)=0+9\), y \(0+9=9\), que es positivo; entonces \(\lim_{x\to 0}\sqrt{x+9}=\sqrt{9}\), y \(\sqrt{9}=3\).</p>
+  </div>
+
+  <div class="card k3">
+    <h3>Raíz en el denominador: el número junto con la figura</h3>
+    <p><b>El caso.</b> Si la raíz está abajo, se multiplica por el conjugado <b>del denominador</b>. En \(f(x)=\dfrac{x-9}{\sqrt{x}-3}\), con \(a=9\): el radicando pide \(x\ge 0\), y el denominador pide \(\sqrt{x}-3\ne 0\), es decir, \(x\ne 9\) (recuadro de la raíz). Reemplazar \(x=9\) da, arriba, \(9-9=0\) y, abajo, \(\sqrt{9}-3\); como \(\sqrt{9}=3\), queda \(3-3=0\): \(\dfrac{0}{0}\). El conjugado del denominador es \(\sqrt{x}+3\), que es por lo menos \(3\): no vale \(0\). Si \(x\ge 0\) y \(x\ne 9\), una operación por línea:
+    \[\begin{aligned}&\dfrac{x-9}{\sqrt{x}-3}\\ &=\dfrac{(x-9)(\sqrt{x}+3)}{(\sqrt{x}-3)(\sqrt{x}+3)}\\ &\qquad\text{se multiplica por su conjugado}\\ &=\dfrac{(x-9)(\sqrt{x}+3)}{x-9}\\ &\qquad\text{abajo: }(\sqrt{x})^{2}-3^{2}=x-9\\ &=\sqrt{x}+3\\ &\qquad\text{se simplifica }x-9\text{, distinto de }0\end{aligned}\]
+    Abajo, la diferencia de cuadrados da \((\sqrt{x})^{2}-3^{2}\); la definición de raíz da \(x\) y el cuadrado da \(3\cdot 3=9\). Ahora la raíz pasó arriba y ya no estorba. Con \(r=9\) (si \(0\lt|x-9|\lt 9\), entonces \(0\lt x\lt 18\) y \(x\ne 9\)) las dos funciones son iguales, y el límite es
+    \[\begin{aligned}&\lim_{x\to 9}\dfrac{x-9}{\sqrt{x}-3}\\ &=\lim_{x\to 9}(\sqrt{x}+3)\\ &\qquad\text{funciones iguales si }x\ne 9\\ &=\lim_{x\to 9}\sqrt{x}+\lim_{x\to 9}3\\ &\qquad\text{propiedad de la suma}\\ &=\sqrt{9}+\lim_{x\to 9}3\\ &\qquad\text{límite de la raíz (}c=9\gt 0\text{)}\\ &=\sqrt{9}+3\\ &\qquad\text{límite de la constante}\\ &=3+3\\ &\qquad\sqrt{9}=3\\ &=6\\ &\qquad\text{suma}\end{aligned}\]</p>
+    <p><b>Qué muestra la animación:</b> que la gráfica de \(\dfrac{x-9}{\sqrt{x}-3}\) es la curva \(y=\sqrt{x}+3\) con un hueco en \(x=9\), y que sus valores se acercan a \(6\). Pregunta: ¿a qué se acerca el cociente cuando \(x\) se acerca a \(9\)? Las coordenadas con decimales se separan con punto y coma: \((8{,}41;\ 5{,}9)\) es el punto de abscisa \(8{,}41\) y ordenada \(5{,}9\).</p>
+    <p><b>Cómo leerla:</b></p>
+    <ol class="steps">
+      <li><b>Paso 1:</b> la curva negra es la gráfica del cociente, \(y=\dfrac{x-9}{\sqrt{x}-3}\). En \(x=9\) tiene un hueco (el círculo sin relleno); el rótulo de la curva lo dice: «en \(9\): \(\dfrac{0}{0}\)».</li>
+      <li><b>Paso 2:</b> la curva verde segmentada es la simplificada, \(y=\sqrt{x}+3\): va justo encima de la negra y en \(x=9\) tiene el punto naranjo \((9;\ 6)\). Una punteada lo lleva al eje \(x\), donde el \(9\) va en naranjo; su altura, \(6\), está marcada en naranjo en el eje vertical.</li>
+      <li><b>Pasos 3 y 4:</b> un punto azul se acerca a \(9\) por la izquierda y se detiene en \(x=6{,}25\); \(7{,}84\); \(8{,}41\) y \(8{,}7025\); después, uno burdeo, por la derecha, en \(x=12{,}25\); \(10{,}89\); \(10{,}24\) y \(9{,}61\). Son valores con raíz exacta: \(2{,}5\cdot 2{,}5=6{,}25\); \(2{,}8\cdot 2{,}8=7{,}84\); \(2{,}9\cdot 2{,}9=8{,}41\); \(2{,}95\cdot 2{,}95=8{,}7025\); \(3{,}1\cdot 3{,}1=9{,}61\); \(3{,}2\cdot 3{,}2=10{,}24\); \(3{,}3\cdot 3{,}3=10{,}89\); \(3{,}5\cdot 3{,}5=12{,}25\). Cada parada deja una marca; el punto detenido lleva sus coordenadas y una punteada hasta el eje \(x\).</li>
+      <li><b>Paso 5:</b> un anillo naranjo rodea \((9;\ 6)\) y aparece el límite, \(6\).</li>
+      <li><b>Mueve el deslizador «\(x\)»</b> (elige uno de los nueve valores; el del medio es \(x=9\), el caso límite). Debajo, la cuenta para ese valor: la raíz, la resta de arriba, la resta de abajo, la división y la simplificada, que dan lo mismo. En \(x=9\) el cociente da \(\dfrac{0}{0}\) y la simplificada, \(6\). Conclusión: el límite es \(6\).</li>
+    </ol>
+    <div class="stage" data-scene="rac-vivo"></div>
+    <ul class="keys">
+      <li><b>Negro:</b> el cociente \(\dfrac{x-9}{\sqrt{x}-3}\), con su hueco en \(x=9\).</li>
+      <li><b>Verde:</b> la simplificada \(\sqrt{x}+3\).</li>
+      <li><b>Azul y burdeo:</b> el punto que se acerca por la izquierda y por la derecha, con su punteada hasta el eje \(x\).</li>
+      <li><b>Naranjo:</b> el punto \((9;\ 6)\) de la simplificada y el límite.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <h2>Paso a paso</h2>
+  <div class="why">
+    <p><b>El método, en orden.</b> 1) <b>Dominio</b> (los valores de \(x\) donde la función existe): radicandos \(\ge 0\) y denominador \(\ne 0\). 2) Sustitución directa: si da un número, ese es el límite; si da \(\dfrac{0}{0}\), se sigue. 3) Se multiplica por su conjugado (el de la expresión con raíz que vale \(0\)), revisando que el conjugado no valga \(0\). 4) Diferencia de cuadrados en la parte con raíz; la otra parte se deja como producto. 5) Se simplifica el factor que vale \(0\) en \(a\) (se puede porque \(x\ne a\)). 6) Se calcula el límite de la función simplificada con las propiedades de límites y el límite de la raíz; por el recuadro «funciones iguales», es el límite pedido.</p>
+  </div>
+
+  <div class="prop p1">
+  <h3>Ejemplo 1: la función de la animación, completa</h3>
+  <div class="body">
+  <p>Se pide \(\lim_{x\to 4}\dfrac{\sqrt{x}-2}{x-4}\).</p>
+  <ol class="steps">
+    <li><b>Dominio.</b> La raíz pide \(x\ge 0\); el denominador pide \(x-4\ne 0\); se suma \(4\) a los dos lados: \(x\ne 4\). Cerca de \(4\) (por ejemplo, entre \(0\) y \(8\)) la función está definida, salvo en \(4\).</li>
+    <li><b>Sustitución directa.</b> Arriba: \(\sqrt{4}-2\); como \(\sqrt{4}=2\), queda \(2-2=0\). Abajo: \(4-4=0\). Queda \(\dfrac{0}{0}\).</li>
+    <li><b>Se multiplica por su conjugado,</b> \(\sqrt{x}+2\), que es por lo menos \(2\) (no vale \(0\)). Si \(x\ge 0\) y \(x\ne 4\):
+    \[\begin{aligned}&\dfrac{\sqrt{x}-2}{x-4}\\ &=\dfrac{(\sqrt{x}-2)(\sqrt{x}+2)}{(x-4)(\sqrt{x}+2)}\\ &\qquad\text{se amplifica por }\sqrt{x}+2\\ &=\dfrac{(\sqrt{x})^{2}-2^{2}}{(x-4)(\sqrt{x}+2)}\\ &\qquad\text{diferencia de cuadrados}\\ &=\dfrac{x-2^{2}}{(x-4)(\sqrt{x}+2)}\\ &\qquad(\sqrt{x})^{2}=x\\ &=\dfrac{x-4}{(x-4)(\sqrt{x}+2)}\\ &\qquad 2^{2}=2\cdot 2=4\\ &=\dfrac{1}{\sqrt{x}+2}\\ &\qquad\text{se simplifica }x-4\text{ (}x\ne 4\text{)}\end{aligned}\]</li>
+    <li><b>Límite de la simplificada,</b> una propiedad por línea:
+    \[\begin{aligned}&\lim_{x\to 4}\dfrac{1}{\sqrt{x}+2}\\ &=\dfrac{\lim_{x\to 4}1}{\lim_{x\to 4}(\sqrt{x}+2)}\\ &\qquad\text{cociente (abajo da }4\ne 0\text{, más abajo)}\\ &=\dfrac{1}{\lim_{x\to 4}(\sqrt{x}+2)}\\ &\qquad\text{límite de la constante}\\ &=\dfrac{1}{\lim_{x\to 4}\sqrt{x}+\lim_{x\to 4}2}\\ &\qquad\text{propiedad de la suma}\\ &=\dfrac{1}{\sqrt{4}+\lim_{x\to 4}2}\\ &\qquad\text{límite de la raíz (}c=4\gt 0\text{)}\\ &=\dfrac{1}{\sqrt{4}+2}\\ &\qquad\text{límite de la constante}\\ &=\dfrac{1}{2+2}\\ &\qquad\sqrt{4}=2\\ &=\dfrac{1}{4}\\ &\qquad\text{suma}\end{aligned}\]</li>
+    <li><b>Funciones iguales:</b> con \(r=4\), \(f\) y la simplificada son iguales si \(0\lt|x-4|\lt 4\). Entonces \(\lim_{x\to 4}\dfrac{\sqrt{x}-2}{x-4}=\dfrac{1}{4}=0{,}25\).</li>
+    <li><b>Comprobación:</b> la tabla de arriba da \(0{,}256\); \(0{,}251\); \(0{,}249\) y \(0{,}244\), cerca de \(0{,}25\).</li>
+  </ol>
+  </div>
+  </div>
+
+  <div class="prop p2">
+  <h3>Ejemplo 2: la raíz de una suma</h3>
+  <div class="body">
+  <p>Se pide \(\lim_{x\to 0}\dfrac{\sqrt{x+9}-3}{x}\).</p>
+  <ol class="steps">
+    <li><b>Dominio.</b> La raíz pide \(x+9\ge 0\); se resta \(9\): \(x\ge -9\). El denominador pide \(x\ne 0\). Cerca de \(0\) (entre \(-9\) y \(9\)) está definida, salvo en \(0\).</li>
+    <li><b>Sustitución directa.</b> Arriba: \(\sqrt{0+9}-3\); suma, \(0+9=9\); raíz, \(\sqrt{9}=3\); resta, \(3-3=0\). Abajo: \(0\). Queda \(\dfrac{0}{0}\).</li>
+    <li><b>Se multiplica por su conjugado,</b> \(\sqrt{x+9}+3\), que es por lo menos \(3\). Si \(x\ge -9\) y \(x\ne 0\):
+    \[\begin{aligned}&\dfrac{\sqrt{x+9}-3}{x}\\ &=\dfrac{(\sqrt{x+9}-3)(\sqrt{x+9}+3)}{x\,(\sqrt{x+9}+3)}\\ &\qquad\text{se amplifica por }\sqrt{x+9}+3\\ &=\dfrac{(\sqrt{x+9})^{2}-3^{2}}{x\,(\sqrt{x+9}+3)}\\ &\qquad\text{diferencia de cuadrados}\\ &=\dfrac{x+9-3^{2}}{x\,(\sqrt{x+9}+3)}\\ &\qquad(\sqrt{x+9})^{2}=x+9\text{, porque }x+9\ge 0\\ &=\dfrac{x+9-9}{x\,(\sqrt{x+9}+3)}\\ &\qquad 3^{2}=3\cdot 3=9\\ &=\dfrac{x}{x\,(\sqrt{x+9}+3)}\\ &\qquad 9-9=0\\ &=\dfrac{1}{\sqrt{x+9}+3}\\ &\qquad\text{se simplifica }x\text{ (}x\ne 0\text{)}\end{aligned}\]
+    La letra \(x\) junto al paréntesis lo multiplica: \(x\,(\sqrt{x+9}+3)\) es \(x\cdot(\sqrt{x+9}+3)\). Arriba, \(x=x\cdot 1\).</li>
+    <li><b>Límite de la simplificada.</b> Lo de adentro de la raíz: \(\lim_{x\to 0}(x+9)=0+9\), y \(0+9=9\) (suma, \(x\) y constante), que es positivo; por el límite de la raíz, \(\lim_{x\to 0}\sqrt{x+9}=\sqrt{9}\), y \(\sqrt{9}=3\). Suma: \(3+3=6\), que no es \(0\). Cociente: \(\lim_{x\to 0}\dfrac{1}{\sqrt{x+9}+3}=\dfrac{1}{6}\).</li>
+    <li><b>Funciones iguales</b> (con \(r=9\)): \(\lim_{x\to 0}\dfrac{\sqrt{x+9}-3}{x}=\dfrac{1}{6}\approx 0{,}167\) (la división de \(1\) por \(6\) da \(0{,}1666\ldots\), con el \(6\) que se repite sin fin; se redondea a tres decimales).</li>
+    <li><b>Comprobación</b> con valores de raíz exacta. Con \(x=-0{,}0599\): \(x+9=8{,}9401\), \(\sqrt{8{,}9401}=2{,}99\) (porque \(2{,}99\cdot 2{,}99=8{,}9401\)), arriba \(2{,}99-3=-0{,}01\), y \(\dfrac{-0{,}01}{-0{,}0599}\approx 0{,}167\). Con \(x=0{,}0601\): \(x+9=9{,}0601\), \(\sqrt{9{,}0601}=3{,}01\), arriba \(3{,}01-3=0{,}01\), y \(\dfrac{0{,}01}{0{,}0601}\approx 0{,}166\). Los dos, cerca de \(\dfrac{1}{6}\approx 0{,}167\).</li>
+  </ol>
+  </div>
+  </div>
+
+  <div class="prop p3">
+  <h3>Ejemplo 3: la raíz en el denominador</h3>
+  <div class="body">
+  <p>Se pide \(\lim_{x\to 9}\dfrac{x-9}{\sqrt{x}-3}\). Es el caso de la tercera animación.</p>
+  <ol class="steps">
+    <li><b>Dominio.</b> \(x\ge 0\) y \(\sqrt{x}-3\ne 0\), es decir, \(x\ne 9\).</li>
+    <li><b>Sustitución directa.</b> Arriba \(9-9=0\); abajo \(\sqrt{9}-3\); como \(\sqrt{9}=3\), queda \(3-3=0\): \(\dfrac{0}{0}\).</li>
+    <li><b>Se multiplica por su conjugado,</b> el del denominador, \(\sqrt{x}+3\ge 3\), y se simplifica \(x-9\) (desarrollo completo en el recuadro «Raíz en el denominador»): si \(x\ge 0\) y \(x\ne 9\), \(\dfrac{x-9}{\sqrt{x}-3}=\sqrt{x}+3\).</li>
+    <li><b>Límite:</b> \(\lim_{x\to 9}(\sqrt{x}+3)=\sqrt{9}+3\); como \(\sqrt{9}=3\), es \(3+3\), y la suma da \(6\), por el límite de la raíz y las propiedades de la suma y de la constante.</li>
+    <li><b>Comprobación:</b> con \(x=8{,}41\), \(\sqrt{8{,}41}=2{,}9\); arriba \(8{,}41-9=-0{,}59\); abajo \(2{,}9-3=-0{,}1\); división \(\dfrac{-0{,}59}{-0{,}1}=5{,}9\). Con \(x=9{,}61\), \(\sqrt{9{,}61}=3{,}1\); arriba \(9{,}61-9=0{,}61\); abajo \(3{,}1-3=0{,}1\); división \(\dfrac{0{,}61}{0{,}1}=6{,}1\). Los dos, a \(0{,}1\) de \(6\).</li>
+  </ol>
+  </div>
+  </div>
+
+  <div class="prop p4">
+  <h3>Ejemplo 4: dos raíces</h3>
+  <div class="body">
+  <p>Se pide \(\lim_{x\to 3}\dfrac{\sqrt{x+1}-\sqrt{2x-2}}{x-3}\). Aquí \(2x\) es \(2\cdot x\).</p>
+  <ol class="steps">
+    <li><b>Dominio.</b> Primera raíz: \(x+1\ge 0\); se resta \(1\): \(x\ge -1\). Segunda raíz: \(2x-2\ge 0\); se suma \(2\): \(2x\ge 2\); se divide por \(2\): \(x\ge 1\). Las dos a la vez: \(x\ge 1\). Denominador: \(x\ne 3\). Cerca de \(3\) (entre \(1\) y \(5\)) está definida, salvo en \(3\).</li>
+    <li><b>Sustitución directa.</b> Arriba: \(\sqrt{3+1}-\sqrt{2\cdot 3-2}\); bajo la primera raíz, \(3+1=4\); bajo la segunda, \(2\cdot 3=6\) y \(6-2=4\); raíces, \(\sqrt{4}=2\); resta, \(2-2=0\). Abajo: \(3-3=0\). Queda \(\dfrac{0}{0}\).</li>
+    <li><b>El conjugado</b> es \(\sqrt{x+1}+\sqrt{2x-2}\). No vale \(0\): si \(x\ge 1\), entonces \(x+1\ge 2\), que es positivo, así que \(\sqrt{x+1}\gt 0\) (recuadro de la raíz); y \(\sqrt{2x-2}\ge 0\). La suma de un positivo y un número que no es negativo es positiva.</li>
+    <li><b>Se multiplica por su conjugado.</b> Arriba, la diferencia de cuadrados con \(u=x+1\) y \(c=2x-2\), los dos \(\ge 0\), y una operación por línea:
+    \[\begin{aligned}&(\sqrt{x+1}-\sqrt{2x-2})(\sqrt{x+1}+\sqrt{2x-2})\\ &=(x+1)-(2x-2)\\ &\qquad\text{diferencia de cuadrados}\\ &=x+1-2x+2\\ &\qquad\text{el menos cambia el signo de cada término}\\ &=-x+1+2\\ &\qquad x-2x=-x\\ &=-x+3\\ &\qquad 1+2=3\\ &=-(x-3)\\ &\qquad\text{se saca el signo menos}\end{aligned}\]
+    El último paso es el de los signos leído al revés: \(-(x-3)=-x+3\).</li>
+    <li><b>Se simplifica.</b> Si \(x\ge 1\) y \(x\ne 3\):
+    \[\begin{aligned}&\dfrac{\sqrt{x+1}-\sqrt{2x-2}}{x-3}\\ &=\dfrac{-(x-3)}{(x-3)(\sqrt{x+1}+\sqrt{2x-2})}\\ &\qquad\text{se amplifica; arriba, el paso 4}\\ &=\dfrac{-1}{\sqrt{x+1}+\sqrt{2x-2}}\\ &\qquad\text{se simplifica }x-3\text{ (}x\ne 3\text{)}\end{aligned}\]
+    Arriba, \(-(x-3)=(x-3)\cdot(-1)\).</li>
+    <li><b>Límite.</b> \(\lim_{x\to 3}(x+1)=4\) y \(\lim_{x\to 3}(2x-2)=2\cdot 3-2\), y \(2\cdot 3-2=6-2=4\), los dos positivos; por el límite de la raíz, cada raíz tiende a \(\sqrt{4}=2\). Suma: \(2+2=4\ne 0\). Cociente: \(\dfrac{-1}{4}\). Con funciones iguales (\(r=2\)): \(\lim_{x\to 3}\dfrac{\sqrt{x+1}-\sqrt{2x-2}}{x-3}=-\dfrac{1}{4}=-0{,}25\).</li>
+    <li><b>Comprobación</b> con calculadora (raíces con cuatro decimales; cuentas con datos redondeados). Con \(x=3{,}1\): \(\sqrt{4{,}1}\approx 2{,}0248\) y \(\sqrt{2\cdot 3{,}1-2}=\sqrt{4{,}2}\approx 2{,}0494\); arriba \(2{,}0248-2{,}0494=-0{,}0246\); abajo \(3{,}1-3=0{,}1\); división \(\dfrac{-0{,}0246}{0{,}1}=-0{,}246\). Con \(x=2{,}9\): \(\sqrt{3{,}9}\approx 1{,}9748\) y \(\sqrt{3{,}8}\approx 1{,}9494\); arriba \(1{,}9748-1{,}9494=0{,}0254\); abajo \(2{,}9-3=-0{,}1\); división \(\dfrac{0{,}0254}{-0{,}1}=-0{,}254\). Los dos, cerca de \(-0{,}25\).</li>
+  </ol>
+  </div>
+  </div>
+
+  <div class="why">
+    <p><b>Cinco errores frecuentes.</b></p>
+    <ol class="steps">
+      <li><b>Escribir \(\dfrac{\sqrt{x}-2}{x-4}=\dfrac{0}{0}=1\) o \(=0\).</b> \(\dfrac{0}{0}\) no es un número: solo avisa que hay que transformar la expresión.</li>
+      <li><b>Multiplicar solo el numerador por el conjugado.</b> Eso cambia el valor. Se multiplican el numerador y el denominador, para que sea multiplicar por \(\dfrac{\sqrt{x}+2}{\sqrt{x}+2}=1\).</li>
+      <li><b>Creer que \(\sqrt{x+9}=\sqrt{x}+3\).</b> Con \(x=16\): \(\sqrt{16+9}=\sqrt{25}\) (suma), y \(\sqrt{25}=5\), pero \(\sqrt{16}+3=4+3\) (raíz), y \(4+3=7\). La raíz de una suma no es la suma de las raíces.</li>
+      <li><b>Desarrollar también la parte sin raíz.</b> Si se multiplica \((x-4)(\sqrt{x}+2)\), se pierde de vista el factor \(x-4\) que hay que simplificar. Se deja como producto.</li>
+      <li><b>Olvidar que se simplificó con \(x\ne a\).</b> \(\dfrac{\sqrt{x}-2}{x-4}\) y \(\dfrac{1}{\sqrt{x}+2}\) son iguales solo si \(x\ne 4\): la primera no existe en \(4\). Por eso el límite pasa de una a otra por el recuadro «funciones iguales», no porque sean la misma función.</li>
+    </ol>
+  </div>
+</section>
+
+<section>
+  <h2>Ahora tú</h2>
+  <div class="ex">
+    <p><span class="n">A</span>Calcula: a) \(\lim_{x\to 1}\dfrac{\sqrt{x}-1}{x-1}\). b) \(\lim_{x\to 0}\dfrac{\sqrt{x+4}-2}{x}\). c) Comprueba b) con \(x=0{,}41\), sabiendo que \(2{,}1\cdot 2{,}1=4{,}41\).</p>
+    <details><summary>Pista</summary><div><p>Reemplaza primero: si da \(\dfrac{0}{0}\), multiplica arriba y abajo por el conjugado del numerador. La diferencia de cuadrados deja arriba el mismo factor que está abajo.</p></div></details>
+    <details><summary>Solución paso a paso</summary><div>
+      <ol class="steps">
+        <li>a) Dominio: \(x\ge 0\) y \(x\ne 1\). Sustitución: arriba \(\sqrt{1}-1\); como \(\sqrt{1}=1\), queda \(1-1=0\), abajo \(1-1=0\): \(\dfrac{0}{0}\).</li>
+        <li>El conjugado es \(\sqrt{x}+1\ge 1\), que no vale \(0\). Si \(x\ge 0\) y \(x\ne 1\):
+        \[\begin{aligned}&\dfrac{\sqrt{x}-1}{x-1}\\ &=\dfrac{(\sqrt{x}-1)(\sqrt{x}+1)}{(x-1)(\sqrt{x}+1)}\\ &\qquad\text{se multiplica por su conjugado}\\ &=\dfrac{x-1}{(x-1)(\sqrt{x}+1)}\\ &\qquad(\sqrt{x})^{2}-1^{2}=x-1\\ &=\dfrac{1}{\sqrt{x}+1}\\ &\qquad\text{se simplifica }x-1\text{ (}x\ne 1\text{)}\end{aligned}\]</li>
+        <li>Límite: \(\lim_{x\to 1}\sqrt{x}=\sqrt{1}\), y \(\sqrt{1}=1\) (límite de la raíz, \(c=1\gt 0\)); suma \(1+1=2\ne 0\); cociente \(\dfrac{1}{2}\). Con funciones iguales (\(r=1\)): \(\lim_{x\to 1}\dfrac{\sqrt{x}-1}{x-1}=\dfrac{1}{2}\).</li>
+        <li>b) Dominio: \(x+4\ge 0\), se resta \(4\): \(x\ge -4\); y \(x\ne 0\). Sustitución: arriba \(\sqrt{0+4}-2\); suma, \(0+4=4\); raíz, \(\sqrt{4}=2\); resta, \(2-2=0\), abajo \(0\): \(\dfrac{0}{0}\).</li>
+        <li>El conjugado es \(\sqrt{x+4}+2\ge 2\). Si \(x\ge -4\) y \(x\ne 0\):
+        \[\begin{aligned}&\dfrac{\sqrt{x+4}-2}{x}\\ &=\dfrac{(\sqrt{x+4}-2)(\sqrt{x+4}+2)}{x\,(\sqrt{x+4}+2)}\\ &\qquad\text{se multiplica por su conjugado}\\ &=\dfrac{x+4-4}{x\,(\sqrt{x+4}+2)}\\ &\qquad(\sqrt{x+4})^{2}-2^{2}=x+4-4\\ &=\dfrac{x}{x\,(\sqrt{x+4}+2)}\\ &\qquad 4-4=0\\ &=\dfrac{1}{\sqrt{x+4}+2}\\ &\qquad\text{se simplifica }x\text{ (}x\ne 0\text{)}\end{aligned}\]</li>
+        <li>Límite: \(\lim_{x\to 0}(x+4)=4\gt 0\), así que \(\lim_{x\to 0}\sqrt{x+4}=\sqrt{4}\), y \(\sqrt{4}=2\); suma \(2+2=4\); cociente \(\dfrac{1}{4}\). Con funciones iguales (\(r=4\)): el límite es \(\dfrac{1}{4}=0{,}25\).</li>
+        <li>c) Con \(x=0{,}41\): \(x+4=4{,}41\) y \(\sqrt{4{,}41}=2{,}1\); arriba \(2{,}1-2=0{,}1\); división \(\dfrac{0{,}1}{0{,}41}\approx 0{,}244\), a \(0{,}25-0{,}244=0{,}006\) de \(0{,}25\). Con la simplificada: \(\dfrac{1}{2{,}1+2}=\dfrac{1}{4{,}1}\approx 0{,}244\), lo mismo.</li>
+      </ol>
+    </div></details>
+  </div>
+  <div class="ex">
+    <p><span class="n">B</span>a) Calcula \(\lim_{x\to 2}\dfrac{x-2}{\sqrt{x+2}-2}\) (raíz en el denominador). b) Calcula \(\lim_{x\to 0}\dfrac{\sqrt{1+x}-\sqrt{1-x}}{x}\) (dos raíces).</p>
+    <details><summary>Pista</summary><div><p>En a), el conjugado que sirve es el del denominador. En b), el conjugado es \(\sqrt{1+x}+\sqrt{1-x}\); antes, busca el dominio: los dos radicandos tienen que ser \(\ge 0\).</p></div></details>
+    <details><summary>Solución paso a paso</summary><div>
+      <ol class="steps">
+        <li>a) Dominio: \(x+2\ge 0\), se resta \(2\): \(x\ge -2\). Abajo, \(\sqrt{x+2}-2\ne 0\): \(\sqrt{x+2}=2\) solo si \(x+2=4\), es decir, \(x=2\); entonces \(x\ne 2\). Sustitución: arriba \(2-2=0\); abajo \(\sqrt{4}-2\); como \(\sqrt{4}=2\), queda \(2-2=0\): \(\dfrac{0}{0}\).</li>
+        <li>El conjugado del denominador es \(\sqrt{x+2}+2\ge 2\). Si \(x\ge -2\) y \(x\ne 2\):
+        \[\begin{aligned}&\dfrac{x-2}{\sqrt{x+2}-2}\\ &=\dfrac{(x-2)(\sqrt{x+2}+2)}{(\sqrt{x+2}-2)(\sqrt{x+2}+2)}\\ &\qquad\text{se multiplica por su conjugado}\\ &=\dfrac{(x-2)(\sqrt{x+2}+2)}{x+2-4}\\ &\qquad\text{abajo: }(\sqrt{x+2})^{2}-2^{2}\\ &=\dfrac{(x-2)(\sqrt{x+2}+2)}{x-2}\\ &\qquad\text{números: }2-4=-2\\ &=\sqrt{x+2}+2\\ &\qquad\text{se simplifica }x-2\text{ (}x\ne 2\text{)}\end{aligned}\]</li>
+        <li>Límite: \(\lim_{x\to 2}(x+2)=4\gt 0\), así que \(\lim_{x\to 2}\sqrt{x+2}=2\); suma \(2+2=4\). Con funciones iguales (\(r=4\)): \(\lim_{x\to 2}\dfrac{x-2}{\sqrt{x+2}-2}=4\).</li>
+        <li>b) Dominio: \(1+x\ge 0\), se resta \(1\): \(x\ge -1\); \(1-x\ge 0\), se suma \(x\): \(1\ge x\). Las dos: \(-1\le x\le 1\). Además \(x\ne 0\). Sustitución: arriba \(\sqrt{1}-\sqrt{1}\); como \(\sqrt{1}=1\), queda \(1-1=0\), abajo \(0\): \(\dfrac{0}{0}\).</li>
+        <li>El conjugado \(\sqrt{1+x}+\sqrt{1-x}\) no vale \(0\): los dos radicandos no pueden ser \(0\) a la vez (sería \(x=-1\) y \(x=1\)), así que uno es positivo, su raíz es positiva, y la otra raíz no es negativa.</li>
+        <li>Arriba, diferencia de cuadrados y una operación por línea:
+        \[\begin{aligned}&(\sqrt{1+x}-\sqrt{1-x})(\sqrt{1+x}+\sqrt{1-x})\\ &=(1+x)-(1-x)\\ &\qquad\text{diferencia de cuadrados}\\ &=1+x-1+x\\ &\qquad\text{el menos cambia cada signo}\\ &=x+x\\ &\qquad 1-1=0\\ &=2x\\ &\qquad x+x=2x\end{aligned}\]</li>
+        <li>Si \(-1\le x\le 1\) y \(x\ne 0\):
+        \[\begin{aligned}&\dfrac{\sqrt{1+x}-\sqrt{1-x}}{x}\\ &=\dfrac{2x}{x\,(\sqrt{1+x}+\sqrt{1-x})}\\ &\qquad\text{se amplifica; arriba, el paso anterior}\\ &=\dfrac{2}{\sqrt{1+x}+\sqrt{1-x}}\\ &\qquad\text{se simplifica }x\text{ (}x\ne 0\text{)}\end{aligned}\]
+        Arriba, \(2x=x\cdot 2\).</li>
+        <li>Límite: \(\lim_{x\to 0}(1+x)=1\) y \(\lim_{x\to 0}(1-x)=1\), positivos; cada raíz tiende a \(\sqrt{1}=1\); suma \(1+1=2\); cociente \(\dfrac{2}{2}=1\). Con funciones iguales (\(r=1\)): el límite es \(1\).</li>
+      </ol>
+    </div></details>
+  </div>
+  <div class="ex">
+    <p><span class="n">C</span><b>De la vida cotidiana.</b> Rosa tiene un huerto cuadrado de \(16\) metros cuadrados (m², se lee «metros cuadrados») y piensa agrandarlo un poco, sin que deje de ser cuadrado. <b>Modelo</b> (números inventados para el ejercicio): el área de un cuadrado es lado por lado (se usa sin demostrar); si el área es \(A\) metros cuadrados, el lado \(\ell\) (se lee «ele») cumple \(\ell\cdot\ell=A\) y \(\ell\ge 0\), así que, por la definición de raíz, \(\ell(A)=\sqrt{A}\) metros. Al pasar de \(16\) a \(A\) metros cuadrados, el lado cambia \(\sqrt{A}-\sqrt{16}=\sqrt{A}-4\) metros, y el área cambia \(A-16\). El cambio del lado por cada metro cuadrado de área es
+    \[R(A)=\dfrac{\sqrt{A}-4}{A-16}\quad\text{metros por metro cuadrado}\]
+    (\(R(A)\) se lee «\(R\) de \(A\)»; vale si \(A\ge 0\) y \(A\ne 16\)).</p>
+    <p><b>Se pide:</b> a) Calcula \(R(16{,}81)\) y \(R(15{,}21)\), sabiendo que \(4{,}1\cdot 4{,}1=16{,}81\) y \(3{,}9\cdot 3{,}9=15{,}21\). b) Calcula \(\lim_{A\to 16}R(A)\). c) ¿Qué significa ese número para el huerto?</p>
+    <details><summary>Pista</summary><div><p>En b), reemplazar da \(\dfrac{0}{0}\): multiplica arriba y abajo por el conjugado de \(\sqrt{A}-4\). Es el ejemplo 1 con \(16\) en vez de \(4\).</p></div></details>
+    <details><summary>Solución paso a paso</summary><div>
+      <ol class="steps">
+        <li>a) \(\sqrt{16{,}81}=4{,}1\); arriba \(4{,}1-4=0{,}1\); abajo \(16{,}81-16=0{,}81\); división \(\dfrac{0{,}1}{0{,}81}\approx 0{,}123\). Entonces \(R(16{,}81)\approx 0{,}123\) metros por metro cuadrado.</li>
+        <li>\(\sqrt{15{,}21}=3{,}9\); arriba \(3{,}9-4=-0{,}1\); abajo \(15{,}21-16=-0{,}79\); división de dos negativos \(\dfrac{-0{,}1}{-0{,}79}\approx 0{,}127\). Entonces \(R(15{,}21)\approx 0{,}127\).</li>
+        <li>b) Sustitución: arriba \(\sqrt{16}-4\); como \(\sqrt{16}=4\), queda \(4-4=0\), abajo \(16-16=0\): \(\dfrac{0}{0}\). El conjugado es \(\sqrt{A}+4\ge 4\). Si \(A\ge 0\) y \(A\ne 16\):
+        \[\begin{aligned}&\dfrac{\sqrt{A}-4}{A-16}\\ &=\dfrac{(\sqrt{A}-4)(\sqrt{A}+4)}{(A-16)(\sqrt{A}+4)}\\ &\qquad\text{se multiplica por su conjugado}\\ &=\dfrac{A-16}{(A-16)(\sqrt{A}+4)}\\ &\qquad(\sqrt{A})^{2}-4^{2}=A-16\\ &=\dfrac{1}{\sqrt{A}+4}\\ &\qquad\text{se simplifica }A-16\text{ (}A\ne 16\text{)}\end{aligned}\]</li>
+        <li>Límite: \(\lim_{A\to 16}\sqrt{A}=\sqrt{16}\), y \(\sqrt{16}=4\); suma \(4+4=8\); cociente \(\dfrac{1}{8}\). Con funciones iguales (\(r=16\)): \(\lim_{A\to 16}R(A)=\dfrac{1}{8}=0{,}125\) metros por metro cuadrado (la división de \(1\) por \(8\) da exactamente \(0{,}125\)).</li>
+        <li>c) Cerca de \(16\) metros cuadrados, cada metro cuadrado más de área alarga el lado en unos \(0{,}125\) metros, es decir, \(12{,}5\) centímetros (\(0{,}125\cdot 100=12{,}5\)). Los valores de a), \(0{,}123\) y \(0{,}127\), están cerca de \(0{,}125\).</li>
+      </ol>
+    </div></details>
+  </div>
+</section>
+
+<footer>
+  <span class="status">CD-L31-H02 · v001 · Pendiente de APR</span>
+</footer>
+</article>
+<!--SCENE-->
+/* utilidades comunes del lote 23 */
+function oaTxt(S){ var c = S.ctx, C = S.C; return function(tx, px, py, al, cc){ c.font = '600 12px "Source Sans 3", system-ui, sans-serif'; var w = c.measureText(tx).width + 8, xb = al === 'left' ? px - 4 : al === 'right' ? px - w + 4 : px - w/2; c.fillStyle = 'rgba(255,255,255,0.88)'; c.fillRect(xb, py - 9, w, 18); c.fillStyle = cc || C.ink; c.textAlign = al || 'center'; c.textBaseline = 'middle'; c.fillText(tx, px, py); }; }
+function oaDec(x, d){ return x.toFixed(d).replace('.', ',').replace('-', '−'); }
+function oaPar(S, fx, fy, a, b, col, w){ var c = S.ctx, i, t, n = 240; c.strokeStyle = col; c.lineWidth = w || 2.6; c.setLineDash([]); c.beginPath(); for (i = 0; i <= n; i++){ t = a + (b - a)*i/n; if (i) c.lineTo(S.X(fx(t)), S.Y(fy(t))); else c.moveTo(S.X(fx(t)), S.Y(fy(t))); } c.stroke(); }
+/* utilidades del lote 28 (determinantes) */
+function dtSuave(t){ t = Math.max(0, Math.min(1, t)); return t*t*(3 - 2*t); }
+function dtFlecha(S, x0, y0, x1, y1, col, w){ var c = S.ctx, ax = S.X(x0), ay = S.Y(y0), bx = S.X(x1), by = S.Y(y1), d = Math.hypot(bx - ax, by - ay), ux, uy; if (d < 2) return; ux = (bx - ax)/d; uy = (by - ay)/d;
+  c.strokeStyle = col; c.lineWidth = w || 2; c.setLineDash([]); c.beginPath(); c.moveTo(ax, ay); c.lineTo(bx - ux*6, by - uy*6); c.stroke();
+  c.fillStyle = col; c.beginPath(); c.moveTo(bx, by); c.lineTo(bx - ux*9 - uy*4, by - uy*9 + ux*4); c.lineTo(bx - ux*9 + uy*4, by - uy*9 - ux*4); c.closePath(); c.fill(); }
+function dtEtq(S, PZ){ var on = {}; return { L:function(id, x, y, ax, dx, dy){ on[id] = 1; S.lab(id, S.X(x) + (dx || 0), S.Y(y) + (dy || 0), ax == null ? -50 : ax, -50, true); }, fin:function(){ PZ.forEach(function(e){ if (!on[e[0]]) S.lab(e[0], 0, 0, 0, 0, false); }); } }; }
+/* registro acumulado: la expresión de cada paso queda escrita, numerada, y se acumula hacia abajo */
+function oaReg(S, k, n, xw, yw, FILA){ var c = S.ctx, C = S.C, x0 = S.X(xw), y0 = S.Y(yw), i, act;
+  c.font = '600 11.5px "Source Sans 3", system-ui, sans-serif'; c.fillStyle = C.muted || '#6b6b6b'; c.textAlign = 'left'; c.textBaseline = 'middle'; c.fillText('Paso a paso, lo que se va obteniendo:', x0, y0 - 26);
+  for (i = 0; i < n; i++){ if (i >= k){ S.lab('R' + (i + 1), 0, 0, 0, 0, false); continue; } act = i === k - 1;
+    c.beginPath(); c.arc(x0 + 9, y0 + FILA[i], 9, 0, 6.2832); c.fillStyle = act ? C.rise : 'rgba(0,0,0,0.08)'; c.fill();
+    c.font = '700 11px "Source Sans 3", system-ui, sans-serif'; c.fillStyle = act ? '#fff' : C.ink; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('' + (i + 1), x0 + 9, y0 + FILA[i] + 0.5);
+    S.lab('R' + (i + 1), x0 + 25, y0 + FILA[i], 0, -50, true); } }
+/* lectura con todos los pasos, uno bajo el otro, en un solo bloque (no se reparte en columnas) */
+function dtPasos(ls){ return [['', '\\begin{aligned}' + ls.map(function(l, i){ return '&\\textbf{' + (i + 1) + '.}\\ \\ ' + l; }).join('\\\\[5pt]') + '\\end{aligned}']]; }
+/* franja superior «Qué muestra»: toda animación dice, arriba, qué quiere mostrar (ley de Óscar, 22-nov) */
+function dtQue(S, l1, l2){ var c = S.ctx, C = S.C, x = S.X(S.world ? S.world.x0 : 0), F = '"Source Sans 3", system-ui, sans-serif', x0 = 8, y0 = 6, w = c.canvas.clientWidth ? c.canvas.clientWidth - 16 : 324, h = l2 ? 44 : 26;
+  c.fillStyle = 'rgba(31,93,134,0.08)'; c.fillRect(x0, y0, w, h); c.fillStyle = C.sec; c.fillRect(x0, y0, 3, h);
+  c.textAlign = 'left'; c.textBaseline = 'middle'; c.font = '700 12px ' + F; c.fillStyle = C.sec; c.fillText('Qué muestra:', x0 + 9, y0 + 13); var tw = c.measureText('Qué muestra: ').width;
+  c.font = '600 12px ' + F; c.fillStyle = C.ink; c.fillText(l1, x0 + 9 + tw, y0 + 13); if (l2) c.fillText(l2, x0 + 9, y0 + 31); }
+/* utilidades del lote 29 (límites): gráficas de funciones dentro de un marco del lienzo */
+/* marco: el rectángulo del mundo [wx, wx+ww] × [wy, wy+wh] muestra la ventana matemática [x0, x1] × [y0, y1] */
+function lmMarco(wx, wy, ww, wh, x0, x1, y0, y1){ return { x0:x0, x1:x1, y0:y0, y1:y1, gx:function(x){ return wx + (x - x0)*ww/(x1 - x0); }, gy:function(y){ return wy + (y - y0)*wh/(y1 - y0); } }; }
+/* redondeo a 2 decimales (los datos de una lectura numérica se redondean primero y se calcula con esos) */
+function lmR2(z){ return Math.round(z*100)/100; }
+/* número en TeX con coma decimal y sin ceros de relleno (hasta d decimales); lmP lo pone entre paréntesis si es negativo */
+function lmN(z, d){ var s = (Math.round(z*Math.pow(10, d == null ? 2 : d))/Math.pow(10, d == null ? 2 : d)).toFixed(d == null ? 2 : d); if (s.indexOf('.') >= 0) s = s.replace(/0+$/, '').replace(/\.$/, ''); if (Number(s) === 0) s = '0'; return s.replace('.', '{,}'); }
+function lmP(z, d){ var s = lmN(z, d); return s.charAt(0) === '-' ? '(' + s + ')' : s; }
+/* el mismo número como texto plano para el lienzo (coma decimal, signo menos tipográfico) */
+function lmT(z, d){ return lmN(z, d).replace('{,}', ',').replace('-', '−'); }
+/* frase en el lienzo (solo frases y números; las expresiones van como etiquetas TeX) */
+function lmTxt(S, t, xw, yw, col, al, peso){ var c = S.ctx; c.font = (peso || '600') + ' 12.5px "Source Sans 3", system-ui, sans-serif'; c.fillStyle = col || S.C.ink; c.textAlign = al || 'left'; c.textBaseline = 'middle'; c.fillText(t, S.X(xw), S.Y(yw)); }
+/* número chico junto a un eje, en coordenadas del marco, corrido (dx, dy) píxeles */
+function lmNum(S, M, t, x, y, dx, dy, col, al){ var c = S.ctx; c.font = '600 10.5px "Source Sans 3", system-ui, sans-serif'; c.fillStyle = col || S.C.muted || '#6b6b6b'; c.textAlign = al || 'center'; c.textBaseline = 'middle'; c.fillText(t, S.X(M.gx(x)) + (dx || 0), S.Y(M.gy(y)) + (dy || 0)); }
+/* ejes finos con marcas y números; o = {dx, dy: paso de las marcas (1 por defecto), sx, sy: listas de valores que NO se numeran} */
+function lmEjes(S, M, o){ o = o || {}; var c = S.ctx, C = S.C, dx = o.dx || 1, dy = o.dy || 1, i, sx = o.sx || [], sy = o.sy || [], X0 = S.X(M.gx(M.x0)), X1 = S.X(M.gx(M.x1)), Y0 = S.Y(M.gy(M.y0)), Y1 = S.Y(M.gy(M.y1)), ox = S.X(M.gx(0)), oy = S.Y(M.gy(0));
+  c.setLineDash([]); c.strokeStyle = C.ink; c.lineWidth = 1; c.beginPath(); c.moveTo(X0, oy); c.lineTo(X1, oy); c.moveTo(ox, Y0); c.lineTo(ox, Y1); c.stroke();
+  c.fillStyle = C.ink; c.beginPath(); c.moveTo(X1 + 5, oy); c.lineTo(X1 - 2, oy - 3); c.lineTo(X1 - 2, oy + 3); c.closePath(); c.fill(); c.beginPath(); c.moveTo(ox, Y1 - 5); c.lineTo(ox - 3, Y1 + 2); c.lineTo(ox + 3, Y1 + 2); c.closePath(); c.fill();
+  for (i = Math.ceil(M.x0/dx - 1e-9); i*dx <= M.x1 - dx*0.2; i++) if (i){ c.beginPath(); c.moveTo(S.X(M.gx(i*dx)), oy - 3); c.lineTo(S.X(M.gx(i*dx)), oy + 3); c.stroke(); if (sx.indexOf(i*dx) < 0) lmNum(S, M, lmT(i*dx, 2), i*dx, 0, 0, 11); }
+  for (i = Math.ceil(M.y0/dy - 1e-9); i*dy <= M.y1 - dy*0.2; i++) if (i){ c.beginPath(); c.moveTo(ox - 3, S.Y(M.gy(i*dy))); c.lineTo(ox + 3, S.Y(M.gy(i*dy))); c.stroke(); if (sy.indexOf(i*dy) < 0) lmNum(S, M, lmT(i*dy, 2), 0, i*dy, -7, 0, null, 'right'); } }
+/* curva y = f(x) entre a y b, recortada al marco; dash opcional */
+function lmCurva(S, M, f, a, b, col, w, dash){ var c = S.ctx, i, n = 200, x, y, pen = false; if (b <= a) return; c.strokeStyle = col; c.lineWidth = w || 2; c.setLineDash(dash || []); c.beginPath();
+  for (i = 0; i <= n; i++){ x = a + (b - a)*i/n; y = f(x); if (!isFinite(y) || y < M.y0 - 1e-9 || y > M.y1 + 1e-9){ pen = false; continue; } if (pen) c.lineTo(S.X(M.gx(x)), S.Y(M.gy(y))); else { c.moveTo(S.X(M.gx(x)), S.Y(M.gy(y))); pen = true; } }
+  c.stroke(); c.setLineDash([]); }
+/* punto de la gráfica: lleno (la función vale eso) o hueco (ahí la gráfica no tiene punto); r en píxeles */
+function lmPunto(S, M, x, y, col, hueco, r){ var c = S.ctx; c.setLineDash([]); c.beginPath(); c.arc(S.X(M.gx(x)), S.Y(M.gy(y)), r || 3.2, 0, 6.2832); if (hueco){ c.fillStyle = S.C.bg || '#fff'; c.fill(); c.lineWidth = 1.6; c.strokeStyle = col; c.stroke(); } else { c.fillStyle = col; c.fill(); } }
+/* segmento punteado en coordenadas del marco (guías hacia los ejes, rectas x = a, y = L) */
+function lmSeg(S, M, xa, ya, xb, yb, col, w, dash){ var c = S.ctx; c.strokeStyle = col; c.lineWidth = w || 1; c.setLineDash(dash === 0 ? [] : (dash || [3, 3])); c.beginPath(); c.moveTo(S.X(M.gx(xa)), S.Y(M.gy(ya))); c.lineTo(S.X(M.gx(xb)), S.Y(M.gy(yb))); c.stroke(); c.setLineDash([]); }
+/* guías punteadas de un punto (x, y) a los dos ejes; al = cuánto han aparecido (0 a 1) */
+function lmGuia(S, M, x, y, col, al){ al = al == null ? 1 : al; if (al <= 0) return; lmSeg(S, M, x, 0, x, y*al, col, 1); if (al >= 1) lmSeg(S, M, x, y, 0, y, col, 1); }
+/* flecha en coordenadas del marco, corrida (dx, dy) píxeles (para «acercarse» a lo largo de un eje) */
+function lmFlecha(S, M, xa, ya, xb, yb, col, w, dx, dy){ var kx = (S.W.x1 - S.W.x0)/S.w, ky = (S.W.y1 - S.W.y0)/S.h; dx = (dx || 0)*kx; dy = -(dy || 0)*ky; dtFlecha(S, M.gx(xa) + dx, M.gy(ya) + dy, M.gx(xb) + dx, M.gy(yb) + dy, col, w || 1.6); }
+/* etiqueta TeX en coordenadas del marco (T = dtEtq(S, PZ)) */
+function lmEtq(T, M, id, x, y, ax, dx, dy){ T.L(id, M.gx(x), M.gy(y), ax, dx, dy); }
+/* fondo bajo una etiqueta TeX (tapa las guías que le pasen por detrás); mismos argumentos que lmEtq, se llama antes */
+function lmFondo(S, M, id, x, y, ax, dx, dy){ var c = S.ctx, w = S.labW(id), px = S.X(M.gx(x)) + (dx || 0), py = S.Y(M.gy(y)) + (dy || 0), l = px + (ax == null ? -50 : ax)/100*w; if (!w) return; c.globalAlpha = 0.88; c.fillStyle = S.C.bg || '#fff'; c.fillRect(l - 3, py - 9, w + 6, 18); c.globalAlpha = 1; }
+/* utilidades del lote 30 (propiedades de límites): dos marcos lado a lado, frases con fondo y notas bajo los marcos */
+/* frase corta con fondo, en coordenadas del marco M, corrida (dx, dy) píxeles */
+function prFr(S, M, t, x, y, dx, dy, col, al){ var c = S.ctx; c.font = '600 11px "Source Sans 3", system-ui, sans-serif'; c.textBaseline = 'middle'; c.textAlign = al || 'left'; var w = c.measureText(t).width, px = S.X(M.gx(x)) + (dx || 0), py = S.Y(M.gy(y)) + (dy || 0), l = al === 'right' ? px - w : (al === 'center' ? px - w/2 : px); c.globalAlpha = 0.9; c.fillStyle = S.C.bg || '#fff'; c.fillRect(l - 2, py - 7, w + 4, 14); c.globalAlpha = 1; c.fillStyle = col; c.fillText(t, px, py); }
+/* nota bajo los marcos, en coordenadas del mundo; devuelve su ancho en píxeles (para poner una etiqueta TeX a continuación) */
+function prNota(S, t, xw, yw, col){ var c = S.ctx; c.font = '600 12px "Source Sans 3", system-ui, sans-serif'; c.textBaseline = 'middle'; c.textAlign = 'left'; c.fillStyle = col; c.fillText(t, S.X(xw), S.Y(yw)); return c.measureText(t).width; }
+/* anillo alrededor de un punto del marco (para destacar un punto sin taparlo) */
+function prAnillo(S, M, x, y, col, r){ var c = S.ctx; c.setLineDash([]); c.strokeStyle = col; c.lineWidth = 1.4; c.beginPath(); c.arc(S.X(M.gx(x)), S.Y(M.gy(y)), r || 7, 0, 6.2832); c.stroke(); }
+/* las dos líneas de texto del paso y el contador «paso k de N», sobre el registro */
+function prPie(S, k, N, TXT, yT, yR){ var c = S.ctx; lmTxt(S, TXT[k - 1][0], -1.2, yT); lmTxt(S, TXT[k - 1][1], -1.2, yT - 21/(S.X(1) - S.X(0))); c.font = '600 11px "Source Sans 3", system-ui, sans-serif'; c.fillStyle = S.C.muted || '#6b6b6b'; c.textAlign = 'right'; c.textBaseline = 'middle'; c.fillText('paso ' + k + ' de ' + N, S.X(5.2), S.Y(yR) - 26); }
+/* utilidades de L31 H02 (racionalización), prefijo a2. Adaptadas de los ayudantes tg de L30 H11 v006 (APR del 2-dic):
+   lienzo solo con el gráfico, a todo el ancho; letra de 15 px (13 px en teléfono); rótulos ubicados por medición */
+var A2ANCHO = typeof window === 'undefined' || !window.innerWidth || window.innerWidth >= 600;
+var A2M0 = lmMarco(0, 0, 1, 1, 0, 1, 0, 1);   /* marco identidad: coordenadas del mundo */
+function a2Fs(S){ return S.w >= 600 ? 15 : 13; }
+/* número o palabra corta en el lienzo, en píxeles, con fondo opcional */
+function a2Tx(S, t, px, py, col, al, fondo){ var c = S.ctx, fs = a2Fs(S), w; c.font = '600 ' + fs + 'px "Source Sans 3", system-ui, sans-serif'; c.textBaseline = 'middle'; c.textAlign = al || 'center'; if (fondo){ w = c.measureText(t).width; c.globalAlpha = 0.9; c.fillStyle = S.C.bg || '#fff'; c.fillRect((al === 'left' ? px : (al === 'right' ? px - w : px - w/2)) - 3, py - fs*0.5 - 2, w + 6, fs + 4); c.globalAlpha = 1; } c.fillStyle = col || S.C.muted || '#6b6b6b'; c.fillText(t, px, py); }
+/* ejes de un marco M con punta de flecha; marcas en las listas mx y my; se numeran las de nx y ny */
+function a2Ejes(S, M, mx, my, nx, ny){ var c = S.ctx, C = S.C, fs = a2Fs(S), X0 = S.X(M.gx(M.x0)), X1 = S.X(M.gx(M.x1)), Y0 = S.Y(M.gy(M.y0)), Y1 = S.Y(M.gy(M.y1)), ox = S.X(M.gx(0)), oy = S.Y(M.gy(0));
+  c.setLineDash([]); c.strokeStyle = C.ink; c.lineWidth = 1; c.beginPath(); c.moveTo(X0, oy); c.lineTo(X1, oy); c.moveTo(ox, Y0); c.lineTo(ox, Y1); c.stroke();
+  c.fillStyle = C.ink; c.beginPath(); c.moveTo(X1 + 5, oy); c.lineTo(X1 - 2, oy - 3); c.lineTo(X1 - 2, oy + 3); c.closePath(); c.fill(); c.beginPath(); c.moveTo(ox, Y1 - 5); c.lineTo(ox - 3, Y1 + 2); c.lineTo(ox + 3, Y1 + 2); c.closePath(); c.fill();
+  mx.forEach(function(x){ c.strokeStyle = C.ink; c.beginPath(); c.moveTo(S.X(M.gx(x)), oy - 3); c.lineTo(S.X(M.gx(x)), oy + 3); c.stroke(); if (nx.indexOf(x) >= 0) a2Tx(S, lmT(x, 2), S.X(M.gx(x)), oy + fs*0.5 + 6); });
+  my.forEach(function(y){ c.strokeStyle = C.ink; c.beginPath(); c.moveTo(ox - 3, S.Y(M.gy(y))); c.lineTo(ox + 3, S.Y(M.gy(y))); c.stroke(); if (ny.indexOf(y) >= 0) a2Tx(S, lmT(y, 2), ox - 7, S.Y(M.gy(y)), null, 'right'); }); }
+/* marca corta sobre el eje horizontal de un marco, en la abscisa x */
+function a2Marca(S, M, x, col){ var c = S.ctx; c.strokeStyle = col; c.lineWidth = 1.6; c.setLineDash([]); c.beginPath(); c.moveTo(S.X(M.gx(x)), S.Y(M.gy(0)) - 5); c.lineTo(S.X(M.gx(x)), S.Y(M.gy(0)) + 5); c.stroke(); }
+
+/* Rótulos ubicados por medición (como tgDibuja de L30 H11): la escena se dibuja primero en su estado final, se mira el lienzo píxel a píxel y cada rótulo
+   queda a 6 px o más de todo trazo y de todo otro rótulo, y a 12 px o menos de lo que nombra; si no se puede, lleva una línea guía corta que no cruza nada.
+   Los rótulos de la lista nog (fórmulas que no nombran un punto) solo cuidan los 6 px. La ubicación se guarda y vale para todos los pasos */
+var A2C = {}, A2REC = null, A2GAP = 6, A2CERCA = 12;
+function a2Etq(S, PZ, clave, nog){ var on = {}, esc = String(clave).split('|')[0];
+  if (typeof window !== 'undefined' && !A2REC){ window.A2OBJ = window.A2OBJ || {}; window.A2OBJ[esc] = {}; }
+  return { L:function(id, x, y, ax, dx, dy, ob){ var px = S.X(x) + (dx || 0), py = S.Y(y) + (dy || 0), q, sg = ob && ob.seg ? [S.X(ob.seg[0]), S.Y(ob.seg[1]), S.X(ob.seg[2]), S.Y(ob.seg[3])] : null, ro = ob && ob.r ? ob.r : 0; ax = ax == null ? -50 : ax;
+      if (A2REC){ A2REC.push({id:id, px:px, py:py, ax:ax, ox:S.X(x), oy:S.Y(y), r:ro, seg:sg, fijo:!!(ob && ob.fijo)}); return; }
+      q = A2C[clave] && A2C[clave][id];
+      if (q){ px += q.dx; py += q.dy; if (q.g) a2GuiaS(S, q.g); }
+      if (typeof window !== 'undefined' && window.A2OBJ) window.A2OBJ[esc][id] = {ox:S.X(x), oy:S.Y(y), r:ro, seg:sg, g:q && q.g ? q.g : null, nog:!!(nog && nog[id])};
+      on[id] = 1; S.lab(id, px, py, ax, -50, true); },
+    fin:function(){ if (A2REC) return; PZ.forEach(function(e){ if (!on[e[0]]) S.lab(e[0], 0, 0, 0, 0, false); }); } }; }
+function a2GuiaS(S, g){ var c = S.ctx; if (typeof window !== 'undefined' && window.A2MIDE) return; c.strokeStyle = S.C.muted || '#6b6b6b'; c.lineWidth = 0.9; c.setLineDash([]); c.beginPath(); c.moveTo(g[0], g[1]); c.lineTo(g[2], g[3]); c.stroke(); }
+function a2Dibuja(S, v, vf, clave, DIB, PZ, nog){ var c = S.ctx, cv = c.canvas, plot = cv.parentNode, labs = plot ? plot.querySelectorAll('.lab') : [], firma = 0, i;
+  nog = nog || {};
+  for (i = 0; i < labs.length; i++) firma += labs[i].offsetWidth*7 + labs[i].offsetHeight;
+  clave = clave + '|' + Math.round(S.w) + '|' + firma;
+  if (!A2C[clave] && labs.length === PZ.length && typeof document !== 'undefined'){
+    A2REC = []; DIB(S, vf, clave); var req = A2REC; A2REC = null;
+    var dpr = cv.width/S.w, W = cv.width, H = cv.height, d = c.getImageData(0, 0, W, H).data, INK = new Uint8Array(W*H), I = new Int32Array((W + 1)*(H + 1)), x, y, j, fila;
+    for (y = 0; y < H; y++){ fila = 0; for (x = 0; x < W; x++){ j = (y*W + x)*4; INK[y*W + x] = d[j + 3] > 60 && !(d[j] > 235 && d[j + 1] > 235 && d[j + 2] > 235) ? 1 : 0; fila += INK[y*W + x]; I[(y + 1)*(W + 1) + x + 1] = I[y*(W + 1) + x + 1] + fila; } }
+    function tinta(l, t, r, b){ l = Math.max(0, Math.floor(l*dpr)); t = Math.max(0, Math.floor(t*dpr)); r = Math.min(W, Math.ceil(r*dpr)); b = Math.min(H, Math.ceil(b*dpr)); if (r <= l || b <= t) return 0; return I[b*(W + 1) + r] - I[t*(W + 1) + r] - I[b*(W + 1) + l] + I[t*(W + 1) + l]; }
+    var idx = {}; PZ.forEach(function(e, n){ idx[e[0]] = n; });
+    var puestos = [], guias = [], res = {}, G = A2GAP;
+    function caja(q, ox, oy){ var e = labs[idx[q.id]], w = e.offsetWidth, h = e.offsetHeight, l = q.px + ox + q.ax/100*w, t = q.py + oy - h/2; return [l, t, l + w, t + h]; }
+    function dcaja(b, x0, y0){ var dx = Math.max(b[0] - x0, 0, x0 - b[2]), dy = Math.max(b[1] - y0, 0, y0 - b[3]); return Math.hypot(dx, dy); }
+    function dobj(b, q){ var m = dcaja(b, q.ox, q.oy), k; if (q.seg) for (k = 0; k <= 40; k++) m = Math.min(m, dcaja(b, q.seg[0] + (q.seg[2] - q.seg[0])*k/40, q.seg[1] + (q.seg[3] - q.seg[1])*k/40)); return m - (q.r || 0); }
+    function enGuia(b){ for (var n = 0; n < guias.length; n++){ var g = guias[n], k; for (k = 0; k <= 20; k++){ var gx = g[0] + (g[2] - g[0])*k/20, gy = g[1] + (g[3] - g[1])*k/20; if (gx > b[0] - 3 && gx < b[2] + 3 && gy > b[1] - 3 && gy < b[3] + 3) return true; } } return false; }
+    function libre(b){ if (b[0] < 1 || b[1] < 1 || b[2] > S.w - 1 || b[3] > S.h - 1) return false; if (tinta(b[0] - G - 0.5, b[1] - G - 0.5, b[2] + G + 0.5, b[3] + G + 0.5) > 0) return false;
+      for (var n = 0; n < puestos.length; n++){ var p = puestos[n]; if (b[0] < p[2] + G && p[0] < b[2] + G && b[1] < p[3] + G && p[1] < b[3] + G) return false; } return !enGuia(b); }
+    function guia(b, x0, y0, r0){ var x1 = Math.max(b[0], Math.min(x0, b[2])), y1 = Math.max(b[1], Math.min(y0, b[3])), L = Math.hypot(x1 - x0, y1 - y0), ux, uy, k, gx, gy, n, p, A, B, e0 = Math.max(5, (r0 || 0) + 3);   /* la guía parte fuera de la marca de lo que nombra (punto, anillo) */
+      if (L < e0 + 10) return null; ux = (x1 - x0)/L; uy = (y1 - y0)/L; A = [x0 + ux*e0, y0 + uy*e0]; B = [x1 - ux*4, y1 - uy*4];
+      for (k = 0; k <= L - e0; k += 0.7){ gx = A[0] + ux*k; gy = A[1] + uy*k; if (k > L - e0 - 4) break; var px = Math.round(gx*dpr), py = Math.round(gy*dpr); if (px < 0 || py < 0 || px >= W || py >= H) return null; if (INK[py*W + px]) return null;
+        for (n = 0; n < puestos.length; n++){ p = puestos[n]; if (gx > p[0] - 2 && gx < p[2] + 2 && gy > p[1] - 2 && gy < p[3] + 2) return null; } }
+      return [A[0], A[1], B[0], B[1]]; }
+    var CAND = []; for (var ry = -90; ry <= 90; ry += 2) for (var rx = -120; rx <= 120; rx += 2) CAND.push([rx, ry]); CAND.sort(function(a, b){ return (a[0]*a[0] + 1.3*a[1]*a[1]) - (b[0]*b[0] + 1.3*b[1]*b[1]); });
+    var vistos = {}; req = req.filter(function(q){ if (vistos[q.id] || idx[q.id] == null) return false; vistos[q.id] = 1; return true; });
+    req.sort(function(a, b){ return idx[a.id] - idx[b.id]; });
+    req.filter(function(q){ return q.fijo; }).forEach(function(q){ puestos.push(caja(q, 0, 0)); res[q.id] = {dx:0, dy:0}; });
+    function costo(b){ var n, k = 0; if (b[0] < 1 || b[1] < 1 || b[2] > S.w - 1 || b[3] > S.h - 1) return 1e9; k = tinta(b[0] - G, b[1] - G, b[2] + G, b[3] + G)*10; for (n = 0; n < puestos.length; n++){ var p = puestos[n]; if (b[0] < p[2] + G && p[0] < b[2] + G && b[1] < p[3] + G && p[1] < b[3] + G) k += 5000; } return k; }
+    req.filter(function(q){ return !q.fijo; }).forEach(function(q){ var n, b, o = null, g = null, mejor = 1e18, kk, ng = !!nog[q.id];
+      for (n = 0; n < CAND.length && !o; n++){ b = caja(q, CAND[n][0], CAND[n][1]); if (libre(b) && (ng || dobj(b, q) <= A2CERCA - 1)) o = CAND[n]; }
+      if (!o && !ng) for (n = 0; n < CAND.length; n++){ b = caja(q, CAND[n][0], CAND[n][1]); if (!libre(b)) continue; var gg = guia(b, q.ox, q.oy, q.r); if (!gg) continue; kk = Math.hypot(gg[2] - gg[0], gg[3] - gg[1]); if (kk < mejor){ mejor = kk; o = CAND[n]; g = gg; } }
+      if (!o){ mejor = 1e18; for (n = 0; n < CAND.length; n++){ kk = costo(caja(q, CAND[n][0], CAND[n][1])) + Math.abs(CAND[n][0]) + Math.abs(CAND[n][1]); if (kk < mejor){ mejor = kk; o = CAND[n]; } } }
+      puestos.push(caja(q, o[0], o[1])); if (g) guias.push(g); res[q.id] = {dx:o[0], dy:o[1], g:g}; });
+    A2C[clave] = res; c.clearRect(0, 0, S.w, S.h); c.fillStyle = S.C.bg; c.fillRect(0, 0, S.w, S.h); }
+  DIB(S, v, clave); }
+/* lo que ha aparecido del paso n (0 a 1); nada se borra después */
+function a2Ap(k, u, n){ return k > n ? 1 : (k === n ? u : 0); }
+function a2Tr(k, u, n, lo, hi){ var z = a2Ap(k, u, n); return z <= lo ? 0 : (z >= hi ? 1 : (z - lo)/(hi - lo)); }
+/* L31 H02 · límites por medio de racionalización. Ayudantes: _txt.js _det.js _lim.js _prop.js _alg2.js (prefijo a2) */
+
+/* Escena 1 (rac-idea): a la izquierda (en teléfono, arriba) el numerador y = √x − 2, el denominador y = x − 4, el conjugado y = √x + 2 y su producto, que cae sobre y = x − 4;
+   a la derecha (en teléfono, abajo) el cociente f(x) = (√x − 2)/(x − 4), con hueco en x = 4, y la función simplificada 1/(√x + 2), que llena el hueco con (4, 1/4). Por pasos */
+OA.scene('rac-idea', (function(){
+  var N = 8, Q = '\\\\&\\qquad ', NOG = {LP:1, LM:1};
+  function nu(x){ return Math.sqrt(x) - 2; } function de(x){ return x - 4; } function co(x){ return Math.sqrt(x) + 2; } function pr(x){ return nu(x)*co(x); } function g(x){ return 1/co(x); }
+  var M1 = A2ANCHO ? lmMarco(0.35, 0.3, 5.6, 5.4, 0, 8.3, -4.4, 5.3) : lmMarco(0.45, 5.0, 5.5, 4.6, 0, 8.3, -4.4, 5.3);
+  var M2 = A2ANCHO ? lmMarco(7.35, 0.3, 5.0, 5.4, 0, 7.2, 0, 0.6) : lmMarco(0.45, 0.25, 5.5, 4.2, 0, 7.2, 0, 0.6);
+  var TL = [1.5, 1.8, 1.9], TR = [2.5, 2.2, 2.1];   /* raíces exactas de los valores de x de la cuenta: x = 2,25; 3,24; 3,61 (izquierda) y 6,25; 4,84; 4,41 (derecha) */
+  var PZ = [['EX1', 'x', 'x', ''], ['EY1', 'y', 'y', ''], ['EX2', 'x', 'x', ''], ['EY2', 'y', 'y', ''], ['Z4', '(4,\\ 0)', '(4, 0)', ''], ['LN', 'y=\\sqrt{x}-2', 'y = √x − 2', 'c-sec'], ['LD', 'y=x-4', 'y = x − 4', 'c-tan'],
+    ['LK', 'y=\\sqrt{x}+2', 'y = √x + 2', 'c-alt'], ['K0', '(0,\\ 2)', '(0, 2)', 'c-alt'],
+    ['LP', 'y=(\\sqrt{x}-2)(\\sqrt{x}+2)', 'y = (√x − 2)(√x + 2)', 'diff'],
+    ['PI', '(x,\\ f(x))', '(x, f(x))', 'c-sec'], ['PD', '(x,\\ f(x))', '(x, f(x))', 'c-tan'],
+    ['G4', '\\left(4,\\ \\tfrac{1}{4}\\right)', '(4, 1/4)', 'diff'], ['H4', '\\text{en }4:\\ \\tfrac{0}{0}', 'en 4: 0/0', ''],
+    ['LF', 'y=\\dfrac{\\sqrt{x}-2}{x-4}', 'y = (√x − 2)/(x − 4)', ''], ['LG', 'y=\\dfrac{1}{\\sqrt{x}+2}', 'y = 1/(√x + 2)', 'c-alt'],
+    ['LM', '\\lim_{x\\to 4}\\dfrac{\\sqrt{x}-2}{x-4}=\\dfrac{1}{4}', 'lím x→4 (√x − 2)/(x − 4) = 1/4', 'diff']];
+  var TXT = [['El numerador (azul) y el denominador (burdeo)', 'valen \\(0\\) en \\(x=4\\): reemplazar da \\(\\tfrac{0}{0}\\).'],
+    ['El cociente existe a los dos lados del \\(4\\),', 'pero en \\(x=4\\) tiene un hueco.'],
+    ['El conjugado \\(\\sqrt{x}+2\\) (verde) parte en \\(2\\)', 'y sube: nunca vale \\(0\\).'],
+    ['Numerador por conjugado (naranjo) cae justo', 'sobre la recta \\(y=x-4\\): es \\(x-4\\).'],
+    ['Simplificada, la función es \\(\\tfrac{1}{\\sqrt{x}+2}\\) (verde):', 'la misma curva, y en \\(4\\) llena el hueco.'],
+    ['Por la izquierda (azul), los valores', 'se acercan a \\(0{,}25\\).'],
+    ['Por la derecha (burdeo), los valores', 'también se acercan a \\(0{,}25\\).'],
+    ['El límite es \\(\\tfrac{1}{4}\\): la altura del hueco,', 'que da la función simplificada.']];
+  /* posición del punto que se acerca, en el paso: se detiene en cada valor de la lista (raíz t; x = t·t) */
+  function rec(L, z){ var tr = [0.15, 0.4, 0.5, 0.75], i; if (z <= tr[0]) return L[0]; if (z <= tr[1]) return L[0] + (L[1] - L[0])*dtSuave((z - tr[0])/(tr[1] - tr[0])); if (z <= tr[2]) return L[1]; if (z <= tr[3]) return L[1] + (L[2] - L[1])*dtSuave((z - tr[2])/(tr[3] - tr[2])); return L[2]; }
+  function vis(L, z){ var n = 1; if (z > 0.4) n = 2; if (z > 0.75) n = 3; return n; }
+  function DIB(S, v, clave){
+    var k = Math.round(v.paso || 1), u = v.u == null ? 1 : v.u, C = S.C, T = a2Etq(S, PZ, clave, NOG), c = S.ctx, mu = C.muted || '#6b6b6b', a, t, z, i, n;
+    function ap(n){ return a2Ap(k, u, n); } function tr(n, lo, hi){ return a2Tr(k, u, n, lo, hi); }
+    /* marcos: ejes */
+    a2Ejes(S, M1, [1, 2, 3, 4, 5, 6, 7, 8], [-4, -3, -2, -1, 1, 2, 3, 4, 5], [4, 6, 8], [-4, -2, 2, 4]);
+    T.L('EX1', M1.gx(8.3), M1.gy(0), 0, 8, 0, {r:6}); T.L('EY1', M1.gx(0), M1.gy(5.3), 0, 8, 0, {r:6});   /* nombre de cada eje, junto a su punta */
+    if (ap(2) > 0.3){ T.L('EX2', M2.gx(7.2), M2.gy(0), 0, 8, 0, {r:6}); T.L('EY2', M2.gx(0), M2.gy(0.6), 0, 8, 0, {r:6}); }
+    a = tr(2, 0, 0.3); if (a > 0){ c.globalAlpha = a; a2Ejes(S, M2, [1, 2, 3, 4, 5, 6, 7], [0.1, 0.2, 0.3, 0.4, 0.5], [2, 4, 6], [0.1, 0.5]); c.globalAlpha = 1; }
+    /* paso 4 (debajo): el producto, segmentado naranjo, sobre la recta */
+    /* paso 1: numerador (curva azul) y denominador (recta burdeo) */
+    t = tr(1, 0, 0.6); if (t > 0){ lmCurva(S, M1, de, 0, 8.3*t, C.tan, 3); lmCurva(S, M1, nu, 0, 8.3*t, C.sec, 3); }
+    /* paso 3: el conjugado (curva verde) */
+    t = tr(3, 0, 0.6); if (t > 0) lmCurva(S, M1, co, 0, 8.3*t, C.alt, 3);
+    t = tr(4, 0, 0.7); if (t > 0) lmCurva(S, M1, pr, 0, 8.3*t, C.rise, 3, [9, 7]);
+    if (ap(1) > 0.6){ lmPunto(S, M1, 4, 0, C.ink, false, 3.6); T.L('Z4', M1.gx(4), M1.gy(0), -50, 0, 0, {r:3.6}); T.L('LN', M1.gx(7.6), M1.gy(nu(7.6)), -50, 0, 0); T.L('LD', M1.gx(6.6), M1.gy(de(6.6)), -50, 0, 0); }
+    if (ap(3) > 0.6){ lmPunto(S, M1, 0, 2, C.alt, false, 3.4); T.L('K0', M1.gx(0), M1.gy(2), -50, 0, 0, {r:3.4}); T.L('LK', M1.gx(3.2), M1.gy(co(3.2)), -50, 0, 0); }
+    if (ap(4) > 0.7) T.L('LP', M1.gx(2.0), M1.gy(de(2.0)), -50, 0, 0);
+    /* paso 2: el cociente f, con hueco en x = 4 */
+    t = tr(2, 0.2, 0.8); if (t > 0){ lmCurva(S, M2, function(x){ return Math.abs(x - 4) < 1e-9 ? NaN : nu(x)/de(x); }, 0, 7.2*t, C.ink, 3); }
+    /* paso 5: la simplificada, segmentada verde, encima, y su punto (4, 1/4) */
+    t = tr(5, 0, 0.6); if (t > 0) lmCurva(S, M2, g, 0, 7.2*t, C.alt, 2.4, [8, 6]);
+    if (ap(2) > 0.8){ T.L('LF', M2.gx(6.9), M2.gy(g(6.9)), -50, 0, 0); T.L('H4', M2.gx(4), M2.gy(0.25), -50, 0, 0, {r:10}); }
+    if (ap(5) > 0.6){ lmSeg(S, M2, 4, 0, 4, 0.25, mu, 1); a2Marca(S, M2, 4, C.rise); T.L('LG', M2.gx(1.3), M2.gy(g(1.3)), -50, 0, 0); }
+    /* pasos 6 y 7: los puntos que se acercan; quedan marcas (círculos chicos sin relleno) en cada valor de la cuenta */
+    function lado(paso, L, col, id){ var z = ap(paso), tt, xx, yy, m; if (z <= 0) return; tt = rec(L, z); xx = tt*tt; yy = g(tt*tt); m = vis(L, z);
+      for (i = 0; i < m; i++){ var xi = L[i]*L[i]; if (Math.abs(xi - xx) > 1e-6 || z >= 1) lmPunto(S, M2, xi, g(xi), col, true, 3.4); }
+      if (z >= 1) lmSeg(S, M2, xx, 0, xx, yy, col, 1, [3, 3]); a2Marca(S, M2, xx, col);   /* la punteada al eje, cuando el punto se detiene */ lmPunto(S, M2, xx, yy, col, false, 3.6);
+      if (z >= 1){ T.L(id, M2.gx(xx), M2.gy(yy), -50, 0, 0, {r:3.6}); lmFlecha(S, M2, L[0]*L[0], 0.035, L[2]*L[2], 0.035, col, 1.6); } }
+    if (A2REC){ lmCurva(S, M2, g, 2.0, 3.4, C.ink, 14); lmCurva(S, M2, g, 4.65, 6.5, C.ink, 14); }   /* solo para ubicar rótulos: el camino de los puntos que se mueven queda libre */
+    lado(6, TL, C.sec, 'PI'); lado(7, TR, C.tan, 'PD');
+    /* el hueco (paso 2) y el punto lleno de la simplificada (paso 5) */
+    if (ap(2) > 0.8 && ap(5) <= 0.6) lmPunto(S, M2, 4, 0.25, C.ink, true, 4.2);
+    if (ap(5) > 0.6){ lmPunto(S, M2, 4, 0.25, C.ink, true, 5.2); lmPunto(S, M2, 4, 0.25, C.rise, false, 3.2); T.L('G4', M2.gx(4), M2.gy(0.25), -50, 0, 0, {r:10}); }
+    /* paso 8: el límite */
+    if (ap(8) > 0.2) prAnillo(S, M2, 4, 0.25, C.rise, 9);
+    if (ap(8) > 0.5) T.L('LM', M2.gx(4.6), M2.gy(0.53), -50, 0, 0);
+    T.fin(); }
+  return {
+    world:A2ANCHO ? {x0:-0.45, x1:12.75, y0:-0.45, y1:5.95} : {x0:-0.55, x1:6.35, y0:-0.45, y1:9.95}, aspect:A2ANCHO ? 6.4/13.2 : 10.4/6.9,
+    aria:'Animación en ocho pasos con dos gráficas. Izquierda (en teléfono, arriba): la curva azul y igual a raíz de x menos 2 y la recta burdeo y igual a x menos 4 pasan las dos por el punto 4 coma 0; la curva verde y igual a raíz de x más 2, el conjugado, parte en 0 coma 2 y nunca vale 0; la curva naranja segmentada, producto del numerador por el conjugado, cae sobre la recta y igual a x menos 4. Derecha (en teléfono, abajo): la curva y igual a raíz de x menos 2 partido por x menos 4, con un hueco en x igual a 4; encima, segmentada verde, la función simplificada 1 partido por raíz de x más 2, que llena el hueco con el punto 4 coma un cuarto; un punto azul se acerca por la izquierda y uno burdeo por la derecha; al final, el límite cuando x tiende a 4 es un cuarto. Bajo la figura, la frase de cada paso y la cuenta numerada, sin borrar lo anterior.',
+    labels:PZ,
+    sliders:[{id:'paso', tex:'\\text{paso}', min:1, max:N, step:1, value:1}],
+    legend:'<span><i class="sw sec"></i> numerador \\(\\sqrt{x}-2\\); izquierda</span><span><i class="sw tan"></i> denominador \\(x-4\\); derecha</span><span><i class="sw alt"></i> conjugado \\(\\sqrt{x}+2\\) y simplificada</span><span><i class="sw rise"></i> producto y límite</span>',
+    anim:{run:60000, hold:3000, still:1, apply:function(p, v){ var t = Math.min(N - 1e-6, p*N); v.q = p; v.paso = 1 + Math.floor(t); v.u = dtSuave((t - Math.floor(t))*1.25); }},
+    onInput:function(v){ v.q = null; v.u = 1; },
+    draw:function(S, v){ a2Dibuja(S, v, {paso:N, u:1}, 'idea', DIB, PZ, NOG); },
+    caption:function(v){ var k = Math.round(v.paso || 1); return 'Paso ' + k + '. ' + TXT[k - 1][0] + ' ' + TXT[k - 1][1]; },
+    readout:function(v){ var k = Math.round(v.paso || 1), R = [
+      '\\text{numerador: }\\sqrt{x}-2' + Q + '\\text{se reemplaza }x=4:\\ \\sqrt{4}-2' + Q + '\\sqrt{4}=2\\text{, porque }2\\cdot 2=4:' + Q + '\\sqrt{4}-2=2-2' + Q + '\\text{resta: }2-2=0' + Q + '\\text{denominador: }x-4' + Q + '\\text{se reemplaza }x=4:\\ 4-4' + Q + '\\text{resta: }4-4=0' + Q + '\\text{queda }\\tfrac{0}{0}\\text{: no es un número}',
+      '\\text{cociente: }f(x)=\\dfrac{\\sqrt{x}-2}{x-4}' + Q + '\\text{raíz: existe si }x\\ge 0' + Q + '\\text{denominador: }x-4\\ne 0' + Q + '\\text{se suma }4\\text{: }x\\ne 4' + Q + '\\text{en }x=4\\text{ no hay punto: hueco}' + Q + '\\text{¿a qué se acerca }f(x)\\text{?}',
+      '\\text{conjugado de }\\sqrt{x}-2:' + Q + '\\sqrt{x}+2\\text{ (cambia el signo)}' + Q + '\\text{la raíz no es negativa: }\\sqrt{x}\\ge 0' + Q + '\\text{se suma }2:\\ \\sqrt{x}+2\\ge 0+2' + Q + '\\text{suma: }0+2=2' + Q + '\\text{entonces }\\sqrt{x}+2\\ge 2\\text{: no es }0',
+      '\\text{numerador por conjugado:}' + Q + '(\\sqrt{x}-2)(\\sqrt{x}+2)' + Q + '\\text{diferencia de cuadrados:}' + Q + '=(\\sqrt{x})^{2}-2^{2}' + Q + '\\text{definición de raíz: }(\\sqrt{x})^{2}=x' + Q + '=x-2^{2}' + Q + '\\text{cuadrado: }2^{2}=2\\cdot 2=4' + Q + '=x-4' + Q + '\\text{la curva naranja cae}' + Q + '\\text{sobre la recta burdeo}',
+      '\\text{se amplifica por el conjugado}' + Q + '\\text{(no es }0\\text{, paso 3):}' + Q + 'f(x)=\\dfrac{(\\sqrt{x}-2)(\\sqrt{x}+2)}{(x-4)(\\sqrt{x}+2)}' + Q + '\\text{arriba, el paso 4:}' + Q + '=\\dfrac{x-4}{(x-4)(\\sqrt{x}+2)}' + Q + '\\text{se simplifica }x-4\\text{ (}x\\ne 4\\text{):}' + Q + '=\\dfrac{1}{\\sqrt{x}+2}' + Q + '\\text{se reemplaza }x=4:\\ \\dfrac{1}{\\sqrt{4}+2}' + Q + '\\sqrt{4}=2:\\ \\dfrac{1}{2+2}' + Q + '\\text{suma: }\\dfrac{1}{4}' + Q + '\\text{en decimal: }\\dfrac{1}{4}=0{,}25',
+      '\\text{izquierda (azul), }x=2{,}25:' + Q + '\\sqrt{2{,}25}=1{,}5\\ \\ (1{,}5\\cdot 1{,}5=2{,}25)' + Q + '\\text{arriba: }1{,}5-2=-0{,}5' + Q + '\\text{abajo: }2{,}25-4=-1{,}75' + Q + '\\text{división: }\\tfrac{-0{,}5}{-1{,}75}\\approx 0{,}286' + Q + '\\text{en }x=3{,}24:\\ \\sqrt{3{,}24}=1{,}8' + Q + '\\text{arriba: }1{,}8-2=-0{,}2' + Q + '\\text{abajo: }3{,}24-4=-0{,}76' + Q + '\\text{división: }\\tfrac{-0{,}2}{-0{,}76}\\approx 0{,}263' + Q + '\\text{en }x=3{,}61:\\ \\sqrt{3{,}61}=1{,}9' + Q + '\\text{arriba: }1{,}9-2=-0{,}1' + Q + '\\text{abajo: }3{,}61-4=-0{,}39' + Q + '\\text{división: }\\tfrac{-0{,}1}{-0{,}39}\\approx 0{,}256',
+      '\\text{derecha (burdeo), }x=6{,}25:' + Q + '\\sqrt{6{,}25}=2{,}5\\ \\ (2{,}5\\cdot 2{,}5=6{,}25)' + Q + '\\text{arriba: }2{,}5-2=0{,}5' + Q + '\\text{abajo: }6{,}25-4=2{,}25' + Q + '\\text{división: }\\tfrac{0{,}5}{2{,}25}\\approx 0{,}222' + Q + '\\text{en }x=4{,}84:\\ \\sqrt{4{,}84}=2{,}2' + Q + '\\text{arriba: }2{,}2-2=0{,}2' + Q + '\\text{abajo: }4{,}84-4=0{,}84' + Q + '\\text{división: }\\tfrac{0{,}2}{0{,}84}\\approx 0{,}238' + Q + '\\text{en }x=4{,}41:\\ \\sqrt{4{,}41}=2{,}1' + Q + '\\text{arriba: }2{,}1-2=0{,}1' + Q + '\\text{abajo: }4{,}41-4=0{,}41' + Q + '\\text{división: }\\tfrac{0{,}1}{0{,}41}\\approx 0{,}244',
+      '\\text{izquierda: }0{,}286;\\ 0{,}263;\\ 0{,}256' + Q + '\\text{derecha: }0{,}222;\\ 0{,}238;\\ 0{,}244' + Q + '\\text{las dos listas se acercan a }0{,}25' + Q + '\\text{(los valores solo lo sugieren)}' + Q + '\\text{funciones iguales si }x\\ne 4:' + Q + '\\lim_{x\\to 4}f(x)=\\lim_{x\\to 4}\\dfrac{1}{\\sqrt{x}+2}' + Q + '\\text{límite de la raíz y del cociente:}' + Q + '=\\dfrac{1}{\\sqrt{4}+2}' + Q + '\\sqrt{4}=2:\\ =\\dfrac{1}{2+2}' + Q + '\\text{suma: }=\\dfrac{1}{4}' + Q + '\\text{(demostración: recuadros de abajo)}']; return dtPasos(R.slice(0, k)); }
+  };
+})());
+
+/* Escena 2 (rac-cuad): la diferencia de cuadrados en una figura. Cuadrado de lado p; se saca el cuadrado de lado q de su esquina; lo que queda se corta en dos rectángulos
+   y el de la izquierda gira un cuarto de vuelta y se pega a la derecha: queda un rectángulo de lados p + q y p − q, con la misma área p² − q². El hueco del trozo movido queda dibujado. Por pasos */
+OA.scene('rac-cuad', (function(){
+  var N = 5, Q = '\\\\&\\qquad ', P = 3.2, QQ = 2, D = P - QQ, NOG = {AQ:1, AL:1, F1:1, F2:1, F3:1, F4:1};
+  var PZ = [['CP1', 'p', 'p', ''], ['CP2', 'p', 'p', ''], ['CQ1', 'q', 'q', 'c-sec'], ['CQ2', 'q', 'q', 'c-sec'], ['AQ', 'q^{2}', 'q²', 'c-sec'], ['AL', 'p^{2}-q^{2}', 'p² − q²', 'c-alt'],
+    ['CR1', 'p-q', 'p − q', 'c-alt'], ['CR2', 'p-q', 'p − q', 'c-alt'], ['CQ3', 'q', 'q', 'c-sec'], ['CS', 'p+q', 'p + q', 'diff'], ['CR3', 'p-q', 'p − q', 'c-alt'],
+    ['F1', '\\text{cuadrado grande: }p^{2}', 'cuadrado grande: p²', ''], ['F2', '\\text{se saca: }q^{2}', 'se saca: q²', 'c-sec'], ['F3', '\\text{queda: }p^{2}-q^{2}', 'queda: p² − q²', 'c-alt'],
+    ['F4', '(p+q)(p-q)=p^{2}-q^{2}', '(p + q)(p − q) = p² − q²', 'diff']];
+  var TXT = [['Un cuadrado de lado \\(p\\): su área es \\(p\\cdot p=p^{2}\\).', ''],
+    ['Se saca el cuadrado de lado \\(q\\) de la esquina:', 'queda una figura en L, de área \\(p^{2}-q^{2}\\).'],
+    ['La L se corta en dos rectángulos: el de abajo', 'mide \\(p\\) por \\(p-q\\); el otro, \\(p-q\\) por \\(q\\).'],
+    ['El de la izquierda gira un cuarto de vuelta', 'y se pega a la derecha; su hueco queda marcado.'],
+    ['Queda un rectángulo de \\(p+q\\) por \\(p-q\\),', 'con la misma área: \\((p+q)(p-q)=p^{2}-q^{2}\\).']];
+  /* cota: trazo fino con flecha en los dos extremos y marcas en los bordes */
+  function cota(S, x1, y1, x2, y2, col){ var mx = (x1 + x2)/2, my = (y1 + y2)/2, c = S.ctx; dtFlecha(S, mx, my, x1, y1, col, 1); dtFlecha(S, mx, my, x2, y2, col, 1); }
+  function caja(S, x0, y0, x1, y1, col, fill, dash, w){ var c = S.ctx; if (fill && !A2REC) S.poly([[x0, y0], [x1, y0], [x1, y1], [x0, y1]], {fill:fill, alpha:0.22}); c.strokeStyle = col; c.lineWidth = w || 2; c.setLineDash(dash || []); c.strokeRect(S.X(x0), S.Y(y1), S.X(x1) - S.X(x0), S.Y(y0) - S.Y(y1)); c.setLineDash([]); }
+  function DIB(S, v, clave){
+    var k = Math.round(v.paso || 1), u = v.u == null ? 1 : v.u, C = S.C, T = a2Etq(S, PZ, clave, NOG), c = S.ctx, a, t, i;
+    function ap(n){ return a2Ap(k, u, n); } function tr(n, lo, hi){ return a2Tr(k, u, n, lo, hi); }
+    var g = A2ANCHO ? 0.75 : 0.9;   /* separación de las cotas */
+    /* paso 1: el cuadrado grande, con sus cotas p */
+    a = tr(1, 0, 0.5); if (a > 0){ c.globalAlpha = a; caja(S, 0, 0, P, P, C.ink, null, null, 2); c.globalAlpha = 1; }
+    if (ap(1) > 0.5){ cota(S, 0, -g, P, -g, C.ink); T.L('CP1', P/2, -g, -50, 0, 0, {seg:[0, -g, P, -g]}); cota(S, -g, 0, -g, P, C.ink); T.L('CP2', -g, P/2, -50, 0, 0, {seg:[-g, 0, -g, P]}); }
+    /* paso 2: el cuadrado chico de la esquina (se saca: queda su hueco, con trazos) y la L */
+    a = tr(2, 0, 0.5);
+    if (a > 0){ c.globalAlpha = a; if (!A2REC){ if (ap(4) > 0) S.poly([[0, 0], [P, 0], [P, D], [0, D]], {fill:C.alt, alpha:0.18}); else S.poly([[0, 0], [P, 0], [P, D], [D, D], [D, P], [0, P]], {fill:C.alt, alpha:0.18}); } caja(S, D, D, P, P, C.sec, null, [6, 4], 1.6); c.globalAlpha = 1; }
+    if (ap(2) > 0.5){ cota(S, D, P + g, P, P + g, C.sec); T.L('CQ1', D + QQ/2, P + g, -50, 0, 0, {seg:[D, P + g, P, P + g]}); cota(S, P + g, D, P + g, P, C.sec); T.L('CQ2', P + g, D + QQ/2, -50, 0, 0, {seg:[P + g, D, P + g, P]});
+      T.L('AQ', P - 0.45, P - 0.45, -50, 0, 0); T.L('AL', 0.75, D/2, -50, 0, 0); }   /* fuera del camino del trozo que gira (paso 4) */
+    /* paso 3: el corte (línea burdeo segmentada) y las cotas p − q */
+    a = tr(3, 0, 0.5); if (a > 0){ c.strokeStyle = C.tan; c.lineWidth = 2; c.setLineDash([7, 5]); c.beginPath(); c.moveTo(S.X(0), S.Y(D)); c.lineTo(S.X(D*a), S.Y(D)); c.stroke(); c.setLineDash([]); }
+    if (ap(3) > 0.5){ cota(S, 0, P + g, D, P + g, C.alt); T.L('CR1', D/2, P + g, -50, 0, 0, {seg:[0, P + g, D, P + g]}); cota(S, -2*g, 0, -2*g, D, C.alt); T.L('CR2', -2*g, D/2, -50, 0, 0, {seg:[-2*g, 0, -2*g, D]}); }
+    /* paso 4: el rectángulo de la izquierda (p − q por q) gira un cuarto de vuelta (en el sentido de los punteros del reloj) y se pega a la derecha del de abajo */
+    t = tr(4, 0.1, 0.9);
+    if (ap(4) > 0){ caja(S, 0, D, D, P, C.alt, null, [3, 3], 1.2);   /* su hueco */
+      var cx = D/2 + (P + QQ/2 - D/2)*t, cy = (D + QQ/2) + (D/2 - D - QQ/2)*t, th = -Math.PI/2*t, hw = D/2, hh = QQ/2, pts = [];
+      [[-hw, -hh], [hw, -hh], [hw, hh], [-hw, hh]].forEach(function(q){ pts.push([cx + q[0]*Math.cos(th) - q[1]*Math.sin(th), cy + q[0]*Math.sin(th) + q[1]*Math.cos(th)]); });
+      S.poly(pts, A2REC ? {color:C.alt, width:2} : {fill:C.alt, alpha:0.3, color:C.alt, width:2}); }
+    /* paso 5: el rectángulo largo, con sus cotas p + q y p − q */
+    if (ap(5) > 0.3){ caja(S, 0, 0, P + QQ, D, C.rise, null, null, 2.6); cota(S, P, -g, P + QQ, -g, C.sec); T.L('CQ3', P + QQ/2, -g, -50, 0, 0, {seg:[P, -g, P + QQ, -g]}); cota(S, 0, -2*g, P + QQ, -2*g, C.rise); T.L('CS', (P + QQ)/2, -2*g, -50, 0, 0, {seg:[0, -2*g, P + QQ, -2*g]});
+      cota(S, P + QQ + g, 0, P + QQ + g, D, C.alt); T.L('CR3', P + QQ + g, D/2, -50, 0, 0, {seg:[P + QQ + g, 0, P + QQ + g, D]}); }
+    /* la lista de lo obtenido: a la derecha (pantalla ancha) o arriba (teléfono) */
+    var xl = A2ANCHO ? 6.4 : -1.2, yl = A2ANCHO ? 3.5 : 6.6, dl = A2ANCHO ? 0.62 : 0.62;
+    if (ap(1) > 0.5) T.L('F1', xl, yl, 0, 0, 0); if (ap(2) > 0.5) T.L('F2', xl, yl - dl, 0, 0, 0); if (ap(2) > 0.7) T.L('F3', xl, yl - 2*dl, 0, 0, 0); if (ap(5) > 0.6) T.L('F4', xl, yl - 3*dl, 0, 0, 0);
+    T.fin(); }
+  return {
+    world:A2ANCHO ? {x0:-2.75, x1:10.9, y0:-2.25, y1:4.75} : {x0:-3.0, x1:6.4, y0:-2.6, y1:7.4}, aspect:A2ANCHO ? 7.0/13.65 : 10.0/9.4,
+    aria:'Animación en cinco pasos. Uno: un cuadrado de lado p, con sus cotas p; su área es p al cuadrado. Dos: de su esquina de arriba a la derecha se saca un cuadrado de lado q, que queda dibujado con trazos azules; queda una figura en L de área p al cuadrado menos q al cuadrado. Tres: una línea de corte separa la L en dos rectángulos: el de abajo mide p por p menos q y el de la izquierda mide p menos q por q. Cuatro: el rectángulo de la izquierda gira un cuarto de vuelta y se pega a la derecha del de abajo; su hueco queda marcado. Cinco: se forma un rectángulo de lados p más q y p menos q, con la misma área: p más q por p menos q es igual a p al cuadrado menos q al cuadrado.',
+    labels:PZ,
+    sliders:[{id:'paso', tex:'\\text{paso}', min:1, max:N, step:1, value:1}],
+    legend:'<span><i class="sw sec"></i> el cuadrado de lado \\(q\\)</span><span><i class="sw alt"></i> la figura en L y sus partes</span><span><i class="sw rise"></i> el rectángulo \\(p+q\\) por \\(p-q\\)</span>',
+    anim:{run:40000, hold:3000, still:1, apply:function(p, v){ var t = Math.min(N - 1e-6, p*N); v.q = p; v.paso = 1 + Math.floor(t); v.u = dtSuave((t - Math.floor(t))*1.25); }},
+    onInput:function(v){ v.q = null; v.u = 1; },
+    draw:function(S, v){ a2Dibuja(S, v, {paso:N, u:1}, 'cuad', DIB, PZ, NOG); },
+    caption:function(v){ var k = Math.round(v.paso || 1); return 'Paso ' + k + '. ' + TXT[k - 1][0] + (TXT[k - 1][1] ? ' ' + TXT[k - 1][1] : ''); },
+    readout:function(v){ var k = Math.round(v.paso || 1), R = [
+      '\\text{cuadrado de lado }p' + Q + '\\text{área: lado por lado}' + Q + 'p\\cdot p=p^{2}' + Q + '\\text{con }p=3:\\ 3\\cdot 3=9',
+      '\\text{se saca el cuadrado de lado }q' + Q + '\\text{área: }q\\cdot q=q^{2}' + Q + '\\text{con }q=2:\\ 2\\cdot 2=4' + Q + '\\text{queda la L: }p^{2}-q^{2}' + Q + '\\text{con números: }9-4=5',
+      '\\text{la L, en dos rectángulos:}' + Q + '\\text{abajo: }p\\text{ por }p-q' + Q + '\\text{izquierda: }p-q\\text{ por }q' + Q + '\\text{con números: }3-2=1' + Q + '\\text{abajo: }3\\cdot 1=3' + Q + '\\text{izquierda: }1\\cdot 2=2' + Q + '\\text{suma: }3+2=5',
+      '\\text{el de la izquierda gira}' + Q + '\\text{un cuarto de vuelta:}' + Q + '\\text{ahora mide }q\\text{ por }p-q' + Q + '\\text{se pega a la derecha}' + Q + '\\text{(moverlo no cambia su área)}',
+      '\\text{base: }p+q\\text{; altura: }p-q' + Q + '\\text{área: base por altura}' + Q + '(p+q)(p-q)' + Q + '\\text{es la misma área de la L:}' + Q + '(p+q)(p-q)=p^{2}-q^{2}' + Q + '\\text{con números: }(3+2)(3-2)' + Q + '\\text{suma y resta: }5\\cdot 1' + Q + '\\text{producto: }5\\cdot 1=5' + Q + '\\text{y la L: }9-4=5' + Q + '\\text{(la figura pide }p\\gt q\\gt 0\\text{;}' + Q + '\\text{el álgebra vale siempre)}']; return dtPasos(R.slice(0, k)); }
+  };
+})());
+
+/* Escena 3 (rac-vivo, número ↔ figura): f(x) = (x − 9)/(√x − 3), raíz en el denominador. Su gráfica es la curva y = √x + 3 sin el punto de x = 9 (hueco).
+   Un punto se acerca a 9 por la izquierda (azul) y por la derecha (burdeo), en valores con raíz exacta; el deslizador «x» elige uno de los nueve valores. Por pasos */
+OA.scene('rac-vivo', (function(){
+  var N = 5, Q = '\\\\&\\qquad ', NOG = {LM:1};
+  var TT = [2.5, 2.8, 2.9, 2.95, 3, 3.1, 3.2, 3.3, 3.5];   /* raíces exactas: x = t·t */
+  var M = A2ANCHO ? lmMarco(0, 0, 13, 6.6, 0, 13, 0, 7.4) : lmMarco(0, 0, 13, 13.4, 0, 13, 0, 7.4);
+  function fx(x){ return Math.sqrt(x) + 3; }
+  function X(i){ return Math.round(TT[i]*TT[i]*1e6)/1e6; }
+  /* orden de ubicación: primero el hueco y su punto, que no se mueven (en la medición no se dibujan las punteadas del punto elegido, para que no cambien de lugar con el deslizador); después el punto elegido */
+  var PZ = [['EX', 'x', 'x', ''], ['EY', 'y', 'y', ''], ['P9', '(9;\\ 6)', '(9; 6)', 'diff'], ['LF', 'y=\\dfrac{x-9}{\\sqrt{x}-3}\\ \\ (\\text{en }9:\\ \\tfrac{0}{0})', 'y = (x − 9)/(√x − 3) (en 9: 0/0)', ''], ['LG', 'y=\\sqrt{x}+3', 'y = √x + 3', 'c-alt']];
+  TT.forEach(function(t, i){ if (i !== 4) PZ.push(['V' + i, '(' + lmN(X(i), 4) + ';\\ ' + lmN(t + 3, 2) + ')', '(' + lmT(X(i), 4) + '; ' + lmT(t + 3, 2) + ')', i < 4 ? 'c-sec' : 'c-tan']); });
+  PZ.push(['LM', '\\lim_{x\\to 9}\\dfrac{x-9}{\\sqrt{x}-3}=6', 'lím x→9 (x − 9)/(√x − 3) = 6', 'diff']);
+  var TXT = [['La curva del cociente: en \\(x=9\\) reemplazar', 'da \\(\\tfrac{0}{0}\\), y ahí tiene un hueco.'],
+    ['Con el conjugado del denominador queda \\(\\sqrt{x}+3\\)', '(verde): la misma curva, que llena el hueco.'],
+    ['Un punto azul se acerca a \\(9\\) por la izquierda:', 'su altura se acerca a \\(6\\).'],
+    ['Un punto burdeo se acerca a \\(9\\) por la derecha:', 'su altura también se acerca a \\(6\\).'],
+    ['En \\(x=9\\) el cociente no existe, pero el límite', 'existe: es \\(6\\), la altura del hueco.']];
+  /* el deslizador «x» va por los nueve valores (índice 0 a 8); en la animación se mueve sin saltos y se detiene en cada uno */
+  function seg(z, a, b){ var tr = [0.12, 0.3, 0.4, 0.58, 0.68, 0.86], L = [a, a + (b - a)/3, a + 2*(b - a)/3, b], i; if (z <= tr[0]) return L[0]; for (i = 0; i < 3; i++){ if (z <= tr[2*i + 1]) return L[i] + (L[i + 1] - L[i])*dtSuave((z - tr[2*i])/(tr[2*i + 1] - tr[2*i])); if (i < 2 && z <= tr[2*i + 2]) return L[i + 1]; } return L[3]; }
+  function DIB(S, v, clave){
+    var k = Math.round(v.paso || 1), u = v.u == null ? 1 : v.u, C = S.C, T = a2Etq(S, PZ, clave, NOG), c = S.ctx, mu = C.muted || '#6b6b6b', a, t, i, ps = v.pos == null ? 0 : v.pos, pi = Math.round(ps), quieto = Math.abs(ps - pi) < 0.02;
+    function ap(n){ return a2Ap(k, u, n); } function tr(n, lo, hi){ return a2Tr(k, u, n, lo, hi); }
+    a2Ejes(S, M, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], [1, 2, 3, 4, 5, 6, 7], [3, 6, 12], [1, 2, 3, 4, 5, 7]);
+    T.L('EX', M.gx(13), M.gy(0), 0, 8, 0, {r:6}); T.L('EY', M.gx(0), M.gy(7.4), 0, 8, 0, {r:6});
+    /* paso 1: la curva del cociente, con hueco en 9 */
+    t = tr(1, 0, 0.6); if (t > 0) lmCurva(S, M, function(x){ return Math.abs(x - 9) < 1e-9 ? NaN : (x - 9)/(Math.sqrt(x) - 3); }, 0, 13*t, C.ink, 3);
+    /* paso 2: la simplificada, segmentada verde, y su punto (9; 6) */
+    t = tr(2, 0, 0.6); if (t > 0) lmCurva(S, M, fx, 0, 13*t, C.alt, 2.4, [8, 6]);
+    if (ap(1) > 0.6){ T.L('LF', M.gx(3.5), M.gy(fx(3.5)), -50, 0, 0, {seg:[M.gx(2), M.gy(fx(2)), M.gx(5.5), M.gy(fx(5.5))]}); }   /* nombra la curva: su trazo entre 2 y 5,5 (casi recto) */
+    if (ap(2) > 0.6){ lmSeg(S, M, 9, 0, 9, 6, mu, 1); a2Marca(S, M, 9, C.rise); c.strokeStyle = C.rise; c.lineWidth = 1.6; c.beginPath(); c.moveTo(S.X(M.gx(0)) - 5, S.Y(M.gy(6))); c.lineTo(S.X(M.gx(0)) + 5, S.Y(M.gy(6))); c.stroke(); a2Tx(S, '9', S.X(M.gx(9)), S.Y(M.gy(0)) + a2Fs(S)*0.5 + 6, C.rise); a2Tx(S, '6', S.X(M.gx(0)) - 7, S.Y(M.gy(6)), C.rise, 'right'); T.L('LG', M.gx(1.2), M.gy(fx(1.2)), -50, 0, 0); }
+    /* pasos 3 y 4: el punto que se acerca, con marcas en los valores ya recorridos */
+    function marca(i, col){ lmPunto(S, M, X(i), TT[i] + 3, col, true, 3.4); }
+    if (ap(3) > 0){ for (i = 0; i < 4; i++) if (k > 3 || i <= ps + 1e-6) marca(i, C.sec); }
+    if (ap(4) > 0){ for (i = 5; i < 9; i++) if (k > 4 || i >= ps - 1e-6) marca(i, C.tan); }
+    if (k >= 3){ var tt = ps <= 4 ? TT[Math.floor(ps)] + (TT[Math.min(8, Math.floor(ps) + 1)] - TT[Math.floor(ps)])*(ps - Math.floor(ps)) : TT[Math.floor(ps)] + (TT[Math.min(8, Math.floor(ps) + 1)] - TT[Math.floor(ps)])*(ps - Math.floor(ps)), xx = tt*tt, yy = tt + 3, col = ps < 3.999 ? C.sec : (ps > 4.001 ? C.tan : C.rise);
+      if (!(quieto && pi === 4)){ if (!A2REC) lmSeg(S, M, xx, 0, xx, yy, col, 1, [3, 3]);   /* punteada al eje x; la altura se lee en el rótulo del punto */ a2Marca(S, M, xx, col); lmPunto(S, M, xx, yy, col, false, 3.6); if (quieto) T.L('V' + pi, M.gx(xx), M.gy(yy), -50, 0, 0, {r:3.6}); } }
+    /* en la medición se dibujan las ocho punteadas posibles del punto elegido: así ningún rótulo queda donde pasará una, y los rótulos fijos no cambian de lugar con el deslizador */
+    if (A2REC) for (i = 0; i < 9; i++) if (i !== 4) lmSeg(S, M, X(i), 0, X(i), TT[i] + 3, C.ink, 1, 0);
+    /* el hueco (paso 1) y el punto lleno de la simplificada (paso 2) */
+    if (ap(1) > 0.6 && ap(2) <= 0.6) lmPunto(S, M, 9, 6, C.ink, true, 4.2);
+    if (ap(2) > 0.6){ lmPunto(S, M, 9, 6, C.ink, true, 5.2); lmPunto(S, M, 9, 6, C.rise, false, 3.2); T.L('P9', M.gx(9), M.gy(6), -50, 0, 0, {r:10}); }
+    if (ap(5) > 0.2) prAnillo(S, M, 9, 6, C.rise, 9);
+    if (ap(5) > 0.5) T.L('LM', M.gx(5.2), M.gy(2.0), -50, 0, 0);
+    T.fin(); }
+  function cuenta(i){ var t = TT[i], x = X(i), xs = lmN(x, 4), ts = lmN(t, 2), nn = Math.round((x - 9)*1e6)/1e6, dd = Math.round((t - 3)*100)/100, fs = lmN(t + 3, 2);
+    if (i === 4) return ['\\text{caso límite: }x=9' + Q + '\\text{arriba: }9-9=0' + Q + '\\sqrt{9}=3\\text{, porque }3\\cdot 3=9' + Q + '\\text{abajo: }3-3=0' + Q + '\\text{queda }\\tfrac{0}{0}\\text{: el cociente no existe}' + Q + '\\text{simplificada: }\\sqrt{9}+3=3+3' + Q + '\\text{suma: }3+3=6'];
+    return ['\\text{elegido: }x=' + xs + Q + '\\sqrt{' + xs + '}=' + ts + '\\ \\ (' + ts + '\\cdot ' + ts + '=' + xs + ')' + Q + '\\text{arriba: }' + xs + '-9=' + lmN(nn, 4) + Q + '\\text{abajo: }' + ts + '-3=' + lmN(dd, 2) + Q + '\\text{división: }\\dfrac{' + lmN(nn, 4) + '}{' + lmN(dd, 2) + '}=' + fs + Q + '\\text{simplificada: }' + ts + '+3=' + fs + Q + '\\text{distancia a }6:\\ ' + (t < 3 ? '6-' + fs : fs + '-6') + '=' + lmN(Math.abs(t - 3), 2)]; }
+  return {
+    world:A2ANCHO ? {x0:-0.9, x1:13.9, y0:-0.75, y1:7.05} : {x0:-1.3, x1:13.9, y0:-0.9, y1:13.9}, aspect:A2ANCHO ? 7.8/14.8 : 14.8/15.2,
+    aria:'Animación en cinco pasos y un deslizador. Uno: la curva y igual a x menos 9 partido por raíz de x menos 3, con un hueco en x igual a 9, porque ahí reemplazar da 0 partido por 0. Dos: encima, segmentada verde, la función simplificada y igual a raíz de x más 3, que llena el hueco con el punto 9 punto y coma 6. Tres: un punto azul se acerca a 9 por la izquierda, en x igual a 6,25; 7,84; 8,41 y 8,7025; su altura se acerca a 6. Cuatro: un punto burdeo se acerca por la derecha, en x igual a 12,25; 10,89; 10,24 y 9,61. Cinco: el límite cuando x tiende a 9 es 6. El deslizador x elige uno de los nueve valores, y la cuenta de abajo hace la división para ese valor.',
+    labels:PZ,
+    sliders:[{id:'paso', tex:'\\text{paso}', min:1, max:N, step:1, value:1}, {id:'pos', tex:'x', min:0, max:8, step:1, value:0}],
+    legend:'<span><i class="sw alt"></i> la simplificada \\(\\sqrt{x}+3\\)</span><span><i class="sw sec"></i> desde la izquierda</span><span><i class="sw tan"></i> desde la derecha</span><span><i class="sw rise"></i> el punto \\((9;\\ 6)\\) y el límite</span>',
+    anim:{run:56000, hold:3000, still:1, apply:function(p, v){ var t = Math.min(N - 1e-6, p*N), k = 1 + Math.floor(t), z = dtSuave(Math.min(1, (t - Math.floor(t))*1.15)); v.q = p; v.paso = k; v.u = dtSuave((t - Math.floor(t))*1.25);
+      v.pos = k < 3 ? 0 : (k === 3 ? seg(z, 0, 3) : (k === 4 ? seg(z, 8, 5) : 5 - dtSuave(Math.min(1, z*2.5)))); }},
+    onInput:function(v){ v.q = null; v.u = 1; },
+    draw:function(S, v){ a2Dibuja(S, v, {paso:N, u:1, pos:Math.round(v.pos || 0)}, 'vivo' + Math.round(v.pos || 0), DIB, PZ, NOG); },
+    caption:function(v){ var k = Math.round(v.paso || 1); return 'Paso ' + k + '. ' + TXT[k - 1][0] + ' ' + TXT[k - 1][1]; },
+    readout:function(v){ var k = Math.round(v.paso || 1), ps = v.pos == null ? 0 : v.pos, R = [
+      'f(x)=\\dfrac{x-9}{\\sqrt{x}-3}' + Q + '\\text{raíz: existe si }x\\ge 0' + Q + '\\text{abajo: }\\sqrt{x}-3\\ne 0\\text{, o sea }x\\ne 9' + Q + '\\text{en }x=9\\text{, arriba: }9-9=0' + Q + '\\sqrt{9}=3\\text{, porque }3\\cdot 3=9' + Q + '\\text{abajo: }3-3=0' + Q + '\\text{queda }\\tfrac{0}{0}',
+      '\\text{conjugado del denominador:}' + Q + '\\sqrt{x}+3\\ge 3\\text{: no es }0' + Q + '\\text{se amplifica por él:}' + Q + 'f(x)=\\dfrac{(x-9)(\\sqrt{x}+3)}{(\\sqrt{x}-3)(\\sqrt{x}+3)}' + Q + '\\text{abajo, diferencia de cuadrados:}' + Q + '=\\dfrac{(x-9)(\\sqrt{x}+3)}{x-9}' + Q + '\\text{se simplifica }x-9\\text{ (}x\\ne 9\\text{):}' + Q + '=\\sqrt{x}+3',
+      '\\text{por la izquierda, }x\\text{:}' + Q + '6{,}25;\\ 7{,}84;\\ 8{,}41;\\ 8{,}7025' + Q + '\\text{alturas: }5{,}5;\\ 5{,}8;\\ 5{,}9;\\ 5{,}95' + Q + '\\text{(cada cuenta: mueve }x\\text{ y mira abajo)}',
+      '\\text{por la derecha, }x\\text{:}' + Q + '12{,}25;\\ 10{,}89;\\ 10{,}24;\\ 9{,}61' + Q + '\\text{alturas: }6{,}5;\\ 6{,}3;\\ 6{,}2;\\ 6{,}1' + Q + '\\text{las dos listas se acercan a }6',
+      '\\text{funciones iguales si }x\\ne 9:' + Q + '\\lim_{x\\to 9}f(x)=\\lim_{x\\to 9}(\\sqrt{x}+3)' + Q + '\\text{límite de la raíz y de la suma:}' + Q + '=\\sqrt{9}+3' + Q + '\\sqrt{9}=3:\\ =3+3' + Q + '\\text{suma: }=6' + Q + '\\text{en }x=9\\text{ el cociente no existe,}' + Q + '\\text{pero el límite sí: es }6'];
+      var out = dtPasos(R.slice(0, k)); if (k >= 3 && Math.abs(ps - Math.round(ps)) < 0.02) out.push(['', '\\begin{aligned}&' + cuenta(Math.round(ps))[0] + '\\end{aligned}']); return out; }
+  };
+})());

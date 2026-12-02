@@ -1,0 +1,366 @@
+<!--file:H01_limites_de_funciones_trigonometricas_por_identidades_trigonometricas.html-->
+<!--title:Límites de funciones trigonométricas por identidades trigonométricas-->
+<!--id:lim-trig-ident-->
+<!--tab:H01 Límites de funciones trigonométricas por identidades trigonométricas-->
+<article class="sheet" id="lim-trig-ident" data-hoja="L31 H01">
+<style>
+/* regla H17: cada gráfico a todo el ancho de la hoja, con letra de 15 px (13 px en teléfono); la frase del paso y la cuenta numerada van debajo, fuera del lienzo */
+#lim-trig-ident .stage[data-scene^="alg-"]{margin-left:-15px;margin-right:-15px;padding:0 0 10px;gap:10px}
+#lim-trig-ident .stage[data-scene^="alg-"] .plot{max-width:none}
+#lim-trig-ident .stage[data-scene^="alg-"] .lab{font-size:.94rem}
+#lim-trig-ident .stage[data-scene^="alg-"]>:not(.plot){margin-left:12px;margin-right:12px}
+@media (max-width:599px){#lim-trig-ident .stage[data-scene^="alg-"] .lab{font-size:.82rem}}
+@media (max-width:599px){#lim-trig-ident .prop:has(.stage[data-scene^="alg-"]),#lim-trig-ident .prop:has(.stage[data-scene^="alg-"])>.body{overflow:visible}#lim-trig-ident .prop .stage[data-scene^="alg-"]{margin-left:-31px;margin-right:-31px;border-radius:0}}
+</style>
+<header>
+  <section>
+    <ol class="route" aria-label="Ruta de selección en oscaracademy.org">
+      <li>Cursos</li>
+      <li>Cálculo diferencial 1ª parte</li>
+      <li>Límites por manejo algebraico</li>
+      <li><b>Límites de funciones trigonométricas por identidades trigonométricas</b></li>
+    </ol>
+    <h1>Límites de funciones trigonométricas por identidades trigonométricas</h1>
+    <p class="lede">En la hoja «Límites de funciones trigonométricas» se vio que el seno y el coseno tienen límite en todo lugar \(a\) y que ese límite se calcula reemplazando \(x\) por \(a\) (<b>sustitución directa</b>). Aquí se estudian cocientes (divisiones) de funciones trigonométricas en los que la sustitución directa da \(\dfrac{0}{0}\) (se lee «cero partido por cero»), que <b>no es un número</b>. El camino: una <b>identidad trigonométrica</b> (una igualdad entre expresiones con seno y coseno que vale para todo ángulo donde las dos están definidas) deja a la vista, arriba y abajo, el mismo factor que vale \(0\) en \(a\); se simplifica ese factor, que no vale \(0\) cuando \(x\) está cerca de \(a\) sin ser \(a\); y recién entonces se reemplaza. Por ejemplo:
+    \[\lim_{x\to 0}\dfrac{\operatorname{sen}^{2}x}{1-\cos x}=\lim_{x\to 0}(1+\cos x)=2\]
+    Cómo se lee: \(\lim_{x\to 0}\) se lee «límite cuando \(x\) tiende a \(0\)» (la flecha \(\to\) se lee «tiende a»: \(x\) se acerca a \(0\) sin llegar a él); \(\operatorname{sen}x\) es «seno de \(x\)» y \(\cos x\), «coseno de \(x\)»; \(\operatorname{sen}^{2}x\) se lee «seno al cuadrado de \(x\)» y es \((\operatorname{sen}x)^{2}=\operatorname{sen}x\cdot\operatorname{sen}x\) (el punto \(\cdot\) es el signo de multiplicar). La igualdad completa se lee «el límite de seno al cuadrado de \(x\) partido por uno menos coseno de \(x\), cuando \(x\) tiende a \(0\), es igual al límite de uno más coseno de \(x\), que es \(2\)». De dónde sale cada paso está en los recuadros que siguen a la animación.</p>
+  </section>
+</header>
+
+<section>
+  <h2>La idea, en una animación</h2>
+  <p>La función es \(f(x)=\dfrac{\operatorname{sen}^{2}x}{1-\cos x}\) (\(f(x)\) se lee «f de \(x\)»: el valor de la función \(f\) en \(x\)). En esta hoja \(x\) es siempre un ángulo medido en radianes, como en la hoja anterior. Su <b>numerador</b> (lo de arriba) es \(\operatorname{sen}^{2}x\) y su <b>denominador</b> (lo de abajo) es \(1-\cos x\). Al reemplazar \(x\) por \(0\), los dos valen \(0\): la función no está definida en \(0\), y su gráfica tiene ahí un <b>hueco</b> (un punto que falta). La pregunta es a qué se acercan sus valores cuando \(x\) se acerca a \(0\).</p>
+  <p><b>Qué muestra la animación:</b> cuando arriba y abajo valen \(0\), una identidad deja a la vista el factor que vale \(0\); al simplificarlo queda otra función, igual a la primera salvo en el hueco, y su valor en \(0\) es el límite. Pregunta: ¿a qué se acerca \(f(x)\) cuando \(x\) tiende a \(0\)? El lienzo lleva solo el dibujo: la frase de cada paso y la cuenta numerada, que se va acumulando, quedan escritas debajo.</p>
+  <p><b>Cómo leerla:</b></p>
+  <ol class="steps">
+    <li><b>Mira primero los ejes:</b> en el eje horizontal va el ángulo \(x\), en radianes (los números \(-3\), \(-2\), \(-1\), \(1\), \(2\), \(3\); en el teléfono, de \(-2\) a \(2\); el signo \(-\) delante de un número se lee «menos» y marca que está a la izquierda del \(0\)); en el vertical va la altura \(y\) de cada curva.</li>
+    <li><b>Pasos 1 y 2, numerador y denominador:</b> la curva azul es \(y=\operatorname{sen}^{2}x\) y la verde es \(y=1-\cos x\). Las dos pasan por el origen \((0,\ 0)\) (el punto donde se cruzan los ejes), marcado con un anillo negro y el rótulo \(\dfrac{0}{0}\): en \(x=0\) arriba y abajo valen \(0\).</li>
+    <li><b>Pasos 3 y 4, el cociente:</b> la curva burdeo es \(y=f(x)\): en cada \(x\), su altura es la azul dividida por la verde. En la vertical de \(x=1\), el trazo azul mide la altura del numerador y el verde, la del denominador; el rótulo del punto burdeo es la división de la primera por la segunda, \(\dfrac{0{,}71}{0{,}46}\approx 1{,}54\) (de dónde sale cada número está en la cuenta de abajo). En \(x=0\) la curva burdeo tiene un hueco, rotulado: el círculo sin relleno en \((0,\ 2)\).</li>
+    <li><b>Paso 5, la identidad:</b> la curva naranja segmentada es \(y=1+\cos x\). Va justo encima de la burdeo: las dos son la misma curva, salvo que la naranja sí tiene su punto en \(x=0\).</li>
+    <li><b>Pasos 6 y 7, el límite:</b> dos puntos negros recorren la curva burdeo hacia \(x=0\), uno por la derecha y otro por la izquierda; los puntos chicos que dejan marcan los valores de la cuenta. Al detenerse, una marca en el eje horizontal dice su \(x\): \(0{,}3\) y \(-0{,}3\). Sus alturas se acercan a la altura del hueco, \(2\), y un anillo naranjo rodea el hueco. Avanza con el deslizador «paso» o con «Reproducir»: nada se borra. Lee la cuenta de abajo, línea por línea. Conclusión: \(\lim_{x\to 0}f(x)=2\).</li>
+  </ol>
+  <div class="stage" data-scene="alg-idea"></div>
+  <ul class="keys">
+    <li><b>Azul:</b> el numerador, \(y=\operatorname{sen}^{2}x\).</li>
+    <li><b>Verde:</b> el denominador, \(y=1-\cos x\).</li>
+    <li><b>Burdeo:</b> el cociente \(y=f(x)\), con su hueco en \((0,\ 2)\).</li>
+    <li><b>Naranjo:</b> la función simplificada \(y=1+\cos x\) (segmentada) y el límite \(2\).</li>
+    <li><b>Negro:</b> los dos puntos de la curva burdeo que se acercan a \(x=0\).</li>
+  </ul>
+  <div class="why">
+    <p><b>Aviso de rigor: qué se demuestra en esta hoja y qué no.</b> Las animaciones y las tablas muestran unos pocos valores: sugieren el resultado, no lo demuestran. El desarrollo está escrito en los recuadros que siguen.</p>
+    <ol class="steps">
+      <li><b>Se demuestran aquí:</b> que dos funciones que valen lo mismo cerca de \(a\), salvo quizá en \(a\), tienen el mismo límite en \(a\) (recuadro «Por qué se puede simplificar»); la relación \(\operatorname{sen}^{2}x+\cos^{2}x=1\) (a partir del teorema de Pitágoras); la diferencia de cuadrados; las identidades \(\operatorname{sen}^{2}x=(1-\cos x)(1+\cos x)\) y \(\cos^{2}x=(1-\operatorname{sen}x)(1+\operatorname{sen}x)\); y las fórmulas del ángulo doble a partir de las de la suma (recuadro de las identidades).</li>
+      <li><b>Se usan sin demostrar las fórmulas de la suma de ángulos</b> (como en la hoja «Límites de funciones trigonométricas»): \(\operatorname{sen}(a+h)=\operatorname{sen}a\cdot\cos h+\cos a\cdot\operatorname{sen}h\) y \(\cos(a+h)=\cos a\cdot\cos h-\operatorname{sen}a\cdot\operatorname{sen}h\), para todo par de números \(a\) y \(h\). Se comprueban con números en un caso.</li>
+      <li><b>Se usan sin demostrar, tomados del círculo de radio \(1\)</b> (hoja «Límites de funciones trigonométricas»): el teorema de Pitágoras; los valores notables (\(\pi\) se lee «pi» y vale \(\pi\approx 3{,}14\), donde \(\approx\) se lee «aproximadamente igual a»; \(\dfrac{\pi}{2}\), «pi medios», es un cuarto de vuelta; \(\sqrt{2}\) se lee «raíz cuadrada de \(2\)»: \(\operatorname{sen}0=0\), \(\cos 0=1\), \(\operatorname{sen}\dfrac{\pi}{2}=1\), \(\cos\dfrac{\pi}{2}=0\), \(\cos\pi=-1\), \(\operatorname{sen}\dfrac{\pi}{4}=\cos\dfrac{\pi}{4}=\dfrac{\sqrt{2}}{2}\), \(\operatorname{sen}\dfrac{\pi}{6}=\dfrac{1}{2}\), \(\cos\dfrac{\pi}{6}=\dfrac{\sqrt{3}}{2}\) y \(\operatorname{sen}\dfrac{\pi}{3}=\dfrac{\sqrt{3}}{2}\)); los reflejos \(\cos(-x)=\cos x\) y \(\operatorname{sen}(-x)=-\operatorname{sen}x\); en qué ángulos el punto del círculo está en cada eje (lo que dice dónde vale \(0\) cada factor, en el recuadro de las identidades); y que a cada punto del I cuadrante (el cuarto de arriba a la derecha) le corresponde un solo ángulo entre \(0\) y \(\dfrac{\pi}{2}\), en el que el seno y el coseno son positivos.</li>
+      <li><b>Se usan sin demostrar los límites de la hoja anterior y las propiedades de límites:</b> \(\lim_{x\to a}\operatorname{sen}x=\operatorname{sen}a\) y \(\lim_{x\to a}\cos x=\cos a\) para todo \(a\) (demostrados en la hoja «Límites de funciones trigonométricas»); y las propiedades de la hoja «Propiedades de límites»: el límite de una constante (un número fijo) es esa constante, y el límite de una suma, de una resta, de un múltiplo constante, de un producto y de un cociente con denominador de límite distinto de \(0\) se calcula con los límites de cada parte.</li>
+      <li><b>No se usa</b> el límite de \(\dfrac{\operatorname{sen}x}{x}\) cuando \(x\) tiende a \(0\): ese límite no se resuelve con identidades y tiene su propia hoja, con el teorema del sándwich.</li>
+      <li>También <b>se usan sin demostrar</b> reglas de las cuentas y del orden:
+      <details><summary>Ver las reglas, una por una, con ejemplos</summary>
+      <ol class="reglas">
+        <li>La propiedad distributiva, \(p\cdot(q+u)=p\cdot q+p\cdot u\), y la conmutativa, \(p\cdot q=q\cdot p\) (\(p\), \(q\), \(u\) son números cualesquiera). Con números: \(3\cdot(5+2)=3\cdot 5+3\cdot 2=21\).</li>
+        <li>Una fracción no cambia de valor al <b>simplificarla</b> (dividir su numerador y su denominador por un mismo número distinto de \(0\)) ni al <b>amplificarla</b> (multiplicarlos por un mismo número distinto de \(0\)): \(\dfrac{6}{4}=\dfrac{3}{2}\) y \(\dfrac{1}{2}=\dfrac{1\cdot 3}{2\cdot 3}\).</li>
+        <li>Dos fracciones se multiplican numerador por numerador y denominador por denominador: si \(q\) y \(w\) son distintos de \(0\), \(\dfrac{p}{q}\cdot\dfrac{u}{w}=\dfrac{p\cdot u}{q\cdot w}\).</li>
+        <li>Dividir por un número \(q\) distinto de \(0\) es multiplicar por \(\dfrac{1}{q}\): \(\dfrac{p}{q}=p\cdot\dfrac{1}{q}\); y dividir por una fracción distinta de \(0\) es multiplicar por la fracción invertida (numerador y denominador cambiados de lugar).</li>
+        <li>Un número distinto de \(0\) dividido por sí mismo da \(1\); multiplicar o dividir por \(1\) no cambia un número; \(0\) dividido por un número distinto de \(0\) da \(0\).</li>
+        <li>Un producto de números distintos de \(0\) es distinto de \(0\); en particular, si \(p\ne 0\), entonces \(p^{2}\ne 0\) (\(\ne\) se lee «distinto de»).</li>
+        <li>Menos por menos da más, \((-p)\cdot(-q)=p\cdot q\); restar es sumar el opuesto, \(p-q=p+(-q)\); \(p+p=2\cdot p\); y \(-0=0\).</li>
+        <li>En una igualdad se puede reemplazar una expresión por otra que vale lo mismo, y se puede sumar o restar un mismo número a los dos lados.</li>
+        <li>Reglas del orden: si \(p\lt q\) y \(q\le s\), entonces \(p\lt s\) (\(\lt\) se lee «menor que» y \(\le\), «menor o igual que»); el menor de dos números positivos es positivo y no supera a ninguno de los dos.</li>
+        <li>Si \(p\) y \(q\) son positivos y \(p^{2}=q^{2}\), entonces \(p=q\) (un número positivo tiene una sola raíz cuadrada positiva).</li>
+        <li>\(\sqrt{2}\cdot\sqrt{2}=2\) (\(\sqrt{2}\) se lee «raíz cuadrada de \(2\)»: el número positivo que multiplicado por sí mismo da \(2\)).</li>
+      </ol></details></li>
+      <li><b>No se comprueba con números</b> (\(\varepsilon\) se lee «épsilon»: es la tolerancia de la definición de límite, en el recuadro «Por qué se puede simplificar») la frase «para todo \(\varepsilon\)» ni «para todo \(x\)»: eso lo cubren las demostraciones con letras. Los decimales de senos y cosenos son de calculadora, en radianes, y llevan el signo \(\approx\), que se lee «aproximadamente igual a».</li>
+    </ol>
+  </div>
+</section>
+
+<section>
+  <h2>De dónde sale, con números</h2>
+  <div class="prop p5">
+  <h3>Una tabla cerca de \(0\)</h3>
+  <div class="body">
+  <p>Con una calculadora en radianes se calcula \(f(x)=\dfrac{\operatorname{sen}^{2}x}{1-\cos x}\) en ángulos cada vez más cercanos a \(0\), a la derecha (positivos) y a la izquierda (negativos). Los resultados van con tres decimales; al lado, su distancia a \(2\):</p>
+  <div class="tblwrap"><table class="tbl">
+    <tr><th>\(x\)</th><th>\(f(x)\)</th><th>distancia a \(2\)</th></tr>
+    <tr><td>\(1\) y \(-1\)</td><td>\(\approx 1{,}540\)</td><td>\(2-1{,}540=0{,}46\)</td></tr>
+    <tr><td>\(0{,}5\) y \(-0{,}5\)</td><td>\(\approx 1{,}878\)</td><td>\(2-1{,}878=0{,}122\)</td></tr>
+    <tr><td>\(0{,}1\) y \(-0{,}1\)</td><td>\(\approx 1{,}995\)</td><td>\(2-1{,}995=0{,}005\)</td></tr>
+    <tr><td>\(0{,}05\) y \(-0{,}05\)</td><td>\(\approx 1{,}999\)</td><td>\(2-1{,}999=0{,}001\)</td></tr>
+  </table></div>
+  <p>Los dos lados dan lo mismo porque \(\operatorname{sen}^{2}(-x)=(-\operatorname{sen}x)^{2}=\operatorname{sen}^{2}x\) (menos por menos) y \(\cos(-x)=\cos x\) (reflejo).</p>
+  </div>
+  </div>
+
+  <div class="prop p6">
+  <h3>La regularidad</h3>
+  <div class="body">
+  <p>Mientras más cerca de \(0\) está \(x\), más cerca de \(2\) está \(f(x)\), a los dos lados: la tabla sugiere \(\lim_{x\to 0}f(x)=2\). Además, cada valor de la tabla coincide con \(1+\cos x\): con \(x=1\), \(\cos 1\approx 0{,}540\) y \(1+0{,}540=1{,}540\); con \(x=0{,}5\), \(\cos 0{,}5\approx 0{,}878\) y \(1+0{,}878=1{,}878\); con \(x=0{,}1\), \(\cos 0{,}1\approx 0{,}995\) y \(1+0{,}995=1{,}995\). Eso no es casualidad: en el recuadro de las identidades se demuestra que \(f(x)=1+\cos x\) para todo \(x\) donde \(f\) está definida. Y \(1+\cos x\) sí se puede calcular en \(0\): \(1+\cos 0=1+1=2\).</p>
+  </div>
+  </div>
+
+  <div class="prop p7">
+  <h3>La regla</h3>
+  <div class="body">
+  <p>Si un cociente da \(\dfrac{0}{0}\) en \(a\) y una identidad lo convierte en otra función \(g\) que vale lo mismo para todo \(x\) cercano a \(a\) distinto de \(a\), entonces:
+  \[\lim_{x\to a}f(x)=\lim_{x\to a}g(x)\]
+  y si \(g\) se puede calcular por sustitución directa, el límite es \(g(a)\). Por qué vale está en el recuadro siguiente.</p>
+  </div>
+  </div>
+</section>
+
+<section>
+  <div class="card k1">
+    <h3>Por qué se puede simplificar: funciones iguales cerca de \(a\)</h3>
+    <p><b>La definición de límite</b> (forma clásica, la misma de las hojas anteriores). Sea \(f\) una función definida en todos los números de un <b>intervalo abierto</b> que contiene a \(a\) (todos los números entre dos números dados, sin esos dos), salvo quizá en \(a\). \(\lim_{x\to a}f(x)=L\) significa: para todo \(\varepsilon\gt 0\) existe \(\delta\gt 0\) tal que, si \(0\lt |x-a|\lt \delta\), entonces \(|f(x)-L|\lt \varepsilon\). Cómo se lee: \(\varepsilon\) («épsilon») es la <b>tolerancia</b>, la distancia máxima que se acepta entre \(f(x)\) y \(L\); \(\delta\) («delta») dice qué tan cerca de \(a\) tiene que estar \(x\); \(\gt\) se lee «mayor que»; \(|x-a|\) se lee «valor absoluto de \(x\) menos \(a\)» y es la distancia entre \(x\) y \(a\); \(0\lt |x-a|\) dice que \(x\) no es \(a\). La definición no mira nunca el valor en \(x=a\): por eso un hueco en \(a\) no impide que haya límite.</p>
+    <p><b>Qué se demuestra.</b> Sean \(f\) y \(g\) dos funciones y \(I\) un intervalo abierto que contiene a \(a\), tales que \(f(x)=g(x)\) para todo \(x\) de \(I\) distinto de \(a\). Si \(\lim_{x\to a}g(x)=L\), entonces \(\lim_{x\to a}f(x)=L\).</p>
+    <p><b>Cómo funciona el método.</b> Se toma el \(\delta\) que sirve para \(g\) y, si hace falta, se achica para que \(x\) no salga de \(I\). Dentro de \(I\) y con \(x\ne a\), las dos funciones dan el mismo número, así que la distancia a \(L\) es la misma.</p>
+    <ol class="steps">
+      <li>Se fija una tolerancia cualquiera \(\varepsilon\gt 0\).</li>
+      <li>Como \(\lim_{x\to a}g(x)=L\), por la definición existe \(\delta_{1}\gt 0\) (se lee «delta uno») tal que, si \(0\lt |x-a|\lt \delta_{1}\), entonces \(|g(x)-L|\lt \varepsilon\).</li>
+      <li>Como \(I\) es un intervalo abierto que contiene a \(a\), \(a\) no es uno de sus extremos: hay un número \(r\gt 0\) tal que todos los \(x\) con \(|x-a|\lt r\) están en \(I\) (basta tomar como \(r\) la distancia de \(a\) al extremo más cercano).</li>
+      <li>Se elige \(\delta=\min\{\delta_{1},\ r\}\) (se lee «el mínimo entre delta uno y \(r\)»: el menor de los dos). Es positivo y no supera a ninguno de los dos.</li>
+      <li>Se toma un \(x\) cualquiera con \(0\lt |x-a|\lt \delta\). Como \(|x-a|\lt \delta\) y \(\delta\le r\), queda \(|x-a|\lt r\): \(x\) está en \(I\). Y \(x\ne a\), porque \(0\lt |x-a|\). Entonces \(f(x)=g(x)\).</li>
+      <li>Como \(|x-a|\lt \delta\) y \(\delta\le\delta_{1}\), queda \(|x-a|\lt\delta_{1}\), y por el paso 2:
+      \[\begin{aligned}&|f(x)-L|=|g(x)-L|\\ &\qquad\text{porque }f(x)=g(x)\\ &|g(x)-L|\lt \varepsilon\\ &\qquad\text{paso 2}\end{aligned}\]</li>
+      <li>Como \(\varepsilon\) era cualquiera y \(x\) también, se cumple la definición: \(\lim_{x\to a}f(x)=L\).</li>
+    </ol>
+    <p><b>Con números,</b> en la animación: \(f(x)=\dfrac{\operatorname{sen}^{2}x}{1-\cos x}\), \(g(x)=1+\cos x\), \(a=0\), y como \(I\) sirve el intervalo de \(-2\pi\) a \(2\pi\) (ahí \(1-\cos x\) vale \(0\) solo en \(x=0\), como se ve en el recuadro siguiente). En \(x=0{,}5\), las dos dan \(\approx 1{,}878\). En \(x=0\), \(g(0)=2\) y \(f(0)\) no existe: la definición de límite no lo mira.</p>
+    <p><b>Por qué hace falta «\(x\ne a\)» al simplificar.</b> Simplificar es dividir arriba y abajo por un número <b>distinto de \(0\)</b>. El factor que se simplifica vale \(0\) en \(a\): en \(x=a\) no se puede simplificar, y la función original ni siquiera está definida ahí. Por eso la igualdad \(f(x)=g(x)\) se escribe siempre con su condición, por ejemplo «si \(x\ne 0\)», y se dice en qué intervalo el factor no vale \(0\).</p>
+  </div>
+
+  <div class="card k2">
+    <h3>Las identidades, demostradas paso a paso</h3>
+    <p><b>1) La tangente.</b> Es un cociente, por definición: \(\tan x=\dfrac{\operatorname{sen}x}{\cos x}\) (se lee «tangente de \(x\)»), definida donde \(\cos x\ne 0\).</p>
+    <p><b>2) La relación pitagórica, \(\operatorname{sen}^{2}x+\cos^{2}x=1\).</b> <b>Qué se demuestra:</b> que para todo ángulo \(x\) el cuadrado del seno más el cuadrado del coseno da \(1\). <b>Cómo:</b> con el teorema de Pitágoras (se usa sin demostrar) en el círculo de radio \(1\), como en la hoja «Límites de funciones trigonométricas». El ángulo \(x\) señala en el círculo de radio \(1\) el punto \(P=(\cos x,\ \operatorname{sen}x)\) (primero la abscisa, la coordenada horizontal; después la ordenada, la vertical). Si \(P\) no está en un eje, el origen \(O\), \(P\) y el pie de la vertical bajada desde \(P\) al eje horizontal forman un triángulo con un ángulo recto (un cuarto de vuelta). Sus dos lados que forman el ángulo recto (los <b>catetos</b>) miden \(|\cos x|\) y \(|\operatorname{sen}x|\), y el lado opuesto al ángulo recto (la <b>hipotenusa</b>) es el radio, \(1\). Pitágoras dice que la suma de los cuadrados de los catetos es el cuadrado de la hipotenusa:
+    \[\begin{aligned}&|\cos x|^{2}+|\operatorname{sen}x|^{2}=1^{2}\\ &\qquad\text{Pitágoras}\\ &\cos^{2}x+\operatorname{sen}^{2}x=1^{2}\\ &\qquad\text{el cuadrado de }|u|\text{ es }u^{2}\\ &\cos^{2}x+\operatorname{sen}^{2}x=1\\ &\qquad 1^{2}=1\end{aligned}\]
+    Si \(P\) está en un eje, es uno de los puntos \((1,\ 0)\), \((0,\ 1)\), \((-1,\ 0)\) y \((0,\ -1)\), y la cuenta es directa: \(1^{2}+0^{2}=1\), \(0^{2}+1^{2}=1\), \((-1)^{2}+0^{2}=1\) y \(0^{2}+(-1)^{2}=1\). Con números: \(x=\dfrac{\pi}{6}\) (se lee «pi sextos»; \(\pi\approx 3{,}14\) se lee «pi»), \(\left(\dfrac{1}{2}\right)^{2}+\left(\dfrac{\sqrt{3}}{2}\right)^{2}=\dfrac{1}{4}+\dfrac{3}{4}=1\).</p>
+    <p><b>3) La diferencia de cuadrados, \((p-q)(p+q)=p^{2}-q^{2}\).</b> Dos paréntesis escritos juntos se multiplican: \((p-q)(p+q)\) es \((p-q)\cdot(p+q)\). Con la propiedad distributiva, cada término por cada término, una operación por línea:
+    \[\begin{aligned}&(p-q)(p+q)\\ &=p\cdot p+p\cdot q-q\cdot p-q\cdot q\\ &\qquad\text{distributiva}\\ &=p^{2}+p\cdot q-q\cdot p-q^{2}\\ &\qquad p\cdot p=p^{2}\text{ y }q\cdot q=q^{2}\\ &=p^{2}+p\cdot q-p\cdot q-q^{2}\\ &\qquad\text{conmutativa: }q\cdot p=p\cdot q\\ &=p^{2}-q^{2}\\ &\qquad p\cdot q-p\cdot q=0\end{aligned}\]
+    Con números, \(p=5\) y \(q=3\): \((5-3)(5+3)=2\cdot 8=16\) y \(5^{2}-3^{2}=25-9=16\).</p>
+    <p><b>4) Dos factorizaciones.</b> <b>Qué se obtiene:</b> el seno al cuadrado y el coseno al cuadrado escritos como producto de dos factores. <b>Cómo:</b> se despeja en la relación pitagórica y se usa la diferencia de cuadrados.
+    \[\begin{aligned}&\operatorname{sen}^{2}x+\cos^{2}x=1\\ &\qquad\text{relación pitagórica}\\ &\operatorname{sen}^{2}x=1-\cos^{2}x\\ &\qquad\text{se resta }\cos^{2}x\text{ a los dos lados}\\ &\operatorname{sen}^{2}x=1^{2}-\cos^{2}x\\ &\qquad 1=1^{2}\\ &\operatorname{sen}^{2}x=(1-\cos x)(1+\cos x)\\ &\qquad\text{diferencia de cuadrados con }p=1,\ q=\cos x\end{aligned}\]
+    Del mismo modo, restando \(\operatorname{sen}^{2}x\) a los dos lados:
+    \[\begin{aligned}&\cos^{2}x=1-\operatorname{sen}^{2}x\\ &\qquad\text{se resta }\operatorname{sen}^{2}x\\ &\cos^{2}x=1^{2}-\operatorname{sen}^{2}x\\ &\qquad 1=1^{2}\\ &\cos^{2}x=(1-\operatorname{sen}x)(1+\operatorname{sen}x)\\ &\qquad\text{diferencia de cuadrados con }p=1,\ q=\operatorname{sen}x\end{aligned}\]
+    Con números, \(x=\dfrac{\pi}{6}\): \(\operatorname{sen}^{2}\dfrac{\pi}{6}=\dfrac{1}{4}\); y \(\left(1-\dfrac{\sqrt{3}}{2}\right)\left(1+\dfrac{\sqrt{3}}{2}\right)=1-\dfrac{3}{4}=\dfrac{1}{4}\).</p>
+    <p><b>5) El ángulo doble.</b> <b>Qué se obtiene:</b> \(\operatorname{sen}2x\) y \(\cos 2x\) escritos con \(\operatorname{sen}x\) y \(\cos x\) (\(2x\) es \(2\cdot x\): un número escrito junto a una letra la multiplica). <b>Cómo:</b> en las fórmulas de la suma (se usan sin demostrar) se pone \(a=x\) y \(h=x\), y \(x+x=2x\).
+    \[\begin{aligned}&\operatorname{sen}(x+x)=\operatorname{sen}x\cdot\cos x+\cos x\cdot\operatorname{sen}x\\ &\qquad\text{fórmula de la suma}\\ &\operatorname{sen}2x=\operatorname{sen}x\cdot\cos x+\cos x\cdot\operatorname{sen}x\\ &\qquad x+x=2x\\ &\operatorname{sen}2x=\operatorname{sen}x\cdot\cos x+\operatorname{sen}x\cdot\cos x\\ &\qquad\text{conmutativa}\\ &\operatorname{sen}2x=2\cdot\operatorname{sen}x\cdot\cos x\\ &\qquad p+p=2\cdot p\end{aligned}\]
+    \[\begin{aligned}&\cos(x+x)=\cos x\cdot\cos x-\operatorname{sen}x\cdot\operatorname{sen}x\\ &\qquad\text{fórmula de la suma}\\ &\cos 2x=\cos x\cdot\cos x-\operatorname{sen}x\cdot\operatorname{sen}x\\ &\qquad x+x=2x\\ &\cos 2x=\cos^{2}x-\operatorname{sen}^{2}x\\ &\qquad\text{cuadrados}\end{aligned}\]
+    Se escribe también \(2\operatorname{sen}x\cos x\), sin puntos. Y \(\cos 2x=\cos^{2}x-\operatorname{sen}^{2}x=(\cos x-\operatorname{sen}x)(\cos x+\operatorname{sen}x)\), por la diferencia de cuadrados con \(p=\cos x\) y \(q=\operatorname{sen}x\). <b>Comprobación con números</b> (un caso: acompaña, no demuestra), \(x=\dfrac{\pi}{6}\): \(2x=\dfrac{2\pi}{6}=\dfrac{\pi}{3}\) y \(\operatorname{sen}\dfrac{\pi}{3}=\dfrac{\sqrt{3}}{2}\); al otro lado, \(2\cdot\dfrac{1}{2}\cdot\dfrac{\sqrt{3}}{2}=1\cdot\dfrac{\sqrt{3}}{2}=\dfrac{\sqrt{3}}{2}\). Coinciden.</p>
+    <p><b>6) Dónde vale \(0\) cada factor.</b> Se lee en el círculo de radio \(1\) (se toma de la figura; está en el aviso de rigor): el punto del ángulo \(x\) es \((1,\ 0)\) solo en \(x=0\) y en las vueltas completas, \(x=2k\pi\) con \(k\) entero (un <b>entero</b> es un número sin decimales: \(\ldots,-2,-1,0,1,2,\ldots\)); es \((-1,\ 0)\) solo en \(x=\pi+2k\pi\); es \((0,\ 1)\) solo en \(x=\dfrac{\pi}{2}+2k\pi\); y está en el eje horizontal (ordenada \(0\)) solo en \(x=k\pi\). De ahí, una fila por factor; la última columna da un intervalo alrededor de \(a\) donde el factor solo vale \(0\) en \(a\):</p>
+    <div class="tblwrap"><table class="tbl">
+      <tr><th>factor</th><th>vale \(0\) en</th><th>no vale \(0\) si</th></tr>
+      <tr><td>\(1-\cos x\)</td><td>\(x=2k\pi\)</td><td>\(0\lt |x|\lt 2\pi\)</td></tr>
+      <tr><td>\(1+\cos x\)</td><td>\(x=\pi+2k\pi\)</td><td>\(0\lt |x-\pi|\lt 2\pi\)</td></tr>
+      <tr><td>\(1-\operatorname{sen}x\)</td><td>\(x=\dfrac{\pi}{2}+2k\pi\)</td><td>\(0\lt \left|x-\dfrac{\pi}{2}\right|\lt 2\pi\)</td></tr>
+      <tr><td>\(\operatorname{sen}x\)</td><td>\(x=k\pi\)</td><td>\(0\lt |x|\lt \pi\)</td></tr>
+      <tr><td>\(\cos x\)</td><td>\(x=\dfrac{\pi}{2}+k\pi\)</td><td>\(|x|\lt \dfrac{\pi}{2}\)</td></tr>
+    </table></div>
+    <p>Además, \(1+\cos x\) no vale \(0\) si \(|x|\lt\pi\), y \(\operatorname{sen}^{2}x\) vale \(0\) exactamente donde vale \(0\) \(\operatorname{sen}x\) (un producto de números distintos de \(0\) no es \(0\)). Por ejemplo, \(1-\cos x=0\) dice \(\cos x=1\), y el único punto del círculo con abscisa \(1\) es \((1,\ 0)\).</p>
+  </div>
+
+  <div class="card k3">
+    <h3>El método, en cinco pasos</h3>
+    <ol class="steps">
+      <li><b>Sustituir.</b> Se reemplaza \(x\) por \(a\) arriba y abajo. Si el denominador no da \(0\), la sustitución directa da el límite (hoja anterior). Si da \(\dfrac{0}{0}\), se sigue.</li>
+      <li><b>Transformar con una identidad.</b> La relación pitagórica, el ángulo doble, \(\tan x=\dfrac{\operatorname{sen}x}{\cos x}\) o amplificar por el <b>conjugado</b>: el conjugado de \(1-\cos x\) es \(1+\cos x\) (el mismo par de términos con el signo del medio cambiado), y su producto es \(1-\cos^{2}x=\operatorname{sen}^{2}x\). Se busca que arriba y abajo aparezca el mismo factor que vale \(0\) en \(a\).</li>
+      <li><b>Decir dónde el factor no vale \(0\).</b> Con la tabla del recuadro anterior: un intervalo alrededor de \(a\) donde el factor solo vale \(0\) en \(a\).</li>
+      <li><b>Simplificar</b> ese factor, para \(x\ne a\) en ese intervalo. Queda una función \(g\) igual a \(f\) ahí, salvo en \(a\); por el recuadro «Por qué se puede simplificar», tienen el mismo límite en \(a\).</li>
+      <li><b>Sustituir en \(g\).</b> Si \(g\) es una suma, una resta, un producto o un cociente de constantes, senos y cosenos, con denominador distinto de \(0\) en \(a\), las propiedades de límites y los límites del seno y del coseno dan \(\lim_{x\to a}g(x)=g(a)\). Se comprueba con valores cercanos.</li>
+    </ol>
+  </div>
+</section>
+
+<section>
+  <h2>Paso a paso</h2>
+  <p>En cada ejemplo se dice qué identidad se usa y por qué se puede simplificar; después se hace cada operación por separado y se comprueba con valores cercanos de calculadora, en radianes, con tres decimales. Las comprobaciones acompañan: el valor de cada límite sale del desarrollo con letras.</p>
+
+  <div class="prop p1">
+  <h3>Ejemplo 1: la relación pitagórica, \(\lim_{x\to \pi/2}\dfrac{\cos^{2}x}{1-\operatorname{sen}x}\)</h3>
+  <div class="body">
+  <p>Bajo la palabra \(\lim\) hay poco espacio, y la fracción \(\dfrac{\pi}{2}\) («pi medios») se escribe en una línea, con barra inclinada: \(\pi/2\), y se lee igual. Sea \(f(x)=\dfrac{\cos^{2}x}{1-\operatorname{sen}x}\).</p>
+  <ol class="steps">
+    <li>Sustitución, arriba: \(\cos\dfrac{\pi}{2}=0\) (valor notable), y \(0^{2}=0\). Abajo: \(\operatorname{sen}\dfrac{\pi}{2}=1\), y \(1-1=0\). Queda \(\dfrac{0}{0}\): hay que transformar.</li>
+    <li>Identidad (factorización del recuadro, parte 4), arriba:
+    \[\begin{aligned}&f(x)=\dfrac{\cos^{2}x}{1-\operatorname{sen}x}\\ &=\dfrac{(1-\operatorname{sen}x)(1+\operatorname{sen}x)}{1-\operatorname{sen}x}\\ &\qquad\cos^{2}x=(1-\operatorname{sen}x)(1+\operatorname{sen}x)\end{aligned}\]</li>
+    <li>Dónde no vale \(0\): \(1-\operatorname{sen}x\ne 0\) si \(0\lt \left|x-\dfrac{\pi}{2}\right|\lt 2\pi\) (tabla del recuadro, parte 6).</li>
+    <li>Se simplifica \(1-\operatorname{sen}x\), para esos \(x\):
+    \[\begin{aligned}&\dfrac{(1-\operatorname{sen}x)(1+\operatorname{sen}x)}{1-\operatorname{sen}x}=1+\operatorname{sen}x\\ &\qquad\text{se simplifica }1-\operatorname{sen}x\text{, que no es }0\end{aligned}\]
+    Entonces \(f(x)=1+\operatorname{sen}x\) para \(0\lt \left|x-\dfrac{\pi}{2}\right|\lt 2\pi\), y las dos funciones tienen el mismo límite en \(\dfrac{\pi}{2}\).</li>
+    <li>Sustitución en la simplificada (propiedad de la suma, límite de la constante y límite del seno):
+    \[\begin{aligned}&\lim_{x\to \pi/2}(1+\operatorname{sen}x)=1+\operatorname{sen}\dfrac{\pi}{2}\\ &\qquad\text{sustitución directa}\\ &=1+1\\ &\qquad\text{valor notable}\\ &=2\\ &\qquad\text{suma}\end{aligned}\]
+    Resultado: \(\lim_{x\to \pi/2}f(x)=2\).</li>
+    <li>Comprobación (el lugar es \(\dfrac{\pi}{2}\approx 1{,}571\)). A la izquierda, \(x=1{,}5\): \(\operatorname{sen}1{,}5\approx 0{,}997\) y \(1+0{,}997=1{,}997\); la calculadora da \(f(1{,}5)\approx 1{,}997\). A la derecha, \(x=1{,}65\): \(\operatorname{sen}1{,}65\approx 0{,}997\) y \(1+0{,}997=1{,}997\); \(f(1{,}65)\approx 1{,}997\).</li>
+    <li>Interpretación: cerca de \(\dfrac{\pi}{2}\), sin ser \(\dfrac{\pi}{2}\), el cociente es \(1+\operatorname{sen}x\), y sus valores se acercan a \(2\).</li>
+  </ol>
+  </div>
+  </div>
+
+  <div class="prop p2">
+  <h3>Ejemplo 2: el ángulo doble, \(\lim_{x\to 0}\dfrac{\operatorname{sen}2x}{\operatorname{sen}x}\)</h3>
+  <div class="body">
+  <p>Sea \(g(x)=\dfrac{\operatorname{sen}2x}{\operatorname{sen}x}\), definida donde \(\operatorname{sen}x\ne 0\).</p>
+  <ol class="steps">
+    <li>Sustitución, arriba: \(2\cdot 0=0\) y \(\operatorname{sen}0=0\). Abajo: \(\operatorname{sen}0=0\). Queda \(\dfrac{0}{0}\).</li>
+    <li>Identidad del ángulo doble (recuadro, parte 5):
+    \[\begin{aligned}&g(x)=\dfrac{\operatorname{sen}2x}{\operatorname{sen}x}\\ &=\dfrac{2\operatorname{sen}x\cos x}{\operatorname{sen}x}\\ &\qquad\operatorname{sen}2x=2\operatorname{sen}x\cos x\end{aligned}\]</li>
+    <li>Dónde no vale \(0\): \(\operatorname{sen}x\ne 0\) si \(0\lt |x|\lt\pi\).</li>
+    <li>Se simplifica \(\operatorname{sen}x\):
+    \[\begin{aligned}&\dfrac{2\operatorname{sen}x\cos x}{\operatorname{sen}x}=2\cos x\\ &\qquad\text{se simplifica }\operatorname{sen}x\text{, que no es }0\end{aligned}\]
+    Entonces \(g(x)=2\cos x\) si \(0\lt |x|\lt \pi\).</li>
+    <li>Sustitución en la simplificada (múltiplo constante y límite del coseno):
+    \[\begin{aligned}&\lim_{x\to 0}2\cos x=2\cdot\cos 0\\ &\qquad\text{sustitución directa}\\ &=2\cdot 1\\ &\qquad\text{valor notable}\\ &=2\\ &\qquad\text{producto}\end{aligned}\]
+    Resultado: \(\lim_{x\to 0}g(x)=2\).</li>
+    <li>Comprobación, \(x=0{,}1\) y \(x=-0{,}1\): \(\cos 0{,}1\approx 0{,}995\) y \(2\cdot 0{,}995=1{,}990\); la calculadora da \(g(0{,}1)\approx 1{,}990\), y lo mismo en \(-0{,}1\), porque \(\cos(-0{,}1)=\cos 0{,}1\).</li>
+  </ol>
+  <p><b>Qué muestra la animación:</b> el mismo camino de la idea, ahora con el ángulo doble: el cociente \(g(x)\) coincide con \(2\cos x\) salvo en su hueco, y su límite en \(0\) es \(2\). Pregunta: ¿a qué se acerca \(g(x)\) cuando \(x\) tiende a \(0\)?</p>
+  <p><b>Cómo leerla:</b></p>
+  <ol class="steps">
+    <li><b>Pasos 1 y 2:</b> la curva azul es \(y=\operatorname{sen}2x\) y la verde, \(y=\operatorname{sen}x\). Las dos pasan por el origen, marcado con un anillo: \(\dfrac{0}{0}\).</li>
+    <li><b>Pasos 3 y 4:</b> la curva burdeo es \(y=g(x)\), con un hueco en \((0,\ 2)\). En la vertical de \(x=-2{,}5\), el trazo azul mide \(\operatorname{sen}(-5)\approx 0{,}96\) y el verde, \(\operatorname{sen}(-2{,}5)\approx -0{,}60\) (hacia abajo, porque es negativo); el punto burdeo está a la altura de su división, \(\dfrac{0{,}96}{-0{,}60}=-1{,}6\).</li>
+    <li><b>Paso 5:</b> la curva naranja segmentada, \(y=2\cos x\), va justo encima de la burdeo.</li>
+    <li><b>Pasos 6 y 7:</b> dos puntos negros se acercan a \(x=0\) por los dos lados y se detienen en \(0{,}4\) y \(-0{,}4\) (marcas en el eje horizontal); sus alturas se acercan a \(2\). Conclusión, en la cuenta de abajo: \(\lim_{x\to 0}g(x)=2\).</li>
+  </ol>
+  <div class="stage" data-scene="alg-doble"></div>
+  <ul class="keys">
+    <li><b>Azul:</b> \(y=\operatorname{sen}2x\). <b>Verde:</b> \(y=\operatorname{sen}x\). <b>Burdeo:</b> \(y=g(x)\), con su hueco. <b>Naranjo:</b> \(y=2\cos x\) y el límite.</li>
+  </ul>
+  </div>
+  </div>
+
+  <div class="prop p3">
+  <h3>Ejemplo 3: el conjugado, \(\lim_{x\to 0}\dfrac{1-\cos x}{\operatorname{sen}^{2}x}\)</h3>
+  <div class="body">
+  <p>Sea \(h(x)=\dfrac{1-\cos x}{\operatorname{sen}^{2}x}\), definida donde \(\operatorname{sen}x\ne 0\).</p>
+  <ol class="steps">
+    <li>Sustitución, arriba: \(1-\cos 0=1-1=0\). Abajo: \(\operatorname{sen}^{2}0=0^{2}=0\). Queda \(\dfrac{0}{0}\).</li>
+    <li>Se amplifica por el conjugado \(1+\cos x\), que no vale \(0\) si \(|x|\lt\pi\) (amplificar por un número distinto de \(0\) no cambia la fracción):
+    \[\begin{aligned}&h(x)=\dfrac{1-\cos x}{\operatorname{sen}^{2}x}\\ &=\dfrac{(1-\cos x)(1+\cos x)}{\operatorname{sen}^{2}x\,(1+\cos x)}\\ &\qquad\text{se amplifica por }1+\cos x\\ &=\dfrac{1-\cos^{2}x}{\operatorname{sen}^{2}x\,(1+\cos x)}\\ &\qquad\text{diferencia de cuadrados, arriba}\\ &=\dfrac{\operatorname{sen}^{2}x}{\operatorname{sen}^{2}x\,(1+\cos x)}\\ &\qquad 1-\cos^{2}x=\operatorname{sen}^{2}x\end{aligned}\]</li>
+    <li>Dónde no vale \(0\): \(\operatorname{sen}^{2}x\ne 0\) si \(0\lt |x|\lt\pi\).</li>
+    <li>Se simplifica \(\operatorname{sen}^{2}x\):
+    \[\begin{aligned}&\dfrac{\operatorname{sen}^{2}x}{\operatorname{sen}^{2}x\,(1+\cos x)}=\dfrac{1}{1+\cos x}\\ &\qquad\text{se simplifica }\operatorname{sen}^{2}x\text{, que no es }0\end{aligned}\]
+    Entonces \(h(x)=\dfrac{1}{1+\cos x}\) si \(0\lt |x|\lt\pi\). (Es lo mismo que escribir abajo \(\operatorname{sen}^{2}x=(1-\cos x)(1+\cos x)\) y simplificar \(1-\cos x\).)</li>
+    <li>Sustitución en la simplificada (propiedad del cociente: el límite del denominador es \(1+\cos 0=2\), que no es \(0\)):
+    \[\begin{aligned}&\lim_{x\to 0}\dfrac{1}{1+\cos x}=\dfrac{1}{1+\cos 0}\\ &\qquad\text{sustitución directa}\\ &=\dfrac{1}{1+1}\\ &\qquad\text{valor notable}\\ &=\dfrac{1}{2}\\ &\qquad\text{suma}\end{aligned}\]
+    Resultado: \(\lim_{x\to 0}h(x)=\dfrac{1}{2}=0{,}5\).</li>
+    <li>Comprobación, \(x=0{,}1\): \(\cos 0{,}1\approx 0{,}995\); \(1+0{,}995=1{,}995\); \(\dfrac{1}{1{,}995}\approx 0{,}501\). La calculadora da \(h(0{,}1)\approx 0{,}501\), y lo mismo en \(-0{,}1\).</li>
+  </ol>
+  <p><b>Qué muestra la animación:</b> con el conjugado, el cociente \(h(x)\) coincide con \(\dfrac{1}{1+\cos x}\) salvo en su hueco, y su límite en \(0\) es \(\dfrac{1}{2}\). Pregunta: ¿a qué se acerca \(h(x)\) cuando \(x\) tiende a \(0\)?</p>
+  <p><b>Cómo leerla:</b></p>
+  <ol class="steps">
+    <li><b>Pasos 1 y 2:</b> la curva azul es el numerador, \(y=1-\cos x\), y la verde el denominador, \(y=\operatorname{sen}^{2}x\). Las dos pasan por el origen: \(\dfrac{0}{0}\).</li>
+    <li><b>Pasos 3 y 4:</b> la curva burdeo es \(y=h(x)\), con un hueco en \(\left(0,\ \dfrac{1}{2}\right)\). En la vertical de \(x=-2\), el trazo azul mide \(1-\cos(-2)\approx 1{,}42\) y el verde, \(\operatorname{sen}^{2}(-2)\approx 0{,}83\); el punto burdeo está a la altura de su división, \(\dfrac{1{,}42}{0{,}83}\approx 1{,}71\).</li>
+    <li><b>Paso 5:</b> la curva naranja segmentada, \(y=\dfrac{1}{1+\cos x}\), va justo encima de la burdeo.</li>
+    <li><b>Pasos 6 y 7:</b> dos puntos negros se acercan a \(x=0\) y se detienen en \(0{,}4\) y \(-0{,}4\) (marcas en el eje horizontal); sus alturas se acercan a \(\dfrac{1}{2}\). Conclusión: \(\lim_{x\to 0}h(x)=\dfrac{1}{2}\).</li>
+  </ol>
+  <div class="stage" data-scene="alg-conj"></div>
+  <ul class="keys">
+    <li><b>Azul:</b> \(y=1-\cos x\). <b>Verde:</b> \(y=\operatorname{sen}^{2}x\). <b>Burdeo:</b> \(y=h(x)\), con su hueco. <b>Naranjo:</b> \(y=\dfrac{1}{1+\cos x}\) y el límite.</li>
+  </ul>
+  </div>
+  </div>
+
+  <div class="prop p4">
+  <h3>Ejemplo 4: la tangente como cociente, \(\lim_{x\to 0}\dfrac{\tan x}{\operatorname{sen}x}\)</h3>
+  <div class="body">
+  <p>Sea \(q(x)=\dfrac{\tan x}{\operatorname{sen}x}\). Necesita \(\cos x\ne 0\) (para la tangente) y \(\operatorname{sen}x\ne 0\) (abajo): cerca de \(0\), eso pasa si \(0\lt |x|\lt\dfrac{\pi}{2}\).</p>
+  <ol class="steps">
+    <li>Sustitución, arriba: \(\tan 0=\dfrac{\operatorname{sen}0}{\cos 0}=\dfrac{0}{1}=0\). Abajo: \(\operatorname{sen}0=0\). Queda \(\dfrac{0}{0}\).</li>
+    <li>Definición de tangente y una operación por línea:
+    \[\begin{aligned}&q(x)=\dfrac{\tan x}{\operatorname{sen}x}\\ &=\dfrac{\frac{\operatorname{sen}x}{\cos x}}{\operatorname{sen}x}\\ &\qquad\tan x=\dfrac{\operatorname{sen}x}{\cos x}\\ &=\dfrac{\operatorname{sen}x}{\cos x}\cdot\dfrac{1}{\operatorname{sen}x}\\ &\qquad\text{dividir es multiplicar por }\tfrac{1}{\operatorname{sen}x}\\ &=\dfrac{\operatorname{sen}x\cdot 1}{\cos x\cdot\operatorname{sen}x}\\ &\qquad\text{producto de fracciones}\end{aligned}\]</li>
+    <li>Dónde no vale \(0\): \(\operatorname{sen}x\ne 0\) si \(0\lt |x|\lt \dfrac{\pi}{2}\).</li>
+    <li>Se simplifica \(\operatorname{sen}x\):
+    \[\begin{aligned}&\dfrac{\operatorname{sen}x\cdot 1}{\cos x\cdot\operatorname{sen}x}=\dfrac{1}{\cos x}\\ &\qquad\text{se simplifica }\operatorname{sen}x\text{, que no es }0\end{aligned}\]</li>
+    <li>Sustitución (propiedad del cociente; \(\cos 0=1\) no es \(0\)):
+    \[\begin{aligned}&\lim_{x\to 0}\dfrac{1}{\cos x}=\dfrac{1}{\cos 0}\\ &\qquad\text{sustitución directa}\\ &=\dfrac{1}{1}\\ &\qquad\text{valor notable}\\ &=1\\ &\qquad\text{dividir por }1\text{ no cambia el número}\end{aligned}\]
+    Resultado: \(\lim_{x\to 0}q(x)=1\).</li>
+    <li>Comprobación, \(x=0{,}1\): \(\cos 0{,}1\approx 0{,}995\) y \(\dfrac{1}{0{,}995}\approx 1{,}005\); la calculadora da \(q(0{,}1)\approx 1{,}005\).</li>
+  </ol>
+  </div>
+  </div>
+
+  <div class="why">
+    <p><b>Seis errores frecuentes.</b></p>
+    <ol class="steps">
+      <li><b>Creer que \(\dfrac{0}{0}\) vale \(1\) o \(0\).</b> No es un número. En los ejemplos dio \(2\), \(2\), \(\dfrac{1}{2}\) y \(1\): solo la transformación dice cuánto vale el límite.</li>
+      <li><b>Simplificar sin decir dónde el factor no vale \(0\).</b> Simplificar es dividir por un número distinto de \(0\). La igualdad simplificada lleva siempre su condición (\(x\ne a\), en un intervalo).</li>
+      <li><b>Escribir \(\operatorname{sen}2x=2\operatorname{sen}x\).</b> Es falso. Con \(x=\dfrac{\pi}{2}\): \(\operatorname{sen}\pi=0\), en cambio \(2\operatorname{sen}\dfrac{\pi}{2}=2\cdot 1=2\). Lo correcto es \(\operatorname{sen}2x=2\operatorname{sen}x\cos x\).</li>
+      <li><b>«Tachar» la \(x\) en \(\dfrac{\operatorname{sen}x}{x}\).</b> \(\operatorname{sen}x\) no es «\(\operatorname{sen}\) por \(x\)»: es un solo número, el seno del ángulo \(x\). Solo se simplifican factores. Ese límite no sale con identidades: tiene su propia hoja, con el teorema del sándwich.</li>
+      <li><b>Amplificar por el conjugado sin mirar que no valga \(0\).</b> \(1+\cos x\) vale \(0\) en \(x=\pi\): cerca de \(0\) sirve, cerca de \(\pi\) no.</li>
+      <li><b>Dejar la calculadora en grados.</b> En las comprobaciones, los ángulos van en radianes.</li>
+    </ol>
+  </div>
+</section>
+
+<section>
+  <h2>Ahora tú</h2>
+  <div class="ex">
+    <p><span class="n">A</span>Calcula: a) \(\lim_{x\to \pi}\dfrac{\operatorname{sen}^{2}x}{1+\cos x}\). b) \(\lim_{x\to 0}\dfrac{\cos^{2}x-1}{\operatorname{sen}x}\). c) Comprueba a) con \(x=3{,}1\).</p>
+    <details><summary>Pista</summary><div><p>Primero sustituye: las dos dan \(\dfrac{0}{0}\). En a), escribe \(\operatorname{sen}^{2}x=(1-\cos x)(1+\cos x)\). En b), despeja \(\cos^{2}x-1\) de la relación pitagórica. Antes de simplificar, di dónde el factor no vale \(0\).</p></div></details>
+    <details><summary>Solución paso a paso</summary><div>
+      <ol class="steps">
+        <li>a) Sustitución, arriba: \(\operatorname{sen}\pi=0\) y \(0^{2}=0\). Abajo: \(\cos\pi=-1\) y \(1+(-1)=0\). Queda \(\dfrac{0}{0}\).</li>
+        <li>Identidad, arriba:
+        \[\begin{aligned}&\dfrac{\operatorname{sen}^{2}x}{1+\cos x}=\dfrac{(1-\cos x)(1+\cos x)}{1+\cos x}\\ &\qquad\operatorname{sen}^{2}x=(1-\cos x)(1+\cos x)\\ &=1-\cos x\\ &\qquad\text{se simplifica }1+\cos x\end{aligned}\]
+        Se puede simplificar porque \(1+\cos x\ne 0\) si \(0\lt |x-\pi|\lt 2\pi\).</li>
+        <li>Sustitución directa: \(\lim_{x\to\pi}(1-\cos x)=1-\cos\pi\). Valor notable: \(1-(-1)\). Menos por menos: \(1+1=2\). El límite es \(2\).</li>
+        <li>b) Sustitución, arriba: \(\cos^{2}0-1=1^{2}-1=1-1=0\). Abajo: \(\operatorname{sen}0=0\). Queda \(\dfrac{0}{0}\).</li>
+        <li>Identidad, arriba:
+        \[\begin{aligned}&\cos^{2}x=1-\operatorname{sen}^{2}x\\ &\qquad\text{relación pitagórica}\\ &\cos^{2}x-1=-\operatorname{sen}^{2}x\\ &\qquad\text{se resta }1\text{ a los dos lados}\end{aligned}\]</li>
+        <li>Se simplifica \(\operatorname{sen}x\), que no vale \(0\) si \(0\lt |x|\lt\pi\):
+        \[\begin{aligned}&\dfrac{\cos^{2}x-1}{\operatorname{sen}x}=\dfrac{-\operatorname{sen}x\cdot\operatorname{sen}x}{\operatorname{sen}x}\\ &\qquad -\operatorname{sen}^{2}x=-\operatorname{sen}x\cdot\operatorname{sen}x\\ &=-\operatorname{sen}x\\ &\qquad\text{se simplifica }\operatorname{sen}x\end{aligned}\]</li>
+        <li>Sustitución directa: \(\lim_{x\to 0}(-\operatorname{sen}x)=-\operatorname{sen}0\). Valor notable: \(-\operatorname{sen}0=-0\). Y \(-0=0\). El límite es \(0\).</li>
+        <li>c) \(\cos 3{,}1\approx -0{,}999\); \(1-(-0{,}999)=1+0{,}999=1{,}999\), cerca de \(2\). La calculadora da \(\dfrac{\operatorname{sen}^{2}3{,}1}{1+\cos 3{,}1}\approx 1{,}999\).</li>
+      </ol>
+    </div></details>
+  </div>
+  <div class="ex">
+    <p><span class="n">B</span>a) Calcula \(\lim_{x\to \pi/4}\dfrac{\cos 2x}{\cos x-\operatorname{sen}x}\) y compruébalo con \(x=0{,}8\). b) Calcula \(\lim_{x\to 0}\dfrac{\operatorname{sen}2x}{\tan x}\).</p>
+    <details><summary>Pista</summary><div><p>En a), \(\cos 2x=(\cos x-\operatorname{sen}x)(\cos x+\operatorname{sen}x)\) (recuadro, parte 5). En b), usa el ángulo doble arriba y \(\tan x=\dfrac{\operatorname{sen}x}{\cos x}\) abajo.</p></div></details>
+    <details><summary>Solución paso a paso</summary><div>
+      <ol class="steps">
+        <li>a) Sustitución, arriba: \(2\cdot\dfrac{\pi}{4}=\dfrac{\pi}{2}\) y \(\cos\dfrac{\pi}{2}=0\). Abajo: \(\dfrac{\sqrt{2}}{2}-\dfrac{\sqrt{2}}{2}=0\). Queda \(\dfrac{0}{0}\).</li>
+        <li>Dónde no vale \(0\) el factor \(\cos x-\operatorname{sen}x\). <b>Qué se muestra:</b> que entre \(0\) y \(\dfrac{\pi}{2}\) solo vale \(0\) en \(\dfrac{\pi}{4}\). <b>Cómo:</b> si \(0\lt x\lt\dfrac{\pi}{2}\) y \(\cos x=\operatorname{sen}x\), con la relación pitagórica:
+        \[\begin{aligned}&\cos^{2}x+\cos^{2}x=1\\ &\qquad\operatorname{sen}x=\cos x\\ &2\cos^{2}x=1\\ &\qquad\text{se suman}\\ &\cos^{2}x=\dfrac{1}{2}\\ &\qquad\text{se divide por }2\end{aligned}\]
+        Como \(\cos x\) es positivo (I cuadrante), \(\cos x=\dfrac{\sqrt{2}}{2}\), la abscisa del punto de \(\dfrac{\pi}{4}\) (el único número positivo cuyo cuadrado es \(\dfrac{1}{2}\): \(\left(\dfrac{\sqrt{2}}{2}\right)^{2}=\dfrac{2}{4}=\dfrac{1}{2}\)). El punto del círculo es el mismo, y a cada punto del I cuadrante le corresponde un solo ángulo entre \(0\) y \(\dfrac{\pi}{2}\) (aviso de rigor): \(x=\dfrac{\pi}{4}\). Entonces \(\cos x-\operatorname{sen}x\ne 0\) si \(0\lt x\lt\dfrac{\pi}{2}\) y \(x\ne\dfrac{\pi}{4}\).</li>
+        <li>Se simplifica:
+        \[\begin{aligned}&\dfrac{\cos 2x}{\cos x-\operatorname{sen}x}=\dfrac{(\cos x-\operatorname{sen}x)(\cos x+\operatorname{sen}x)}{\cos x-\operatorname{sen}x}\\ &\qquad\text{ángulo doble y diferencia de cuadrados}\\ &=\cos x+\operatorname{sen}x\\ &\qquad\text{se simplifica }\cos x-\operatorname{sen}x\end{aligned}\]</li>
+        <li>Sustitución directa (propiedad de la suma):
+        \[\begin{aligned}&\lim_{x\to\pi/4}(\cos x+\operatorname{sen}x)=\dfrac{\sqrt{2}}{2}+\dfrac{\sqrt{2}}{2}\\ &\qquad\text{valores notables}\\ &=\dfrac{2\sqrt{2}}{2}\\ &\qquad\text{se suman}\\ &=\sqrt{2}\\ &\qquad\text{se simplifica el }2\end{aligned}\]
+        El límite es \(\sqrt{2}\approx 1{,}414\) (de calculadora).</li>
+        <li>Comprobación, \(x=0{,}8\): \(\cos 0{,}8\approx 0{,}697\) y \(\operatorname{sen}0{,}8\approx 0{,}717\); suma: \(0{,}697+0{,}717=1{,}414\). La calculadora da el cociente original en \(0{,}8\): \(\approx 1{,}414\).</li>
+        <li>b) Sustitución: \(\operatorname{sen}0=0\) arriba y \(\tan 0=0\) abajo: \(\dfrac{0}{0}\). La función necesita \(\cos x\ne 0\) y \(\tan x\ne 0\) (es decir, \(\operatorname{sen}x\ne 0\)): cerca de \(0\), \(0\lt |x|\lt\dfrac{\pi}{2}\).</li>
+        <li>Una operación por línea:
+        \[\begin{aligned}&\dfrac{\operatorname{sen}2x}{\tan x}=\dfrac{2\operatorname{sen}x\cos x}{\tan x}\\ &\qquad\text{ángulo doble}\\ &=\dfrac{2\operatorname{sen}x\cos x}{\frac{\operatorname{sen}x}{\cos x}}\\ &\qquad\text{definición de tangente}\\ &=2\operatorname{sen}x\cos x\cdot\dfrac{\cos x}{\operatorname{sen}x}\\ &\qquad\text{se multiplica por la invertida}\\ &=\dfrac{2\operatorname{sen}x\cos x\cdot\cos x}{\operatorname{sen}x}\\ &\qquad\text{producto}\\ &=2\cos x\cdot\cos x\\ &\qquad\text{se simplifica }\operatorname{sen}x\text{, que no es }0\end{aligned}\]</li>
+        <li>Propiedades del múltiplo constante y del producto, y sustitución:
+        \[\begin{aligned}&\lim_{x\to 0}2\cos x\cdot\cos x=2\cdot\cos 0\cdot\cos 0\\ &\qquad\text{sustitución directa}\\ &=2\cdot 1\cdot 1\\ &\qquad\text{valor notable}\\ &=2\\ &\qquad\text{producto}\end{aligned}\]
+        El límite es \(2\). Comprobación, \(x=0{,}1\): \(\cos 0{,}1\approx 0{,}995\); \(0{,}995\cdot 0{,}995\approx 0{,}990\); \(2\cdot 0{,}990=1{,}980\); la calculadora da el cociente original \(\approx 1{,}980\).</li>
+      </ol>
+    </div></details>
+  </div>
+  <div class="ex">
+    <p><span class="n">C</span><b>De la vida cotidiana.</b> Matías empuja una puerta de vaivén (se abre hacia los dos lados) de \(0{,}8\) metros de ancho (números inventados para el ejercicio). <b>Modelo:</b> la bisagra es el origen y, cerrada, la puerta está sobre el eje horizontal positivo (la línea del marco). Abierta en un ángulo \(x\) (en radianes, positivo hacia un lado y negativo hacia el otro, con \(-\dfrac{\pi}{2}\lt x\lt\dfrac{\pi}{2}\)), su borde está en el punto \((0{,}8\cos x,\ 0{,}8\operatorname{sen}x)\) (definición del seno y del coseno con radio \(0{,}8\)). La <b>separación</b> del borde respecto de la línea del marco, con signo, es \(s(x)=0{,}8\operatorname{sen}x\); lo que el borde <b>retrocede</b> hacia la bisagra es \(r(x)=0{,}8-0{,}8\cos x=0{,}8\,(1-\cos x)\) (distributiva). Se estudia el cociente \(c(x)=\dfrac{r(x)}{s(x)}\), definido si \(s(x)\ne 0\), es decir, si \(x\ne 0\).</p>
+    <p><b>Se pide:</b> a) Calcula \(s\!\left(\dfrac{\pi}{6}\right)\) y \(r\!\left(\dfrac{\pi}{6}\right)\). b) Calcula \(\lim_{x\to 0}c(x)\) amplificando por el conjugado. c) Compruébalo con \(x=0{,}1\). d) ¿Qué significa?</p>
+    <details><summary>Pista</summary><div><p>Primero simplifica \(0{,}8\). Después amplifica por \(1+\cos x\), que no vale \(0\) si \(|x|\lt\pi\).</p></div></details>
+    <details><summary>Solución paso a paso</summary><div>
+      <ol class="steps">
+        <li>a) \(s\!\left(\dfrac{\pi}{6}\right)=0{,}8\cdot\dfrac{1}{2}=0{,}4\) metros. \(r\!\left(\dfrac{\pi}{6}\right)=0{,}8\cdot\left(1-\dfrac{\sqrt{3}}{2}\right)\); con \(\dfrac{\sqrt{3}}{2}\approx 0{,}866\): \(1-0{,}866=0{,}134\) y \(0{,}8\cdot 0{,}134=0{,}1072\approx 0{,}11\) metros.</li>
+        <li>b) Sustitución: \(r(0)=0{,}8\cdot(1-1)=0\) y \(s(0)=0{,}8\cdot 0=0\). Queda \(\dfrac{0}{0}\).</li>
+        <li>Se simplifica \(0{,}8\), que no es \(0\):
+        \[\begin{aligned}&c(x)=\dfrac{0{,}8\,(1-\cos x)}{0{,}8\operatorname{sen}x}=\dfrac{1-\cos x}{\operatorname{sen}x}\\ &\qquad\text{se simplifica }0{,}8\end{aligned}\]</li>
+        <li>Se amplifica por \(1+\cos x\) (distinto de \(0\) si \(|x|\lt\pi\)):
+        \[\begin{aligned}&\dfrac{1-\cos x}{\operatorname{sen}x}=\dfrac{(1-\cos x)(1+\cos x)}{\operatorname{sen}x\,(1+\cos x)}\\ &\qquad\text{se amplifica}\\ &=\dfrac{1-\cos^{2}x}{\operatorname{sen}x\,(1+\cos x)}\\ &\qquad\text{diferencia de cuadrados}\\ &=\dfrac{\operatorname{sen}x\cdot\operatorname{sen}x}{\operatorname{sen}x\,(1+\cos x)}\\ &\qquad 1-\cos^{2}x=\operatorname{sen}^{2}x\\ &=\dfrac{\operatorname{sen}x}{1+\cos x}\\ &\qquad\text{se simplifica }\operatorname{sen}x\text{, que no es }0\text{ si }0\lt |x|\lt\tfrac{\pi}{2}\end{aligned}\]</li>
+        <li>Sustitución directa (cociente; el denominador tiene límite \(1+\cos 0=2\), que no es \(0\)):
+        \[\begin{aligned}&\lim_{x\to 0}\dfrac{\operatorname{sen}x}{1+\cos x}=\dfrac{\operatorname{sen}0}{1+\cos 0}\\ &\qquad\text{sustitución directa}\\ &=\dfrac{0}{1+1}\\ &\qquad\text{valores notables}\\ &=\dfrac{0}{2}\\ &\qquad\text{suma}\\ &=0\\ &\qquad 0\text{ dividido por un número distinto de }0\end{aligned}\]
+        El límite es \(0\).</li>
+        <li>c) \(\operatorname{sen}0{,}1\approx 0{,}100\) y \(\cos 0{,}1\approx 0{,}995\); \(1+0{,}995=1{,}995\); \(\dfrac{0{,}100}{1{,}995}\approx 0{,}050\). La calculadora da \(c(0{,}1)\approx 0{,}050\): el borde retrocede unas \(5\) centésimas de lo que se separa.</li>
+        <li>d) Cuando la puerta está casi cerrada, lo que el borde retrocede es una parte cada vez más chica de lo que se separa del marco: el borde se mueve casi de lado, sin acercarse a la bisagra.</li>
+      </ol>
+    </div></details>
+  </div>
+</section>
+
+<footer>
+  <span class="status">CD-L31-H01 · v001 · Pendiente de APR</span>
+</footer>
+</article>

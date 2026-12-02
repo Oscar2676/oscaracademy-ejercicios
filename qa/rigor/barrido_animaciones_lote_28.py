@@ -28,7 +28,7 @@ JS = r"""
     for (let i = 0; i <= 4000; i++) {
       const p = i/4000; cap = [];
       try { I.apply(p); I.render && I.render(true); } catch (e) { bad.push('ERR ' + e.message); break; }
-      const D = det[name](I.v), dib = cap.some(t => ceroTxt.test(t)), esperado = Math.abs(D) < 1e-9;
+      const D = det[name](I.v), dib = cap.some(t => ceroTxt.test(t)) || (name === 'det2-vivo' && ceroTxt.test(I.cap ? I.cap.textContent : '')),   /* L28 H01 v009: la clasificación de det2-vivo va en la frase bajo el lienzo (regla H17) */ esperado = Math.abs(D) < 1e-9;
       n++; if (esperado) ceros++;
       if (dib !== esperado && bad.length < 4) bad.push({p, v: JSON.stringify(I.v).slice(0,80), D, dib, msg: cap.filter(t => t.length > 18).slice(-1)[0]});
     }

@@ -549,7 +549,7 @@ for a_, b_, c_, d_ in itertools.product(range(-3, 4), repeat=4):
         elif c_ != 0: k_ = Fr(d_, c_); ok(b_ == 0 and (k_*0, k_*c_) == (b_, d_), 'H01 v007 k3 vuelta, caso a = 0, c ≠ 0')
         else: ok((0*b_, 0*d_) == (a_, c_), 'H01 v007 k3 vuelta, caso a = c = 0')
 _h01 = open(__file__.replace('qa/rigor/verificar_lote_28.py', 'taller/src/l28/partes/01.art.html'), encoding='utf-8').read()
-ok('AL-L28-H01 · v008 · Pendiente de APR' in _h01 and _h01.count('data-scene=') == 5, 'H01 v008 pie y cinco animaciones')
+ok('AL-L28-H01 · v009 · Pendiente de APR' in _h01 and _h01.count('data-scene=') == 7, 'H01 v009 pie y siete animaciones (v009, 2-dic: las cinco de v008 rehechas por la regla H17 y dos nuevas; el detalle está en qa/rigor/verificar_lote_28_h01.py)')
 ok(3*Fr(-7, 10) - Fr(-21, 10)*1 == 0 and 3*Fr(7, 10) - Fr(21, 10)*1 == 0 and (Fr(21, 10), Fr(7, 10)) == (Fr(7, 10)*3, Fr(7, 10)*1), 'H01 v007 det2-vivo: detenciones en (−2,1; −0,7) y (2,1; 0,7), determinante 0')
 for _p, _q in itertools.product(range(-3, 4), repeat=2): ok((_p*_q)**2 == _p*_p*_q*_q and (_p - _q)*(_p - _q) == _p*_p - _p*_q - _q*_p + _q*_q, 'H01 v007 (pq)² y (p − q)²')
 for _b, _d, k_ in itertools.product((-2, 0, 3), (-1, 0, 2), (Fr(-1, 2), 0, 3)): ok(det2(k_*_b, _b, k_*_d, _d) == 0, 'H01 v007 k3 ida con u = k v')
@@ -574,8 +574,8 @@ ok(1*4 - 2*3 == 4 - 2*3 == 4 - 6 == -2 and 12 - 10 == 2 and 2 - 12 == -10 and 36
 for _p, _q in itertools.product(range(-3, 4), repeat=2): ok((_p + _q)*(_p + _q) == _p*_p + _p*_q + _q*_p + _q*_q and (_p - _q)*(_p - _q) == _p*_p - _p*_q - _q*_p + _q*_q == _p*_p - 2*_p*_q + _q*_q and (_p*_q)**2 == _p*_q*_p*_q == _p*_p*_q*_q, 'H01 v008 binomios y (pq)², línea por línea')
 for a_, b_, c_, d_ in itertools.product(range(-2, 3), repeat=4): ok(2*Fr(a_*c_, 2) == a_*c_ and 2*Fr(b_*d_, 2) == b_*d_ and a_*c_ + a_*d_ + b_*c_ + b_*d_ - 2*b_*c_ - (a_*c_ + b_*d_) == a_*c_ + a_*d_ + b_*c_ + b_*d_ - 2*b_*c_ - a_*c_ - b_*d_ == a_*d_ + b_*c_ - 2*b_*c_ == a_*d_ - b_*c_, 'H01 v008 lectura de det2-idea, línea por línea')
 _s01 = open(__file__.replace('qa/rigor/verificar_lote_28.py', 'taller/src/l28/partes/01.scene.js'), encoding='utf-8').read()
-ok(_s01.count("OA.scene('det2-") == 5 and "OA.scene('det2-casos'" in _s01 and _s01.count('dtRitmo(dtDur(CT))') == 4, 'H01 v008 cinco escenas; las cuatro por pasos con ritmo según la lectura')
-for _ct, _run in (([1, 2, 3, 4, 8, 17], 66500), ([2, 4, 6, 9], 38500), ([2, 5, 6, 14, 20, 22, 25, 34], 117000), ([13, 25, 37, 45], 128500)): ok(sum(4000 + 2500*(c_ - (_ct[i_ - 1] if i_ else 0)) for i_, c_ in enumerate(_ct)) == _run and str(_ct) in _s01, 'H01 v008 duración de cada animación = 4 s por paso + 2,5 s por línea nueva')
+ok(_s01.count("OA.scene('det2-") == 7 and "OA.scene('det2-casos'" in _s01 and _s01.count('h1Ritmo(B)') == 4, 'H01 v009 siete escenas; las por pasos con ritmo según la lectura (h1Ritmo en _h01.js)')
+# v009 (2-dic): el ritmo de H01 lo da h1Ritmo (4 s por paso más 2,2 s por línea de la lectura); se comprueba en verificar_lote_28_h01.py
 # <<< H01 v008
 # >>> H02 v008
 # Control del prompt maestro (1-dic): H02 «Determinante de tercer orden» v008 (v007 más las correcciones del revisor independiente: área y altura con valor absoluto,

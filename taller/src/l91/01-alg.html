@@ -1,0 +1,640 @@
+<!--file:H01_limites_de_funciones_trigonometricas_por_identidades_trigonometricas.html-->
+<!--title:Límites de funciones trigonométricas por identidades trigonométricas-->
+<!--id:lim-trig-ident-->
+<!--tab:H01 Límites de funciones trigonométricas por identidades trigonométricas-->
+<article class="sheet" id="lim-trig-ident" data-hoja="L31 H01">
+<style>
+/* regla H17: cada gráfico a todo el ancho de la hoja, con letra de 15 px (13 px en teléfono); la frase del paso y la cuenta numerada van debajo, fuera del lienzo */
+#lim-trig-ident .stage[data-scene^="alg-"]{margin-left:-15px;margin-right:-15px;padding:0 0 10px;gap:10px}
+#lim-trig-ident .stage[data-scene^="alg-"] .plot{max-width:none}
+#lim-trig-ident .stage[data-scene^="alg-"] .lab{font-size:.94rem}
+#lim-trig-ident .stage[data-scene^="alg-"]>:not(.plot){margin-left:12px;margin-right:12px}
+@media (max-width:599px){#lim-trig-ident .stage[data-scene^="alg-"] .lab{font-size:.82rem}}
+@media (max-width:599px){#lim-trig-ident .prop:has(.stage[data-scene^="alg-"]),#lim-trig-ident .prop:has(.stage[data-scene^="alg-"])>.body{overflow:visible}#lim-trig-ident .prop .stage[data-scene^="alg-"]{margin-left:-31px;margin-right:-31px;border-radius:0}}
+</style>
+<header>
+  <section>
+    <ol class="route" aria-label="Ruta de selección en oscaracademy.org">
+      <li>Cursos</li>
+      <li>Cálculo diferencial 1ª parte</li>
+      <li>Límites por manejo algebraico</li>
+      <li><b>Límites de funciones trigonométricas por identidades trigonométricas</b></li>
+    </ol>
+    <h1>Límites de funciones trigonométricas por identidades trigonométricas</h1>
+    <p class="lede">En la hoja «Límites de funciones trigonométricas» se vio que el seno y el coseno tienen límite en todo lugar \(a\) y que ese límite se calcula reemplazando \(x\) por \(a\) (<b>sustitución directa</b>). Aquí se estudian cocientes (divisiones) de funciones trigonométricas en los que la sustitución directa da \(\dfrac{0}{0}\) (se lee «cero partido por cero»), que <b>no es un número</b>. El camino: una <b>identidad trigonométrica</b> (una igualdad entre expresiones con seno y coseno que vale para todo ángulo donde las dos están definidas) deja a la vista, arriba y abajo, el mismo factor que vale \(0\) en \(a\); se simplifica ese factor, que no vale \(0\) cuando \(x\) está cerca de \(a\) sin ser \(a\); y recién entonces se reemplaza. Por ejemplo:
+    \[\lim_{x\to 0}\dfrac{\operatorname{sen}^{2}x}{1-\cos x}=\lim_{x\to 0}(1+\cos x)=2\]
+    Cómo se lee: \(\lim_{x\to 0}\) se lee «límite cuando \(x\) tiende a \(0\)» (la flecha \(\to\) se lee «tiende a»: \(x\) se acerca a \(0\) sin llegar a él); \(\operatorname{sen}x\) es «seno de \(x\)» y \(\cos x\), «coseno de \(x\)»; \(\operatorname{sen}^{2}x\) se lee «seno al cuadrado de \(x\)» y es \((\operatorname{sen}x)^{2}=\operatorname{sen}x\cdot\operatorname{sen}x\) (el punto \(\cdot\) es el signo de multiplicar). La igualdad completa se lee «el límite de seno al cuadrado de \(x\) partido por uno menos coseno de \(x\), cuando \(x\) tiende a \(0\), es igual al límite de uno más coseno de \(x\), que es \(2\)». De dónde sale cada paso está en los recuadros que siguen a la animación.</p>
+  </section>
+</header>
+
+<section>
+  <h2>La idea, en una animación</h2>
+  <p>La función es \(f(x)=\dfrac{\operatorname{sen}^{2}x}{1-\cos x}\) (\(f(x)\) se lee «f de \(x\)»: el valor de la función \(f\) en \(x\)). En esta hoja \(x\) es siempre un ángulo medido en radianes, como en la hoja anterior. Su <b>numerador</b> (lo de arriba) es \(\operatorname{sen}^{2}x\) y su <b>denominador</b> (lo de abajo) es \(1-\cos x\). Al reemplazar \(x\) por \(0\), los dos valen \(0\): la función no está definida en \(0\), y su gráfica tiene ahí un <b>hueco</b> (un punto que falta). La pregunta es a qué se acercan sus valores cuando \(x\) se acerca a \(0\).</p>
+  <p><b>Qué muestra la animación:</b> cuando arriba y abajo valen \(0\), una identidad deja a la vista el factor que vale \(0\); al simplificarlo queda otra función, igual a la primera salvo en el hueco, y su valor en \(0\) es el límite. Pregunta: ¿a qué se acerca \(f(x)\) cuando \(x\) tiende a \(0\)? El lienzo lleva solo el dibujo: la frase de cada paso y la cuenta numerada, que se va acumulando, quedan escritas debajo.</p>
+  <p><b>Cómo leerla:</b></p>
+  <ol class="steps">
+    <li><b>Mira primero los ejes:</b> en el eje horizontal va el ángulo \(x\), en radianes (los números \(-3\), \(-2\), \(-1\), \(1\), \(2\), \(3\); en el teléfono, de \(-2\) a \(2\); el signo \(-\) delante de un número se lee «menos» y marca que está a la izquierda del \(0\)); en el vertical va la altura \(y\) de cada curva.</li>
+    <li><b>Pasos 1 y 2, numerador y denominador:</b> la curva azul es \(y=\operatorname{sen}^{2}x\) y la verde es \(y=1-\cos x\). Las dos pasan por el origen \((0,\ 0)\) (el punto donde se cruzan los ejes), marcado con un anillo negro y el rótulo \(\dfrac{0}{0}\): en \(x=0\) arriba y abajo valen \(0\).</li>
+    <li><b>Pasos 3 y 4, el cociente:</b> la curva burdeo es \(y=f(x)\): en cada \(x\), su altura es la azul dividida por la verde. En la vertical de \(x=1\), el trazo azul mide la altura del numerador y el verde, la del denominador; el rótulo del punto burdeo es la división de la primera por la segunda, \(\dfrac{0{,}71}{0{,}46}\approx 1{,}54\) (de dónde sale cada número está en la cuenta de abajo). En \(x=0\) la curva burdeo tiene un hueco, rotulado: el círculo sin relleno en \((0,\ 2)\).</li>
+    <li><b>Paso 5, la identidad:</b> la curva naranja segmentada es \(y=1+\cos x\). Va justo encima de la burdeo: las dos son la misma curva, salvo que la naranja sí tiene su punto en \(x=0\).</li>
+    <li><b>Pasos 6 y 7, el límite:</b> dos puntos negros recorren la curva burdeo hacia \(x=0\), uno por la derecha y otro por la izquierda; los puntos chicos que dejan marcan los valores de la cuenta. Al detenerse, una marca en el eje horizontal dice su \(x\): \(0{,}3\) y \(-0{,}3\). Sus alturas se acercan a la altura del hueco, \(2\), y un anillo naranjo rodea el hueco. Avanza con el deslizador «paso» o con «Reproducir»: nada se borra. Lee la cuenta de abajo, línea por línea. Conclusión: \(\lim_{x\to 0}f(x)=2\).</li>
+  </ol>
+  <div class="stage" data-scene="alg-idea"></div>
+  <ul class="keys">
+    <li><b>Azul:</b> el numerador, \(y=\operatorname{sen}^{2}x\).</li>
+    <li><b>Verde:</b> el denominador, \(y=1-\cos x\).</li>
+    <li><b>Burdeo:</b> el cociente \(y=f(x)\), con su hueco en \((0,\ 2)\).</li>
+    <li><b>Naranjo:</b> la función simplificada \(y=1+\cos x\) (segmentada) y el límite \(2\).</li>
+    <li><b>Negro:</b> los dos puntos de la curva burdeo que se acercan a \(x=0\).</li>
+  </ul>
+  <div class="why">
+    <p><b>Aviso de rigor: qué se demuestra en esta hoja y qué no.</b> Las animaciones y las tablas muestran unos pocos valores: sugieren el resultado, no lo demuestran. El desarrollo está escrito en los recuadros que siguen.</p>
+    <ol class="steps">
+      <li><b>Se demuestran aquí:</b> que dos funciones que valen lo mismo cerca de \(a\), salvo quizá en \(a\), tienen el mismo límite en \(a\) (recuadro «Por qué se puede simplificar»); la relación \(\operatorname{sen}^{2}x+\cos^{2}x=1\) (a partir del teorema de Pitágoras); la diferencia de cuadrados; las identidades \(\operatorname{sen}^{2}x=(1-\cos x)(1+\cos x)\) y \(\cos^{2}x=(1-\operatorname{sen}x)(1+\operatorname{sen}x)\); y las fórmulas del ángulo doble a partir de las de la suma (recuadro de las identidades).</li>
+      <li><b>Se usan sin demostrar las fórmulas de la suma de ángulos</b> (como en la hoja «Límites de funciones trigonométricas»): \(\operatorname{sen}(a+h)=\operatorname{sen}a\cdot\cos h+\cos a\cdot\operatorname{sen}h\) y \(\cos(a+h)=\cos a\cdot\cos h-\operatorname{sen}a\cdot\operatorname{sen}h\), para todo par de números \(a\) y \(h\). Se comprueban con números en un caso.</li>
+      <li><b>Se usan sin demostrar, tomados del círculo de radio \(1\)</b> (hoja «Límites de funciones trigonométricas»): el teorema de Pitágoras; los valores notables (\(\pi\) se lee «pi» y vale \(\pi\approx 3{,}14\), donde \(\approx\) se lee «aproximadamente igual a»; \(\dfrac{\pi}{2}\), «pi medios», es un cuarto de vuelta; \(\sqrt{2}\) se lee «raíz cuadrada de \(2\)»: \(\operatorname{sen}0=0\), \(\cos 0=1\), \(\operatorname{sen}\dfrac{\pi}{2}=1\), \(\cos\dfrac{\pi}{2}=0\), \(\cos\pi=-1\), \(\operatorname{sen}\dfrac{\pi}{4}=\cos\dfrac{\pi}{4}=\dfrac{\sqrt{2}}{2}\), \(\operatorname{sen}\dfrac{\pi}{6}=\dfrac{1}{2}\), \(\cos\dfrac{\pi}{6}=\dfrac{\sqrt{3}}{2}\) y \(\operatorname{sen}\dfrac{\pi}{3}=\dfrac{\sqrt{3}}{2}\)); los reflejos \(\cos(-x)=\cos x\) y \(\operatorname{sen}(-x)=-\operatorname{sen}x\); en qué ángulos el punto del círculo está en cada eje (lo que dice dónde vale \(0\) cada factor, en el recuadro de las identidades); y que a cada punto del I cuadrante (el cuarto de arriba a la derecha) le corresponde un solo ángulo entre \(0\) y \(\dfrac{\pi}{2}\), en el que el seno y el coseno son positivos.</li>
+      <li><b>Se usan sin demostrar los límites de la hoja anterior y las propiedades de límites:</b> \(\lim_{x\to a}\operatorname{sen}x=\operatorname{sen}a\) y \(\lim_{x\to a}\cos x=\cos a\) para todo \(a\) (demostrados en la hoja «Límites de funciones trigonométricas»); y las propiedades de la hoja «Propiedades de límites»: el límite de una constante (un número fijo) es esa constante, y el límite de una suma, de una resta, de un múltiplo constante, de un producto y de un cociente con denominador de límite distinto de \(0\) se calcula con los límites de cada parte.</li>
+      <li><b>No se usa</b> el límite de \(\dfrac{\operatorname{sen}x}{x}\) cuando \(x\) tiende a \(0\): ese límite no se resuelve con identidades y tiene su propia hoja, con el teorema del sándwich.</li>
+      <li>También <b>se usan sin demostrar</b> reglas de las cuentas y del orden:
+      <details><summary>Ver las reglas, una por una, con ejemplos</summary>
+      <ol class="reglas">
+        <li>La propiedad distributiva, \(p\cdot(q+u)=p\cdot q+p\cdot u\), y la conmutativa, \(p\cdot q=q\cdot p\) (\(p\), \(q\), \(u\) son números cualesquiera). Con números: \(3\cdot(5+2)=3\cdot 5+3\cdot 2=21\).</li>
+        <li>Una fracción no cambia de valor al <b>simplificarla</b> (dividir su numerador y su denominador por un mismo número distinto de \(0\)) ni al <b>amplificarla</b> (multiplicarlos por un mismo número distinto de \(0\)): \(\dfrac{6}{4}=\dfrac{3}{2}\) y \(\dfrac{1}{2}=\dfrac{1\cdot 3}{2\cdot 3}\).</li>
+        <li>Dos fracciones se multiplican numerador por numerador y denominador por denominador: si \(q\) y \(w\) son distintos de \(0\), \(\dfrac{p}{q}\cdot\dfrac{u}{w}=\dfrac{p\cdot u}{q\cdot w}\).</li>
+        <li>Dividir por un número \(q\) distinto de \(0\) es multiplicar por \(\dfrac{1}{q}\): \(\dfrac{p}{q}=p\cdot\dfrac{1}{q}\); y dividir por una fracción distinta de \(0\) es multiplicar por la fracción invertida (numerador y denominador cambiados de lugar).</li>
+        <li>Un número distinto de \(0\) dividido por sí mismo da \(1\); multiplicar o dividir por \(1\) no cambia un número; \(0\) dividido por un número distinto de \(0\) da \(0\).</li>
+        <li>Un producto de números distintos de \(0\) es distinto de \(0\); en particular, si \(p\ne 0\), entonces \(p^{2}\ne 0\) (\(\ne\) se lee «distinto de»).</li>
+        <li>Menos por menos da más, \((-p)\cdot(-q)=p\cdot q\); restar es sumar el opuesto, \(p-q=p+(-q)\); \(p+p=2\cdot p\); y \(-0=0\).</li>
+        <li>En una igualdad se puede reemplazar una expresión por otra que vale lo mismo, y se puede sumar o restar un mismo número a los dos lados.</li>
+        <li>Reglas del orden: si \(p\lt q\) y \(q\le s\), entonces \(p\lt s\) (\(\lt\) se lee «menor que» y \(\le\), «menor o igual que»); el menor de dos números positivos es positivo y no supera a ninguno de los dos.</li>
+        <li>Si \(p\) y \(q\) son positivos y \(p^{2}=q^{2}\), entonces \(p=q\) (un número positivo tiene una sola raíz cuadrada positiva).</li>
+        <li>\(\sqrt{2}\cdot\sqrt{2}=2\) (\(\sqrt{2}\) se lee «raíz cuadrada de \(2\)»: el número positivo que multiplicado por sí mismo da \(2\)).</li>
+      </ol></details></li>
+      <li><b>No se comprueba con números</b> (\(\varepsilon\) se lee «épsilon»: es la tolerancia de la definición de límite, en el recuadro «Por qué se puede simplificar») la frase «para todo \(\varepsilon\)» ni «para todo \(x\)»: eso lo cubren las demostraciones con letras. Los decimales de senos y cosenos son de calculadora, en radianes, y llevan el signo \(\approx\), que se lee «aproximadamente igual a».</li>
+    </ol>
+  </div>
+</section>
+
+<section>
+  <h2>De dónde sale, con números</h2>
+  <div class="prop p5">
+  <h3>Una tabla cerca de \(0\)</h3>
+  <div class="body">
+  <p>Con una calculadora en radianes se calcula \(f(x)=\dfrac{\operatorname{sen}^{2}x}{1-\cos x}\) en ángulos cada vez más cercanos a \(0\), a la derecha (positivos) y a la izquierda (negativos). Los resultados van con tres decimales; al lado, su distancia a \(2\):</p>
+  <div class="tblwrap"><table class="tbl">
+    <tr><th>\(x\)</th><th>\(f(x)\)</th><th>distancia a \(2\)</th></tr>
+    <tr><td>\(1\) y \(-1\)</td><td>\(\approx 1{,}540\)</td><td>\(2-1{,}540=0{,}46\)</td></tr>
+    <tr><td>\(0{,}5\) y \(-0{,}5\)</td><td>\(\approx 1{,}878\)</td><td>\(2-1{,}878=0{,}122\)</td></tr>
+    <tr><td>\(0{,}1\) y \(-0{,}1\)</td><td>\(\approx 1{,}995\)</td><td>\(2-1{,}995=0{,}005\)</td></tr>
+    <tr><td>\(0{,}05\) y \(-0{,}05\)</td><td>\(\approx 1{,}999\)</td><td>\(2-1{,}999=0{,}001\)</td></tr>
+  </table></div>
+  <p>Los dos lados dan lo mismo porque \(\operatorname{sen}^{2}(-x)=(-\operatorname{sen}x)^{2}=\operatorname{sen}^{2}x\) (menos por menos) y \(\cos(-x)=\cos x\) (reflejo).</p>
+  </div>
+  </div>
+
+  <div class="prop p6">
+  <h3>La regularidad</h3>
+  <div class="body">
+  <p>Mientras más cerca de \(0\) está \(x\), más cerca de \(2\) está \(f(x)\), a los dos lados: la tabla sugiere \(\lim_{x\to 0}f(x)=2\). Además, cada valor de la tabla coincide con \(1+\cos x\): con \(x=1\), \(\cos 1\approx 0{,}540\) y \(1+0{,}540=1{,}540\); con \(x=0{,}5\), \(\cos 0{,}5\approx 0{,}878\) y \(1+0{,}878=1{,}878\); con \(x=0{,}1\), \(\cos 0{,}1\approx 0{,}995\) y \(1+0{,}995=1{,}995\). Eso no es casualidad: en el recuadro de las identidades se demuestra que \(f(x)=1+\cos x\) para todo \(x\) donde \(f\) está definida. Y \(1+\cos x\) sí se puede calcular en \(0\): \(1+\cos 0=1+1=2\).</p>
+  </div>
+  </div>
+
+  <div class="prop p7">
+  <h3>La regla</h3>
+  <div class="body">
+  <p>Si un cociente da \(\dfrac{0}{0}\) en \(a\) y una identidad lo convierte en otra función \(g\) que vale lo mismo para todo \(x\) cercano a \(a\) distinto de \(a\), entonces:
+  \[\lim_{x\to a}f(x)=\lim_{x\to a}g(x)\]
+  y si \(g\) se puede calcular por sustitución directa, el límite es \(g(a)\). Por qué vale está en el recuadro siguiente.</p>
+  </div>
+  </div>
+</section>
+
+<section>
+  <div class="card k1">
+    <h3>Por qué se puede simplificar: funciones iguales cerca de \(a\)</h3>
+    <p><b>La definición de límite</b> (forma clásica, la misma de las hojas anteriores). Sea \(f\) una función definida en todos los números de un <b>intervalo abierto</b> que contiene a \(a\) (todos los números entre dos números dados, sin esos dos), salvo quizá en \(a\). \(\lim_{x\to a}f(x)=L\) significa: para todo \(\varepsilon\gt 0\) existe \(\delta\gt 0\) tal que, si \(0\lt |x-a|\lt \delta\), entonces \(|f(x)-L|\lt \varepsilon\). Cómo se lee: \(\varepsilon\) («épsilon») es la <b>tolerancia</b>, la distancia máxima que se acepta entre \(f(x)\) y \(L\); \(\delta\) («delta») dice qué tan cerca de \(a\) tiene que estar \(x\); \(\gt\) se lee «mayor que»; \(|x-a|\) se lee «valor absoluto de \(x\) menos \(a\)» y es la distancia entre \(x\) y \(a\); \(0\lt |x-a|\) dice que \(x\) no es \(a\). La definición no mira nunca el valor en \(x=a\): por eso un hueco en \(a\) no impide que haya límite.</p>
+    <p><b>Qué se demuestra.</b> Sean \(f\) y \(g\) dos funciones y \(I\) un intervalo abierto que contiene a \(a\), tales que \(f(x)=g(x)\) para todo \(x\) de \(I\) distinto de \(a\). Si \(\lim_{x\to a}g(x)=L\), entonces \(\lim_{x\to a}f(x)=L\).</p>
+    <p><b>Cómo funciona el método.</b> Se toma el \(\delta\) que sirve para \(g\) y, si hace falta, se achica para que \(x\) no salga de \(I\). Dentro de \(I\) y con \(x\ne a\), las dos funciones dan el mismo número, así que la distancia a \(L\) es la misma.</p>
+    <ol class="steps">
+      <li>Se fija una tolerancia cualquiera \(\varepsilon\gt 0\).</li>
+      <li>Como \(\lim_{x\to a}g(x)=L\), por la definición existe \(\delta_{1}\gt 0\) (se lee «delta uno») tal que, si \(0\lt |x-a|\lt \delta_{1}\), entonces \(|g(x)-L|\lt \varepsilon\).</li>
+      <li>Como \(I\) es un intervalo abierto que contiene a \(a\), \(a\) no es uno de sus extremos: hay un número \(r\gt 0\) tal que todos los \(x\) con \(|x-a|\lt r\) están en \(I\) (basta tomar como \(r\) la distancia de \(a\) al extremo más cercano).</li>
+      <li>Se elige \(\delta=\min\{\delta_{1},\ r\}\) (se lee «el mínimo entre delta uno y \(r\)»: el menor de los dos). Es positivo y no supera a ninguno de los dos.</li>
+      <li>Se toma un \(x\) cualquiera con \(0\lt |x-a|\lt \delta\). Como \(|x-a|\lt \delta\) y \(\delta\le r\), queda \(|x-a|\lt r\): \(x\) está en \(I\). Y \(x\ne a\), porque \(0\lt |x-a|\). Entonces \(f(x)=g(x)\).</li>
+      <li>Como \(|x-a|\lt \delta\) y \(\delta\le\delta_{1}\), queda \(|x-a|\lt\delta_{1}\), y por el paso 2:
+      \[\begin{aligned}&|f(x)-L|=|g(x)-L|\\ &\qquad\text{porque }f(x)=g(x)\\ &|g(x)-L|\lt \varepsilon\\ &\qquad\text{paso 2}\end{aligned}\]</li>
+      <li>Como \(\varepsilon\) era cualquiera y \(x\) también, se cumple la definición: \(\lim_{x\to a}f(x)=L\).</li>
+    </ol>
+    <p><b>Con números,</b> en la animación: \(f(x)=\dfrac{\operatorname{sen}^{2}x}{1-\cos x}\), \(g(x)=1+\cos x\), \(a=0\), y como \(I\) sirve el intervalo de \(-2\pi\) a \(2\pi\) (ahí \(1-\cos x\) vale \(0\) solo en \(x=0\), como se ve en el recuadro siguiente). En \(x=0{,}5\), las dos dan \(\approx 1{,}878\). En \(x=0\), \(g(0)=2\) y \(f(0)\) no existe: la definición de límite no lo mira.</p>
+    <p><b>Por qué hace falta «\(x\ne a\)» al simplificar.</b> Simplificar es dividir arriba y abajo por un número <b>distinto de \(0\)</b>. El factor que se simplifica vale \(0\) en \(a\): en \(x=a\) no se puede simplificar, y la función original ni siquiera está definida ahí. Por eso la igualdad \(f(x)=g(x)\) se escribe siempre con su condición, por ejemplo «si \(x\ne 0\)», y se dice en qué intervalo el factor no vale \(0\).</p>
+  </div>
+
+  <div class="card k2">
+    <h3>Las identidades, demostradas paso a paso</h3>
+    <p><b>1) La tangente.</b> Es un cociente, por definición: \(\tan x=\dfrac{\operatorname{sen}x}{\cos x}\) (se lee «tangente de \(x\)»), definida donde \(\cos x\ne 0\).</p>
+    <p><b>2) La relación pitagórica, \(\operatorname{sen}^{2}x+\cos^{2}x=1\).</b> <b>Qué se demuestra:</b> que para todo ángulo \(x\) el cuadrado del seno más el cuadrado del coseno da \(1\). <b>Cómo:</b> con el teorema de Pitágoras (se usa sin demostrar) en el círculo de radio \(1\), como en la hoja «Límites de funciones trigonométricas». El ángulo \(x\) señala en el círculo de radio \(1\) el punto \(P=(\cos x,\ \operatorname{sen}x)\) (primero la abscisa, la coordenada horizontal; después la ordenada, la vertical). Si \(P\) no está en un eje, el origen \(O\), \(P\) y el pie de la vertical bajada desde \(P\) al eje horizontal forman un triángulo con un ángulo recto (un cuarto de vuelta). Sus dos lados que forman el ángulo recto (los <b>catetos</b>) miden \(|\cos x|\) y \(|\operatorname{sen}x|\), y el lado opuesto al ángulo recto (la <b>hipotenusa</b>) es el radio, \(1\). Pitágoras dice que la suma de los cuadrados de los catetos es el cuadrado de la hipotenusa:
+    \[\begin{aligned}&|\cos x|^{2}+|\operatorname{sen}x|^{2}=1^{2}\\ &\qquad\text{Pitágoras}\\ &\cos^{2}x+\operatorname{sen}^{2}x=1^{2}\\ &\qquad\text{el cuadrado de }|u|\text{ es }u^{2}\\ &\cos^{2}x+\operatorname{sen}^{2}x=1\\ &\qquad 1^{2}=1\end{aligned}\]
+    Si \(P\) está en un eje, es uno de los puntos \((1,\ 0)\), \((0,\ 1)\), \((-1,\ 0)\) y \((0,\ -1)\), y la cuenta es directa: \(1^{2}+0^{2}=1\), \(0^{2}+1^{2}=1\), \((-1)^{2}+0^{2}=1\) y \(0^{2}+(-1)^{2}=1\). Con números: \(x=\dfrac{\pi}{6}\) (se lee «pi sextos»; \(\pi\approx 3{,}14\) se lee «pi»), \(\left(\dfrac{1}{2}\right)^{2}+\left(\dfrac{\sqrt{3}}{2}\right)^{2}=\dfrac{1}{4}+\dfrac{3}{4}=1\).</p>
+    <p><b>3) La diferencia de cuadrados, \((p-q)(p+q)=p^{2}-q^{2}\).</b> Dos paréntesis escritos juntos se multiplican: \((p-q)(p+q)\) es \((p-q)\cdot(p+q)\). Con la propiedad distributiva, cada término por cada término, una operación por línea:
+    \[\begin{aligned}&(p-q)(p+q)\\ &=p\cdot p+p\cdot q-q\cdot p-q\cdot q\\ &\qquad\text{distributiva}\\ &=p^{2}+p\cdot q-q\cdot p-q^{2}\\ &\qquad p\cdot p=p^{2}\text{ y }q\cdot q=q^{2}\\ &=p^{2}+p\cdot q-p\cdot q-q^{2}\\ &\qquad\text{conmutativa: }q\cdot p=p\cdot q\\ &=p^{2}-q^{2}\\ &\qquad p\cdot q-p\cdot q=0\end{aligned}\]
+    Con números, \(p=5\) y \(q=3\): \((5-3)(5+3)=2\cdot 8=16\) y \(5^{2}-3^{2}=25-9=16\).</p>
+    <p><b>4) Dos factorizaciones.</b> <b>Qué se obtiene:</b> el seno al cuadrado y el coseno al cuadrado escritos como producto de dos factores. <b>Cómo:</b> se despeja en la relación pitagórica y se usa la diferencia de cuadrados.
+    \[\begin{aligned}&\operatorname{sen}^{2}x+\cos^{2}x=1\\ &\qquad\text{relación pitagórica}\\ &\operatorname{sen}^{2}x=1-\cos^{2}x\\ &\qquad\text{se resta }\cos^{2}x\text{ a los dos lados}\\ &\operatorname{sen}^{2}x=1^{2}-\cos^{2}x\\ &\qquad 1=1^{2}\\ &\operatorname{sen}^{2}x=(1-\cos x)(1+\cos x)\\ &\qquad\text{diferencia de cuadrados con }p=1,\ q=\cos x\end{aligned}\]
+    Del mismo modo, restando \(\operatorname{sen}^{2}x\) a los dos lados:
+    \[\begin{aligned}&\cos^{2}x=1-\operatorname{sen}^{2}x\\ &\qquad\text{se resta }\operatorname{sen}^{2}x\\ &\cos^{2}x=1^{2}-\operatorname{sen}^{2}x\\ &\qquad 1=1^{2}\\ &\cos^{2}x=(1-\operatorname{sen}x)(1+\operatorname{sen}x)\\ &\qquad\text{diferencia de cuadrados con }p=1,\ q=\operatorname{sen}x\end{aligned}\]
+    Con números, \(x=\dfrac{\pi}{6}\): \(\operatorname{sen}^{2}\dfrac{\pi}{6}=\dfrac{1}{4}\); y \(\left(1-\dfrac{\sqrt{3}}{2}\right)\left(1+\dfrac{\sqrt{3}}{2}\right)=1-\dfrac{3}{4}=\dfrac{1}{4}\).</p>
+    <p><b>5) El ángulo doble.</b> <b>Qué se obtiene:</b> \(\operatorname{sen}2x\) y \(\cos 2x\) escritos con \(\operatorname{sen}x\) y \(\cos x\) (\(2x\) es \(2\cdot x\): un número escrito junto a una letra la multiplica). <b>Cómo:</b> en las fórmulas de la suma (se usan sin demostrar) se pone \(a=x\) y \(h=x\), y \(x+x=2x\).
+    \[\begin{aligned}&\operatorname{sen}(x+x)=\operatorname{sen}x\cdot\cos x+\cos x\cdot\operatorname{sen}x\\ &\qquad\text{fórmula de la suma}\\ &\operatorname{sen}2x=\operatorname{sen}x\cdot\cos x+\cos x\cdot\operatorname{sen}x\\ &\qquad x+x=2x\\ &\operatorname{sen}2x=\operatorname{sen}x\cdot\cos x+\operatorname{sen}x\cdot\cos x\\ &\qquad\text{conmutativa}\\ &\operatorname{sen}2x=2\cdot\operatorname{sen}x\cdot\cos x\\ &\qquad p+p=2\cdot p\end{aligned}\]
+    \[\begin{aligned}&\cos(x+x)=\cos x\cdot\cos x-\operatorname{sen}x\cdot\operatorname{sen}x\\ &\qquad\text{fórmula de la suma}\\ &\cos 2x=\cos x\cdot\cos x-\operatorname{sen}x\cdot\operatorname{sen}x\\ &\qquad x+x=2x\\ &\cos 2x=\cos^{2}x-\operatorname{sen}^{2}x\\ &\qquad\text{cuadrados}\end{aligned}\]
+    Se escribe también \(2\operatorname{sen}x\cos x\), sin puntos. Y \(\cos 2x=\cos^{2}x-\operatorname{sen}^{2}x=(\cos x-\operatorname{sen}x)(\cos x+\operatorname{sen}x)\), por la diferencia de cuadrados con \(p=\cos x\) y \(q=\operatorname{sen}x\). <b>Comprobación con números</b> (un caso: acompaña, no demuestra), \(x=\dfrac{\pi}{6}\): \(2x=\dfrac{2\pi}{6}=\dfrac{\pi}{3}\) y \(\operatorname{sen}\dfrac{\pi}{3}=\dfrac{\sqrt{3}}{2}\); al otro lado, \(2\cdot\dfrac{1}{2}\cdot\dfrac{\sqrt{3}}{2}=1\cdot\dfrac{\sqrt{3}}{2}=\dfrac{\sqrt{3}}{2}\). Coinciden.</p>
+    <p><b>6) Dónde vale \(0\) cada factor.</b> Se lee en el círculo de radio \(1\) (se toma de la figura; está en el aviso de rigor): el punto del ángulo \(x\) es \((1,\ 0)\) solo en \(x=0\) y en las vueltas completas, \(x=2k\pi\) con \(k\) entero (un <b>entero</b> es un número sin decimales: \(\ldots,-2,-1,0,1,2,\ldots\)); es \((-1,\ 0)\) solo en \(x=\pi+2k\pi\); es \((0,\ 1)\) solo en \(x=\dfrac{\pi}{2}+2k\pi\); y está en el eje horizontal (ordenada \(0\)) solo en \(x=k\pi\). De ahí, una fila por factor; la última columna da un intervalo alrededor de \(a\) donde el factor solo vale \(0\) en \(a\):</p>
+    <div class="tblwrap"><table class="tbl">
+      <tr><th>factor</th><th>vale \(0\) en</th><th>no vale \(0\) si</th></tr>
+      <tr><td>\(1-\cos x\)</td><td>\(x=2k\pi\)</td><td>\(0\lt |x|\lt 2\pi\)</td></tr>
+      <tr><td>\(1+\cos x\)</td><td>\(x=\pi+2k\pi\)</td><td>\(0\lt |x-\pi|\lt 2\pi\)</td></tr>
+      <tr><td>\(1-\operatorname{sen}x\)</td><td>\(x=\dfrac{\pi}{2}+2k\pi\)</td><td>\(0\lt \left|x-\dfrac{\pi}{2}\right|\lt 2\pi\)</td></tr>
+      <tr><td>\(\operatorname{sen}x\)</td><td>\(x=k\pi\)</td><td>\(0\lt |x|\lt \pi\)</td></tr>
+      <tr><td>\(\cos x\)</td><td>\(x=\dfrac{\pi}{2}+k\pi\)</td><td>\(|x|\lt \dfrac{\pi}{2}\)</td></tr>
+    </table></div>
+    <p>Además, \(1+\cos x\) no vale \(0\) si \(|x|\lt\pi\), y \(\operatorname{sen}^{2}x\) vale \(0\) exactamente donde vale \(0\) \(\operatorname{sen}x\) (un producto de números distintos de \(0\) no es \(0\)). Por ejemplo, \(1-\cos x=0\) dice \(\cos x=1\), y el único punto del círculo con abscisa \(1\) es \((1,\ 0)\).</p>
+  </div>
+
+  <div class="card k3">
+    <h3>El método, en cinco pasos</h3>
+    <ol class="steps">
+      <li><b>Sustituir.</b> Se reemplaza \(x\) por \(a\) arriba y abajo. Si el denominador no da \(0\), la sustitución directa da el límite (hoja anterior). Si da \(\dfrac{0}{0}\), se sigue.</li>
+      <li><b>Transformar con una identidad.</b> La relación pitagórica, el ángulo doble, \(\tan x=\dfrac{\operatorname{sen}x}{\cos x}\) o amplificar por el <b>conjugado</b>: el conjugado de \(1-\cos x\) es \(1+\cos x\) (el mismo par de términos con el signo del medio cambiado), y su producto es \(1-\cos^{2}x=\operatorname{sen}^{2}x\). Se busca que arriba y abajo aparezca el mismo factor que vale \(0\) en \(a\).</li>
+      <li><b>Decir dónde el factor no vale \(0\).</b> Con la tabla del recuadro anterior: un intervalo alrededor de \(a\) donde el factor solo vale \(0\) en \(a\).</li>
+      <li><b>Simplificar</b> ese factor, para \(x\ne a\) en ese intervalo. Queda una función \(g\) igual a \(f\) ahí, salvo en \(a\); por el recuadro «Por qué se puede simplificar», tienen el mismo límite en \(a\).</li>
+      <li><b>Sustituir en \(g\).</b> Si \(g\) es una suma, una resta, un producto o un cociente de constantes, senos y cosenos, con denominador distinto de \(0\) en \(a\), las propiedades de límites y los límites del seno y del coseno dan \(\lim_{x\to a}g(x)=g(a)\). Se comprueba con valores cercanos.</li>
+    </ol>
+  </div>
+</section>
+
+<section>
+  <h2>Paso a paso</h2>
+  <p>En cada ejemplo se dice qué identidad se usa y por qué se puede simplificar; después se hace cada operación por separado y se comprueba con valores cercanos de calculadora, en radianes, con tres decimales. Las comprobaciones acompañan: el valor de cada límite sale del desarrollo con letras.</p>
+
+  <div class="prop p1">
+  <h3>Ejemplo 1: la relación pitagórica, \(\lim_{x\to \pi/2}\dfrac{\cos^{2}x}{1-\operatorname{sen}x}\)</h3>
+  <div class="body">
+  <p>Bajo la palabra \(\lim\) hay poco espacio, y la fracción \(\dfrac{\pi}{2}\) («pi medios») se escribe en una línea, con barra inclinada: \(\pi/2\), y se lee igual. Sea \(f(x)=\dfrac{\cos^{2}x}{1-\operatorname{sen}x}\).</p>
+  <ol class="steps">
+    <li>Sustitución, arriba: \(\cos\dfrac{\pi}{2}=0\) (valor notable), y \(0^{2}=0\). Abajo: \(\operatorname{sen}\dfrac{\pi}{2}=1\), y \(1-1=0\). Queda \(\dfrac{0}{0}\): hay que transformar.</li>
+    <li>Identidad (factorización del recuadro, parte 4), arriba:
+    \[\begin{aligned}&f(x)=\dfrac{\cos^{2}x}{1-\operatorname{sen}x}\\ &=\dfrac{(1-\operatorname{sen}x)(1+\operatorname{sen}x)}{1-\operatorname{sen}x}\\ &\qquad\cos^{2}x=(1-\operatorname{sen}x)(1+\operatorname{sen}x)\end{aligned}\]</li>
+    <li>Dónde no vale \(0\): \(1-\operatorname{sen}x\ne 0\) si \(0\lt \left|x-\dfrac{\pi}{2}\right|\lt 2\pi\) (tabla del recuadro, parte 6).</li>
+    <li>Se simplifica \(1-\operatorname{sen}x\), para esos \(x\):
+    \[\begin{aligned}&\dfrac{(1-\operatorname{sen}x)(1+\operatorname{sen}x)}{1-\operatorname{sen}x}=1+\operatorname{sen}x\\ &\qquad\text{se simplifica }1-\operatorname{sen}x\text{, que no es }0\end{aligned}\]
+    Entonces \(f(x)=1+\operatorname{sen}x\) para \(0\lt \left|x-\dfrac{\pi}{2}\right|\lt 2\pi\), y las dos funciones tienen el mismo límite en \(\dfrac{\pi}{2}\).</li>
+    <li>Sustitución en la simplificada (propiedad de la suma, límite de la constante y límite del seno):
+    \[\begin{aligned}&\lim_{x\to \pi/2}(1+\operatorname{sen}x)=1+\operatorname{sen}\dfrac{\pi}{2}\\ &\qquad\text{sustitución directa}\\ &=1+1\\ &\qquad\text{valor notable}\\ &=2\\ &\qquad\text{suma}\end{aligned}\]
+    Resultado: \(\lim_{x\to \pi/2}f(x)=2\).</li>
+    <li>Comprobación (el lugar es \(\dfrac{\pi}{2}\approx 1{,}571\)). A la izquierda, \(x=1{,}5\): \(\operatorname{sen}1{,}5\approx 0{,}997\) y \(1+0{,}997=1{,}997\); la calculadora da \(f(1{,}5)\approx 1{,}997\). A la derecha, \(x=1{,}65\): \(\operatorname{sen}1{,}65\approx 0{,}997\) y \(1+0{,}997=1{,}997\); \(f(1{,}65)\approx 1{,}997\).</li>
+    <li>Interpretación: cerca de \(\dfrac{\pi}{2}\), sin ser \(\dfrac{\pi}{2}\), el cociente es \(1+\operatorname{sen}x\), y sus valores se acercan a \(2\).</li>
+  </ol>
+  </div>
+  </div>
+
+  <div class="prop p2">
+  <h3>Ejemplo 2: el ángulo doble, \(\lim_{x\to 0}\dfrac{\operatorname{sen}2x}{\operatorname{sen}x}\)</h3>
+  <div class="body">
+  <p>Sea \(g(x)=\dfrac{\operatorname{sen}2x}{\operatorname{sen}x}\), definida donde \(\operatorname{sen}x\ne 0\).</p>
+  <ol class="steps">
+    <li>Sustitución, arriba: \(2\cdot 0=0\) y \(\operatorname{sen}0=0\). Abajo: \(\operatorname{sen}0=0\). Queda \(\dfrac{0}{0}\).</li>
+    <li>Identidad del ángulo doble (recuadro, parte 5):
+    \[\begin{aligned}&g(x)=\dfrac{\operatorname{sen}2x}{\operatorname{sen}x}\\ &=\dfrac{2\operatorname{sen}x\cos x}{\operatorname{sen}x}\\ &\qquad\operatorname{sen}2x=2\operatorname{sen}x\cos x\end{aligned}\]</li>
+    <li>Dónde no vale \(0\): \(\operatorname{sen}x\ne 0\) si \(0\lt |x|\lt\pi\).</li>
+    <li>Se simplifica \(\operatorname{sen}x\):
+    \[\begin{aligned}&\dfrac{2\operatorname{sen}x\cos x}{\operatorname{sen}x}=2\cos x\\ &\qquad\text{se simplifica }\operatorname{sen}x\text{, que no es }0\end{aligned}\]
+    Entonces \(g(x)=2\cos x\) si \(0\lt |x|\lt \pi\).</li>
+    <li>Sustitución en la simplificada (múltiplo constante y límite del coseno):
+    \[\begin{aligned}&\lim_{x\to 0}2\cos x=2\cdot\cos 0\\ &\qquad\text{sustitución directa}\\ &=2\cdot 1\\ &\qquad\text{valor notable}\\ &=2\\ &\qquad\text{producto}\end{aligned}\]
+    Resultado: \(\lim_{x\to 0}g(x)=2\).</li>
+    <li>Comprobación, \(x=0{,}1\) y \(x=-0{,}1\): \(\cos 0{,}1\approx 0{,}995\) y \(2\cdot 0{,}995=1{,}990\); la calculadora da \(g(0{,}1)\approx 1{,}990\), y lo mismo en \(-0{,}1\), porque \(\cos(-0{,}1)=\cos 0{,}1\).</li>
+  </ol>
+  <p><b>Qué muestra la animación:</b> el mismo camino de la idea, ahora con el ángulo doble: el cociente \(g(x)\) coincide con \(2\cos x\) salvo en su hueco, y su límite en \(0\) es \(2\). Pregunta: ¿a qué se acerca \(g(x)\) cuando \(x\) tiende a \(0\)?</p>
+  <p><b>Cómo leerla:</b></p>
+  <ol class="steps">
+    <li><b>Pasos 1 y 2:</b> la curva azul es \(y=\operatorname{sen}2x\) y la verde, \(y=\operatorname{sen}x\). Las dos pasan por el origen, marcado con un anillo: \(\dfrac{0}{0}\).</li>
+    <li><b>Pasos 3 y 4:</b> la curva burdeo es \(y=g(x)\), con un hueco en \((0,\ 2)\). En la vertical de \(x=-2{,}5\), el trazo azul mide \(\operatorname{sen}(-5)\approx 0{,}96\) y el verde, \(\operatorname{sen}(-2{,}5)\approx -0{,}60\) (hacia abajo, porque es negativo); el punto burdeo está a la altura de su división, \(\dfrac{0{,}96}{-0{,}60}=-1{,}6\).</li>
+    <li><b>Paso 5:</b> la curva naranja segmentada, \(y=2\cos x\), va justo encima de la burdeo.</li>
+    <li><b>Pasos 6 y 7:</b> dos puntos negros se acercan a \(x=0\) por los dos lados y se detienen en \(0{,}4\) y \(-0{,}4\) (marcas en el eje horizontal); sus alturas se acercan a \(2\). Conclusión, en la cuenta de abajo: \(\lim_{x\to 0}g(x)=2\).</li>
+  </ol>
+  <div class="stage" data-scene="alg-doble"></div>
+  <ul class="keys">
+    <li><b>Azul:</b> \(y=\operatorname{sen}2x\). <b>Verde:</b> \(y=\operatorname{sen}x\). <b>Burdeo:</b> \(y=g(x)\), con su hueco. <b>Naranjo:</b> \(y=2\cos x\) y el límite.</li>
+  </ul>
+  </div>
+  </div>
+
+  <div class="prop p3">
+  <h3>Ejemplo 3: el conjugado, \(\lim_{x\to 0}\dfrac{1-\cos x}{\operatorname{sen}^{2}x}\)</h3>
+  <div class="body">
+  <p>Sea \(h(x)=\dfrac{1-\cos x}{\operatorname{sen}^{2}x}\), definida donde \(\operatorname{sen}x\ne 0\).</p>
+  <ol class="steps">
+    <li>Sustitución, arriba: \(1-\cos 0=1-1=0\). Abajo: \(\operatorname{sen}^{2}0=0^{2}=0\). Queda \(\dfrac{0}{0}\).</li>
+    <li>Se amplifica por el conjugado \(1+\cos x\), que no vale \(0\) si \(|x|\lt\pi\) (amplificar por un número distinto de \(0\) no cambia la fracción):
+    \[\begin{aligned}&h(x)=\dfrac{1-\cos x}{\operatorname{sen}^{2}x}\\ &=\dfrac{(1-\cos x)(1+\cos x)}{\operatorname{sen}^{2}x\,(1+\cos x)}\\ &\qquad\text{se amplifica por }1+\cos x\\ &=\dfrac{1-\cos^{2}x}{\operatorname{sen}^{2}x\,(1+\cos x)}\\ &\qquad\text{diferencia de cuadrados, arriba}\\ &=\dfrac{\operatorname{sen}^{2}x}{\operatorname{sen}^{2}x\,(1+\cos x)}\\ &\qquad 1-\cos^{2}x=\operatorname{sen}^{2}x\end{aligned}\]</li>
+    <li>Dónde no vale \(0\): \(\operatorname{sen}^{2}x\ne 0\) si \(0\lt |x|\lt\pi\).</li>
+    <li>Se simplifica \(\operatorname{sen}^{2}x\):
+    \[\begin{aligned}&\dfrac{\operatorname{sen}^{2}x}{\operatorname{sen}^{2}x\,(1+\cos x)}=\dfrac{1}{1+\cos x}\\ &\qquad\text{se simplifica }\operatorname{sen}^{2}x\text{, que no es }0\end{aligned}\]
+    Entonces \(h(x)=\dfrac{1}{1+\cos x}\) si \(0\lt |x|\lt\pi\). (Es lo mismo que escribir abajo \(\operatorname{sen}^{2}x=(1-\cos x)(1+\cos x)\) y simplificar \(1-\cos x\).)</li>
+    <li>Sustitución en la simplificada (propiedad del cociente: el límite del denominador es \(1+\cos 0=2\), que no es \(0\)):
+    \[\begin{aligned}&\lim_{x\to 0}\dfrac{1}{1+\cos x}=\dfrac{1}{1+\cos 0}\\ &\qquad\text{sustitución directa}\\ &=\dfrac{1}{1+1}\\ &\qquad\text{valor notable}\\ &=\dfrac{1}{2}\\ &\qquad\text{suma}\end{aligned}\]
+    Resultado: \(\lim_{x\to 0}h(x)=\dfrac{1}{2}=0{,}5\).</li>
+    <li>Comprobación, \(x=0{,}1\): \(\cos 0{,}1\approx 0{,}995\); \(1+0{,}995=1{,}995\); \(\dfrac{1}{1{,}995}\approx 0{,}501\). La calculadora da \(h(0{,}1)\approx 0{,}501\), y lo mismo en \(-0{,}1\).</li>
+  </ol>
+  <p><b>Qué muestra la animación:</b> con el conjugado, el cociente \(h(x)\) coincide con \(\dfrac{1}{1+\cos x}\) salvo en su hueco, y su límite en \(0\) es \(\dfrac{1}{2}\). Pregunta: ¿a qué se acerca \(h(x)\) cuando \(x\) tiende a \(0\)?</p>
+  <p><b>Cómo leerla:</b></p>
+  <ol class="steps">
+    <li><b>Pasos 1 y 2:</b> la curva azul es el numerador, \(y=1-\cos x\), y la verde el denominador, \(y=\operatorname{sen}^{2}x\). Las dos pasan por el origen: \(\dfrac{0}{0}\).</li>
+    <li><b>Pasos 3 y 4:</b> la curva burdeo es \(y=h(x)\), con un hueco en \(\left(0,\ \dfrac{1}{2}\right)\). En la vertical de \(x=-2\), el trazo azul mide \(1-\cos(-2)\approx 1{,}42\) y el verde, \(\operatorname{sen}^{2}(-2)\approx 0{,}83\); el punto burdeo está a la altura de su división, \(\dfrac{1{,}42}{0{,}83}\approx 1{,}71\).</li>
+    <li><b>Paso 5:</b> la curva naranja segmentada, \(y=\dfrac{1}{1+\cos x}\), va justo encima de la burdeo.</li>
+    <li><b>Pasos 6 y 7:</b> dos puntos negros se acercan a \(x=0\) y se detienen en \(0{,}4\) y \(-0{,}4\) (marcas en el eje horizontal); sus alturas se acercan a \(\dfrac{1}{2}\). Conclusión: \(\lim_{x\to 0}h(x)=\dfrac{1}{2}\).</li>
+  </ol>
+  <div class="stage" data-scene="alg-conj"></div>
+  <ul class="keys">
+    <li><b>Azul:</b> \(y=1-\cos x\). <b>Verde:</b> \(y=\operatorname{sen}^{2}x\). <b>Burdeo:</b> \(y=h(x)\), con su hueco. <b>Naranjo:</b> \(y=\dfrac{1}{1+\cos x}\) y el límite.</li>
+  </ul>
+  </div>
+  </div>
+
+  <div class="prop p4">
+  <h3>Ejemplo 4: la tangente como cociente, \(\lim_{x\to 0}\dfrac{\tan x}{\operatorname{sen}x}\)</h3>
+  <div class="body">
+  <p>Sea \(q(x)=\dfrac{\tan x}{\operatorname{sen}x}\). Necesita \(\cos x\ne 0\) (para la tangente) y \(\operatorname{sen}x\ne 0\) (abajo): cerca de \(0\), eso pasa si \(0\lt |x|\lt\dfrac{\pi}{2}\).</p>
+  <ol class="steps">
+    <li>Sustitución, arriba: \(\tan 0=\dfrac{\operatorname{sen}0}{\cos 0}=\dfrac{0}{1}=0\). Abajo: \(\operatorname{sen}0=0\). Queda \(\dfrac{0}{0}\).</li>
+    <li>Definición de tangente y una operación por línea:
+    \[\begin{aligned}&q(x)=\dfrac{\tan x}{\operatorname{sen}x}\\ &=\dfrac{\frac{\operatorname{sen}x}{\cos x}}{\operatorname{sen}x}\\ &\qquad\tan x=\dfrac{\operatorname{sen}x}{\cos x}\\ &=\dfrac{\operatorname{sen}x}{\cos x}\cdot\dfrac{1}{\operatorname{sen}x}\\ &\qquad\text{dividir es multiplicar por }\tfrac{1}{\operatorname{sen}x}\\ &=\dfrac{\operatorname{sen}x\cdot 1}{\cos x\cdot\operatorname{sen}x}\\ &\qquad\text{producto de fracciones}\end{aligned}\]</li>
+    <li>Dónde no vale \(0\): \(\operatorname{sen}x\ne 0\) si \(0\lt |x|\lt \dfrac{\pi}{2}\).</li>
+    <li>Se simplifica \(\operatorname{sen}x\):
+    \[\begin{aligned}&\dfrac{\operatorname{sen}x\cdot 1}{\cos x\cdot\operatorname{sen}x}=\dfrac{1}{\cos x}\\ &\qquad\text{se simplifica }\operatorname{sen}x\text{, que no es }0\end{aligned}\]</li>
+    <li>Sustitución (propiedad del cociente; \(\cos 0=1\) no es \(0\)):
+    \[\begin{aligned}&\lim_{x\to 0}\dfrac{1}{\cos x}=\dfrac{1}{\cos 0}\\ &\qquad\text{sustitución directa}\\ &=\dfrac{1}{1}\\ &\qquad\text{valor notable}\\ &=1\\ &\qquad\text{dividir por }1\text{ no cambia el número}\end{aligned}\]
+    Resultado: \(\lim_{x\to 0}q(x)=1\).</li>
+    <li>Comprobación, \(x=0{,}1\): \(\cos 0{,}1\approx 0{,}995\) y \(\dfrac{1}{0{,}995}\approx 1{,}005\); la calculadora da \(q(0{,}1)\approx 1{,}005\).</li>
+  </ol>
+  </div>
+  </div>
+
+  <div class="why">
+    <p><b>Seis errores frecuentes.</b></p>
+    <ol class="steps">
+      <li><b>Creer que \(\dfrac{0}{0}\) vale \(1\) o \(0\).</b> No es un número. En los ejemplos dio \(2\), \(2\), \(\dfrac{1}{2}\) y \(1\): solo la transformación dice cuánto vale el límite.</li>
+      <li><b>Simplificar sin decir dónde el factor no vale \(0\).</b> Simplificar es dividir por un número distinto de \(0\). La igualdad simplificada lleva siempre su condición (\(x\ne a\), en un intervalo).</li>
+      <li><b>Escribir \(\operatorname{sen}2x=2\operatorname{sen}x\).</b> Es falso. Con \(x=\dfrac{\pi}{2}\): \(\operatorname{sen}\pi=0\), en cambio \(2\operatorname{sen}\dfrac{\pi}{2}=2\cdot 1=2\). Lo correcto es \(\operatorname{sen}2x=2\operatorname{sen}x\cos x\).</li>
+      <li><b>«Tachar» la \(x\) en \(\dfrac{\operatorname{sen}x}{x}\).</b> \(\operatorname{sen}x\) no es «\(\operatorname{sen}\) por \(x\)»: es un solo número, el seno del ángulo \(x\). Solo se simplifican factores. Ese límite no sale con identidades: tiene su propia hoja, con el teorema del sándwich.</li>
+      <li><b>Amplificar por el conjugado sin mirar que no valga \(0\).</b> \(1+\cos x\) vale \(0\) en \(x=\pi\): cerca de \(0\) sirve, cerca de \(\pi\) no.</li>
+      <li><b>Dejar la calculadora en grados.</b> En las comprobaciones, los ángulos van en radianes.</li>
+    </ol>
+  </div>
+</section>
+
+<section>
+  <h2>Ahora tú</h2>
+  <div class="ex">
+    <p><span class="n">A</span>Calcula: a) \(\lim_{x\to \pi}\dfrac{\operatorname{sen}^{2}x}{1+\cos x}\). b) \(\lim_{x\to 0}\dfrac{\cos^{2}x-1}{\operatorname{sen}x}\). c) Comprueba a) con \(x=3{,}1\).</p>
+    <details><summary>Pista</summary><div><p>Primero sustituye: las dos dan \(\dfrac{0}{0}\). En a), escribe \(\operatorname{sen}^{2}x=(1-\cos x)(1+\cos x)\). En b), despeja \(\cos^{2}x-1\) de la relación pitagórica. Antes de simplificar, di dónde el factor no vale \(0\).</p></div></details>
+    <details><summary>Solución paso a paso</summary><div>
+      <ol class="steps">
+        <li>a) Sustitución, arriba: \(\operatorname{sen}\pi=0\) y \(0^{2}=0\). Abajo: \(\cos\pi=-1\) y \(1+(-1)=0\). Queda \(\dfrac{0}{0}\).</li>
+        <li>Identidad, arriba:
+        \[\begin{aligned}&\dfrac{\operatorname{sen}^{2}x}{1+\cos x}=\dfrac{(1-\cos x)(1+\cos x)}{1+\cos x}\\ &\qquad\operatorname{sen}^{2}x=(1-\cos x)(1+\cos x)\\ &=1-\cos x\\ &\qquad\text{se simplifica }1+\cos x\end{aligned}\]
+        Se puede simplificar porque \(1+\cos x\ne 0\) si \(0\lt |x-\pi|\lt 2\pi\).</li>
+        <li>Sustitución directa: \(\lim_{x\to\pi}(1-\cos x)=1-\cos\pi\). Valor notable: \(1-(-1)\). Menos por menos: \(1+1=2\). El límite es \(2\).</li>
+        <li>b) Sustitución, arriba: \(\cos^{2}0-1=1^{2}-1=1-1=0\). Abajo: \(\operatorname{sen}0=0\). Queda \(\dfrac{0}{0}\).</li>
+        <li>Identidad, arriba:
+        \[\begin{aligned}&\cos^{2}x=1-\operatorname{sen}^{2}x\\ &\qquad\text{relación pitagórica}\\ &\cos^{2}x-1=-\operatorname{sen}^{2}x\\ &\qquad\text{se resta }1\text{ a los dos lados}\end{aligned}\]</li>
+        <li>Se simplifica \(\operatorname{sen}x\), que no vale \(0\) si \(0\lt |x|\lt\pi\):
+        \[\begin{aligned}&\dfrac{\cos^{2}x-1}{\operatorname{sen}x}=\dfrac{-\operatorname{sen}x\cdot\operatorname{sen}x}{\operatorname{sen}x}\\ &\qquad -\operatorname{sen}^{2}x=-\operatorname{sen}x\cdot\operatorname{sen}x\\ &=-\operatorname{sen}x\\ &\qquad\text{se simplifica }\operatorname{sen}x\end{aligned}\]</li>
+        <li>Sustitución directa: \(\lim_{x\to 0}(-\operatorname{sen}x)=-\operatorname{sen}0\). Valor notable: \(-\operatorname{sen}0=-0\). Y \(-0=0\). El límite es \(0\).</li>
+        <li>c) \(\cos 3{,}1\approx -0{,}999\); \(1-(-0{,}999)=1+0{,}999=1{,}999\), cerca de \(2\). La calculadora da \(\dfrac{\operatorname{sen}^{2}3{,}1}{1+\cos 3{,}1}\approx 1{,}999\).</li>
+      </ol>
+    </div></details>
+  </div>
+  <div class="ex">
+    <p><span class="n">B</span>a) Calcula \(\lim_{x\to \pi/4}\dfrac{\cos 2x}{\cos x-\operatorname{sen}x}\) y compruébalo con \(x=0{,}8\). b) Calcula \(\lim_{x\to 0}\dfrac{\operatorname{sen}2x}{\tan x}\).</p>
+    <details><summary>Pista</summary><div><p>En a), \(\cos 2x=(\cos x-\operatorname{sen}x)(\cos x+\operatorname{sen}x)\) (recuadro, parte 5). En b), usa el ángulo doble arriba y \(\tan x=\dfrac{\operatorname{sen}x}{\cos x}\) abajo.</p></div></details>
+    <details><summary>Solución paso a paso</summary><div>
+      <ol class="steps">
+        <li>a) Sustitución, arriba: \(2\cdot\dfrac{\pi}{4}=\dfrac{\pi}{2}\) y \(\cos\dfrac{\pi}{2}=0\). Abajo: \(\dfrac{\sqrt{2}}{2}-\dfrac{\sqrt{2}}{2}=0\). Queda \(\dfrac{0}{0}\).</li>
+        <li>Dónde no vale \(0\) el factor \(\cos x-\operatorname{sen}x\). <b>Qué se muestra:</b> que entre \(0\) y \(\dfrac{\pi}{2}\) solo vale \(0\) en \(\dfrac{\pi}{4}\). <b>Cómo:</b> si \(0\lt x\lt\dfrac{\pi}{2}\) y \(\cos x=\operatorname{sen}x\), con la relación pitagórica:
+        \[\begin{aligned}&\cos^{2}x+\cos^{2}x=1\\ &\qquad\operatorname{sen}x=\cos x\\ &2\cos^{2}x=1\\ &\qquad\text{se suman}\\ &\cos^{2}x=\dfrac{1}{2}\\ &\qquad\text{se divide por }2\end{aligned}\]
+        Como \(\cos x\) es positivo (I cuadrante), \(\cos x=\dfrac{\sqrt{2}}{2}\), la abscisa del punto de \(\dfrac{\pi}{4}\) (el único número positivo cuyo cuadrado es \(\dfrac{1}{2}\): \(\left(\dfrac{\sqrt{2}}{2}\right)^{2}=\dfrac{2}{4}=\dfrac{1}{2}\)). El punto del círculo es el mismo, y a cada punto del I cuadrante le corresponde un solo ángulo entre \(0\) y \(\dfrac{\pi}{2}\) (aviso de rigor): \(x=\dfrac{\pi}{4}\). Entonces \(\cos x-\operatorname{sen}x\ne 0\) si \(0\lt x\lt\dfrac{\pi}{2}\) y \(x\ne\dfrac{\pi}{4}\).</li>
+        <li>Se simplifica:
+        \[\begin{aligned}&\dfrac{\cos 2x}{\cos x-\operatorname{sen}x}=\dfrac{(\cos x-\operatorname{sen}x)(\cos x+\operatorname{sen}x)}{\cos x-\operatorname{sen}x}\\ &\qquad\text{ángulo doble y diferencia de cuadrados}\\ &=\cos x+\operatorname{sen}x\\ &\qquad\text{se simplifica }\cos x-\operatorname{sen}x\end{aligned}\]</li>
+        <li>Sustitución directa (propiedad de la suma):
+        \[\begin{aligned}&\lim_{x\to\pi/4}(\cos x+\operatorname{sen}x)=\dfrac{\sqrt{2}}{2}+\dfrac{\sqrt{2}}{2}\\ &\qquad\text{valores notables}\\ &=\dfrac{2\sqrt{2}}{2}\\ &\qquad\text{se suman}\\ &=\sqrt{2}\\ &\qquad\text{se simplifica el }2\end{aligned}\]
+        El límite es \(\sqrt{2}\approx 1{,}414\) (de calculadora).</li>
+        <li>Comprobación, \(x=0{,}8\): \(\cos 0{,}8\approx 0{,}697\) y \(\operatorname{sen}0{,}8\approx 0{,}717\); suma: \(0{,}697+0{,}717=1{,}414\). La calculadora da el cociente original en \(0{,}8\): \(\approx 1{,}414\).</li>
+        <li>b) Sustitución: \(\operatorname{sen}0=0\) arriba y \(\tan 0=0\) abajo: \(\dfrac{0}{0}\). La función necesita \(\cos x\ne 0\) y \(\tan x\ne 0\) (es decir, \(\operatorname{sen}x\ne 0\)): cerca de \(0\), \(0\lt |x|\lt\dfrac{\pi}{2}\).</li>
+        <li>Una operación por línea:
+        \[\begin{aligned}&\dfrac{\operatorname{sen}2x}{\tan x}=\dfrac{2\operatorname{sen}x\cos x}{\tan x}\\ &\qquad\text{ángulo doble}\\ &=\dfrac{2\operatorname{sen}x\cos x}{\frac{\operatorname{sen}x}{\cos x}}\\ &\qquad\text{definición de tangente}\\ &=2\operatorname{sen}x\cos x\cdot\dfrac{\cos x}{\operatorname{sen}x}\\ &\qquad\text{se multiplica por la invertida}\\ &=\dfrac{2\operatorname{sen}x\cos x\cdot\cos x}{\operatorname{sen}x}\\ &\qquad\text{producto}\\ &=2\cos x\cdot\cos x\\ &\qquad\text{se simplifica }\operatorname{sen}x\text{, que no es }0\end{aligned}\]</li>
+        <li>Propiedades del múltiplo constante y del producto, y sustitución:
+        \[\begin{aligned}&\lim_{x\to 0}2\cos x\cdot\cos x=2\cdot\cos 0\cdot\cos 0\\ &\qquad\text{sustitución directa}\\ &=2\cdot 1\cdot 1\\ &\qquad\text{valor notable}\\ &=2\\ &\qquad\text{producto}\end{aligned}\]
+        El límite es \(2\). Comprobación, \(x=0{,}1\): \(\cos 0{,}1\approx 0{,}995\); \(0{,}995\cdot 0{,}995\approx 0{,}990\); \(2\cdot 0{,}990=1{,}980\); la calculadora da el cociente original \(\approx 1{,}980\).</li>
+      </ol>
+    </div></details>
+  </div>
+  <div class="ex">
+    <p><span class="n">C</span><b>De la vida cotidiana.</b> Matías empuja una puerta de vaivén (se abre hacia los dos lados) de \(0{,}8\) metros de ancho (números inventados para el ejercicio). <b>Modelo:</b> la bisagra es el origen y, cerrada, la puerta está sobre el eje horizontal positivo (la línea del marco). Abierta en un ángulo \(x\) (en radianes, positivo hacia un lado y negativo hacia el otro, con \(-\dfrac{\pi}{2}\lt x\lt\dfrac{\pi}{2}\)), su borde está en el punto \((0{,}8\cos x,\ 0{,}8\operatorname{sen}x)\) (definición del seno y del coseno con radio \(0{,}8\)). La <b>separación</b> del borde respecto de la línea del marco, con signo, es \(s(x)=0{,}8\operatorname{sen}x\); lo que el borde <b>retrocede</b> hacia la bisagra es \(r(x)=0{,}8-0{,}8\cos x=0{,}8\,(1-\cos x)\) (distributiva). Se estudia el cociente \(c(x)=\dfrac{r(x)}{s(x)}\), definido si \(s(x)\ne 0\), es decir, si \(x\ne 0\).</p>
+    <p><b>Se pide:</b> a) Calcula \(s\!\left(\dfrac{\pi}{6}\right)\) y \(r\!\left(\dfrac{\pi}{6}\right)\). b) Calcula \(\lim_{x\to 0}c(x)\) amplificando por el conjugado. c) Compruébalo con \(x=0{,}1\). d) ¿Qué significa?</p>
+    <details><summary>Pista</summary><div><p>Primero simplifica \(0{,}8\). Después amplifica por \(1+\cos x\), que no vale \(0\) si \(|x|\lt\pi\).</p></div></details>
+    <details><summary>Solución paso a paso</summary><div>
+      <ol class="steps">
+        <li>a) \(s\!\left(\dfrac{\pi}{6}\right)=0{,}8\cdot\dfrac{1}{2}=0{,}4\) metros. \(r\!\left(\dfrac{\pi}{6}\right)=0{,}8\cdot\left(1-\dfrac{\sqrt{3}}{2}\right)\); con \(\dfrac{\sqrt{3}}{2}\approx 0{,}866\): \(1-0{,}866=0{,}134\) y \(0{,}8\cdot 0{,}134=0{,}1072\approx 0{,}11\) metros.</li>
+        <li>b) Sustitución: \(r(0)=0{,}8\cdot(1-1)=0\) y \(s(0)=0{,}8\cdot 0=0\). Queda \(\dfrac{0}{0}\).</li>
+        <li>Se simplifica \(0{,}8\), que no es \(0\):
+        \[\begin{aligned}&c(x)=\dfrac{0{,}8\,(1-\cos x)}{0{,}8\operatorname{sen}x}=\dfrac{1-\cos x}{\operatorname{sen}x}\\ &\qquad\text{se simplifica }0{,}8\end{aligned}\]</li>
+        <li>Se amplifica por \(1+\cos x\) (distinto de \(0\) si \(|x|\lt\pi\)):
+        \[\begin{aligned}&\dfrac{1-\cos x}{\operatorname{sen}x}=\dfrac{(1-\cos x)(1+\cos x)}{\operatorname{sen}x\,(1+\cos x)}\\ &\qquad\text{se amplifica}\\ &=\dfrac{1-\cos^{2}x}{\operatorname{sen}x\,(1+\cos x)}\\ &\qquad\text{diferencia de cuadrados}\\ &=\dfrac{\operatorname{sen}x\cdot\operatorname{sen}x}{\operatorname{sen}x\,(1+\cos x)}\\ &\qquad 1-\cos^{2}x=\operatorname{sen}^{2}x\\ &=\dfrac{\operatorname{sen}x}{1+\cos x}\\ &\qquad\text{se simplifica }\operatorname{sen}x\text{, que no es }0\text{ si }0\lt |x|\lt\tfrac{\pi}{2}\end{aligned}\]</li>
+        <li>Sustitución directa (cociente; el denominador tiene límite \(1+\cos 0=2\), que no es \(0\)):
+        \[\begin{aligned}&\lim_{x\to 0}\dfrac{\operatorname{sen}x}{1+\cos x}=\dfrac{\operatorname{sen}0}{1+\cos 0}\\ &\qquad\text{sustitución directa}\\ &=\dfrac{0}{1+1}\\ &\qquad\text{valores notables}\\ &=\dfrac{0}{2}\\ &\qquad\text{suma}\\ &=0\\ &\qquad 0\text{ dividido por un número distinto de }0\end{aligned}\]
+        El límite es \(0\).</li>
+        <li>c) \(\operatorname{sen}0{,}1\approx 0{,}100\) y \(\cos 0{,}1\approx 0{,}995\); \(1+0{,}995=1{,}995\); \(\dfrac{0{,}100}{1{,}995}\approx 0{,}050\). La calculadora da \(c(0{,}1)\approx 0{,}050\): el borde retrocede unas \(5\) centésimas de lo que se separa.</li>
+        <li>d) Cuando la puerta está casi cerrada, lo que el borde retrocede es una parte cada vez más chica de lo que se separa del marco: el borde se mueve casi de lado, sin acercarse a la bisagra.</li>
+      </ol>
+    </div></details>
+  </div>
+</section>
+
+<footer>
+  <span class="status">CD-L31-H01 · v001 · Pendiente de APR</span>
+</footer>
+</article>
+<!--SCENE-->
+/* utilidades comunes del lote 23 */
+function oaTxt(S){ var c = S.ctx, C = S.C; return function(tx, px, py, al, cc){ c.font = '600 12px "Source Sans 3", system-ui, sans-serif'; var w = c.measureText(tx).width + 8, xb = al === 'left' ? px - 4 : al === 'right' ? px - w + 4 : px - w/2; c.fillStyle = 'rgba(255,255,255,0.88)'; c.fillRect(xb, py - 9, w, 18); c.fillStyle = cc || C.ink; c.textAlign = al || 'center'; c.textBaseline = 'middle'; c.fillText(tx, px, py); }; }
+function oaDec(x, d){ return x.toFixed(d).replace('.', ',').replace('-', '−'); }
+function oaPar(S, fx, fy, a, b, col, w){ var c = S.ctx, i, t, n = 240; c.strokeStyle = col; c.lineWidth = w || 2.6; c.setLineDash([]); c.beginPath(); for (i = 0; i <= n; i++){ t = a + (b - a)*i/n; if (i) c.lineTo(S.X(fx(t)), S.Y(fy(t))); else c.moveTo(S.X(fx(t)), S.Y(fy(t))); } c.stroke(); }
+/* utilidades del lote 28 (determinantes) */
+function dtSuave(t){ t = Math.max(0, Math.min(1, t)); return t*t*(3 - 2*t); }
+function dtFlecha(S, x0, y0, x1, y1, col, w){ var c = S.ctx, ax = S.X(x0), ay = S.Y(y0), bx = S.X(x1), by = S.Y(y1), d = Math.hypot(bx - ax, by - ay), ux, uy; if (d < 2) return; ux = (bx - ax)/d; uy = (by - ay)/d;
+  c.strokeStyle = col; c.lineWidth = w || 2; c.setLineDash([]); c.beginPath(); c.moveTo(ax, ay); c.lineTo(bx - ux*6, by - uy*6); c.stroke();
+  c.fillStyle = col; c.beginPath(); c.moveTo(bx, by); c.lineTo(bx - ux*9 - uy*4, by - uy*9 + ux*4); c.lineTo(bx - ux*9 + uy*4, by - uy*9 - ux*4); c.closePath(); c.fill(); }
+function dtEtq(S, PZ){ var on = {}; return { L:function(id, x, y, ax, dx, dy){ on[id] = 1; S.lab(id, S.X(x) + (dx || 0), S.Y(y) + (dy || 0), ax == null ? -50 : ax, -50, true); }, fin:function(){ PZ.forEach(function(e){ if (!on[e[0]]) S.lab(e[0], 0, 0, 0, 0, false); }); } }; }
+/* registro acumulado: la expresión de cada paso queda escrita, numerada, y se acumula hacia abajo */
+function oaReg(S, k, n, xw, yw, FILA){ var c = S.ctx, C = S.C, x0 = S.X(xw), y0 = S.Y(yw), i, act;
+  c.font = '600 11.5px "Source Sans 3", system-ui, sans-serif'; c.fillStyle = C.muted || '#6b6b6b'; c.textAlign = 'left'; c.textBaseline = 'middle'; c.fillText('Paso a paso, lo que se va obteniendo:', x0, y0 - 26);
+  for (i = 0; i < n; i++){ if (i >= k){ S.lab('R' + (i + 1), 0, 0, 0, 0, false); continue; } act = i === k - 1;
+    c.beginPath(); c.arc(x0 + 9, y0 + FILA[i], 9, 0, 6.2832); c.fillStyle = act ? C.rise : 'rgba(0,0,0,0.08)'; c.fill();
+    c.font = '700 11px "Source Sans 3", system-ui, sans-serif'; c.fillStyle = act ? '#fff' : C.ink; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('' + (i + 1), x0 + 9, y0 + FILA[i] + 0.5);
+    S.lab('R' + (i + 1), x0 + 25, y0 + FILA[i], 0, -50, true); } }
+/* lectura con todos los pasos, uno bajo el otro, en un solo bloque (no se reparte en columnas) */
+function dtPasos(ls){ return [['', '\\begin{aligned}' + ls.map(function(l, i){ return '&\\textbf{' + (i + 1) + '.}\\ \\ ' + l; }).join('\\\\[5pt]') + '\\end{aligned}']]; }
+/* franja superior «Qué muestra»: toda animación dice, arriba, qué quiere mostrar (ley de Óscar, 22-nov) */
+function dtQue(S, l1, l2){ var c = S.ctx, C = S.C, x = S.X(S.world ? S.world.x0 : 0), F = '"Source Sans 3", system-ui, sans-serif', x0 = 8, y0 = 6, w = c.canvas.clientWidth ? c.canvas.clientWidth - 16 : 324, h = l2 ? 44 : 26;
+  c.fillStyle = 'rgba(31,93,134,0.08)'; c.fillRect(x0, y0, w, h); c.fillStyle = C.sec; c.fillRect(x0, y0, 3, h);
+  c.textAlign = 'left'; c.textBaseline = 'middle'; c.font = '700 12px ' + F; c.fillStyle = C.sec; c.fillText('Qué muestra:', x0 + 9, y0 + 13); var tw = c.measureText('Qué muestra: ').width;
+  c.font = '600 12px ' + F; c.fillStyle = C.ink; c.fillText(l1, x0 + 9 + tw, y0 + 13); if (l2) c.fillText(l2, x0 + 9, y0 + 31); }
+/* utilidades del lote 29 (límites): gráficas de funciones dentro de un marco del lienzo */
+/* marco: el rectángulo del mundo [wx, wx+ww] × [wy, wy+wh] muestra la ventana matemática [x0, x1] × [y0, y1] */
+function lmMarco(wx, wy, ww, wh, x0, x1, y0, y1){ return { x0:x0, x1:x1, y0:y0, y1:y1, gx:function(x){ return wx + (x - x0)*ww/(x1 - x0); }, gy:function(y){ return wy + (y - y0)*wh/(y1 - y0); } }; }
+/* redondeo a 2 decimales (los datos de una lectura numérica se redondean primero y se calcula con esos) */
+function lmR2(z){ return Math.round(z*100)/100; }
+/* número en TeX con coma decimal y sin ceros de relleno (hasta d decimales); lmP lo pone entre paréntesis si es negativo */
+function lmN(z, d){ var s = (Math.round(z*Math.pow(10, d == null ? 2 : d))/Math.pow(10, d == null ? 2 : d)).toFixed(d == null ? 2 : d); if (s.indexOf('.') >= 0) s = s.replace(/0+$/, '').replace(/\.$/, ''); if (Number(s) === 0) s = '0'; return s.replace('.', '{,}'); }
+function lmP(z, d){ var s = lmN(z, d); return s.charAt(0) === '-' ? '(' + s + ')' : s; }
+/* el mismo número como texto plano para el lienzo (coma decimal, signo menos tipográfico) */
+function lmT(z, d){ return lmN(z, d).replace('{,}', ',').replace('-', '−'); }
+/* frase en el lienzo (solo frases y números; las expresiones van como etiquetas TeX) */
+function lmTxt(S, t, xw, yw, col, al, peso){ var c = S.ctx; c.font = (peso || '600') + ' 12.5px "Source Sans 3", system-ui, sans-serif'; c.fillStyle = col || S.C.ink; c.textAlign = al || 'left'; c.textBaseline = 'middle'; c.fillText(t, S.X(xw), S.Y(yw)); }
+/* número chico junto a un eje, en coordenadas del marco, corrido (dx, dy) píxeles */
+function lmNum(S, M, t, x, y, dx, dy, col, al){ var c = S.ctx; c.font = '600 10.5px "Source Sans 3", system-ui, sans-serif'; c.fillStyle = col || S.C.muted || '#6b6b6b'; c.textAlign = al || 'center'; c.textBaseline = 'middle'; c.fillText(t, S.X(M.gx(x)) + (dx || 0), S.Y(M.gy(y)) + (dy || 0)); }
+/* ejes finos con marcas y números; o = {dx, dy: paso de las marcas (1 por defecto), sx, sy: listas de valores que NO se numeran} */
+function lmEjes(S, M, o){ o = o || {}; var c = S.ctx, C = S.C, dx = o.dx || 1, dy = o.dy || 1, i, sx = o.sx || [], sy = o.sy || [], X0 = S.X(M.gx(M.x0)), X1 = S.X(M.gx(M.x1)), Y0 = S.Y(M.gy(M.y0)), Y1 = S.Y(M.gy(M.y1)), ox = S.X(M.gx(0)), oy = S.Y(M.gy(0));
+  c.setLineDash([]); c.strokeStyle = C.ink; c.lineWidth = 1; c.beginPath(); c.moveTo(X0, oy); c.lineTo(X1, oy); c.moveTo(ox, Y0); c.lineTo(ox, Y1); c.stroke();
+  c.fillStyle = C.ink; c.beginPath(); c.moveTo(X1 + 5, oy); c.lineTo(X1 - 2, oy - 3); c.lineTo(X1 - 2, oy + 3); c.closePath(); c.fill(); c.beginPath(); c.moveTo(ox, Y1 - 5); c.lineTo(ox - 3, Y1 + 2); c.lineTo(ox + 3, Y1 + 2); c.closePath(); c.fill();
+  for (i = Math.ceil(M.x0/dx - 1e-9); i*dx <= M.x1 - dx*0.2; i++) if (i){ c.beginPath(); c.moveTo(S.X(M.gx(i*dx)), oy - 3); c.lineTo(S.X(M.gx(i*dx)), oy + 3); c.stroke(); if (sx.indexOf(i*dx) < 0) lmNum(S, M, lmT(i*dx, 2), i*dx, 0, 0, 11); }
+  for (i = Math.ceil(M.y0/dy - 1e-9); i*dy <= M.y1 - dy*0.2; i++) if (i){ c.beginPath(); c.moveTo(ox - 3, S.Y(M.gy(i*dy))); c.lineTo(ox + 3, S.Y(M.gy(i*dy))); c.stroke(); if (sy.indexOf(i*dy) < 0) lmNum(S, M, lmT(i*dy, 2), 0, i*dy, -7, 0, null, 'right'); } }
+/* curva y = f(x) entre a y b, recortada al marco; dash opcional */
+function lmCurva(S, M, f, a, b, col, w, dash){ var c = S.ctx, i, n = 200, x, y, pen = false; if (b <= a) return; c.strokeStyle = col; c.lineWidth = w || 2; c.setLineDash(dash || []); c.beginPath();
+  for (i = 0; i <= n; i++){ x = a + (b - a)*i/n; y = f(x); if (!isFinite(y) || y < M.y0 - 1e-9 || y > M.y1 + 1e-9){ pen = false; continue; } if (pen) c.lineTo(S.X(M.gx(x)), S.Y(M.gy(y))); else { c.moveTo(S.X(M.gx(x)), S.Y(M.gy(y))); pen = true; } }
+  c.stroke(); c.setLineDash([]); }
+/* punto de la gráfica: lleno (la función vale eso) o hueco (ahí la gráfica no tiene punto); r en píxeles */
+function lmPunto(S, M, x, y, col, hueco, r){ var c = S.ctx; c.setLineDash([]); c.beginPath(); c.arc(S.X(M.gx(x)), S.Y(M.gy(y)), r || 3.2, 0, 6.2832); if (hueco){ c.fillStyle = S.C.bg || '#fff'; c.fill(); c.lineWidth = 1.6; c.strokeStyle = col; c.stroke(); } else { c.fillStyle = col; c.fill(); } }
+/* segmento punteado en coordenadas del marco (guías hacia los ejes, rectas x = a, y = L) */
+function lmSeg(S, M, xa, ya, xb, yb, col, w, dash){ var c = S.ctx; c.strokeStyle = col; c.lineWidth = w || 1; c.setLineDash(dash === 0 ? [] : (dash || [3, 3])); c.beginPath(); c.moveTo(S.X(M.gx(xa)), S.Y(M.gy(ya))); c.lineTo(S.X(M.gx(xb)), S.Y(M.gy(yb))); c.stroke(); c.setLineDash([]); }
+/* guías punteadas de un punto (x, y) a los dos ejes; al = cuánto han aparecido (0 a 1) */
+function lmGuia(S, M, x, y, col, al){ al = al == null ? 1 : al; if (al <= 0) return; lmSeg(S, M, x, 0, x, y*al, col, 1); if (al >= 1) lmSeg(S, M, x, y, 0, y, col, 1); }
+/* flecha en coordenadas del marco, corrida (dx, dy) píxeles (para «acercarse» a lo largo de un eje) */
+function lmFlecha(S, M, xa, ya, xb, yb, col, w, dx, dy){ var kx = (S.W.x1 - S.W.x0)/S.w, ky = (S.W.y1 - S.W.y0)/S.h; dx = (dx || 0)*kx; dy = -(dy || 0)*ky; dtFlecha(S, M.gx(xa) + dx, M.gy(ya) + dy, M.gx(xb) + dx, M.gy(yb) + dy, col, w || 1.6); }
+/* etiqueta TeX en coordenadas del marco (T = dtEtq(S, PZ)) */
+function lmEtq(T, M, id, x, y, ax, dx, dy){ T.L(id, M.gx(x), M.gy(y), ax, dx, dy); }
+/* fondo bajo una etiqueta TeX (tapa las guías que le pasen por detrás); mismos argumentos que lmEtq, se llama antes */
+function lmFondo(S, M, id, x, y, ax, dx, dy){ var c = S.ctx, w = S.labW(id), px = S.X(M.gx(x)) + (dx || 0), py = S.Y(M.gy(y)) + (dy || 0), l = px + (ax == null ? -50 : ax)/100*w; if (!w) return; c.globalAlpha = 0.88; c.fillStyle = S.C.bg || '#fff'; c.fillRect(l - 3, py - 9, w + 6, 18); c.globalAlpha = 1; }
+/* utilidades del lote 30 (propiedades de límites): dos marcos lado a lado, frases con fondo y notas bajo los marcos */
+/* frase corta con fondo, en coordenadas del marco M, corrida (dx, dy) píxeles */
+function prFr(S, M, t, x, y, dx, dy, col, al){ var c = S.ctx; c.font = '600 11px "Source Sans 3", system-ui, sans-serif'; c.textBaseline = 'middle'; c.textAlign = al || 'left'; var w = c.measureText(t).width, px = S.X(M.gx(x)) + (dx || 0), py = S.Y(M.gy(y)) + (dy || 0), l = al === 'right' ? px - w : (al === 'center' ? px - w/2 : px); c.globalAlpha = 0.9; c.fillStyle = S.C.bg || '#fff'; c.fillRect(l - 2, py - 7, w + 4, 14); c.globalAlpha = 1; c.fillStyle = col; c.fillText(t, px, py); }
+/* nota bajo los marcos, en coordenadas del mundo; devuelve su ancho en píxeles (para poner una etiqueta TeX a continuación) */
+function prNota(S, t, xw, yw, col){ var c = S.ctx; c.font = '600 12px "Source Sans 3", system-ui, sans-serif'; c.textBaseline = 'middle'; c.textAlign = 'left'; c.fillStyle = col; c.fillText(t, S.X(xw), S.Y(yw)); return c.measureText(t).width; }
+/* anillo alrededor de un punto del marco (para destacar un punto sin taparlo) */
+function prAnillo(S, M, x, y, col, r){ var c = S.ctx; c.setLineDash([]); c.strokeStyle = col; c.lineWidth = 1.4; c.beginPath(); c.arc(S.X(M.gx(x)), S.Y(M.gy(y)), r || 7, 0, 6.2832); c.stroke(); }
+/* las dos líneas de texto del paso y el contador «paso k de N», sobre el registro */
+function prPie(S, k, N, TXT, yT, yR){ var c = S.ctx; lmTxt(S, TXT[k - 1][0], -1.2, yT); lmTxt(S, TXT[k - 1][1], -1.2, yT - 21/(S.X(1) - S.X(0))); c.font = '600 11px "Source Sans 3", system-ui, sans-serif'; c.fillStyle = S.C.muted || '#6b6b6b'; c.textAlign = 'right'; c.textBaseline = 'middle'; c.fillText('paso ' + k + ' de ' + N, S.X(5.2), S.Y(yR) - 26); }
+/* L31 H01 · ayudantes propios (prefijo a1). Copia, con otro prefijo, de los ayudantes de L30 H11 (tg*): trazos en coordenadas del mundo, letra de 15 px (13 px en teléfono) y ubicación de rótulos por medición */
+var A10 = lmMarco(0, 0, 1, 1, 0, 1, 0, 1);   /* marco identidad: las coordenadas del marco son las del mundo */
+function a1Seg(S, x1, y1, x2, y2, col, w, dash){ lmSeg(S, A10, x1, y1, x2, y2, col, w, dash); }
+function a1Pt(S, x, y, col, r, hueco){ lmPunto(S, A10, x, y, col, hueco, r); }
+/* v003 (regla H17): el lienzo lleva solo el gráfico, a todo el ancho. En pantalla ancha (600 px o más) el dibujo es apaisado; en teléfono, el mismo dibujo más alto, para que el círculo no quede chico. «Qué muestra», la frase de cada paso y la cuenta numerada van fuera del lienzo, debajo (HTML). Letra del lienzo: 15 px (13 px en teléfono) */
+var A1ANCHO = typeof window === 'undefined' || !window.innerWidth || window.innerWidth >= 600;
+function a1Fs(S){ return S.w >= 600 ? 15 : 13; }
+/* número o palabra en el lienzo, con fondo opcional, en píxeles */
+function a1Tx(S, t, px, py, col, al, fondo){ var c = S.ctx, fs = a1Fs(S), w; c.font = '600 ' + fs + 'px "Source Sans 3", system-ui, sans-serif'; c.textBaseline = 'middle'; c.textAlign = al || 'center'; if (fondo){ w = c.measureText(t).width; c.globalAlpha = 0.9; c.fillStyle = S.C.bg || '#fff'; c.fillRect((al === 'left' ? px : (al === 'right' ? px - w : px - w/2)) - 3, py - fs*0.5 - 2, w + 6, fs + 4); c.globalAlpha = 1; } c.fillStyle = col || S.C.muted || '#6b6b6b'; c.fillText(t, px, py); }
+/* v005 (preguntas 12 y 18): ubicación de los rótulos por medición. Cada escena se dibuja primero en su estado final (último paso: nada se borra, así que todo lo anterior está ahí) y se mira el lienzo píxel a píxel. Cada rótulo queda a 6 px o más de todo trazo y de todo otro rótulo, y a 12 px o menos de lo que nombra (el punto (x, y) que se le da). Si eso no se puede, va donde su línea guía hasta lo que nombra no cruce ningún trazo ni rótulo (la más corta). La ubicación se guarda y vale para todos los pasos. Los rótulos que no nombran un punto (fórmulas y frases, A1NOG) solo cuidan los 6 px */
+var A1C = {}, A1REC = null, A1FIJO = false, A1GAP = 6, A1CERCA = 12;
+var A1NOG = {};   /* los rótulos cuyo id empieza con F son fórmulas o frases que no nombran un punto: sin línea guía */
+function a1NoG(id){ return A1NOG[id] || /^F/.test(id); }
+function a1Etq(S, PZ, clave){ var on = {}, esc = String(clave).split('|')[0].replace(/\d+$/, '');
+  if (typeof window !== 'undefined' && !A1REC){ window.A1OBJ = window.A1OBJ || {}; window.A1OBJ[esc] = {}; }   /* para la medición (qa): qué nombra cada rótulo y su guía */
+  return { L:function(id, x, y, ax, dx, dy, ob){ var px = S.X(x) + (dx || 0), py = S.Y(y) + (dy || 0), q, sg = ob && ob.seg ? [S.X(ob.seg[0]), S.Y(ob.seg[1]), S.X(ob.seg[2]), S.Y(ob.seg[3])] : null, ro = ob && ob.r ? ob.r : 0; ax = ax == null ? -50 : ax;   /* ob: lo que nombra, si no es solo el punto (x, y): {r: radio en px de su marca} o {seg: trazo [x0, y0, x1, y1] del mundo} */
+      if (A1REC){ A1REC.push({id:id, px:px, py:py, ax:ax, ox:S.X(x), oy:S.Y(y), r:ro, seg:sg, fijo:A1FIJO}); A1FIJO = false; return; }
+      q = A1C[clave] && A1C[clave][id]; if (q && q.oculto) return;
+      if (q){ px += q.dx; py += q.dy; if (q.g) a1GuiaS(S, q.g); }
+      if (typeof window !== 'undefined' && window.A1OBJ) window.A1OBJ[esc][id] = {ox:S.X(x), oy:S.Y(y), r:ro, seg:sg, g:q && q.g ? q.g : null, nog:a1NoG(id)};
+      on[id] = 1; S.lab(id, px, py, ax, -50, true); },
+    fin:function(){ if (A1REC) return; PZ.forEach(function(e){ if (!on[e[0]]) S.lab(e[0], 0, 0, 0, 0, false); }); } }; }
+/* línea guía ya calculada: g = [x0, y0, x1, y1] */
+function a1GuiaS(S, g){ var c = S.ctx; if (typeof window !== 'undefined' && window.A1MIDE) return; c.strokeStyle = S.C.muted || '#6b6b6b'; c.lineWidth = 0.9; c.setLineDash([]); c.beginPath(); c.moveTo(g[0], g[1]); c.lineTo(g[2], g[3]); c.stroke(); }
+function a1Dibuja(S, v, vf, clave, DIB, PZ){ var c = S.ctx, cv = c.canvas, plot = cv.parentNode, labs = plot ? plot.querySelectorAll('.lab') : [], firma = 0, i;
+  for (i = 0; i < labs.length; i++) firma += labs[i].offsetWidth*7 + labs[i].offsetHeight;
+  clave = clave + '|' + Math.round(S.w) + '|' + firma;
+  if (!A1C[clave] && labs.length === PZ.length && typeof document !== 'undefined'){
+    A1REC = []; DIB(S, vf, clave); var req = A1REC; A1REC = null;
+    var dpr = cv.width/S.w, W = cv.width, H = cv.height, d = c.getImageData(0, 0, W, H).data, INK = new Uint8Array(W*H), I = new Int32Array((W + 1)*(H + 1)), x, y, j, fila;
+    for (y = 0; y < H; y++){ fila = 0; for (x = 0; x < W; x++){ j = (y*W + x)*4; INK[y*W + x] = d[j + 3] > 60 && !(d[j] > 235 && d[j + 1] > 235 && d[j + 2] > 235) ? 1 : 0; fila += INK[y*W + x]; I[(y + 1)*(W + 1) + x + 1] = I[y*(W + 1) + x + 1] + fila; } }
+    function tinta(l, t, r, b){ l = Math.max(0, Math.floor(l*dpr)); t = Math.max(0, Math.floor(t*dpr)); r = Math.min(W, Math.ceil(r*dpr)); b = Math.min(H, Math.ceil(b*dpr)); if (r <= l || b <= t) return 0; return I[b*(W + 1) + r] - I[t*(W + 1) + r] - I[b*(W + 1) + l] + I[t*(W + 1) + l]; }
+    var idx = {}; PZ.forEach(function(e, n){ idx[e[0]] = n; });
+    var puestos = [], guias = [], res = {}, G = A1GAP;
+    function caja(q, ox, oy){ var e = labs[idx[q.id]], w = e.offsetWidth, h = e.offsetHeight, l = q.px + ox + q.ax/100*w, t = q.py + oy - h/2; return [l, t, l + w, t + h]; }
+    function dcaja(b, x0, y0){ var dx = Math.max(b[0] - x0, 0, x0 - b[2]), dy = Math.max(b[1] - y0, 0, y0 - b[3]); return Math.hypot(dx, dy); }
+    function dobj(b, q){ var m = dcaja(b, q.ox, q.oy), k; if (q.seg) for (k = 0; k <= 40; k++) m = Math.min(m, dcaja(b, q.seg[0] + (q.seg[2] - q.seg[0])*k/40, q.seg[1] + (q.seg[3] - q.seg[1])*k/40)); return m - (q.r || 0); }
+    function enGuia(b){ for (var n = 0; n < guias.length; n++){ var g = guias[n], k; for (k = 0; k <= 20; k++){ var gx = g[0] + (g[2] - g[0])*k/20, gy = g[1] + (g[3] - g[1])*k/20; if (gx > b[0] - 3 && gx < b[2] + 3 && gy > b[1] - 3 && gy < b[3] + 3) return true; } } return false; }
+    function libre(b){ if (b[0] < 1 || b[1] < 1 || b[2] > S.w - 1 || b[3] > S.h - 1) return false; if (tinta(b[0] - G - 0.5, b[1] - G - 0.5, b[2] + G + 0.5, b[3] + G + 0.5) > 0) return false;
+      for (var n = 0; n < puestos.length; n++){ var p = puestos[n]; if (b[0] < p[2] + G && p[0] < b[2] + G && b[1] < p[3] + G && p[1] < b[3] + G) return false; } return !enGuia(b); }
+    /* guía del objeto (x0, y0) al punto más cercano de la caja b: 5 px libres junto al objeto y 4 junto al rótulo; no puede pasar por tinta ni por otro rótulo */
+    function guia(b, x0, y0){ var x1 = Math.max(b[0], Math.min(x0, b[2])), y1 = Math.max(b[1], Math.min(y0, b[3])), L = Math.hypot(x1 - x0, y1 - y0), ux, uy, k, gx, gy, n, p, A, B;
+      if (L < 10) return null; ux = (x1 - x0)/L; uy = (y1 - y0)/L; A = [x0 + ux*5, y0 + uy*5]; B = [x1 - ux*4, y1 - uy*4];
+      for (k = 0; k <= L; k += 0.7){ gx = A[0] + ux*k; gy = A[1] + uy*k; if (k > L - 9) break; var px = Math.round(gx*dpr), py = Math.round(gy*dpr); if (px < 0 || py < 0 || px >= W || py >= H) return null; if (INK[py*W + px]) return null;
+        for (n = 0; n < puestos.length; n++){ p = puestos[n]; if (gx > p[0] - 2 && gx < p[2] + 2 && gy > p[1] - 2 && gy < p[3] + 2) return null; } }
+      return [A[0], A[1], B[0], B[1]]; }
+    var CAND = []; for (var ry = -90; ry <= 90; ry += 2) for (var rx = -110; rx <= 110; rx += 2) CAND.push([rx, ry]); CAND.sort(function(a, b){ return (a[0]*a[0] + 1.3*a[1]*a[1]) - (b[0]*b[0] + 1.3*b[1]*b[1]); });
+    var vistos = {}; req = req.filter(function(q){ if (vistos[q.id] || idx[q.id] == null) return false; vistos[q.id] = 1; return true; });
+    req.sort(function(a, b){ return idx[a.id] - idx[b.id]; });   /* se ubican en el orden de la lista de rótulos: primero los principales */
+    req.filter(function(q){ return q.fijo; }).forEach(function(q){ puestos.push(caja(q, 0, 0)); res[q.id] = {dx:0, dy:0}; });
+    function costo(b){ var n, k = 0; if (b[0] < 1 || b[1] < 1 || b[2] > S.w - 1 || b[3] > S.h - 1) return 1e9; k = tinta(b[0] - G, b[1] - G, b[2] + G, b[3] + G)*10; for (n = 0; n < puestos.length; n++){ var p = puestos[n]; if (b[0] < p[2] + G && p[0] < b[2] + G && b[1] < p[3] + G && p[1] < b[3] + G) k += 5000; } return k; }
+    req.filter(function(q){ return !q.fijo; }).forEach(function(q){ var n, b, o = null, g = null, mejor = 1e18, kk, ng = a1NoG(q.id);
+      for (n = 0; n < CAND.length && !o; n++){ b = caja(q, CAND[n][0], CAND[n][1]); if (libre(b) && (ng || dobj(b, q) <= A1CERCA - 1)) o = CAND[n]; }   /* 1) libre y cerca */
+      if (!o && !ng) for (n = 0; n < CAND.length; n++){ b = caja(q, CAND[n][0], CAND[n][1]); if (!libre(b)) continue; var gg = guia(b, q.ox, q.oy); if (!gg) continue; kk = Math.hypot(gg[2] - gg[0], gg[3] - gg[1]); if (kk < mejor){ mejor = kk; o = CAND[n]; g = gg; } }   /* 2) libre, con la guía más corta que no cruza nada */
+      if (!o){ mejor = 1e18; for (n = 0; n < CAND.length; n++){ kk = costo(caja(q, CAND[n][0], CAND[n][1])) + Math.abs(CAND[n][0]) + Math.abs(CAND[n][1]); if (kk < mejor){ mejor = kk; o = CAND[n]; } } }   /* 3) el de menos tinta (la medición lo informa) */
+      puestos.push(caja(q, o[0], o[1])); if (g) guias.push(g); res[q.id] = {dx:o[0], dy:o[1], g:g}; });
+    A1C[clave] = res; c.clearRect(0, 0, S.w, S.h); c.fillStyle = S.C.bg; c.fillRect(0, 0, S.w, S.h); }
+  DIB(S, v, clave); }
+
+/* Molde común de las escenas de un cociente 0/0 (L31 H01). K: a (lugar), L (límite), win [x0, x1, y0, y1] (ventana matemática), fn, fd, fg (numerador, denominador, función simplificada), xt, yt (marcas de los ejes), XV (vertical del paso 4), pd, pi (valores por los que pasan los puntos que se acercan, por la derecha y por la izquierda), tex (rótulos), TXT (frase de cada paso), R (cuenta de cada paso), aria, legend, run.
+   Siete pasos; nada se borra: 1 numerador (azul), 2 denominador (verde) y el 0/0 en a, 3 cociente (burdeo) con su hueco, 4 vertical en XV con las tres alturas, 5 función simplificada (naranja segmentada) encima del cociente, 6 dos puntos que se acercan a a, 7 el límite. El lienzo lleva solo el gráfico; la frase y la cuenta van debajo (HTML) */
+function a1Escena(K){
+  if (!A1ANCHO && K.winT){ K.win = K.winT; K.xt = K.xtT || K.xt; }   /* en teléfono, una ventana más angosta: más píxeles por unidad */
+  var N = 7, A = K.a, L = K.L, W = K.win, HW = A1ANCHO ? 4.6 : 11.5;
+  var M = A1ANCHO ? lmMarco(0.45, 0.5, 9.1, HW - 0.85, W[0], W[1], W[2], W[3]) : lmMarco(0.55, 0.5, 8.95, HW - 0.85, W[0], W[1], W[2], W[3]);
+  var PZ = [];
+  K.xt.forEach(function(z, i){ PZ.push(['X' + i, lmN(z, 2), lmT(z, 2), '']); });
+  K.yt.forEach(function(z, i){ PZ.push(['Y' + i, lmN(z, 2), lmT(z, 2), '']); });
+  PZ = PZ.concat([['EX', 'x', 'x', ''], ['EY', 'y', 'y', ''], ['CN', K.tex.fn, K.tex.fn, 'c-sec'], ['CD', K.tex.fd, K.tex.fd, 'c-alt'], ['ZA', K.tex.z, K.tex.z, ''],
+    ['CF', K.tex.ff, K.tex.ff, 'c-tan'], ['HU', K.tex.hu, K.tex.hu, 'c-tan'], ['VF', K.tex.vf, K.tex.vf, 'c-tan'],
+    ['CG', K.tex.fg, K.tex.fg, 'diff'], ['AD', K.tex.ad, K.tex.ad, ''], ['AI', K.tex.ai, K.tex.ai, ''], ['FL', K.tex.fl, K.tex.fl, 'diff']]);
+  function DIB(S, v, clave){
+    var k = Math.round(v.paso || 1), u = v.u == null ? 1 : v.u, C = S.C, T = a1Etq(S, PZ, clave), c = S.ctx, mu = C.muted || '#6b6b6b', t, x, ppx = S.X(M.gx(1)) - S.X(M.gx(0));
+    function ap(n){ return k > n ? 1 : (k === n ? u : 0); }   /* cuánto ha aparecido lo del paso n; nada se borra después */
+    function tr(n, lo, hi){ var z = ap(n); return z <= lo ? 0 : (z >= hi ? 1 : (z - lo)/(hi - lo)); }
+    function E(id, x, y, ax, dx, dy, ob){ T.L(id, M.gx(x), M.gy(y), ax, dx, dy, ob); }
+    /* ejes, con sus marcas; los números de las marcas son rótulos (fórmulas dibujadas) */
+    dtFlecha(S, M.gx(W[0]), M.gy(0), M.gx(W[1]) + 0.12, M.gy(0), C.ink, 1); dtFlecha(S, M.gx(0), M.gy(W[2]), M.gx(0), M.gy(W[3]) + 0.12, C.ink, 1);
+    c.strokeStyle = C.ink; c.lineWidth = 1; c.setLineDash([]);
+    K.xt.forEach(function(z, i){ c.beginPath(); c.moveTo(S.X(M.gx(z)), S.Y(M.gy(0)) - 3); c.lineTo(S.X(M.gx(z)), S.Y(M.gy(0)) + 3); c.stroke(); E('X' + i, z, 0, -50, 0, 14, {r:3}); });
+    K.yt.forEach(function(z, i){ c.beginPath(); c.moveTo(S.X(M.gx(0)) - 3, S.Y(M.gy(z))); c.lineTo(S.X(M.gx(0)) + 3, S.Y(M.gy(z))); c.stroke(); E('Y' + i, 0, z, -100, -8, 0, {r:Math.abs(z - L) < 1e-9 && Math.abs(A) < 1e-9 ? 12 : 3}); });   /* si el hueco está sobre el eje vertical, su anillo rodea la marca */
+    E('EX', W[1], 0, -100, 4, -14); E('EY', 0, W[3], -100, -8, 6);
+    /* paso 1: el numerador (azul) */
+    t = tr(1, 0, 0.7); if (t > 0) lmCurva(S, M, K.fn, W[0], W[0] + (W[1] - W[0])*t, C.sec, 3);
+    if (ap(1) > 0.7) E('CN', K.xn, K.fn(K.xn), -50, 0, -16, {r:1.5});
+    /* paso 2: el denominador (verde) y el 0/0 en a */
+    t = tr(2, 0, 0.6); if (t > 0) lmCurva(S, M, K.fd, W[0], W[0] + (W[1] - W[0])*t, C.alt, 3);
+    if (ap(2) > 0.6) E('CD', K.xd, K.fd(K.xd), -50, 0, -16, {r:1.5});
+    if (ap(2) > 0.85){ prAnillo(S, M, A, 0, C.ink, 6); E('ZA', A, 0, 0, 10, -24, {r:6}); }
+    /* paso 3: el cociente (burdeo), con su hueco en (a, L): ahí no está definido */
+    t = tr(3, 0, 0.7); if (t > 0) lmCurva(S, M, function(z){ return Math.abs(z - A) < 1e-9 ? NaN : K.fn(z)/K.fd(z); }, W[0], W[0] + (W[1] - W[0])*t, C.tan, 3);
+    if (ap(3) > 0.7){ E('CF', K.xf, K.fn(K.xf)/K.fd(K.xf), -50, 0, -16, {r:1.5}); }
+    /* paso 4: la vertical en XV, con la altura del numerador, la del denominador y la del cociente */
+    t = tr(4, 0, 0.6);
+    if (t > 0){ var nv = K.fn(K.XV), dv = K.fd(K.XV), fv = nv/dv, o = 3.5/ppx;
+      lmSeg(S, M, K.XV - o, 0, K.XV - o, nv*t, C.sec, 2.4, 0); lmSeg(S, M, K.XV + o, 0, K.XV + o, dv*t, C.alt, 2.4, 0);
+      if (ap(4) > 0.6){ lmPunto(S, M, K.XV - o, nv, C.sec, false, 3.2); lmPunto(S, M, K.XV + o, dv, C.alt, false, 3.2); lmPunto(S, M, K.XV, fv, C.tan, false, 3.4);
+        E('VF', K.XV, fv, 0, 8, -10, {r:3.4}); } }   /* el rótulo del punto burdeo es la división de la altura azul por la verde (sus números, en la cuenta de abajo) */
+    /* paso 5: la función simplificada (naranja segmentada), que coincide con el cociente salvo en a */
+    t = tr(5, 0, 0.7); if (t > 0) lmCurva(S, M, K.fg, W[0], W[0] + (W[1] - W[0])*t, C.rise, 2.2, [7, 5]);
+    if (ap(5) > 0.7) E('CG', K.xg, K.fg(K.xg), -50, 0, 18, {r:1.5});
+    /* paso 6: dos puntos del cociente se acercan a a, uno por la derecha y otro por la izquierda; cada valor recorrido queda marcado */
+    t = tr(6, 0.05, 0.85);
+    if (ap(6) > 0){ [[K.pd, 'AD'], [K.pi, 'AI']].forEach(function(w){ var P = w[0], z = P[0] + (P[P.length - 1] - P[0])*t, dere = P[0] > A;
+        P.forEach(function(q){ if (dere ? z <= q + 1e-9 : z >= q - 1e-9){ lmPunto(S, M, q, K.fg(q), C.ink, false, 2.2); } });
+        lmPunto(S, M, z, K.fg(z), C.ink, false, 3.6);
+        if (t >= 1){ c.strokeStyle = C.ink; c.lineWidth = 1.4; c.setLineDash([]); c.beginPath(); c.moveTo(S.X(M.gx(z)), S.Y(M.gy(0)) - 4); c.lineTo(S.X(M.gx(z)), S.Y(M.gy(0)) + 4); c.stroke(); E(w[1], z, 0, -50, 0, 15, {r:4}); } }); }   /* al detenerse, una marca en el eje dice su x */
+    /* el hueco, encima de todo lo que pasa por ahí */
+    if (ap(3) > 0.7){ lmPunto(S, M, A, L, C.tan, true, 4.2); E('HU', A, L, 0, 8, -14, {r:11});   /* al final, el anillo naranjo (radio 11) rodea el hueco */ }
+    /* paso 7: el límite L, en el eje vertical, y el anillo naranjo en el hueco */
+    t = tr(7, 0, 0.5);
+    if (t > 0){ lmSeg(S, M, A, L, 0 + (A - 0)*(1 - t), L, C.rise, 1.6, [3, 3]); }
+    if (ap(7) > 0.5){ prAnillo(S, M, A, L, C.rise, 11); E('FL', K.xl, K.yl, -50); }
+    T.fin();
+  }
+  return {
+    world:{x0:0, x1:10, y0:0, y1:HW}, aspect:HW/10, aria:K.aria, labels:PZ,
+    sliders:[{id:'paso', tex:'\\text{paso}', min:1, max:N, step:1, value:1}],
+    legend:K.legend,
+    anim:{run:K.run || 49000, hold:3000, still:1, apply:function(p, v){ var t = Math.min(N - 1e-6, p*N); v.q = p; v.paso = 1 + Math.floor(t); v.u = dtSuave((t - Math.floor(t))*1.4); }},
+    onInput:function(v){ v.q = null; v.u = 1; },
+    draw:function(S, v){ a1Dibuja(S, v, {paso:N, u:1}, K.clave, DIB, PZ); },
+    caption:function(v){ var k = Math.round(v.paso || 1); return 'Paso ' + k + '. ' + K.TXT[k - 1]; },
+    readout:function(v){ var k = Math.round(v.paso || 1); return dtPasos(K.R.slice(0, k)); }
+  };
+}
+/* L31 H01 · límites de funciones trigonométricas por identidades trigonométricas. Tres escenas con el mismo molde (a1Escena, en _alg1.js): un cociente que en a da 0/0, su numerador y su denominador, la función simplificada por una identidad, y el límite */
+var A1Q = '\\\\&\\qquad ', A1S = '\\operatorname{sen}';
+function a1J(ls){ return ls.join(A1Q); }
+
+/* Escena 1 (alg-idea): f(x) = sen²x / (1 − cos x) cerca de 0. Identidad pitagórica y diferencia de cuadrados: f(x) = 1 + cos x si x ≠ 0; límite 2 */
+OA.scene('alg-idea', a1Escena({
+  clave:'idea', a:0, L:2, win:[-3.2, 3.2, -0.35, 2.75], winT:[-2.4, 2.4, -0.35, 2.75], xt:[-3, -2, -1, 1, 2, 3], xtT:[-2, -1, 1, 2], yt:[1, 2],
+  fn:function(x){ return Math.sin(x)*Math.sin(x); }, fd:function(x){ return 1 - Math.cos(x); }, fg:function(x){ return 1 + Math.cos(x); },
+  xn:-1.57, xd:-2.55, xf:2.45, xg:-1.9, XV:1, pd:[1.5, 0.8, 0.3], pi:[-1.5, -0.8, -0.3], xl:1.75, yl:2.25,
+  tex:{fn:'y=' + A1S + '^{2}x', fd:'y=1-\\cos x', z:'\\dfrac{0}{0}', ff:'y=f(x)', hu:'\\text{hueco}',
+    vn:'\\approx 0{,}71', vd:'\\approx 0{,}46', vf:'\\tfrac{0{,}71}{0{,}46}\\approx 1{,}54', fg:'y=1+\\cos x', ad:'0{,}3', ai:'-0{,}3', fl:'\\lim_{x\\to 0}f(x)=2'},
+  TXT:['La curva azul es el numerador: en el origen vale cero.',
+    'La curva verde es el denominador: en el origen también vale cero. Reemplazar da cero partido por cero.',
+    'La curva burdeo es el cociente: azul dividida por verde. En el origen no está definido: queda un hueco.',
+    'En la vertical, la altura burdeo es la altura azul dividida por la verde.',
+    'Con dos identidades se simplifica el factor que vale cero: la curva naranja segmentada coincide con la burdeo, salvo en el hueco.',
+    'Dos puntos del cociente se acercan al origen, uno por cada lado: sus alturas se acercan a la altura del hueco.',
+    'El límite es la altura del hueco: el valor de la curva naranja en el origen.'],
+  R:[a1J(['\\text{numerador: }' + A1S + '^{2}x', '\\text{valor: }' + A1S + '0=0', '\\text{se reemplaza: }' + A1S + '^{2}0=0^{2}', '\\text{cuadrado: }0^{2}=0']),
+    a1J(['\\text{denominador: }1-\\cos x', '\\text{valor: }\\cos 0=1', '\\text{se reemplaza: }1-\\cos 0=1-1', '\\text{resta: }1-1=0', '\\text{queda }\\tfrac{0}{0}\\text{: no es un número}']),
+    a1J(['f(x)=\\dfrac{' + A1S + '^{2}x}{1-\\cos x}', '\\text{en }x=0\\text{ no está definida:}', '\\text{la gráfica tiene un hueco}', '\\text{¿a qué se acerca }f(x)\\text{?}']),
+    a1J(['\\text{en }x=1\\text{ (calculadora):}', A1S + '1\\approx 0{,}84', '\\text{cuadrado: }0{,}84^{2}\\approx 0{,}71', '\\cos 1\\approx 0{,}54', '\\text{resta: }1-0{,}54=0{,}46', '\\text{división: }\\tfrac{0{,}71}{0{,}46}\\approx 1{,}54', '\\text{suma: }1+0{,}54=1{,}54']),
+    a1J(['\\text{pitagórica:}', A1S + '^{2}x=1-\\cos^{2}x', '\\text{diferencia de cuadrados:}', '1-\\cos^{2}x', '=(1-\\cos x)(1+\\cos x)', '\\text{si }x\\ne 0\\text{ cerca de }0:', '1-\\cos x\\ne 0', '\\text{se simplifica }1-\\cos x:', 'f(x)=1+\\cos x\\ \\ (x\\ne 0)']),
+    a1J(['\\text{por la derecha (calculadora):}', 'x=1{,}5:\\ \\cos 1{,}5\\approx 0{,}07', '\\text{suma: }1+0{,}07=1{,}07', 'x=0{,}8:\\ \\cos 0{,}8\\approx 0{,}70', '\\text{suma: }1+0{,}70=1{,}70', 'x=0{,}3:\\ \\cos 0{,}3\\approx 0{,}96', '\\text{suma: }1+0{,}96=1{,}96', '\\text{por la izquierda, los mismos:}', '\\cos(-x)=\\cos x\\text{ (reflejo)}']),
+    a1J(['\\text{sustitución directa:}', '\\lim_{x\\to 0}(1+\\cos x)=1+\\cos 0', '\\text{valor: }\\cos 0=1', '\\text{suma: }1+1=2', '\\text{misma función cerca de }0:', '\\lim_{x\\to 0}f(x)=2'])],
+  aria:'Animación en siete pasos sobre una gráfica. Uno: la curva azul y igual a seno al cuadrado de x, que vale 0 en el origen. Dos: la curva verde y igual a 1 menos coseno de x, que también vale 0 en el origen: reemplazar x por 0 da cero partido por cero. Tres: la curva burdeo es el cociente f de x, seno al cuadrado de x partido por 1 menos coseno de x; en x igual a 0 tiene un hueco, en el punto 0 coma 2, rotulado hueco. Cuatro: en la vertical x igual a 1, la altura azul es 0 coma 71, la verde 0 coma 46 y la burdeo, su cociente, 1 coma 54. Cinco: la curva naranja segmentada y igual a 1 más coseno de x coincide con la burdeo, salvo en el hueco. Seis: dos puntos de la curva se acercan al origen, uno por la derecha y otro por la izquierda, y sus alturas se acercan a 2. Siete: el límite de f de x cuando x tiende a 0 es 2. Bajo la figura, la frase de cada paso y la cuenta numerada quedan escritas.',
+  legend:'<span><i class="sw sec"></i> numerador \\(\\operatorname{sen}^{2}x\\)</span><span><i class="sw alt"></i> denominador \\(1-\\cos x\\)</span><span><i class="sw tan"></i> cociente \\(f(x)\\)</span><span><i class="sw rise"></i> \\(1+\\cos x\\) y el límite</span>'
+}));
+
+/* Escena 2 (alg-doble): g(x) = sen 2x / sen x cerca de 0. Ángulo doble: g(x) = 2 cos x si x ≠ 0; límite 2 */
+OA.scene('alg-doble', a1Escena({
+  clave:'doble', a:0, L:2, win:[-3, 3, -2.25, 2.7], winT:[-2.7, 2.7, -2.25, 2.7], xt:[-2, -1, 1, 2], yt:[-2, -1, 1],
+  fn:function(x){ return Math.sin(2*x); }, fd:function(x){ return Math.sin(x); }, fg:function(x){ return 2*Math.cos(x); },
+  xn:-0.8, xd:2.2, xf:2.6, xg:-2.6, XV:-2.5, pd:[2.2, 1.2, 0.4], pi:[-2.2, -1.2, -0.4], xl:1.6, yl:2.2,
+  tex:{fn:'y=' + A1S + '2x', fd:'y=' + A1S + 'x', z:'\\dfrac{0}{0}', ff:'y=g(x)', hu:'\\text{hueco}',
+    vn:'\\approx 0{,}96', vd:'\\approx -0{,}60', vf:'\\tfrac{0{,}96}{-0{,}60}=-1{,}6', fg:'y=2\\cos x', ad:'0{,}4', ai:'-0{,}4', fl:'\\lim_{x\\to 0}g(x)=2'},
+  TXT:['La curva azul es el numerador: en el origen vale cero.',
+    'La curva verde es el denominador: en el origen también vale cero. Reemplazar da cero partido por cero.',
+    'La curva burdeo es el cociente: azul dividida por verde. En el origen no está definido: queda un hueco.',
+    'En la vertical, la altura burdeo es la altura azul dividida por la verde.',
+    'La fórmula del ángulo doble deja a la vista el factor que vale cero; se simplifica, y la curva naranja segmentada coincide con la burdeo, salvo en el hueco.',
+    'Dos puntos del cociente se acercan al origen, uno por cada lado: sus alturas se acercan a la altura del hueco.',
+    'El límite es la altura del hueco: el valor de la curva naranja en el origen.'],
+  R:[a1J(['\\text{numerador: }' + A1S + '2x', '\\text{se reemplaza: }2\\cdot 0=0', '\\text{valor: }' + A1S + '0=0']),
+    a1J(['\\text{denominador: }' + A1S + 'x', '\\text{valor: }' + A1S + '0=0', '\\text{queda }\\tfrac{0}{0}\\text{: no es un número}']),
+    a1J(['g(x)=\\dfrac{' + A1S + '2x}{' + A1S + 'x}', '\\text{en }x=0\\text{ no está definida:}', '\\text{la gráfica tiene un hueco}', '\\text{¿a qué se acerca }g(x)\\text{?}']),
+    a1J(['\\text{en }x=-2{,}5\\text{ (calculadora):}', '\\text{producto: }2\\cdot(-2{,}5)=-5', A1S + '(-5)\\approx 0{,}96', A1S + '(-2{,}5)\\approx -0{,}60', '\\text{división: }\\tfrac{0{,}96}{-0{,}60}=-1{,}6', '\\cos(-2{,}5)\\approx -0{,}80', '\\text{producto: }2\\cdot(-0{,}80)=-1{,}60']),
+    a1J(['\\text{ángulo doble:}', A1S + '2x=2' + A1S + 'x\\cos x', '\\text{si }x\\ne 0\\text{ cerca de }0:', A1S + 'x\\ne 0', '\\text{se simplifica }' + A1S + 'x:', 'g(x)=2\\cos x\\ \\ (x\\ne 0)']),
+    a1J(['\\text{por la derecha (calculadora):}', 'x=2{,}2:\\ \\cos 2{,}2\\approx -0{,}59', '\\text{producto: }2\\cdot(-0{,}59)=-1{,}18', 'x=1{,}2:\\ \\cos 1{,}2\\approx 0{,}36', '\\text{producto: }2\\cdot 0{,}36=0{,}72', 'x=0{,}4:\\ \\cos 0{,}4\\approx 0{,}92', '\\text{producto: }2\\cdot 0{,}92=1{,}84', '\\text{por la izquierda, los mismos:}', '\\cos(-x)=\\cos x\\text{ (reflejo)}']),
+    a1J(['\\text{sustitución directa:}', '\\lim_{x\\to 0}2\\cos x=2\\cdot\\cos 0', '\\text{valor: }\\cos 0=1', '\\text{producto: }2\\cdot 1=2', '\\text{misma función cerca de }0:', '\\lim_{x\\to 0}g(x)=2'])],
+  aria:'Animación en siete pasos sobre una gráfica. Uno: la curva azul y igual a seno de 2x, que vale 0 en el origen. Dos: la curva verde y igual a seno de x, que también vale 0 en el origen: reemplazar da cero partido por cero. Tres: la curva burdeo es el cociente g de x, seno de 2x partido por seno de x, con un hueco en el punto 0 coma 2. Cuatro: en la vertical x igual a menos 2 coma 5, la altura azul es 0 coma 96, la verde menos 0 coma 60 y la burdeo, su cociente, menos 1 coma 60. Cinco: la curva naranja segmentada y igual a 2 coseno de x coincide con la burdeo, salvo en el hueco. Seis: dos puntos se acercan al origen, uno por cada lado, y sus alturas se acercan a 2. Siete: el límite de g de x cuando x tiende a 0 es 2. Bajo la figura, la frase de cada paso y la cuenta numerada quedan escritas.',
+  legend:'<span><i class="sw sec"></i> numerador \\(\\operatorname{sen}2x\\)</span><span><i class="sw alt"></i> denominador \\(\\operatorname{sen}x\\)</span><span><i class="sw tan"></i> cociente \\(g(x)\\)</span><span><i class="sw rise"></i> \\(2\\cos x\\) y el límite</span>'
+}));
+
+/* Escena 3 (alg-conj): h(x) = (1 − cos x) / sen²x cerca de 0. Conjugado 1 + cos x: h(x) = 1/(1 + cos x) si x ≠ 0; límite 1/2 */
+OA.scene('alg-conj', a1Escena({
+  clave:'conj', a:0, L:0.5, win:[-2.3, 2.3, -0.3, 2.05], winT:[-2.08, 2.08, -0.3, 2.05], xt:[-2, -1, 1, 2], yt:[1, 1.5],
+  fn:function(x){ return 1 - Math.cos(x); }, fd:function(x){ return Math.sin(x)*Math.sin(x); }, fg:function(x){ return 1/(1 + Math.cos(x)); },
+  xn:1.2, xd:1.57, xf:-0.7, xg:1.9, XV:-2, pd:[1.6, 1.1, 0.4], pi:[-1.6, -1.1, -0.4], xl:-1.2, yl:1.8,
+  tex:{fn:'y=1-\\cos x', fd:'y=' + A1S + '^{2}x', z:'\\dfrac{0}{0}', ff:'y=h(x)', hu:'\\text{hueco}',
+    vn:'\\approx 1{,}42', vd:'\\approx 0{,}83', vf:'\\tfrac{1{,}42}{0{,}83}\\approx 1{,}71', fg:'y=\\dfrac{1}{1+\\cos x}', ad:'0{,}4', ai:'-0{,}4', fl:'\\lim_{x\\to 0}h(x)=\\tfrac{1}{2}'},
+  TXT:['La curva azul es el numerador: en el origen vale cero.',
+    'La curva verde es el denominador: en el origen también vale cero. Reemplazar da cero partido por cero.',
+    'La curva burdeo es el cociente: azul dividida por verde. En el origen no está definido: queda un hueco.',
+    'En la vertical, la altura burdeo es la altura azul dividida por la verde.',
+    'Se amplifica por el conjugado, aparece arriba el mismo factor de abajo y se simplifica: la curva naranja segmentada coincide con la burdeo, salvo en el hueco.',
+    'Dos puntos del cociente se acercan al origen, uno por cada lado: sus alturas se acercan a la altura del hueco.',
+    'El límite es la altura del hueco: el valor de la curva naranja en el origen.'],
+  R:[a1J(['\\text{numerador: }1-\\cos x', '\\text{valor: }\\cos 0=1', '\\text{se reemplaza: }1-\\cos 0=1-1', '\\text{resta: }1-1=0']),
+    a1J(['\\text{denominador: }' + A1S + '^{2}x', '\\text{valor: }' + A1S + '0=0', '\\text{se reemplaza: }' + A1S + '^{2}0=0^{2}', '\\text{cuadrado: }0^{2}=0', '\\text{queda }\\tfrac{0}{0}\\text{: no es un número}']),
+    a1J(['h(x)=\\dfrac{1-\\cos x}{' + A1S + '^{2}x}', '\\text{en }x=0\\text{ no está definida:}', '\\text{la gráfica tiene un hueco}', '\\text{¿a qué se acerca }h(x)\\text{?}']),
+    a1J(['\\text{en }x=-2\\text{ (calculadora):}', '\\cos(-2)\\approx -0{,}42', '\\text{resta: }1-(-0{,}42)=1{,}42', A1S + '(-2)\\approx -0{,}91', '\\text{cuadrado: }(-0{,}91)^{2}\\approx 0{,}83', '\\text{división: }\\tfrac{1{,}42}{0{,}83}\\approx 1{,}71']),
+    a1J(['\\text{se amplifica por }1+\\cos x', '\\text{arriba: }(1-\\cos x)(1+\\cos x)', '\\text{diferencia de cuadrados:}', '=1-\\cos^{2}x', '\\text{pitagórica: }1-\\cos^{2}x=' + A1S + '^{2}x', '\\text{abajo: }' + A1S + '^{2}x\\,(1+\\cos x)', '\\text{si }x\\ne 0\\text{ cerca de }0:', A1S + '^{2}x\\ne 0', '\\text{se simplifica }' + A1S + '^{2}x:', 'h(x)=\\dfrac{1}{1+\\cos x}\\ \\ (x\\ne 0)']),
+    a1J(['\\text{por la derecha (calculadora):}', 'x=1{,}6:\\ \\cos 1{,}6\\approx -0{,}03', '\\text{suma: }1+(-0{,}03)=0{,}97', '\\text{división: }\\tfrac{1}{0{,}97}\\approx 1{,}03', 'x=1{,}1:\\ \\cos 1{,}1\\approx 0{,}45', '\\text{suma: }1+0{,}45=1{,}45', '\\text{división: }\\tfrac{1}{1{,}45}\\approx 0{,}69', 'x=0{,}4:\\ \\cos 0{,}4\\approx 0{,}92', '\\text{suma: }1+0{,}92=1{,}92', '\\text{división: }\\tfrac{1}{1{,}92}\\approx 0{,}52', '\\text{por la izquierda, los mismos:}', '\\cos(-x)=\\cos x\\text{ (reflejo)}']),
+    a1J(['\\text{sustitución directa}', '\\text{(el denominador no vale }0\\text{):}', '\\lim_{x\\to 0}\\dfrac{1}{1+\\cos x}=\\dfrac{1}{1+\\cos 0}', '\\text{valor: }\\cos 0=1', '\\text{suma: }1+1=2', '\\text{queda }\\tfrac{1}{2}', '\\text{misma función cerca de }0:', '\\lim_{x\\to 0}h(x)=\\tfrac{1}{2}'])],
+  aria:'Animación en siete pasos sobre una gráfica. Uno: la curva azul y igual a 1 menos coseno de x, que vale 0 en el origen. Dos: la curva verde y igual a seno al cuadrado de x, que también vale 0 en el origen: reemplazar da cero partido por cero. Tres: la curva burdeo es el cociente h de x, con un hueco en el punto 0 coma un medio. Cuatro: en la vertical x igual a menos 2, la altura azul es 1 coma 42, la verde 0 coma 83 y la burdeo, su cociente, 1 coma 71. Cinco: la curva naranja segmentada y igual a 1 partido por 1 más coseno de x coincide con la burdeo, salvo en el hueco. Seis: dos puntos se acercan al origen, uno por cada lado, y sus alturas se acercan a un medio. Siete: el límite de h de x cuando x tiende a 0 es un medio. Bajo la figura, la frase de cada paso y la cuenta numerada quedan escritas.',
+  legend:'<span><i class="sw sec"></i> numerador \\(1-\\cos x\\)</span><span><i class="sw alt"></i> denominador \\(\\operatorname{sen}^{2}x\\)</span><span><i class="sw tan"></i> cociente \\(h(x)\\)</span><span><i class="sw rise"></i> \\(\\dfrac{1}{1+\\cos x}\\) y el límite</span>'
+}));
