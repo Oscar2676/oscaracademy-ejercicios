@@ -153,6 +153,17 @@ table.tbl th{font-weight:600;color:var(--muted);font-size:.9rem}
 <body style="margin:0">
 <div class="page">
 <article class="sheet" id="prop-lim" data-hoja="L30 H01">
+<style>
+#prop-lim .stage[data-scene^="prop-eps"]{margin-left:-15px;margin-right:-15px;padding:0 0 10px;gap:10px}
+#prop-lim .stage[data-scene^="prop-eps"] .plot{max-width:none}
+#prop-lim .stage[data-scene^="prop-eps"] .lab{font-size:.94rem}
+#prop-lim .stage[data-scene^="prop-eps"]>:not(.plot){margin-left:12px;margin-right:12px}
+#prop-lim .stage[data-scene="prop-eps-vivo"] .controls{order:1}
+#prop-lim .stage[data-scene="prop-eps-vivo"] .caption{order:2}
+#prop-lim .stage[data-scene="prop-eps-vivo"] .readout{order:3}
+#prop-lim .stage[data-scene="prop-eps-vivo"] .legend{order:4}
+@media (max-width:599px){#prop-lim .stage[data-scene^="prop-eps"] .lab{font-size:.82rem}}
+</style>
 <header>
   <section>
     <ol class="route" aria-label="Ruta de selección en oscaracademy.org">
@@ -162,13 +173,69 @@ table.tbl th{font-weight:600;color:var(--muted);font-size:.9rem}
       <li><b>Propiedades de límites</b></li>
     </ol>
     <h1>Propiedades de límites</h1>
-    <p class="lede">Una <b>función</b> \(f\) es una regla que a cada número \(x\) le asigna un solo número, \(f(x)\), que se lee «\(f\) de \(x\)». El <b>límite</b> de \(f\) en un número \(a\) es el número \(L\) al que se acercan los valores \(f(x)\) cuando \(x\) se acerca a \(a\) por sus dos lados, sin llegar a \(a\). Se escribe \(\displaystyle\lim_{x\to a}f(x)=L\) y se lee «el límite de \(f\) de \(x\), cuando \(x\) tiende a \(a\), es \(L\)». «lím» abrevia «límite»; la flecha \(\to\) se lee «tiende a» y quiere decir «se acerca a». En esta hoja, un valor de \(x\) se llama <b>lugar</b> (se marca en el eje \(x\)) y un valor de \(f(x)\) se llama <b>altura</b> (se marca en el eje \(y\)). «Se acercan» es todavía una idea: los recuadros que siguen la vuelven exacta, con su fórmula, un ejemplo con números y dos animaciones. Con esa definición la hoja responde una pregunta: si ya se conocen el límite de \(f\) y el de \(g\) en \(a\), ¿cuánto vale el límite de su suma, de su resta, de su producto o de su cociente?</p>
+    <p class="lede">Una <b>función</b> \(f\) es una regla que a cada número \(x\) le asigna un solo número, \(f(x)\). El <b>límite</b> de \(f\) en un número \(a\) es el número \(L\) al que se acercan los valores \(f(x)\) cuando \(x\) se acerca a \(a\) por sus dos lados, sin llegar a \(a\): \(\displaystyle\lim_{x\to a}f(x)=L\). Esta hoja responde una pregunta: si ya se conocen el límite de \(f\) y el de \(g\) en \(a\), ¿cuánto vale el límite de su suma, de su resta, de su producto o de su cociente?</p>
+    <div class="props">
+    <h3>Cómo se lee y dos palabras de esta hoja</h3>
+    <ol class="steps">
+      <li>\(f(x)\) se lee «\(f\) de \(x\)».</li>
+      <li>\(\displaystyle\lim_{x\to a}f(x)=L\) se lee «el límite de \(f\) de \(x\), cuando \(x\) tiende a \(a\), es \(L\)». «lím» abrevia «límite»; la flecha \(\to\) se lee «tiende a» y quiere decir «se acerca a».</li>
+      <li>Un valor de \(x\) se llama aquí <b>lugar</b>: se marca en el eje \(x\).</li>
+      <li>Un valor de \(f(x)\) se llama aquí <b>altura</b>: se marca en el eje \(y\). Es la altura de la gráfica sobre ese lugar.</li>
+      <li>«Se acercan» es todavía una idea. Los recuadros que siguen la vuelven exacta, con su fórmula, ejemplos con números y dos animaciones.</li>
+    </ol>
+    </div>
     <div class="props">
     <h3>La definición exacta de límite</h3>
-    <p><b>En palabras.</b> Decir que el límite de \(f\) en \(a\) es \(L\) es aceptar un desafío. Alguien elige una <b>tolerancia</b>: un número positivo, tan chico como quiera, que dice a qué distancia de \(L\) se aceptan los valores \(f(x)\). Hay que responder con una <b>distancia</b> alrededor de \(a\), también positiva: todos los \(x\) que estén a menos de esa distancia de \(a\), y que no sean \(a\), deben tener su \(f(x)\) dentro de la tolerancia. Si <b>cada</b> tolerancia tiene una distancia que le responde, el límite es \(L\).</p>
+    <p><b>La idea.</b> «\(f(x)\) tiende a \(L\) cuando \(x\) tiende a \(a\)» quiere decir: los valores \(f(x)\) quedan tan cerca de \(L\) como se quiera, con solo tomar \(x\) suficientemente cerca de \(a\), sin que \(x\) sea \(a\).</p>
+    <p><b>«Cerca» se mide con distancias.</b> La distancia entre dos números es el valor absoluto de su resta: \(|u-v|\) es la distancia entre \(u\) y \(v\).</p>
+    <ol class="steps">
+      <li>«\(f(x)\) cerca de \(L\)» se escribe \(|f(x)-L|\lt \varepsilon\): la distancia entre la altura \(f(x)\) y \(L\) es menor que \(\varepsilon\). El número positivo \(\varepsilon\) es la <b>tolerancia</b>: dice cuán cerca de \(L\) se quieren las alturas.</li>
+      <li>«\(x\) cerca de \(a\), sin ser \(a\)» se escribe \(0\lt |x-a|\lt \delta\): la distancia entre el lugar \(x\) y \(a\) es menor que \(\delta\), y no es \(0\). El número positivo \(\delta\) es la <b>distancia</b>: dice cuán cerca de \(a\) basta tomar los lugares.</li>
+    </ol>
     <p><b>La fórmula.</b> La tolerancia se llama \(\varepsilon\) y la distancia, \(\delta\). Se supone que \(f\) está definida en todos los \(x\) cercanos a \(a\), a los dos lados, salvo quizá en \(a\) mismo.
     \[\begin{aligned}&\lim_{x\to a}f(x)=L\quad\text{significa:}\\ &\text{para todo }\varepsilon\gt 0\\ &\text{existe }\delta\gt 0\text{ tal que,}\\ &\text{si }0\lt |x-a|\lt \delta\text{,}\\ &\text{entonces }|f(x)-L|\lt \varepsilon\end{aligned}\]
     En una línea: \(\lim_{x\to a}f(x)=L\) cuando para todo \(\varepsilon\gt 0\) existe \(\delta\gt 0\) tal que, si \(0\lt |x-a|\lt \delta\), entonces \(|f(x)-L|\lt \varepsilon\). Se lee: «para todo épsilon mayor que cero existe un delta mayor que cero tal que, si la distancia de \(x\) a \(a\) es mayor que cero y menor que delta, entonces la distancia de \(f\) de \(x\) a \(L\) es menor que épsilon».</p>
+    <p><b>En el gráfico.</b> Una <b>banda</b> es una franja de color entre dos rectas paralelas.</p>
+    <ol class="steps">
+      <li>\(\varepsilon\) se ve en el eje \(y\): la banda de alturas llega \(\varepsilon\) hacia arriba y \(\varepsilon\) hacia abajo de \(L\). Va de \(L-\varepsilon\) a \(L+\varepsilon\).</li>
+      <li>\(\delta\) se ve en el eje \(x\): la banda de lugares llega \(\delta\) a cada lado de \(a\). Va de \(a-\delta\) a \(a+\delta\).</li>
+      <li>La definición dice: para cada banda de alturas, por angosta que sea, hay una banda de lugares tal que el trozo de gráfica que está sobre ella, sin contar el lugar \(a\), queda entero dentro de la banda de alturas.</li>
+    </ol>
+    <p><b>La definición, en un dibujo con una curva.</b> La función del dibujo es \(f(x)=\sqrt{x}\), con \(x\ge 0\) y \(x\ne 4\) (\(\ge\) se lee «mayor o igual que» y \(\ne\), «distinto de»). \(\sqrt{x}\) se lee «raíz cuadrada de \(x\)»: es el número que no es negativo y que multiplicado por sí mismo da \(x\). El lugar es \(a=4\) y el candidato a límite es \(L=2\), porque \(2\cdot 2=4\). Su gráfica es una curva, no una recta. Primero se toma una tolerancia, \(\varepsilon=0{,}5\), y se busca una distancia \(\delta\) que sirva; después se repite con una tolerancia más chica, \(\varepsilon=0{,}2\).</p>
+    <p><b>Palabras del dibujo.</b> Una <b>cota</b> es un trazo fino con un tope en cada extremo, que mide una longitud. Un <b>círculo abierto (hueco)</b> es un círculo dibujado solo con su contorno: marca un punto o un lugar que no participa. En este dibujo los dos ejes no tienen la misma escala: el eje \(y\) va ampliado, para que la banda de alturas se vea bien.</p>
+    <p><b>La cuenta, paso a paso.</b></p>
+    <ol class="steps">
+      <li>Bordes de la banda de alturas: \(L-\varepsilon=2-0{,}5=1{,}5\) y \(L+\varepsilon=2+0{,}5=2{,}5\). Se quiere \(1{,}5\lt \sqrt{x}\lt 2{,}5\).</li>
+      <li>La curva tiene la altura \(1{,}5\) en el lugar \(1{,}5^{2}=1{,}5\cdot 1{,}5=2{,}25\), porque la raíz cuadrada de \(2{,}25\) es \(1{,}5\). Tiene la altura \(2{,}5\) en el lugar \(2{,}5^{2}=2{,}5\cdot 2{,}5=6{,}25\).</li>
+      <li>La raíz cuadrada es <b>creciente</b>: a un lugar mayor le toca una altura mayor (se usa sin demostrar). Por eso los lugares que están entre \(2{,}25\) y \(6{,}25\) tienen su altura entre \(1{,}5\) y \(2{,}5\).</li>
+      <li>Distancias de esos dos lugares al lugar \(4\). A la izquierda: \(4-2{,}25=1{,}75\). A la derecha: \(6{,}25-4=2{,}25\). No son iguales, porque la curva no es recta.</li>
+      <li>\(\delta\) no puede pasar de ninguna de las dos distancias: se elige la <b>menor</b>, \(\delta=1{,}75\). Los lugares permitidos van de \(a-\delta=4-1{,}75=2{,}25\) a \(a+\delta=4+1{,}75=5{,}75\), sin el \(2{,}25\), el \(4\) ni el \(5{,}75\).</li>
+      <li>Comprobación. Si \(0\lt |x-4|\lt 1{,}75\), entonces \(2{,}25\lt x\lt 5{,}75\) y \(x\ne 4\). A la izquierda, las alturas parten justo sobre \(1{,}5\). A la derecha llegan casi hasta \(\sqrt{5{,}75}\approx 2{,}40\) (el signo «≈» se lee «aproximadamente igual a»: el valor está redondeado a 2 decimales; \(2{,}40\cdot 2{,}40=5{,}76\)), que es menor que \(2{,}5\) porque \(5{,}75\) es menor que \(6{,}25\). Entonces \(1{,}5\lt \sqrt{x}\lt 2{,}5\), es decir, \(|f(x)-2|\lt 0{,}5\).</li>
+      <li>Por qué no sirve la mayor. Con la distancia \(2{,}25\) entraría el lugar \(2\), porque \(|2-4|=|-2|=2\), menor que \(2{,}25\). Pero \(\sqrt{2}\approx 1{,}41\), que queda bajo \(1{,}5\): fuera de la banda de alturas.</li>
+      <li>Prueba con un lugar de la banda, \(x=5{,}29\): \(|5{,}29-4|=1{,}29\), menor que \(1{,}75\). Su altura es \(\sqrt{5{,}29}=2{,}3\), porque \(2{,}3\cdot 2{,}3=5{,}29\). Y \(|2{,}3-2|=0{,}3\), menor que \(0{,}5\). Cumple.</li>
+      <li>Una tolerancia más chica, \(\varepsilon=0{,}2\). Bordes: \(2-0{,}2=1{,}8\) y \(2+0{,}2=2{,}2\). El lugar \(5{,}29\) ya no sirve: \(0{,}3\) no es menor que \(0{,}2\). Cortes: \(1{,}8^{2}=1{,}8\cdot 1{,}8=3{,}24\) y \(2{,}2^{2}=2{,}2\cdot 2{,}2=4{,}84\). Distancias a \(4\): \(4-3{,}24=0{,}76\) y \(4{,}84-4=0{,}84\). La menor: \(\delta=0{,}76\). Lugares permitidos: de \(4-0{,}76=3{,}24\) a \(4+0{,}76=4{,}76\); y \(4{,}76\) es menor que \(4{,}84\).</li>
+      <li><b>La enseñanza:</b> cuando la gráfica no es una recta, \(\delta\) lo fija el lado más exigente (aquí, el izquierdo). Por eso, a la derecha, el trozo de curva no alcanza a tocar la altura \(L+\varepsilon\). Esto revisa dos tolerancias: ilustra la definición, no demuestra el límite.</li>
+    </ol>
+    <p><b>Qué muestra la animación:</b> la definición exacta de límite sobre una curva. Pregunta: ¿qué pide la definición? La distancia \(\delta\) la fija el lado más exigente. El lienzo lleva solo el gráfico; la frase de cada paso y la cuenta numerada, que se va acumulando, quedan escritas debajo.</p>
+    <p><b>Cómo leerla:</b></p>
+    <ol class="steps">
+      <li><b>Mira primero la curva burdeo (paso 1):</b> es la gráfica de \(f\). Tiene un círculo abierto (hueco) en el punto \((a,\ L)=(4,\ 2)\). Las punteadas grises bajan hasta \(a\), en el eje \(x\), y van hasta \(L\), en el eje \(y\).</li>
+      <li><b>Paso 2, la tolerancia \(\varepsilon\) (verde):</b> junto al eje \(y\) quedan \(L+\varepsilon\), \(L\) y \(L-\varepsilon\), con sus números \(2{,}5\); \(2\) y \(1{,}5\). La banda horizontal va de \(L-\varepsilon\) a \(L+\varepsilon\). Las dos cotas verdes miden \(\varepsilon\): una va de \(L\) a \(L+\varepsilon\) y la otra, de \(L-\varepsilon\) a \(L\).</li>
+      <li><b>Pasos 3 y 4, los cortes y sus distancias (burdeo):</b> la curva corta el borde de abajo sobre el lugar \(2{,}25\) y el de arriba sobre el lugar \(6{,}25\); una punteada baja de cada corte al eje \(x\), donde queda su número. Las dos cotas burdeos miden las distancias de esos lugares a \(a\): \(1{,}75\) y \(2{,}25\).</li>
+      <li><b>Paso 5, \(\delta\) es la menor (azul y naranjo):</b> bajo el eje \(x\) quedan \(a-\delta\), \(a\) y \(a+\delta\), sobre los números \(2{,}25\); \(4\) y \(5{,}75\). La banda vertical va de \(a-\delta\) a \(a+\delta\), y las dos cotas azules miden \(\delta\). El trozo de curva que está sobre la banda azul se pinta naranjo: queda dentro de la banda verde. A la izquierda parte del corte, marcado con un anillo (ese punto no entra); a la derecha termina en un círculo abierto, más abajo que el borde \(L+\varepsilon\). El punto naranjo \((5{,}29,\ 2{,}3)\) es la prueba: sus punteadas van a los dos ejes.</li>
+      <li><b>Paso 6, \(\varepsilon\) se achica (\(\varepsilon=0{,}2\)):</b> la banda verde nueva va de \(1{,}8\) a \(2{,}2\), y la altura \(2{,}3\) de la prueba queda fuera. Los cortes nuevos están sobre \(3{,}24\) y \(4{,}84\). Sus distancias a \(a\) son \(0{,}76\) (cota azul, rotulada \(\delta=0{,}76\), porque es la menor) y \(0{,}84\) (cota burdeo). La banda azul nueva va de \(3{,}24\) a \(4{,}76\), y el trozo naranjo sobre ella se dibuja más grueso. El corte \(4{,}84\) queda casi encima del borde azul \(4{,}76\): su punteada es de puntos redondos, su número va junto a su marca, a la derecha, y el \(4{,}76\) baja un renglón, unido a su marca por una línea guía azul.</li>
+      <li><b>Paso 7:</b> bajo el dibujo queda la respuesta a la pregunta: cada \(\varepsilon\) tuvo su \(\delta\). Avanza con el deslizador «paso» o con «Reproducir»: nada se borra, y bajo la figura la cuenta numerada guarda lo obtenido en cada paso.</li>
+      <li><b>Lee la cuenta de abajo, línea por línea:</b> los datos y la definición; los bordes de cada banda verde; los cortes, con su cuadrado; las distancias; la menor y los bordes de cada banda azul; la prueba. Conclusión: a \(\varepsilon=0{,}5\) le corresponde \(\delta=1{,}75\) y a \(\varepsilon=0{,}2\), \(\delta=0{,}76\).</li>
+    </ol>
+    <div class="stage" data-scene="prop-eps"></div>
+<p class="oa-credito" style="display:block;text-align:right;font-size:.82em;color:#6b6b6b;margin:.35em 0 0">Creado por Oscar Morales León asistido por IA.</p>
+    <ul class="keys">
+      <li><b>Burdeo:</b> la gráfica de \(f\), la curva \(y=\sqrt{x}\), con su círculo abierto (hueco) en \((4,\ 2)\); los cortes con los bordes de cada banda verde y las cotas de sus distancias a \(a\).</li>
+      <li><b>Verde:</b> la tolerancia \(\varepsilon\): las bandas de alturas entre \(L-\varepsilon\) y \(L+\varepsilon\) (la de \(\varepsilon=0{,}5\) y, dentro, la de \(\varepsilon=0{,}2\)) y sus cotas.</li>
+      <li><b>Azul:</b> la distancia \(\delta\): las bandas de lugares entre \(a-\delta\) y \(a+\delta\), sus cotas y el trazo grueso sobre el eje \(x\), con círculos abiertos en los lugares que no entran.</li>
+      <li><b>Naranjo:</b> el trozo de curva que está sobre cada banda azul, y el lugar de prueba \(5{,}29\) con su punto \((5{,}29,\ 2{,}3)\).</li>
+      <li><b>En una pantalla angosta</b> (teléfono) se omite un solo rótulo, \((a,\ L)=(4,\ 2)\): el círculo abierto (hueco) queda marcado por sus punteadas hacia \(a\) y hacia \(L=2\). \(L+\varepsilon\) y \(L-\varepsilon\) van a la izquierda del eje \(y\), junto a sus números; \(a-\delta\), \(a\) y \(a+\delta\) van en un tercer renglón bajo el eje \(x\); desde el paso 6, el \(4{,}76\) y el \(4{,}84\) bajan un renglón, cada uno unido a su marca por una línea guía.</li>
+    </ul>
     </div>
     <div class="props">
     <h3>Para tener en cuenta: el orden importa</h3>
@@ -191,66 +258,53 @@ table.tbl th{font-weight:600;color:var(--muted);font-size:.9rem}
     </ol>
     </div>
     <div class="props">
-    <h3>Un ejemplo con números: \(f(x)=\dfrac{x}{2}+1\) en \(a=2\)</h3>
-    <p>La función es \(f(x)=\dfrac{x}{2}+1\), definida solo para \(x\ne 2\) («\(x\) distinto de \(2\)»). Se afirma que \(\lim_{x\to 2}f(x)=2\). Para comprobarlo con la definición hay que mostrar, para cada tolerancia \(\varepsilon\), una distancia \(\delta\) que le responda.</p>
+    <h3>Otro ejemplo con números, ahora con una recta: \(f(x)=\dfrac{x}{2}+1\) en \(a=2\)</h3>
+    <p>La función es \(f(x)=\dfrac{x}{2}+1\), definida solo para \(x\ne 2\) («\(x\) distinto de \(2\)»). Se afirma que \(\lim_{x\to 2}f(x)=2\). Para comprobarlo con la definición hay que mostrar, para cada tolerancia \(\varepsilon\), una distancia \(\delta\) que sirva. Esta función es la que usa el resto de la hoja.</p>
     <ol class="steps">
       <li>Primero se escribe más simple la distancia de \(f(x)\) a \(2\), una operación por línea:
       \[\begin{aligned}|f(x)-2|&=\left|\frac{x}{2}+1-2\right|&&\text{se reemplaza }f(x)\\ &=\left|\frac{x}{2}-1\right|&&\text{porque }1-2=-1\\ &=\left|\frac{x}{2}-\frac{2}{2}\right|&&\text{porque }1=\tfrac{2}{2}\\ &=\left|\frac{x-2}{2}\right|&&\text{resta de fracciones de igual denominador}\\ &=\frac{|x-2|}{2}&&\text{el dos de abajo es positivo}\end{aligned}\]
       La distancia de \(f(x)\) a \(2\) es la mitad de la distancia de \(x\) a \(2\).</li>
-      <li>Alguien elige la tolerancia \(\varepsilon=0{,}5\). Se quiere \(\dfrac{|x-2|}{2}\lt 0{,}5\). Se multiplican los dos lados por \(2\), que es positivo: \(|x-2|\lt 1\), porque \(0{,}5\cdot 2=1\). Responde la distancia \(\delta=1\): si \(0\lt |x-2|\lt 1\), entonces \(|f(x)-2|\lt 0{,}5\). El «\(0\lt\)» va siempre: en \(x=2\) la función no está definida.</li>
+      <li>Se toma la tolerancia \(\varepsilon=0{,}5\). Se quiere \(\dfrac{|x-2|}{2}\lt 0{,}5\). Se multiplican los dos lados por \(2\), que es positivo: \(|x-2|\lt 1\), porque \(0{,}5\cdot 2=1\). Sirve la distancia \(\delta=1\): si \(0\lt |x-2|\lt 1\), entonces \(|f(x)-2|\lt 0{,}5\). El «\(0\lt\)» va siempre, porque lo que pasa en \(a\) no participa del límite; aquí, además, la función no está definida en \(2\).</li>
       <li>Qué dice eso: los lugares permitidos van de \(a-\delta=2-1=1\) a \(a+\delta=2+1=3\), sin el \(1\), el \(2\) ni el \(3\). Las alturas aceptadas van de \(L-\varepsilon=2-0{,}5=1{,}5\) a \(L+\varepsilon=2+0{,}5=2{,}5\), y las alturas \(1{,}5\) y \(2{,}5\) tampoco entran. Los bordes quedan fuera porque las desigualdades son estrictas: dicen «menor que», no «menor o igual que».</li>
       <li>Prueba con el lugar \(x=2{,}8\): \(|2{,}8-2|=0{,}8\), menor que \(1\). Su altura: \(f(2{,}8)=\dfrac{2{,}8}{2}+1=1{,}4+1=2{,}4\). Y \(|2{,}4-2|=0{,}4\), menor que \(0{,}5\). Cumple.</li>
-      <li>Ahora alguien elige una tolerancia más chica, \(\varepsilon=0{,}25\). El lugar \(2{,}8\) ya no sirve: \(0{,}4\) no es menor que \(0{,}25\). Se quiere \(\dfrac{|x-2|}{2}\lt 0{,}25\). Se multiplican los dos lados por \(2\): \(|x-2|\lt 0{,}5\), porque \(0{,}25\cdot 2=0{,}5\). Responde \(\delta=0{,}5\): si \(0\lt |x-2|\lt 0{,}5\), entonces \(|f(x)-2|\lt 0{,}25\). La distancia se achicó.</li>
+      <li>Ahora se toma una tolerancia más chica, \(\varepsilon=0{,}25\). El lugar \(2{,}8\) ya no sirve: \(0{,}4\) no es menor que \(0{,}25\). Se quiere \(\dfrac{|x-2|}{2}\lt 0{,}25\). Se multiplican los dos lados por \(2\): \(|x-2|\lt 0{,}5\), porque \(0{,}25\cdot 2=0{,}5\). Sirve \(\delta=0{,}5\): si \(0\lt |x-2|\lt 0{,}5\), entonces \(|f(x)-2|\lt 0{,}25\). La distancia se achicó.</li>
       <li>Prueba con el lugar \(x=1{,}6\): \(|1{,}6-2|=|-0{,}4|=0{,}4\), menor que \(0{,}5\). Su altura: \(f(1{,}6)=\dfrac{1{,}6}{2}+1=0{,}8+1=1{,}8\). Y \(|1{,}8-2|=|-0{,}2|=0{,}2\), menor que \(0{,}25\). Cumple.</li>
       <li><b>La regularidad:</b> \(\delta\) fue cada vez el doble de \(\varepsilon\) (\(1=2\cdot 0{,}5\) y \(0{,}5=2\cdot 0{,}25\)). Con una tolerancia cualquiera \(\varepsilon\gt 0\) se elige \(\delta=2\,\varepsilon\), que es positivo. Si \(0\lt |x-2|\lt 2\,\varepsilon\):
       \[\begin{aligned}|f(x)-2|&=\frac{|x-2|}{2}&&\text{paso 1}\\ &\lt \frac{2\,\varepsilon}{2}&&\text{porque }0\lt |x-2|\lt 2\,\varepsilon\text{, dividido por dos}\\ &=\varepsilon&&\text{se simplifica el dos}\end{aligned}\]
       Toda tolerancia tiene su distancia. Eso, y nada más, es lo que afirma \(\lim_{x\to 2}f(x)=2\).</li>
-      <li>La distancia que responde no es única: si \(\delta=1\) sirve para \(\varepsilon=0{,}5\), también sirve cualquier distancia positiva más chica, como \(0{,}7\), porque todo \(x\ne 2\) que está a menos de \(0{,}7\) de \(2\) está también a menos de \(1\). La definición pide que exista al menos una.</li>
+      <li>La distancia que sirve no es única: si \(\delta=1\) sirve para \(\varepsilon=0{,}5\), también sirve cualquier distancia positiva más chica, como \(0{,}7\), porque todo \(x\ne 2\) que está a menos de \(0{,}7\) de \(2\) está también a menos de \(1\). La definición pide que exista al menos una.</li>
+      <li><b>Por qué aquí \(\delta\) es el doble de \(\varepsilon\), y en la curva no hay una regla tan simple.</b> Una recta sube al mismo ritmo en todas partes: a la izquierda y a la derecha de \(a\), la misma distancia en lugares da la misma distancia en alturas (aquí, la mitad). Por eso los dos lados piden la misma distancia, \(2\,\varepsilon\), y basta una cuenta. La curva \(y=\sqrt{x}\) de las animaciones sube más rápido a la izquierda de \(4\) que a la derecha: cada lado pide una distancia distinta, hay que calcular las dos y quedarse con la menor.</li>
     </ol>
-    </div>
-    <div class="card">
-    <h3>La definición, en una animación</h3>
-    <p>La función es la del ejemplo: \(f(x)=\dfrac{x}{2}+1\) con \(x\ne 2\), \(a=2\) y \(L=2\). Un <b>lugar</b> es un valor de \(x\), sobre el eje \(x\). La <b>altura</b> de la gráfica en un lugar \(x\) es el valor \(f(x)\), que se lee en el eje \(y\). Una <b>banda</b> es una franja de color entre dos rectas paralelas. Una <b>cota</b> es un trazo fino con un tope en cada extremo, que mide una longitud. Un <b>círculo abierto (hueco)</b> es un círculo dibujado solo con su contorno: marca un punto o un lugar que no participa. Los dos ejes tienen la misma escala.</p>
-    <p><b>Cómo leerla:</b></p>
-    <ol class="steps">
-      <li><b>Mira primero la recta burdeo (paso 1):</b> es la gráfica de \(f\). Tiene un círculo abierto (hueco) en el punto \((2, 2)\), porque \(f\) no está definida en \(2\). Las punteadas grises bajan hasta \(a=2\), en el eje \(x\), y van hasta \(L=2\), en el eje \(y\).</li>
-      <li><b>Paso 2, se elige \(\varepsilon\) (verde):</b> la banda horizontal reúne las alturas aceptadas, entre \(L-\varepsilon=1{,}5\) y \(L+\varepsilon=2{,}5\); los dos números quedan escritos en el eje \(y\). La cota verde vertical, a la derecha, mide \(\varepsilon=0{,}5\): va de la altura \(1{,}5\) a la altura \(2\).</li>
-      <li><b>Paso 3, se busca \(\delta\) (azul):</b> la banda vertical reúne los lugares permitidos, entre \(a-\delta=1\) y \(a+\delta=3\). La cota azul horizontal mide \(\delta=1\): va del lugar \(2\) al lugar \(3\). El trazo azul grueso sobre el eje \(x\) son esos lugares; sus círculos abiertos dicen que \(1\), \(2\) y \(3\) no entran.</li>
-      <li><b>Paso 4, la prueba (naranjo):</b> se toma el lugar \(2{,}8\), dentro de la banda azul. La punteada naranja sube hasta la recta, al punto \((2{,}8,\ 2{,}4)\), y sigue hasta el eje \(y\): llega dentro de la banda verde.</li>
-      <li><b>Pasos 5 y 6, \(\varepsilon\) se achica y \(\delta\) responde:</b> con \(\varepsilon=0{,}25\) la banda verde va de \(1{,}75\) a \(2{,}25\), y la altura \(2{,}4\) queda fuera. La banda azul se angosta: \(\delta=0{,}5\), de \(1{,}5\) a \(2{,}5\). Se prueba el lugar \(1{,}6\): punto \((1{,}6,\ 1{,}8)\). En el paso 6 aparece una tercera pareja de bandas, más fina: \(\varepsilon=0{,}1\), alturas entre \(1{,}9\) y \(2{,}1\) (números en el borde derecho del marco), y \(\delta=0{,}2\), lugares entre \(1{,}8\) y \(2{,}2\) (números en el borde de arriba), cada una con su cota; y la regla \(\delta=2\,\varepsilon\). Arriba, junto a la pregunta, queda la respuesta, después del signo \(\Longrightarrow\), que se lee «entonces». Avanza con el deslizador «paso» o con «Reproducir»: nada se borra, y bajo la figura un registro numerado guarda lo obtenido en cada paso.</li>
-      <li><b>Lee la cuenta de abajo, línea por línea:</b> los datos y la definición; cada borde de banda con su suma o su resta; la distancia de \(f(x)\) a \(2\), simplificada; cada prueba con su cuenta. Conclusión: para todo \(\varepsilon\) existe \(\delta\), y por eso el límite es \(2\).</li>
-    </ol>
-    <div class="stage" data-scene="prop-eps"></div>
-<p class="oa-credito" style="display:block;text-align:right;font-size:.82em;color:#6b6b6b;margin:.35em 0 0">Creado por Oscar Morales León asistido por IA.</p>
-    <ul class="keys">
-      <li><b>Burdeo:</b> la gráfica de \(f\), la recta \(y=\dfrac{x}{2}+1\), con su círculo abierto (hueco) en \((2, 2)\).</li>
-      <li><b>Verde:</b> la tolerancia \(\varepsilon\). Bandas horizontales de alturas, entre \(L-\varepsilon\) y \(L+\varepsilon\), y las cotas que miden \(\varepsilon\).</li>
-      <li><b>Azul:</b> la distancia \(\delta\). Bandas verticales de lugares, entre \(a-\delta\) y \(a+\delta\), las cotas que miden \(\delta\) y el trazo grueso de los lugares permitidos sobre el eje \(x\).</li>
-      <li><b>Naranjo:</b> los lugares de prueba, \(2{,}8\) y \(1{,}6\), sus puntos sobre la gráfica y sus alturas en el eje \(y\).</li>
-      <li><b>Punteadas grises:</b> unen el círculo abierto (hueco) con \(a=2\) y con \(L=2\).</li>
-    </ul>
     </div>
     <div class="card">
     <h3>El número junto con la figura: mueve \(\varepsilon\)</h3>
-    <p>La misma función y el mismo lugar. Ahora la tolerancia \(\varepsilon\) se elige con el deslizador, entre \(0{,}1\) y \(0{,}7\) (de \(0{,}05\) en \(0{,}05\); cuando la animación corre sola pasa por todas las centésimas, y la figura y los números cambian juntos), y la distancia responde sola con la regla del ejemplo, \(\delta=2\,\varepsilon\).</p>
+    <p>La misma curva y el mismo lugar: \(f(x)=\sqrt{x}\) con \(x\ne 4\), \(a=4\) y \(L=2\). Ahora la tolerancia \(\varepsilon\) se mueve con el deslizador, entre \(0{,}1\) y \(0{,}6\) (de \(0{,}05\) en \(0{,}05\); cuando la animación corre sola pasa por todas las centésimas, y la figura y los números cambian juntos). Para cada \(\varepsilon\) se repite la cuenta del dibujo anterior.</p>
+    <p><b>La cuenta, con letras.</b> Los bordes de la banda de alturas son \(2-\varepsilon\) y \(2+\varepsilon\). Para los \(\varepsilon\) del deslizador (en general, para \(\varepsilon\) menor que \(2\)), la curva los corta en los lugares \((2-\varepsilon)^{2}\) y \((2+\varepsilon)^{2}\). Cada cuadrado se desarrolla multiplicando término por término:
+    \[\begin{aligned}(2-\varepsilon)^{2}&=(2-\varepsilon)\cdot(2-\varepsilon)&&\text{un cuadrado es un producto}\\ &=4-2\,\varepsilon-2\,\varepsilon+\varepsilon^{2}&&\text{cada término por cada término}\\ &=4-4\,\varepsilon+\varepsilon^{2}&&\text{se juntan los términos con }\varepsilon\\ (2+\varepsilon)^{2}&=(2+\varepsilon)\cdot(2+\varepsilon)&&\text{un cuadrado es un producto}\\ &=4+2\,\varepsilon+2\,\varepsilon+\varepsilon^{2}&&\text{cada término por cada término}\\ &=4+4\,\varepsilon+\varepsilon^{2}&&\text{se juntan los términos con }\varepsilon\end{aligned}\]
+    Las distancias de esos lugares a \(4\):
+    \[\begin{aligned}\text{izquierda: }4-(4-4\,\varepsilon+\varepsilon^{2})&=4-4+4\,\varepsilon-\varepsilon^{2}&&\text{el menos cambia los tres signos}\\ &=4\,\varepsilon-\varepsilon^{2}&&\text{se cancela el cuatro}\\ \text{derecha: }(4+4\,\varepsilon+\varepsilon^{2})-4&=4\,\varepsilon+\varepsilon^{2}&&\text{se cancela el cuatro}\end{aligned}\]
+    La de la izquierda es siempre la menor, porque a \(4\,\varepsilon\) se le resta \(\varepsilon^{2}\) en vez de sumárselo, y \(\varepsilon^{2}\) es positivo. Entonces \(\delta=4\,\varepsilon-\varepsilon^{2}\). Con números, \(\varepsilon=0{,}5\): \(4\cdot 0{,}5-0{,}5^{2}=2-0{,}25=1{,}75\), la misma distancia del dibujo anterior.</p>
+    <p><b>Qué muestra la animación:</b> al mover \(\varepsilon\), la distancia \(\delta\) sigue al lado más exigente de la curva. En este dibujo, igual que en el anterior, el eje \(y\) va ampliado: los dos ejes no tienen la misma escala.</p>
     <p><b>Cómo leerla:</b></p>
     <ol class="steps">
-      <li><b>Mira primero la banda verde:</b> son las alturas entre \(L-\varepsilon\) y \(L+\varepsilon\). Sus dos valores están escritos en el eje \(y\), y la cota verde de la derecha mide \(\varepsilon\).</li>
-      <li><b>Mira después la banda azul:</b> son los lugares entre \(a-\delta\) y \(a+\delta\). Sus dos valores están escritos en el eje \(x\), y la cota azul mide \(\delta\).</li>
-      <li><b>Mira el trozo naranjo de la recta:</b> es la parte de la gráfica que está sobre la banda azul. Entra y sale por las esquinas del rectángulo donde se cruzan las dos bandas (círculos abiertos, o huecos: los bordes no entran) y no se sale de la banda verde. El punto naranjo está sobre un lugar de prueba, \(2+\varepsilon\), con sus punteadas a los dos ejes; sus coordenadas están bajo el dibujo.</li>
-      <li><b>Mueve \(\varepsilon\):</b> al achicarlo, la banda verde se angosta y la azul también, siempre al doble de ancho. <b>Caso más exigente del deslizador, \(\varepsilon=0{,}1\):</b> \(\delta=0{,}2\); las bandas son finas, pero la azul no desaparece. Por chico que sea \(\varepsilon\), \(\delta=2\,\varepsilon\) sigue siendo positivo.</li>
-      <li><b>Lee la cuenta de abajo:</b> los datos; los bordes de la banda verde; \(\delta\) y los bordes de la banda azul; la prueba con su lugar, su altura y sus dos distancias; y por qué sirve con todos los lugares. Conclusión: cada \(\varepsilon\) tiene su \(\delta\).</li>
+      <li><b>Mira primero la banda verde:</b> son las alturas entre \(L-\varepsilon\) y \(L+\varepsilon\). Sus dos valores están escritos en el eje \(y\), y la cota verde mide \(\varepsilon\), desde \(L\) hasta \(L+\varepsilon\).</li>
+      <li><b>Mira los dos puntos burdeos:</b> son los cortes de la curva con los bordes de la banda verde. El de arriba tiene una punteada burdeo hasta el eje \(x\), con su número escrito junto al eje. El de abajo queda rodeado por un anillo naranjo, justo sobre el borde izquierdo de la banda azul. Las dos cotas horizontales miden sus distancias al lugar \(4\): la azul (izquierda) y la burdeo (derecha). La de la izquierda es la menor.</li>
+      <li><b>Mira la banda azul:</b> son los lugares entre \(a-\delta\) y \(a+\delta\), con \(\delta\) igual a la menor de las dos distancias. Sus dos valores están escritos en el eje \(x\), y la cota azul mide \(\delta\), desde \(a-\delta\) hasta \(a\). A la derecha, la banda azul termina antes de la punteada burdeo.</li>
+      <li><b>Mira el trozo naranjo de la curva:</b> es la parte de la gráfica que está sobre la banda azul. No se sale de la banda verde, y a la derecha no alcanza a tocar el borde de arriba. El punto naranjo está sobre un lugar de prueba, \(4+\varepsilon\), con sus punteadas a los dos ejes; sus coordenadas están junto al punto, con «≈» («aproximadamente igual a») cuando la raíz no es exacta.</li>
+      <li><b>Mueve \(\varepsilon\):</b> al achicarlo, las dos bandas se angostan. <b>Caso más exigente del deslizador, \(\varepsilon=0{,}1\):</b> \(\delta=0{,}39\); las bandas son finas, pero la azul no desaparece, porque \(4\,\varepsilon-\varepsilon^{2}\) es positivo para los \(\varepsilon\) del deslizador (en general, para \(\varepsilon\) menor que \(2\)).</li>
+      <li><b>Lee la cuenta de abajo:</b> los datos; los bordes de la banda verde; los dos cuadrados; las dos restas y cuál es menor; \(\delta\) y los bordes de la banda azul; la prueba. Los cuadrados se muestran exactos, con todos sus decimales. Conclusión: cada \(\varepsilon\) del deslizador tiene su \(\delta\).</li>
     </ol>
     <div class="stage" data-scene="prop-eps-vivo"></div>
 <p class="oa-credito" style="display:block;text-align:right;font-size:.82em;color:#6b6b6b;margin:.35em 0 0">Creado por Oscar Morales León asistido por IA.</p>
     <ul class="keys">
-      <li><b>Verde:</b> la tolerancia \(\varepsilon\): la banda horizontal, sus bordes \(L-\varepsilon\) y \(L+\varepsilon\) y su cota.</li>
-      <li><b>Azul:</b> la distancia \(\delta=2\,\varepsilon\): la banda vertical, sus bordes \(a-\delta\) y \(a+\delta\), su cota y el trazo grueso sobre el eje \(x\).</li>
-      <li><b>Naranjo:</b> el trozo de la gráfica que está sobre la banda azul, con círculos abiertos en sus extremos, y el punto de prueba con sus punteadas.</li>
-      <li><b>Burdeo:</b> el resto de la gráfica de \(f\) y su círculo abierto (hueco) en \((2, 2)\).</li>
+      <li><b>Burdeo:</b> la gráfica de \(f\), con su círculo abierto (hueco) en \((4,\ 2)\), sus dos cortes con los bordes de la banda verde, el número del corte de arriba y la cota de su distancia a \(4\).</li>
+      <li><b>Verde:</b> la tolerancia \(\varepsilon\): la banda de alturas, sus bordes \(L-\varepsilon\) y \(L+\varepsilon\) y su cota.</li>
+      <li><b>Azul:</b> la distancia \(\delta\): la banda de lugares, sus bordes \(a-\delta\) y \(a+\delta\), su cota (de \(a-\delta\) a \(a\)) y el trazo grueso sobre el eje \(x\), con círculos abiertos (huecos) en los lugares que no entran.</li>
+      <li><b>Naranjo:</b> el trozo de curva que está sobre la banda azul (sus extremos no entran: anillo a la izquierda, círculo abierto a la derecha) y el punto de prueba con sus punteadas.</li>
+      <li><b>En una pantalla angosta</b> (teléfono) no se omite ningún rótulo: \(L+\varepsilon\) y \(L-\varepsilon\) van a la izquierda del eje \(y\), junto a sus números; si la banda verde es muy fina, \(\varepsilon\) se escribe sobre ella y las coordenadas del punto de prueba, bajo ella.</li>
     </ul>
     </div>
-    <p class="lede"><b>De dónde sale, con números.</b> Se toman dos funciones, las de la animación: \(f(x)=\dfrac{x}{2}+1\) y \(g(x)=x+1\), y el número \(a=2\). Se calcula cada una en cuatro \(x\) cercanos a \(2\), dos de cada lado. Primero \(f\):
+    <p class="lede"><b>De dónde sale, con números.</b> Se toman dos funciones, las dos rectas de «La idea, en una animación»: \(f(x)=\dfrac{x}{2}+1\) y \(g(x)=x+1\), y el número \(a=2\). Se calcula cada una en cuatro \(x\) cercanos a \(2\), dos de cada lado. Primero \(f\):
     \[\begin{aligned}f(1{,}9)&=\frac{1{,}9}{2}+1=0{,}95+1=1{,}95&&\text{izquierda de }2\\ f(1{,}99)&=\frac{1{,}99}{2}+1=0{,}995+1=1{,}995&&\text{izquierda, más cerca}\\ f(2{,}01)&=\frac{2{,}01}{2}+1=1{,}005+1=2{,}005&&\text{derecha, más cerca}\\ f(2{,}1)&=\frac{2{,}1}{2}+1=1{,}05+1=2{,}05&&\text{derecha de }2\end{aligned}\]
     Los valores de \(f\) se acercan a \(2\). Ahora \(g\), en los mismos lugares:
     \[\begin{aligned}g(1{,}9)&=1{,}9+1=2{,}9&&\text{izquierda de }2\\ g(1{,}99)&=1{,}99+1=2{,}99&&\text{izquierda, más cerca}\\ g(2{,}01)&=2{,}01+1=3{,}01&&\text{derecha, más cerca}\\ g(2{,}1)&=2{,}1+1=3{,}1&&\text{derecha de }2\end{aligned}\]
@@ -265,13 +319,13 @@ table.tbl th{font-weight:600;color:var(--muted);font-size:.9rem}
 
 <section>
   <h2>La idea, en una animación</h2>
-  <p>Las funciones de la animación son las del encabezado, \(f(x)=\dfrac{x}{2}+1\) y \(g(x)=x+1\), las dos definidas solo para \(x\ne 2\) («\(x\) distinto de \(2\)»), y el lugar es \(a=2\). La suma se llama \(s(x)=f(x)+g(x)\) y el producto, \(p(x)=f(x)\cdot g(x)\). La <b>altura</b> de una gráfica en un lugar \(x\) es el valor de la función en ese \(x\). El dibujo es una vista ampliada: muestra los \(x\) entre \(1{,}5\) y \(2{,}5\).</p>
+  <p>Las funciones de esta animación son las dos rectas del encabezado, \(f(x)=\dfrac{x}{2}+1\) y \(g(x)=x+1\), las dos definidas solo para \(x\ne 2\) («\(x\) distinto de \(2\)»), y el lugar es \(a=2\). La suma se llama \(s(x)=f(x)+g(x)\) y el producto, \(p(x)=f(x)\cdot g(x)\). La <b>altura</b> de una gráfica en un lugar \(x\) es el valor de la función en ese \(x\). El dibujo es una vista ampliada: muestra los \(x\) entre \(1{,}5\) y \(2{,}5\).</p>
   <p><b>Cómo leerla:</b></p>
   <ol class="steps">
     <li><b>Mira primero las dos rectas:</b> la azul es la gráfica de \(f\) y la verde, la de \(g\). Cada una tiene un círculo abierto (hueco) sobre \(x=2\): ahí no están definidas, y el límite no lo necesita.</li>
     <li><b>Pasos 2 y 3, las alturas:</b> los trazos verticales son las alturas en \(x=1{,}9\) y en \(x=2{,}1\). Las de \(f\) (azules) miden \(1{,}95\) y \(2{,}05\) y se acercan a \(L=2\). Las de \(g\) (verdes) miden \(2{,}9\) y \(3{,}1\) y se acercan a \(M=3\). Las punteadas horizontales marcan esos dos números.</li>
     <li><b>Paso 4, apilar:</b> una copia de cada trazo verde se pone encima del trazo azul del mismo lugar. La punta queda a la altura \(f(x)+g(x)\): \(1{,}95+2{,}9=4{,}85\) y \(2{,}05+3{,}1=5{,}15\). Los trazos verdes originales siguen en su sitio.</li>
-    <li><b>Pasos 5, 6 y 7:</b> las puntas de todos los lugares forman la recta naranja, que es la gráfica de la suma. Sobre \(x=2\) se apilan los dos límites, \(2\) y encima \(3\): llegan justo al círculo abierto (hueco) naranjo, a la altura \(2+3=5\). En el paso 7, dos puntos burdeos marcan los productos de las alturas, \(1{,}95\cdot 2{,}9=5{,}655\) y \(2{,}05\cdot 3{,}1=6{,}355\). Entre ellos, sobre \(x=2\), hay un círculo abierto (hueco) a la altura \(2\cdot 3=6\). Avanza con el deslizador «paso» o con «Reproducir»: nada se borra.</li>
+    <li><b>Pasos 5, 6 y 7:</b> las puntas de todos los lugares forman la recta naranja, que es la gráfica de la suma. Sobre \(x=2\) se apilan los dos límites, \(2\) y encima \(3\): llegan justo al círculo abierto (hueco) naranjo, a la altura \(2+3=5\). En el paso 7, dos puntos burdeos marcan los productos de las alturas, \(1{,}95\cdot 2{,}9=5{,}655\) y \(2{,}05\cdot 3{,}1=6{,}355\). Entre ellos, sobre \(x=2\), hay un círculo abierto (hueco) a la altura \(2\cdot 3=6\). Desde el paso 6, arriba del dibujo, la respuesta a la pregunta va tras la flecha \(\Longrightarrow\), que se lee «entonces» (o «implica»): \(2+3=5\). Avanza con el deslizador «paso» o con «Reproducir»: nada se borra.</li>
     <li><b>Lee la cuenta de abajo, línea por línea:</b> cada altura con su cuenta, cada suma y su distancia a \(5\). Conclusión: el límite de la suma es la suma de los límites, \(2+3=5\).</li>
   </ol>
   <div class="stage" data-scene="prop-idea"></div>
@@ -285,12 +339,12 @@ table.tbl th{font-weight:600;color:var(--muted);font-size:.9rem}
     <li><b>Trazos segmentados sobre \(x=2\):</b> no son alturas de las funciones (ahí no hay valores); son los límites \(L=2\) y \(M=3\), apilados.</li>
   </ul>
   <div class="why">
-    <p><b>Aviso de rigor: qué se demuestra en esta hoja y qué no.</b> La animación muestra unos pocos valores: sugiere la propiedad, no la demuestra. «Límite» significa en toda la hoja la definición exacta del encabezado (recuadro «La definición exacta de límite»), que es la misma de la hoja «Definición formal de los límites (épsilon-delta)». Las dos animaciones del encabezado muestran unas pocas tolerancias: ilustran la definición, no la demuestran. Lo que prueba que hay un \(\delta\) para todo \(\varepsilon\) es la cuenta \(\delta=2\,\varepsilon\) del ejemplo.</p>
+    <p><b>Aviso de rigor: qué se demuestra en esta hoja y qué no.</b> La animación muestra unos pocos valores: sugiere la propiedad, no la demuestra. «Límite» significa en toda la hoja la definición exacta del encabezado (recuadro «La definición exacta de límite»), que es la misma de la hoja «Definición formal de los límites (épsilon-delta)». Las dos animaciones del encabezado, con la curva \(y=\sqrt{x}\), muestran unas pocas tolerancias: ilustran la definición, no la demuestran, y no prueban que el límite de \(\sqrt{x}\) en \(4\) sea \(2\). Lo que sí prueba un límite con la definición, para todo \(\varepsilon\), es la cuenta \(\delta=2\,\varepsilon\) del ejemplo con la recta.</p>
     <ol class="steps">
       <li><b>Se demuestran aquí, con esa definición:</b> las propiedades de la constante, de la identidad, de la suma y del múltiplo constante.</li>
       <li><b>Se deducen aquí de otras:</b> la resta (de la suma y del múltiplo constante), la potencia (del producto) y el límite de un polinomio por reemplazo (encadenando propiedades).</li>
       <li><b>Se usan sin demostrar:</b> las propiedades del producto, del cociente y de la raíz. Sus demostraciones son más largas y no van en esta hoja.</li>
-      <li><b>También se usan sin demostrar:</b> la desigualdad triangular, \(|u+v|\le |u|+|v|\); que \(|u\cdot v|=|u|\cdot|v|\) y que \(\left|\dfrac{u}{c}\right|=\dfrac{|u|}{c}\) para \(c\) positivo; que \(|u|=0\) solo cuando \(u=0\); que una distancia (un valor absoluto) nunca es negativa, y que el único número que no es negativo y es menor que todos los números positivos es \(0\); que \(|u|\lt c\) dice lo mismo que \(-c\lt u\lt c\), para \(c\) positivo; las reglas del orden de los números (sumar un mismo número a los lados de una desigualdad la mantiene, y multiplicarlos o dividirlos por un número positivo también); el principio de inducción; que un límite, si existe, es único; el criterio de los límites laterales; que una función cuyos valores superan cualquier tope cerca de \(a\) no tiene límite en \(a\); y que dos funciones iguales para todo \(x\ne a\) cercano a \(a\) tienen el mismo límite en \(a\).</li>
+      <li><b>También se usan sin demostrar:</b> la desigualdad triangular, \(|u+v|\le |u|+|v|\); que \(|u\cdot v|=|u|\cdot|v|\) y que \(\left|\dfrac{u}{c}\right|=\dfrac{|u|}{c}\) para \(c\) positivo; que \(|u|=0\) solo cuando \(u=0\); que la raíz cuadrada es creciente (si \(0\le u\lt v\), entonces \(\sqrt{u}\lt \sqrt{v}\)); los valores \(\sqrt{5{,}75}\approx 2{,}40\) y \(\sqrt{2}\approx 1{,}41\), que son aproximados (redondeados a 2 decimales); que una distancia (un valor absoluto) nunca es negativa, y que el único número que no es negativo y es menor que todos los números positivos es \(0\); que \(|u|\lt c\) dice lo mismo que \(-c\lt u\lt c\), para \(c\) positivo; las reglas del orden de los números (sumar un mismo número a los lados de una desigualdad la mantiene, y multiplicarlos o dividirlos por un número positivo también); el principio de inducción; que un límite, si existe, es único; el criterio de los límites laterales; que una función cuyos valores superan cualquier tope cerca de \(a\) no tiene límite en \(a\); y que dos funciones iguales para todo \(x\ne a\) cercano a \(a\) tienen el mismo límite en \(a\).</li>
     </ol>
   </div>
 </section>
@@ -332,11 +386,11 @@ table.tbl th{font-weight:600;color:var(--muted);font-size:.9rem}
     <h3>Demostración paso a paso: el límite de la suma es la suma de los límites</h3>
     <p><b>Qué se demuestra.</b> La propiedad 3: si \(f\) tiene límite \(L\) en \(a\) y \(g\) tiene límite \(M\) en \(a\), entonces \(f+g\) tiene límite en \(a\), y ese límite es \(L+M\).</p>
     <p><b>Cómo se leen los símbolos de la definición.</b> (Repaso: está completo en el encabezado.) \(|u|\) se lee «valor absoluto de \(u\)»: es la distancia de \(u\) a \(0\), sin signo (\(|-3|=3\) y \(|3|=3\)). Por eso \(|f(x)-L|\) es la distancia entre \(f(x)\) y \(L\). La letra \(\varepsilon\) se lee «épsilon»: es una <b>tolerancia</b>, lo cerca de \(L\) que se quiere tener a \(f(x)\). La letra \(\delta\) se lee «delta»: es una distancia, lo cerca de \(a\) que basta poner a \(x\). La frase \(0\lt |x-a|\lt \delta\) dice dos cosas: \(x\ne a\), y \(x\) está a menos de \(\delta\) de \(a\).</p>
-    <p><b>Cómo funciona el método.</b> Alguien fija una tolerancia \(\varepsilon\) para la suma. Se reparte en dos mitades: \(\dfrac{\varepsilon}{2}\) para \(f\) y \(\dfrac{\varepsilon}{2}\) para \(g\). Cada función, porque tiene límite, responde con una distancia: \(\delta_{1}\) y \(\delta_{2}\). Se toma la menor de las dos; con ella las dos funciones cumplen a la vez. Como la distancia de una suma no supera la suma de las distancias (desigualdad triangular), la suma queda a menos de \(\dfrac{\varepsilon}{2}+\dfrac{\varepsilon}{2}=\varepsilon\) de \(L+M\). Después, todo se comprueba con números.</p>
+    <p><b>Cómo funciona el método.</b> Se fija una tolerancia \(\varepsilon\) para la suma. Se reparte en dos mitades: \(\dfrac{\varepsilon}{2}\) para \(f\) y \(\dfrac{\varepsilon}{2}\) para \(g\). A cada función, porque tiene límite, le corresponde una distancia: \(\delta_{1}\) y \(\delta_{2}\). Se toma la menor de las dos; con ella las dos funciones cumplen a la vez. Como la distancia de una suma no supera la suma de las distancias (desigualdad triangular), la suma queda a menos de \(\dfrac{\varepsilon}{2}+\dfrac{\varepsilon}{2}=\varepsilon\) de \(L+M\). Después, todo se comprueba con números.</p>
     <p>Se sabe: \(\lim_{x\to a}f(x)=L\) y \(\lim_{x\to a}g(x)=M\). Hay que probar: para todo \(\varepsilon\gt 0\) existe \(\delta\gt 0\) tal que, si \(0\lt |x-a|\lt \delta\), entonces \(|f(x)+g(x)-(L+M)|\lt \varepsilon\).</p>
     <ol class="steps">
       <li>Se fija una tolerancia cualquiera \(\varepsilon\gt 0\). Su mitad, \(\dfrac{\varepsilon}{2}\), también es positiva.</li>
-      <li>Como el límite de \(f\) es \(L\), la tolerancia \(\dfrac{\varepsilon}{2}\) tiene respuesta: existe \(\delta_{1}\gt 0\) tal que, si \(0\lt |x-a|\lt \delta_{1}\), entonces \(|f(x)-L|\lt \dfrac{\varepsilon}{2}\).</li>
+      <li>Como el límite de \(f\) es \(L\), para la tolerancia \(\dfrac{\varepsilon}{2}\) existe una distancia: existe \(\delta_{1}\gt 0\) tal que, si \(0\lt |x-a|\lt \delta_{1}\), entonces \(|f(x)-L|\lt \dfrac{\varepsilon}{2}\).</li>
       <li>Como el límite de \(g\) es \(M\), existe \(\delta_{2}\gt 0\) tal que, si \(0\lt |x-a|\lt \delta_{2}\), entonces \(|g(x)-M|\lt \dfrac{\varepsilon}{2}\).</li>
       <li>Se elige \(\delta=\min\{\delta_{1},\delta_{2}\}\), que se lee «el mínimo entre delta uno y delta dos»: el menor de los dos. Es positivo, y \(\delta\le \delta_{1}\) y \(\delta\le \delta_{2}\).</li>
       <li>Se toma un \(x\) cualquiera con \(0\lt |x-a|\lt \delta\). Por el paso 4, \(|x-a|\lt \delta_{1}\) y \(|x-a|\lt \delta_{2}\): valen a la vez las conclusiones de los pasos 2 y 3.</li>
@@ -349,7 +403,7 @@ table.tbl th{font-weight:600;color:var(--muted);font-size:.9rem}
       \[\begin{aligned}|f(x)+g(x)-(L+M)|&=|(f(x)-L)+(g(x)-M)|&&\text{paso 6}\\ &\le |f(x)-L|+|g(x)-M|&&\text{paso 7}\\ &\lt \frac{\varepsilon}{2}+\frac{\varepsilon}{2}&&\text{paso 8}\\ &=\varepsilon&&\text{dos mitades}\end{aligned}\]
       Entonces \(|f(x)+g(x)-(L+M)|\lt \varepsilon\). Como \(\varepsilon\) era cualquiera, \(\lim_{x\to a}[f(x)+g(x)]=L+M\).</li>
     </ol>
-    <p><b>Comprobación con los números de la animación.</b> Se recorre la demostración con \(f(x)=\dfrac{x}{2}+1\) (\(L=2\)), \(g(x)=x+1\) (\(M=3\)), \(a=2\) y la tolerancia \(\varepsilon=0{,}3\).</p>
+    <p><b>Comprobación con los números de «La idea, en una animación».</b> Se recorre la demostración con la recta \(f(x)=\dfrac{x}{2}+1\) (\(L=2\)), \(g(x)=x+1\) (\(M=3\)), \(a=2\) y la tolerancia \(\varepsilon=0{,}3\).</p>
     <ol class="steps">
       <li>Paso 1. La mitad de la tolerancia: \(\dfrac{0{,}3}{2}=0{,}15\).</li>
       <li>Paso 2, para \(f\). Primero se escribe más simple la distancia de \(f(x)\) a \(2\):
@@ -376,7 +430,7 @@ table.tbl th{font-weight:600;color:var(--muted);font-size:.9rem}
       <li>Se escribe la distancia que interesa, en dos líneas:
       \[\begin{aligned}|c\cdot f(x)-c\cdot L|&=|c\cdot(f(x)-L)|&&\text{factor común }c\\ &=|c|\cdot|f(x)-L|&&\text{valor absoluto de un producto}\end{aligned}\]</li>
       <li>Se multiplica la desigualdad del paso 2 por \(|c|\), positivo: \(|c|\cdot|f(x)-L|\lt |c|\cdot\dfrac{\varepsilon}{|c|}=\varepsilon\). A la derecha, \(|c|\) se simplifica con \(|c|\). Por el paso 3, \(|c\cdot f(x)-c\cdot L|\lt \varepsilon\).</li>
-      <li>Con números: \(c=4\), la \(f\) de la animación (\(L=2\)) y \(\varepsilon=0{,}2\). La tolerancia para \(f\) es \(\dfrac{0{,}2}{4}=0{,}05\). Como \(|f(x)-2|=\dfrac{|x-2|}{2}\), queda bajo \(0{,}05\) si \(0\lt |x-2|\lt 0{,}1\) (porque \(0{,}05\cdot 2=0{,}1\)): sirve \(\delta=0{,}1\).</li>
+      <li>Con números: \(c=4\), la recta \(f\) de «La idea, en una animación» (\(L=2\)) y \(\varepsilon=0{,}2\). La tolerancia para \(f\) es \(\dfrac{0{,}2}{4}=0{,}05\). Como \(|f(x)-2|=\dfrac{|x-2|}{2}\), queda bajo \(0{,}05\) si \(0\lt |x-2|\lt 0{,}1\) (porque \(0{,}05\cdot 2=0{,}1\)): sirve \(\delta=0{,}1\).</li>
       <li>Prueba con \(x=2{,}06\): \(|2{,}06-2|=0{,}06\), menor que \(0{,}1\). \(f(2{,}06)=\dfrac{2{,}06}{2}+1=1{,}03+1=2{,}03\) y \(|2{,}03-2|=0{,}03\), menor que \(0{,}05\). Con el múltiplo: \(4\cdot 2{,}03=8{,}12\) y \(4\cdot 2=8\); \(|8{,}12-8|=0{,}12\), menor que \(0{,}2\). Y \(4\cdot 0{,}03=0{,}12\): la distancia quedó multiplicada por \(4\).</li>
     </ol>
     <p><b>Resta.</b> <b>Qué se demuestra:</b> la propiedad 4, \(\lim_{x\to a}[f(x)-g(x)]=L-M\). <b>Cómo funciona el método:</b> no se vuelve a la definición. Restar es sumar el opuesto; por eso bastan dos propiedades ya demostradas, el múltiplo constante y la suma.</p>
@@ -571,7 +625,7 @@ table.tbl th{font-weight:600;color:var(--muted);font-size:.9rem}
 </section>
 
 <footer>
-  <span class="status">CD-L30-H01 · v004 · Pendiente de APR</span>
+  <span class="status">CD-L30-H01 · v008 · APR de Óscar, 1-dic-2026</span>
   <span class="oa-credito" style="display:block;text-align:right;font-size:.82em;color:#6b6b6b;margin:.35em 0 0">Creado por Oscar Morales León asistido por IA.</span>
 </footer>
 </article>
@@ -977,192 +1031,200 @@ function peMarca(S, M, x, y, t, col, iz){ var c = S.ctx, px = S.X(M.gx(x)), py =
 /* etiqueta TeX con fondo (tapa las líneas que le pasan por detrás) */
 function peEtq(S, T, M, id, x, y, ax, dx, dy, h){ var c = S.ctx, w = S.labW(id), px = S.X(M.gx(x)) + (dx || 0), py = S.Y(M.gy(y)) + (dy || 0), l = px + (ax == null ? -50 : ax)/100*w; h = h || 9; if (w){ c.globalAlpha = 0.9; c.fillStyle = S.C.bg || '#fff'; c.fillRect(l - 3, py - h, w + 6, 2*h); c.globalAlpha = 1; } lmEtq(T, M, id, x, y, ax, dx, dy); }
 
-/* «prop-eps»: la definición, por pasos, con f(x) = x/2 + 1 (x ≠ 2) en a = 2 y L = 2. Se elige ε (banda verde horizontal), se busca δ = 2ε (banda azul vertical), se prueba un lugar, se achica ε y δ responde */
+/* v006 (Óscar: «no se puede ver absolutamente nada»): en las dos escenas con curva el lienzo lleva SOLO el gráfico, apaisado y a todo el ancho de la columna; la cuenta numerada, el pie y «Qué muestra» van fuera, en HTML. Geometría en píxeles: mundo 100 × 66; el marco deja márgenes fijos para los números de los ejes */
+function peG(S, ymax, r3){ var w = S.X(100) - S.X(0), h = S.Y(0) - S.Y(66), big = w >= 600, u = 100/w, iz = big ? 72 : 86, ab = big ? 54 : (r3 ? 64 : 44), ar = big ? 12 : 8, de = big ? 28 : 22;
+  return {w:w, big:big, fs:big ? 15 : 13, M:lmMarco(iz*u, ab*u, (w - iz - de)*u, (h - ar - ab)*u, 0, 7, 0, ymax)}; }
+/* texto (solo palabras y números) de tamaño fs, en píxeles del lienzo */
+function peT(S, t, px, py, col, al, fs, peso, fondo){ var c = S.ctx, w; c.font = (peso || '600') + ' ' + fs + 'px "Source Sans 3", system-ui, sans-serif'; if (fondo){ w = c.measureText(t).width; c.globalAlpha = 0.9; c.fillStyle = S.C.bg || '#fff'; c.fillRect((al === 'left' ? px : (al === 'right' ? px - w : px - w/2)) - 3, py - fs*0.5 - 2, w + 6, fs + 4); c.globalAlpha = 1; } c.fillStyle = col; c.textAlign = al || 'center'; c.textBaseline = 'middle'; c.fillText(t, px, py); }
+/* número junto al eje x (fila 1) o junto al eje y, en coordenadas del marco, corrido (dx, dy) píxeles */
+function peNX(S, G, t, x, col, al, dx){ peT(S, t, S.X(G.M.gx(x)) + (dx || 0), S.Y(G.M.gy(0)) + G.fs*0.5 + 7, col, al || 'center', G.fs); }
+function peNY(S, G, t, y, col, dy){ peT(S, t, S.X(G.M.gx(0)) - 8, S.Y(G.M.gy(y)) + (dy || 0), col, 'right', G.fs); }
+/* marca corta sobre un eje */
+function peMk(S, M, x, y, col, iz){ var c = S.ctx, px = S.X(M.gx(x)), py = S.Y(M.gy(y)); c.strokeStyle = col; c.lineWidth = 1.4; c.setLineDash([]); c.beginPath(); if (iz){ c.moveTo(px, py); c.lineTo(px - 5, py); } else { c.moveTo(px, py); c.lineTo(px, py + 5); } c.stroke(); }
+/* cota gruesa: trazo con un tope en cada extremo */
+function peCt(S, M, xa, ya, xb, yb, col){ var c = S.ctx, hx = ya === yb ? 0 : 4, hy = ya === yb ? 4 : 0; lmSeg(S, M, xa, ya, xb, yb, col, 1.8, 0); c.strokeStyle = col; c.lineWidth = 1.8; c.setLineDash([]); c.beginPath(); c.moveTo(S.X(M.gx(xa)) - hx, S.Y(M.gy(ya)) - hy); c.lineTo(S.X(M.gx(xa)) + hx, S.Y(M.gy(ya)) + hy); c.moveTo(S.X(M.gx(xb)) - hx, S.Y(M.gy(yb)) - hy); c.lineTo(S.X(M.gx(xb)) + hx, S.Y(M.gy(yb)) + hy); c.stroke(); }
+/* v007: número en el segundo renglón bajo el eje x, unido a su marca por una línea guía fina (para que no se encime con sus vecinos del primer renglón) */
+function peNX2(S, G, t, x, col, dx, al){ var px = S.X(G.M.gx(x)), y0 = S.Y(G.M.gy(0)), y2 = y0 + G.fs*1.5 + 14; dx = dx || 0; lmSegP(S, px, y0 + 6, px + dx, y2 - G.fs*0.5 - 2, col); peT(S, t, px + dx, y2, col, al || 'center', G.fs, null, 1); }
+function lmSegP(S, xa, ya, xb, yb, col){ var c = S.ctx; c.setLineDash([]); c.strokeStyle = col; c.lineWidth = 1.2; c.beginPath(); c.moveTo(xa, ya); c.lineTo(xb, yb); c.stroke(); }
+/* v008: rótulo TeX en el margen izquierdo, a la izquierda del número t del eje y (fuera del área de trazado) */
+function peIzq(S, T, G, id, t, y, dy){ var c = S.ctx; c.font = '600 ' + G.fs + 'px "Source Sans 3", system-ui, sans-serif'; T.L(id, G.M.gx(0), G.M.gy(y), -100, -8 - c.measureText(t).width - 5, dy || 0); }
+/* marco del gráfico y nombres de los ejes */
+function peMarco(S, G, T){ var c = S.ctx, M = G.M; c.setLineDash([]); c.strokeStyle = S.C.muted || '#6b6b6b'; c.lineWidth = 1.2; c.strokeRect(S.X(M.gx(0)), S.Y(M.gy(M.y1)), S.X(M.gx(M.x1)) - S.X(M.gx(0)), S.Y(M.gy(0)) - S.Y(M.gy(M.y1))); lmEtq(T, M, 'EX', M.x1, 0, 0, 5, 0); lmEtq(T, M, 'EY', 0, M.y1, 0, 7, G.fs*0.75); }
+
+/* «prop-eps»: la definición, por pasos, con f(x) = √x (x ≥ 0, x ≠ 4), a = 4 y L = 2. Se elige ε = 0,5 (banda verde); la curva corta sus bordes en 1,5² = 2,25 y 2,5² = 6,25; las distancias a 4 son 1,75 y 2,25; δ es la menor (banda azul); se prueba un lugar; se achica ε a 0,2 y δ pasa a ser 0,76 */
 OA.scene('prop-eps', (function(){
-  var N = 6, Q = '\\\\&\\qquad ';
-  function f(x){ return x/2 + 1; }
-  /* lugar, límite, las tres tolerancias y la distancia que responde a cada una (el doble), y los dos lugares de prueba */
-  var A = 2, L = 2, EPS = [0.5, 0.25, 0.1], DEL = [1, 0.5, 0.2], XP = [2.8, 1.6];
-  /* marco cuadrado, misma escala en los dos ejes: 0 ≤ x ≤ 4 y 0 ≤ y ≤ 4; sus bordes de abajo y de la izquierda son los ejes */
-  var M = lmMarco(-0.6, 1, 5.5, 5.5, 0, 4, 0, 4);
-  var PZ = [['Q', '\\text{¿qué pide la definición?}', '¿qué pide la definición?', 'pt'], ['F', '\\Longrightarrow\\ \\text{cada }\\varepsilon\\text{, su }\\delta', '⟹ cada ε, su δ', 'diff'],
-    ['EX', 'x', 'x', ''], ['EY', 'y', 'y', ''],
-    ['CF', 'y=\\tfrac{x}{2}+1', 'y = x/2 + 1', 'c-tan'], ['LA', 'a=2', 'a = 2', ''], ['LL', 'L=2', 'L = 2', ''], ['P0', '(2,\\ 2)', '(2, 2)', 'c-tan'],
-    ['TU', 'L+\\varepsilon', 'L + ε', 'c-alt'], ['TD', 'L-\\varepsilon', 'L − ε', 'c-alt'], ['E1', '\\varepsilon=0{,}5', 'ε = 0,5', 'c-alt'], ['E2', '\\varepsilon=0{,}25', 'ε = 0,25', 'c-alt'],
-    ['AI', 'a-\\delta', 'a − δ', 'c-sec'], ['AD', 'a+\\delta', 'a + δ', 'c-sec'], ['D1', '\\delta=1', 'δ = 1', 'c-sec'], ['D2', '\\delta=0{,}5', 'δ = 0,5', 'c-sec'],
-    ['P1', '(2{,}8,\\ 2{,}4)', '(2,8, 2,4)', 'diff'], ['P2', '(1{,}6,\\ 1{,}8)', '(1,6, 1,8)', 'diff'],
-    ['E3', '\\varepsilon=0{,}1', 'ε = 0,1', 'c-alt'], ['D3', '\\delta=0{,}2', 'δ = 0,2', 'c-sec'], ['GEN', '\\text{regla: }\\delta=2\\,\\varepsilon', 'regla: δ = 2ε', 'diff'],
-    ['R1', 'f(x)=\\tfrac{x}{2}+1,\\ x\\ne 2;\\ \\ a=2;\\ \\ L=2', 'f(x) = x/2 + 1, x ≠ 2; a = 2; L = 2', ''],
-    ['R2', '\\text{se elige }\\varepsilon=0{,}5:\\ \\ 1{,}5\\lt y\\lt 2{,}5', 'se elige ε = 0,5: 1,5 < y < 2,5', 'c-alt'],
-    ['R3', '\\text{se busca }\\delta:\\ \\ \\delta=1;\\ \\ 1\\lt x\\lt 3,\\ x\\ne 2', 'se busca δ: δ = 1; 1 < x < 3, x ≠ 2', 'c-sec'],
-    ['R4', 'f(2{,}8)=2{,}4;\\ \\ |2{,}4-2|=0{,}4\\lt 0{,}5', 'f(2,8) = 2,4; |2,4 − 2| = 0,4 < 0,5', 'diff'],
-    ['R5', '\\varepsilon=0{,}25:\\ \\ \\delta=0{,}5;\\ \\ f(1{,}6)=1{,}8', 'ε = 0,25: δ = 0,5; f(1,6) = 1,8', ''],
-    ['R6', '0\\lt |x-2|\\lt 2\\,\\varepsilon\\ \\Rightarrow\\ |f(x)-2|\\lt \\varepsilon', '0 < |x − 2| < 2ε ⟹ |f(x) − 2| < ε', 'diff']];
-  var TXT = [['La recta es la gráfica de la función. Círculo', 'abierto (hueco) sobre el 2: ahí no hay valor.'],
-    ['Se elige una tolerancia, épsilon: 0,5. Banda', 'verde: las alturas entre 1,5 y 2,5.'],
-    ['Se busca una distancia, delta: sirve 1. Banda', 'azul: los lugares entre 1 y 3, salvo el 2.'],
-    ['Prueba: el lugar 2,8 está en la banda azul.', 'Su altura, 2,4, cae dentro de la banda verde.'],
-    ['Épsilon más chico, 0,25: la altura 2,4 queda', 'fuera. Delta responde: 0,5. Prueba con 1,6.'],
-    ['Con cualquier épsilon, delta es su doble.', 'Todo épsilon tiene su delta: el límite es 2.']];
+  var N = 7, Q = '\\\\&\\qquad ';
+  function f(x){ return Math.sqrt(x); }
+  /* lugar, límite; para cada tolerancia: los dos cortes (cuadrados de L − ε y de L + ε) y la distancia elegida (la menor); lugar de prueba (5,29 = 2,3²) */
+  var A = 4, L = 2, EPS = [0.5, 0.2], XI = [2.25, 3.24], XS = [6.25, 4.84], DEL = [1.75, 0.76], XP = 5.29;
+  var PZ = [['EX', 'x', 'x', ''], ['EY', 'y', 'y', ''],
+    ['CF', 'y=\\sqrt{x}', 'y = √x', 'c-tan'], ['PA', '(a,\\ L)=(4,\\ 2)', '(a, L) = (4, 2)', 'c-tan'], ['LA', 'a', 'a', ''], ['LL', 'L=2', 'L = 2', ''],
+    ['TU', 'L+\\varepsilon', 'L + ε', 'c-alt'], ['TD', 'L-\\varepsilon', 'L − ε', 'c-alt'], ['EA', '\\varepsilon', 'ε', 'c-alt'], ['EB', '\\varepsilon', 'ε', 'c-alt'],
+    ['K1', '1{,}75', '1,75', 'c-tan'], ['K2', '2{,}25', '2,25', 'c-tan'],
+    ['AI', 'a-\\delta', 'a − δ', 'c-sec'], ['AD', 'a+\\delta', 'a + δ', 'c-sec'], ['DA', '\\delta', 'δ', 'c-sec'], ['DB', '\\delta', 'δ', 'c-sec'],
+    ['P1', '(5{,}29,\\ 2{,}3)', '(5,29, 2,3)', 'diff'],
+    ['E2', '\\varepsilon=0{,}2', 'ε = 0,2', 'c-alt'], ['K3', '\\delta=0{,}76', 'δ = 0,76', 'c-sec'], ['K4', '0{,}84', '0,84', 'c-tan']];
+  var TXT = [['La curva es la gráfica de la función. Círculo', 'abierto (hueco) sobre el 4: ese valor no cuenta.'],
+    ['Se elige épsilon: 0,5. Banda verde: alturas', 'entre 1,5 y 2,5. Cada cota verde mide épsilon.'],
+    ['La curva corta el borde de abajo en el lugar', '2,25 y el borde de arriba en el lugar 6,25.'],
+    ['Distancias de esos lugares al 4: 1,75 a la', 'izquierda y 2,25 a la derecha. No son iguales.'],
+    ['Delta es la menor, 1,75: banda azul, de 2,25', 'a 5,75. Trozo naranjo y prueba con 5,29.'],
+    ['Épsilon más chico, 0,2: la altura 2,3 queda', 'fuera. Nuevos cortes; delta pasa a ser 0,76.'],
+    ['Cada épsilon tuvo su delta: la menor de las', 'dos distancias. Eso pide la definición.']];
   return {
-    world:{x0:-1.3, x1:5.5, y0:-6.2, y1:8.4}, aspect:14.6/6.8,
-    aria:'Arriba, una franja dice qué muestra: la definición exacta de límite; a cada épsilon, un delta. Animación en seis pasos sobre la gráfica de f de x igual a x medios más 1, con x distinto de 2, en un marco de 0 a 4 en los dos ejes. Uno: la recta, con un círculo abierto (hueco) en el punto de coordenadas 2 y 2, y punteadas hacia a igual a 2 en el eje x y hacia L igual a 2 en el eje y. Dos: se elige épsilon igual a 0,5: una banda verde horizontal entre las alturas 1,5 y 2,5, con una cota que mide épsilon. Tres: se busca delta: una banda azul vertical entre los lugares 1 y 3, con una cota que mide delta igual a 1; sobre el eje x, un trazo azul grueso con un círculo abierto en 2. Cuatro: un punto naranja en el lugar 2,8 sube hasta la gráfica, al punto de coordenadas 2,8 y 2,4, y va hasta el eje y: la altura 2,4 cae dentro de la banda verde. Cinco: épsilon se achica a 0,25, banda verde entre 1,75 y 2,25; delta responde con 0,5, banda azul entre 1,5 y 2,5; se prueba el lugar 1,6, de altura 1,8. Seis: una tercera pareja de bandas más finas, épsilon 0,1 (alturas entre 1,9 y 2,1) y delta 0,2 (lugares entre 1,8 y 2,2), cada una con su cota, y la regla: delta igual a 2 épsilon; arriba, junto a la pregunta «¿qué pide la definición?», la respuesta: cada épsilon, su delta. Bajo la figura, un registro numerado guarda lo obtenido en cada paso, sin borrar lo anterior.',
+    world:{x0:0, x1:100, y0:0, y1:66}, aspect:0.66,
+    aria:'Animación en siete pasos sobre la gráfica de f de x igual a raíz cuadrada de x, con x distinto de 4: una curva creciente desde el origen hasta x igual a 7. Uno: la curva, con un círculo abierto (hueco) en el punto de coordenadas a y L, que es 4 y 2, y punteadas hacia a en el eje x y hacia L en el eje y. Dos: se elige épsilon igual a 0,5: banda verde horizontal entre las alturas L menos épsilon, 1,5, y L más épsilon, 2,5, con dos cotas verdes que miden épsilon. Tres: la curva corta el borde de abajo en el lugar 2,25 y el borde de arriba en el lugar 6,25; una punteada baja de cada corte al eje x. Cuatro: dos cotas burdeos miden las distancias de esos lugares a 4: 1,75 a la izquierda y 2,25 a la derecha. Cinco: delta es la menor, 1,75: banda azul vertical entre a menos delta, 2,25, y a más delta, 5,75, con dos cotas azules que miden delta; el trozo de la curva sobre la banda azul, en naranjo, queda dentro de la banda verde y a la derecha no alcanza a tocar el borde de arriba; se prueba el lugar 5,29, de altura 2,3. Seis: épsilon se achica a 0,2: banda verde entre 1,8 y 2,2; la curva corta sus bordes en 3,24 y 4,84; las distancias a 4 son 0,76 y 0,84; delta pasa a ser la menor, 0,76: banda azul entre 3,24 y 4,76. Siete: la conclusión, escrita bajo el dibujo: cada épsilon tuvo su delta. Bajo el dibujo, la cuenta numerada guarda lo obtenido en cada paso, sin borrar lo anterior.',
     labels:PZ,
     sliders:[{id:'paso', tex:'\\text{paso}', min:1, max:N, step:1, value:1}],
-    legend:'<span><i class="sw tan"></i> gráfica de \\(f\\), con círculo abierto en \\((2, 2)\\)</span><span><i class="sw alt"></i> tolerancia \\(\\varepsilon\\): banda de alturas</span><span><i class="sw sec"></i> distancia \\(\\delta\\): banda de lugares</span><span><i class="sw rise"></i> lugares de prueba y sus alturas</span>',
-    anim:{run:42000, hold:3000, still:1, apply:function(p, v){ var t = Math.min(N - 1e-6, p*N); v.q = p; v.paso = 1 + Math.floor(t); v.u = dtSuave((t - Math.floor(t))*1.4); }},
+    legend:'<span><i class="sw tan"></i> gráfica de \\(f\\), cortes con los bordes y sus distancias a \\(a\\)</span><span><i class="sw alt"></i> tolerancia \\(\\varepsilon\\): banda de alturas</span><span><i class="sw sec"></i> distancia \\(\\delta\\): banda de lugares</span><span><i class="sw rise"></i> trozo de curva sobre la banda azul y lugar de prueba</span>',
+    anim:{run:49000, hold:3000, still:1, apply:function(p, v){ var t = Math.min(N - 1e-6, p*N); v.q = p; v.paso = 1 + Math.floor(t); v.u = dtSuave((t - Math.floor(t))*1.4); }},
     onInput:function(v){ v.q = null; v.u = 1; },
     draw:function(S, v){
-      var k = Math.round(v.paso || 1), u = v.u == null ? 1 : v.u, C = S.C, c = S.ctx, X = S.X, Y = S.Y, T = dtEtq(S, PZ), a, b, mu = C.muted || '#6b6b6b', F = '"Source Sans 3", system-ui, sans-serif';
+      var k = Math.round(v.paso || 1), u = v.u == null ? 1 : v.u, C = S.C, c = S.ctx, X = S.X, Y = S.Y, T = dtEtq(S, PZ), a, b, mu = C.muted || '#6b6b6b', G = peG(S, 3.1, true), M = G.M, fs = G.fs, hm = fs*0.5 + 2, up = fs*0.5 + 7, sep = fs + 2, ang = G.w < 500, pu, H, ue, xe, d5; /* ang: lienzo angosto (teléfono): L ± ε van en el margen izquierdo y a − δ, a, a + δ en un tercer renglón bajo el eje x; nada se oculta */
+      pu = Y(M.gy(0)) - Y(M.gy(1)); H = ang ? [6/pu, 27/pu, 53/pu] : [0.18, 0.62, 1.06]; d5 = ang ? Math.max(0, 2*sep - 0.5*pu) : 0; /* en teléfono, 2,5 y 1,5 se separan lo justo de 2,2 y 1,8 */ ue = ang ? hm + 3 : up; xe = ang ? 0.12 : 0.3; /* v008: alturas de las tres filas de cotas (en teléfono, fijas en píxeles), separación de sus rótulos y lugar de la cota de ε = 0,2 */
       function ap(n){ return k > n ? 1 : (k === n ? u : 0); } /* cuánto ha aparecido lo del paso n; nada se borra después */
       function cl(z){ return Math.max(0, Math.min(1, z)); }
-      /* banda verde de la tolerancia e (horizontal): crece de izquierda a derecha, con sus bordes segmentados */
-      function verde(e, al){ if (al <= 0) return; var xb = M.x0 + (M.x1 - M.x0)*al; peRect(S, M, M.x0, L - e, xb, L + e, C.alt, 0.13); lmSeg(S, M, M.x0, L - e, xb, L - e, C.alt, 1, [4, 3]); lmSeg(S, M, M.x0, L + e, xb, L + e, C.alt, 1, [4, 3]); }
-      /* banda azul de la distancia d (vertical): crece de abajo hacia arriba, con sus bordes segmentados */
-      function azul(d, al){ if (al <= 0) return; var yb = M.y0 + (M.y1 - M.y0)*al; peRect(S, M, A - d, M.y0, A + d, yb, C.sec, 0.11); lmSeg(S, M, A - d, M.y0, A - d, yb, C.sec, 1, [4, 3]); lmSeg(S, M, A + d, M.y0, A + d, yb, C.sec, 1, [4, 3]); }
-      /* lugares permitidos: trazo azul grueso sobre el eje x, de a − d a a + d, sin a ni los extremos (círculos abiertos) */
-      function lugares(d, al){ if (al <= 0) return; c.strokeStyle = C.sec; c.lineWidth = 3.2; c.setLineDash([]); c.beginPath(); c.moveTo(X(M.gx(A - d*al)), Y(M.gy(0)) - 2); c.lineTo(X(M.gx(A + d*al)), Y(M.gy(0)) - 2); c.stroke(); if (al >= 1){ peHueco(S, M, A - d, 0, 0, -2, C.sec); peHueco(S, M, A + d, 0, 0, -2, C.sec); } }
-      /* lugar de prueba x: sube punteado hasta la gráfica y va, punteado, hasta el eje y */
-      function prueba(x, al){ if (al <= 0) return; var y = f(x), b1 = cl(al*2), b2 = cl(al*2 - 1); lmSeg(S, M, x, 0, x, y*b1, C.rise, 1.2, [2, 3]); if (b2 > 0) lmSeg(S, M, x, y, x - (x - M.x0)*b2, y, C.rise, 1.2, [2, 3]); pePto(S, M, x, 0, 0, -2, C.rise, 3); if (b2 > 0) lmPunto(S, M, x, y, C.rise, false, 3.2); if (b2 >= 1) pePto(S, M, M.x0, y, 2, 0, C.rise, 3); }
-      dtQue(S, 'la definición exacta de límite:', 'a cada épsilon (verde), un delta (azul).');
-      /* bandas, al fondo: pasos 2 y 3; paso 5 (más angostas) y paso 6 (más angostas aún) */
-      verde(EPS[0], ap(2)); azul(DEL[0], ap(3));
-      a = ap(5); verde(EPS[1], cl(a*2.5)); azul(DEL[1], cl(a*2.5 - 1));
-      a = ap(6); verde(EPS[2], cl(a*2.5)); azul(DEL[2], cl(a*2.5 - 1));
-      /* marco con marcas y números: el borde de abajo es el eje x y el de la izquierda, el eje y */
-      c.setLineDash([]); c.strokeStyle = mu; c.lineWidth = 1; c.strokeRect(X(M.gx(M.x0)), Y(M.gy(M.y1)), X(M.gx(M.x1)) - X(M.gx(M.x0)), Y(M.gy(M.y0)) - Y(M.gy(M.y1)));
-      [0, 1, 2, 3, 4].forEach(function(x){ peMarca(S, M, x, 0, '' + x, x === 2 ? C.ink : ((x === 1 || x === 3) && ap(3) > 0.6 ? C.sec : mu)); });
-      [1, 2, 3, 4].forEach(function(y){ peMarca(S, M, 0, y, '' + y, y === 2 ? C.ink : mu, 1); });
-      lmEtq(T, M, 'EX', M.x1, 0, 0, 7, 0); lmEtq(T, M, 'EY', 0, M.y1, -100, -7, 16);
-      /* paso 1: la recta y las punteadas desde el círculo abierto hacia a = 2 y hacia L = 2 */
+      function verde(e, al){ if (al <= 0) return; var xb = M.x1*al; peRect(S, M, 0, L - e, xb, L + e, C.alt, 0.14); lmSeg(S, M, 0, L - e, xb, L - e, C.alt, 1.6, [6, 4]); lmSeg(S, M, 0, L + e, xb, L + e, C.alt, 1.6, [6, 4]); }
+      function azul(d, al){ if (al <= 0) return; var yb = M.y1*al; peRect(S, M, A - d, 0, A + d, yb, C.sec, 0.12); lmSeg(S, M, A - d, 0, A - d, yb, C.sec, 1.6, [6, 4]); lmSeg(S, M, A + d, 0, A + d, yb, C.sec, 1.6, [6, 4]); }
+      /* cortes de la curva con los bordes de una banda verde: puntos burdeos y punteadas hasta el eje x */
+      function cortes(i, al){ if (al <= 0) return; var e = EPS[i], q = 1 - cl(al*1.5); lmSeg(S, M, XI[i], L - e, XI[i], (L - e)*q, C.tan, 1.5, [3, 4]); if (i){ c.save(); c.lineCap = 'round'; lmSeg(S, M, XS[i], L + e, XS[i], (L + e)*q, C.tan, 2.2, [0.1, 5]); c.restore(); } else lmSeg(S, M, XS[i], L + e, XS[i], (L + e)*q, C.tan, 1.5, [3, 4]); pePto(S, M, XI[i], L - e, 0, 0, C.tan, 4); pePto(S, M, XS[i], L + e, 0, 0, C.tan, 4); if (al > 0.7){ peMk(S, M, XI[i], 0, C.tan); peMk(S, M, XS[i], 0, C.tan); } }
+      /* trozo de curva sobre la banda azul de la distancia d: naranjo; sus extremos no entran (anillo sobre el corte izquierdo, círculo abierto a la derecha) */
+      function trozo(i, al, w){ if (al <= 0) return; var d = DEL[i]; lmCurva(S, M, f, A - d, A - d + 2*d*al, C.rise, w); if (al >= 1){ lmPunto(S, M, A + d, f(A + d), C.rise, true, 4); c.setLineDash([]); c.strokeStyle = C.rise; c.lineWidth = 1.8; c.beginPath(); c.arc(X(M.gx(A - d)), Y(M.gy(L - EPS[i])), 7.5, 0, 6.2832); c.stroke(); pePto(S, M, A - d, L - EPS[i], 0, 0, C.tan, 4); } }
+      /* bandas, al fondo */
+      verde(EPS[0], ap(2)); azul(DEL[0], cl(ap(5)*2.5));
+      a = ap(6); verde(EPS[1], cl(a*3)); azul(DEL[1], cl(a*3 - 1.6));
+      /* marco con marcas y números (en el eje x solo se numeran 0, 1 y 4: entre ellos van los cortes y los bordes de las bandas azules; en el eje y, 1 y 3, y junto a la marca del 2 va «L = 2») */
+      peMarco(S, G, T);
+      [0, 1, 2, 3, 4, 5, 6, 7].forEach(function(x){ peMk(S, M, x, 0, x === 4 ? C.ink : mu); }); [1, 2, 3].forEach(function(y){ peMk(S, M, 0, y, y === 2 ? C.ink : mu, 1); });
+      peNX(S, G, '0', 0, mu); peNX(S, G, '1', 1, mu); peNX(S, G, '4', 4, C.ink); peNY(S, G, '1', 1, mu); peNY(S, G, '3', 3, mu);
+      /* paso 1: la curva y las punteadas desde el círculo abierto hacia a y hacia L */
       a = ap(1);
-      lmCurva(S, M, f, M.x0, M.x0 + (M.x1 - M.x0)*cl(a*2), C.tan, 2);
-      if (a > 0.5){ b = cl(a*2 - 1); lmSeg(S, M, A, L, A, L - L*b, mu, 1); lmSeg(S, M, A, L, A - A*b, L, mu, 1); }
-      /* paso 2: números de los bordes de la banda verde y cota de ε (de L − ε a L) */
+      lmCurva(S, M, f, 0, M.x1*cl(a*2), C.tan, 3);
+      if (a > 0.5){ b = cl(a*2 - 1); lmSeg(S, M, A, L, A, L - L*b, mu, 1.3, [4, 4]); lmSeg(S, M, A, L, A - A*b, L, mu, 1.3, [4, 4]); }
+      /* paso 2: números de los bordes de la banda verde y las dos cotas de ε */
       a = ap(2);
-      if (a > 0.6){ peMarca(S, M, 0, L - EPS[0], lmT(L - EPS[0], 2), C.alt, 1); peMarca(S, M, 0, L + EPS[0], lmT(L + EPS[0], 2), C.alt, 1); peCota(S, M, 3.9, L - EPS[0], 3.9, L, C.alt); }
-      /* paso 3: lugares permitidos sobre el eje x y cota de δ (de a a a + δ) */
-      a = ap(3); lugares(DEL[0], cl(a*1.6));
-      if (a > 0.6) peCota(S, M, A, 0.2, A + DEL[0], 0.2, C.sec);
-      /* paso 4: el lugar de prueba 2,8 */
-      prueba(XP[0], ap(4));
-      /* paso 5: números de las bandas nuevas, sus cotas y el lugar de prueba 1,6 */
+      if (a > 0.6){ peMk(S, M, 0, L - EPS[0], C.alt, 1); peMk(S, M, 0, L + EPS[0], C.alt, 1); peNY(S, G, lmT(L - EPS[0], 2), L - EPS[0], C.alt, d5); peNY(S, G, lmT(L + EPS[0], 2), L + EPS[0], C.alt, -d5); peCt(S, M, 2, L, 2, L + EPS[0], C.alt); peCt(S, M, 2, L - EPS[0], 2, L, C.alt); }
+      /* paso 3: dónde corta la curva cada borde; sus lugares quedan escritos en el eje x */
+      a = ap(3); cortes(0, a);
+      if (a > 0.7){ peNX(S, G, lmT(XI[0], 2), XI[0], C.tan, 'right', ang ? 4 : 8); peNX(S, G, lmT(XS[0], 2), XS[0], C.tan, 'left', -5); }
+      /* paso 4: las dos distancias al lugar a */
+      a = ap(4);
+      if (a > 0.3){ peCt(S, M, XI[0] + (A - XI[0])*(1 - cl(a*2 - 0.6)), H[1], A, H[1], C.tan); peCt(S, M, A, H[1], A + (XS[0] - A)*cl(a*2 - 0.6), H[1], C.tan); }
+      /* paso 5: lugares permitidos sobre el eje x, las dos cotas de δ, el trozo naranjo y el lugar de prueba */
       a = ap(5);
-      if (a > 0.4){ peMarca(S, M, 0, L - EPS[1], lmT(L - EPS[1], 2), C.alt, 1); peMarca(S, M, 0, L + EPS[1], lmT(L + EPS[1], 2), C.alt, 1); peCota(S, M, 2.92, L, 2.92, L + EPS[1], C.alt); }
-      if (a > 0.6){ peMarca(S, M, A - DEL[1], 0, lmT(A - DEL[1], 2), C.sec); peMarca(S, M, A + DEL[1], 0, lmT(A + DEL[1], 2), C.sec); peCota(S, M, A, 0.65, A + DEL[1], 0.65, C.sec); }
-      prueba(XP[1], cl(a*2.2 - 1.2));
-      /* paso 6: la tercera pareja, con los números de sus bordes (los de las alturas, en el borde derecho, y los de los lugares, en el borde de arriba: ahí hay sitio) y sus cotas */
+      if (a > 0){ b = cl(a*2.5); c.strokeStyle = C.sec; c.lineWidth = 4; c.setLineDash([]); c.beginPath(); c.moveTo(X(M.gx(A - DEL[0]*b)), Y(M.gy(0)) - 2); c.lineTo(X(M.gx(A + DEL[0]*b)), Y(M.gy(0)) - 2); c.stroke(); }
+      if (a > 0.4){ peHueco(S, M, A - DEL[0], 0, 0, -2, C.sec, 4); peHueco(S, M, A + DEL[0], 0, 0, -2, C.sec, 4); peHueco(S, M, A, 0, 0, -2, C.sec, 4); peNX(S, G, lmT(A + DEL[0], 2), A + DEL[0], C.sec, 'right', ang ? 4 : 8); peCt(S, M, A - DEL[0], H[0], A, H[0], C.sec); peCt(S, M, A, H[0], A + DEL[0], H[0], C.sec); }
+      trozo(0, cl(a*2.5 - 0.8), 4.4);
+      b = cl(a*2.5 - 1.5);
+      if (b > 0){ lmSeg(S, M, XP, 0, XP, f(XP)*cl(b*2), C.rise, 1.5, [3, 4]); pePto(S, M, XP, 0, 0, -2, C.rise, 4); if (b > 0.5){ lmSeg(S, M, XP, f(XP), XP*(1 - cl(b*2 - 1)), f(XP), C.rise, 1.5, [3, 4]); lmPunto(S, M, XP, f(XP), C.rise, false, 4.5); } if (b >= 1) pePto(S, M, 0, f(XP), 2, 0, C.rise, 4); }
+      /* paso 6: tolerancia más chica; sus números (separados lo justo de «L = 2»), sus cortes, sus dos distancias y el trozo naranjo más corto */
       a = ap(6);
-      if (a > 0.4){ [L - EPS[2], L + EPS[2]].forEach(function(y){ c.strokeStyle = C.alt; c.lineWidth = 1; c.setLineDash([]); c.beginPath(); c.moveTo(X(M.gx(M.x1)), Y(M.gy(y))); c.lineTo(X(M.gx(M.x1)) + 4, Y(M.gy(y))); c.stroke(); lmNum(S, M, lmT(y, 2), M.x1, y, 6, 0, C.alt, 'left'); }); peCota(S, M, 0.75, L, 0.75, L + EPS[2], C.alt); }
-      if (a > 0.6){ [A - DEL[2], A + DEL[2]].forEach(function(x){ c.strokeStyle = C.sec; c.lineWidth = 1; c.setLineDash([]); c.beginPath(); c.moveTo(X(M.gx(x)), Y(M.gy(M.y1))); c.lineTo(X(M.gx(x)), Y(M.gy(M.y1)) - 4); c.stroke(); lmNum(S, M, lmT(x, 2), x, M.y1, 0, -10, C.sec); }); peCota(S, M, A, 1.1, A + DEL[2], 1.1, C.sec); }
-      /* el círculo abierto de la gráfica, encima de todo, y el del lugar a sobre el eje x */
-      if (ap(1) > 0.5) lmPunto(S, M, A, L, C.tan, true, 3.6);
-      if (ap(3) >= 0.62) peHueco(S, M, A, 0, 0, -2, C.sec);
+      if (a > 0.3){ peMk(S, M, 0, L - EPS[1], C.alt, 1); peMk(S, M, 0, L + EPS[1], C.alt, 1); b = Math.max(0, sep - (Y(M.gy(L)) - Y(M.gy(L + EPS[1])))); peNY(S, G, lmT(L + EPS[1], 2), L + EPS[1], C.alt, -b); peNY(S, G, lmT(L - EPS[1], 2), L - EPS[1], C.alt, b); peCt(S, M, xe, L, xe, L + EPS[1], C.alt); }
+      cortes(1, cl(a*3 - 0.9));
+      if (a > 0.55){ peCt(S, M, XI[1], H[2], A, H[2], C.sec); peCt(S, M, A, H[2], XS[1], H[2], C.tan); }
+      if (a > 0.75){ peNX(S, G, lmT(A - DEL[1], 2), A - DEL[1], C.sec); if (ang){ peNX2(S, G, lmT(A + DEL[1], 2), A + DEL[1], C.sec, -6, 'right'); peNX2(S, G, lmT(XS[1], 2), XS[1], C.tan, 6, 'left'); } else { peNX(S, G, lmT(XS[1], 2), XS[1], C.tan, 'left', 2); peNX2(S, G, lmT(A + DEL[1], 2), A + DEL[1], C.sec); } /* teléfono: 4,76 y 4,84 bajan un renglón, cada uno con su línea guía, a cada lado */ /* v007: el corte 4,84 lleva su número junto a su marca; el borde azul 4,76 baja un renglón, con línea guía */ peHueco(S, M, A - DEL[1], 0, 0, -2, C.sec, 4); peHueco(S, M, A + DEL[1], 0, 0, -2, C.sec, 4); }
+      trozo(1, cl(a*3 - 2), 6.4);
+      /* el círculo abierto (hueco) de la gráfica, encima de todo */
+      if (ap(1) > 0.5) lmPunto(S, M, A, L, C.tan, true, 5.5);
       /* rótulos (con fondo, para que ninguna línea los cruce) */
       a = ap(1);
-      if (a > 0.9){ lmEtq(T, M, 'CF', 3.95, 3.38, -100); lmEtq(T, M, 'LA', A, 0, -50, 0, 26); peEtq(S, T, M, 'LL', 0, L, 0, 6, 0); peEtq(S, T, M, 'P0', A, L, -100, -7, -12, 8); peFrase(S, M, 'círculo abierto', A, L, 8, 12, C.tan); peFrase(S, M, '(hueco)', A, L, 8, 25, C.tan); }
+      if (a > 0.9){ lmEtq(T, M, 'CF', ang ? 6.9 : 6.95, ang ? 2.88 : 2.96, -100); lmEtq(T, M, 'LA', A, 0, -50, 0, ang ? fs*2.5 + 21 : fs*1.5 + 14); lmEtq(T, M, 'LL', 0, L, -100, -8, 0); if (!ang) peEtq(S, T, M, 'PA', A, L, 0, 10, up + 2, hm); /* teléfono: «(a, L) = (4, 2)» no cabe junto al punto sin tocar la curva; no va (el texto lo dice) */ }
       a = ap(2);
-      if (a > 0.6){ lmEtq(T, M, 'TU', 0.3, L + EPS[0], 0, 0, -10); peEtq(S, T, M, 'TD', 0.3, L - EPS[0], 0, 0, -9, 7); peEtq(S, T, M, 'E1', 3.85, L - EPS[0], -100, 0, 11); }
-      a = ap(3);
-      if (a > 0.6){ lmEtq(T, M, 'AI', A - DEL[0], 0, -50, 0, 26); lmEtq(T, M, 'AD', A + DEL[0], 0, -50, 0, 26); peEtq(S, T, M, 'D1', A + 0.75, 0.2, -50, 0, -11); }
-      if (ap(4) > 0.9) peEtq(S, T, M, 'P1', XP[0] - 0.05, f(XP[0]), -100, 0, -17);
+      if (a > 0.6){ if (ang){ peIzq(S, T, G, 'TU', lmT(L + EPS[0], 2), L + EPS[0], -d5); peIzq(S, T, G, 'TD', lmT(L - EPS[0], 2), L - EPS[0], d5); } else { lmEtq(T, M, 'TU', 0.75, L + EPS[0], 0, 0, -up); lmEtq(T, M, 'TD', 0.04, L - EPS[0], 0, 0, up - 2); } peEtq(S, T, M, 'EA', 2, L + 0.37, 0, 8, 0, hm - 1); peEtq(S, T, M, 'EB', 2, L - 0.37, -100, -8, 0, hm - 1); }
+      a = ap(4);
+      if (a > 0.8){ peEtq(S, T, M, 'K1', (XI[0] + A)/2, H[1], -50, 0, -ue, hm - 1); peEtq(S, T, M, 'K2', (A + XS[0])/2 + (ang ? 0.18 : 0.25), H[1], -50, 0, -ue, hm - 1); }
       a = ap(5);
-      if (a > 0.4) peEtq(S, T, M, 'E2', 3.04, L + EPS[1]/2, 0, 0, 0, 8);
-      if (a > 0.6) peEtq(S, T, M, 'D2', A + DEL[1]/2, 0.65, -50, 0, -11);
-      if (a > 0.95) peEtq(S, T, M, 'P2', XP[1] + 0.06, f(XP[1]), 0, 0, 27, 8);
+      if (a > 0.4){ lmEtq(T, M, 'AI', A - DEL[0], 0, -50, 0, ang ? fs*2.5 + 21 : fs*1.5 + 14); lmEtq(T, M, 'AD', A + DEL[0], 0, -50, 0, ang ? fs*2.5 + 21 : fs*1.5 + 14); peEtq(S, T, M, 'DA', A - DEL[0]/2, H[0], -50, 0, -ue, hm - 1); peEtq(S, T, M, 'DB', A + DEL[0]/2 + 0.35, H[0], -50, 0, -ue, hm - 1); }
+      if (a >= 1) peEtq(S, T, M, 'P1', 5.35, L + EPS[0], -100, ang ? -12 : 0, -up, hm);
       a = ap(6);
-      if (a > 0.4) peEtq(S, T, M, 'E3', 0.75, L + EPS[2], -50, 0, -11, 8);
-      if (a > 0.6) peEtq(S, T, M, 'D3', A + DEL[2], 1.1, 0, 6, 0);
-      if (a > 0.8){ peFrase(S, M, 'tercera pareja de bandas, más fina', 0.08, 3.8, 0, 0, C.ink); peEtq(S, T, M, 'GEN', 0.08, 3.48, 0); }
-      /* pregunta arriba; al final, a su lado, la respuesta */
-      T.L('Q', -1.2, 7.05, 0); if (k >= 6 && ap(6) > 0.6) T.L('F', 5.2, 7.05, -100);
-      lmTxt(S, TXT[k - 1][0], -1.2, -0.05); lmTxt(S, TXT[k - 1][1], -1.2, -0.05 - 21/(X(1) - X(0)));
-      c.font = '600 11px ' + F; c.fillStyle = mu; c.textAlign = 'right'; c.textBaseline = 'middle'; c.fillText('paso ' + k + ' de ' + N, X(5.2), Y(-1.6) - 26);
+      if (a > 0.3) if (ang) peEtq(S, T, M, 'E2', xe, L + EPS[1], 0, 3, -hm - 2, hm - 1); else peEtq(S, T, M, 'E2', xe, L + EPS[1]/2, 0, 8, 0, hm - 1); /* teléfono: «ε = 0,2» sobre el borde 2,2, junto al tope de su cota (no alcanza a la cota de ε = 0,5) */
+      if (a > 0.55){ if (ang){ peEtq(S, T, M, 'K3', (XI[1] + A)/2, H[2], -50, 0, -ue - 2, hm - 1); peEtq(S, T, M, 'K4', XS[1], H[2], 0, 5, -ue, hm - 1); } else { peEtq(S, T, M, 'K3', A, H[2], -100, -6, -ue, hm - 1); peEtq(S, T, M, 'K4', A, H[2], 0, 7, -ue, hm - 1); } /* teléfono: δ = 0,76 centrado en su cota (lejos del anillo del corte 2,25) y 0,84 al final de la suya */ }
       T.fin();
-      oaReg(S, k, N, -1.2, -1.6, [0, 34, 68, 102, 136, 170]);
     },
-    caption:function(v){ var k = Math.round(v.paso || 1); return 'Paso ' + k + '. ' + TXT[k - 1][0] + ' ' + TXT[k - 1][1]; },
+    caption:function(v){ var k = Math.round(v.paso || 1); return 'Paso ' + k + ' de ' + N + '. ' + TXT[k - 1][0] + ' ' + TXT[k - 1][1]; },
     readout:function(v){ var k = Math.round(v.paso || 1), R = [
-      '\\text{datos: }f(x)=\\tfrac{x}{2}+1\\text{ si }x\\ne 2' + Q + '\\text{lugar: }a=2\\text{ (ahí }f\\text{ no está definida)}' + Q + '\\text{candidato a límite: }L=2' + Q + '\\text{hay que revisar la definición:}' + Q + '\\text{para todo }\\varepsilon\\gt 0\\text{ existe }\\delta\\gt 0\\text{ tal que}' + Q + '0\\lt |x-2|\\lt \\delta\\ \\Rightarrow\\ |f(x)-2|\\lt \\varepsilon',
-      '\\text{se elige una tolerancia: }\\varepsilon=0{,}5' + Q + '\\text{banda verde, alturas entre}' + Q + 'L-\\varepsilon=2-0{,}5=1{,}5' + Q + 'L+\\varepsilon=2+0{,}5=2{,}5' + Q + '\\text{se quiere }|f(x)-2|\\lt 0{,}5',
-      '\\text{distancia de }f(x)\\text{ a }2\\text{, línea por línea:}' + Q + '|f(x)-2|=\\left|\\tfrac{x}{2}+1-2\\right|' + Q + '=\\left|\\tfrac{x}{2}-1\\right|\\quad\\text{porque }1-2=-1' + Q + '=\\left|\\tfrac{x}{2}-\\tfrac{2}{2}\\right|\\quad\\text{porque }1=\\tfrac{2}{2}' + Q + '=\\left|\\tfrac{x-2}{2}\\right|\\quad\\text{resta de fracciones}' + Q + '=\\tfrac{|x-2|}{2}\\quad\\text{el divisor es positivo}' + Q + '\\text{se quiere }\\tfrac{|x-2|}{2}\\lt 0{,}5' + Q + '\\text{se multiplican los dos lados por }2:' + Q + '|x-2|\\lt 1\\quad\\text{porque }0{,}5\\cdot 2=1' + Q + '\\text{sirve }\\delta=1:' + Q + '0\\lt |x-2|\\lt 1\\ \\Rightarrow\\ |f(x)-2|\\lt 0{,}5' + Q + '\\text{banda azul, lugares entre}' + Q + 'a-\\delta=2-1=1' + Q + 'a+\\delta=2+1=3',
-      '\\text{prueba con el lugar }2{,}8\\text{ (no es }2\\text{):}' + Q + '|2{,}8-2|=0{,}8\\text{, menor que }1' + Q + 'f(2{,}8)=\\tfrac{2{,}8}{2}+1=1{,}4+1=2{,}4' + Q + '|2{,}4-2|=0{,}4\\text{, menor que }0{,}5' + Q + '\\text{la altura cae dentro de la banda verde}',
-      '\\text{otra tolerancia, más chica: }\\varepsilon=0{,}25' + Q + 'L-\\varepsilon=2-0{,}25=1{,}75' + Q + 'L+\\varepsilon=2+0{,}25=2{,}25' + Q + '\\text{el lugar }2{,}8\\text{ ya no sirve:}' + Q + '0{,}4\\text{ no es menor que }0{,}25' + Q + '\\text{se quiere }\\tfrac{|x-2|}{2}\\lt 0{,}25' + Q + '|x-2|\\lt 0{,}5\\quad\\text{porque }0{,}25\\cdot 2=0{,}5' + Q + '\\text{sirve }\\delta=0{,}5:' + Q + '0\\lt |x-2|\\lt 0{,}5\\ \\Rightarrow\\ |f(x)-2|\\lt 0{,}25' + Q + 'a-\\delta=2-0{,}5=1{,}5' + Q + 'a+\\delta=2+0{,}5=2{,}5' + Q + '\\text{prueba con el lugar }1{,}6:' + Q + '|1{,}6-2|=|-0{,}4|=0{,}4\\text{, menor que }0{,}5' + Q + 'f(1{,}6)=\\tfrac{1{,}6}{2}+1=0{,}8+1=1{,}8' + Q + '|1{,}8-2|=|-0{,}2|=0{,}2\\text{, menor que }0{,}25',
-      '\\text{con cualquier }\\varepsilon\\gt 0\\text{ se elige }\\delta=2\\,\\varepsilon' + Q + '\\text{ejemplo: }\\varepsilon=0{,}1\\text{ da }\\delta=2\\cdot 0{,}1=0{,}2' + Q + 'L-\\varepsilon=2-0{,}1=1{,}9;\\ \\ L+\\varepsilon=2+0{,}1=2{,}1' + Q + 'a-\\delta=2-0{,}2=1{,}8;\\ \\ a+\\delta=2+0{,}2=2{,}2' + Q + '\\text{si }0\\lt |x-2|\\lt 2\\,\\varepsilon:' + Q + '|f(x)-2|=\\tfrac{|x-2|}{2}\\lt \\tfrac{2\\,\\varepsilon}{2}=\\varepsilon' + Q + '\\text{todo }\\varepsilon\\text{ tiene su }\\delta\\text{. Eso significa:}' + Q + '\\lim_{x\\to 2}f(x)=2' + Q + '\\text{(un }\\delta\\text{ más chico también sirve)}']; return dtPasos(R.slice(0, k)); }
+      '\\text{datos: }f(x)=\\sqrt{x}\\text{ si }x\\ge 0\\text{ y }x\\ne 4' + Q + '\\text{lugar: }a=4' + Q + '\\text{candidato a límite: }L=2\\text{, porque }2\\cdot 2=4' + Q + '\\text{hay que revisar la definición:}' + Q + '\\text{para todo }\\varepsilon\\gt 0\\text{ existe }\\delta\\gt 0\\text{ tal que}' + Q + '0\\lt |x-4|\\lt \\delta\\ \\Rightarrow\\ |f(x)-2|\\lt \\varepsilon' + Q + '\\text{(}\\Rightarrow\\text{ se lee «entonces» o «implica»)}',
+      '\\text{se elige una tolerancia: }\\varepsilon=0{,}5' + Q + 'L-\\varepsilon=2-0{,}5=1{,}5' + Q + 'L+\\varepsilon=2+0{,}5=2{,}5' + Q + '\\text{se quiere }1{,}5\\lt \\sqrt{x}\\lt 2{,}5',
+      '\\text{¿en qué lugar tiene la curva cada altura?}' + Q + '\\text{altura }1{,}5:\\ x=1{,}5^{2}=1{,}5\\cdot 1{,}5=2{,}25' + Q + '\\text{altura }2{,}5:\\ x=2{,}5^{2}=2{,}5\\cdot 2{,}5=6{,}25' + Q + '\\text{la raíz es creciente (se usa sin demostrar):}' + Q + '\\text{entre esos dos lugares, la altura está}' + Q + '\\text{entre }1{,}5\\text{ y }2{,}5',
+      '\\text{distancias de esos lugares al lugar }4:' + Q + '\\text{a la izquierda: }4-2{,}25=1{,}75' + Q + '\\text{a la derecha: }6{,}25-4=2{,}25' + Q + '\\text{no son iguales: la curva no es recta}',
+      '\\delta\\text{ no puede pasar de ninguna de las dos}' + Q + '\\text{se elige la menor: }\\delta=1{,}75' + Q + 'a-\\delta=4-1{,}75=2{,}25' + Q + 'a+\\delta=4+1{,}75=5{,}75' + Q + '5{,}75\\text{ es menor que }6{,}25\\text{: a la derecha}' + Q + '\\text{la curva no llega al borde: }\\sqrt{5{,}75}\\approx 2{,}40' + Q + '\\text{prueba con el lugar }5{,}29\\text{ (no es }4\\text{):}' + Q + '|5{,}29-4|=1{,}29\\text{, menor que }1{,}75' + Q + '\\sqrt{5{,}29}=2{,}3\\text{, porque }2{,}3\\cdot 2{,}3=5{,}29' + Q + '|2{,}3-2|=0{,}3\\text{, menor que }0{,}5' + Q + '\\text{con la distancia mayor, }2{,}25\\text{, fallaría:}' + Q + '\\text{entraría el lugar }2:\\ |2-4|=|-2|=2' + Q + '\\sqrt{2}\\approx 1{,}41\\text{, que queda bajo }1{,}5',
+      '\\text{otra tolerancia, más chica: }\\varepsilon=0{,}2' + Q + 'L-\\varepsilon=2-0{,}2=1{,}8;\\ \\ L+\\varepsilon=2+0{,}2=2{,}2' + Q + '\\text{el lugar }5{,}29\\text{ ya no sirve:}' + Q + '0{,}3\\text{ no es menor que }0{,}2' + Q + '\\text{cortes: }1{,}8^{2}=1{,}8\\cdot 1{,}8=3{,}24' + Q + '2{,}2^{2}=2{,}2\\cdot 2{,}2=4{,}84' + Q + '\\text{distancias: }4-3{,}24=0{,}76' + Q + '4{,}84-4=0{,}84' + Q + '\\text{la menor: }\\delta=0{,}76' + Q + 'a-\\delta=4-0{,}76=3{,}24' + Q + 'a+\\delta=4+0{,}76=4{,}76' + Q + '4{,}76\\text{ es menor que }4{,}84\\text{: cabe}',
+      '\\text{cada tolerancia tuvo su distancia:}' + Q + '\\varepsilon=0{,}5:\\ \\ \\delta=1{,}75' + Q + '\\varepsilon=0{,}2:\\ \\ \\delta=0{,}76' + Q + '\\delta\\text{ fue la menor de las dos distancias}' + Q + '\\text{la definición lo pide para todo }\\varepsilon\\gt 0:' + Q + '0\\lt |x-4|\\lt \\delta\\ \\Rightarrow\\ |\\sqrt{x}-2|\\lt \\varepsilon' + Q + '\\text{aquí se revisaron dos tolerancias:}' + Q + '\\text{es una ilustración, no una demostración}']; return dtPasos(R.slice(0, k)); }
   };
 })());
 
-/* «prop-eps-vivo»: número ↔ figura. El deslizador mueve ε entre 0,1 y 0,7 (de 0,05 en 0,05; cuando corre sola, de centésima en centésima: la figura se dibuja SIEMPRE con el mismo valor que muestran los números); cambian la banda verde, la banda azul (δ = 2ε) y la cuenta. Todo se calcula en centésimas enteras (I = 100·ε), para que cada línea calce */
-function peI(v){ var e = v == null || v.eps == null ? 0.5 : +v.eps; return Math.max(10, Math.min(70, v != null && v.q != null ? Math.round(e*100) : Math.round(e*20)*5)); }
+/* «prop-eps-vivo»: número ↔ figura con la misma curva. El deslizador mueve ε entre 0,1 y 0,6 (de 0,05 en 0,05; cuando corre sola, de centésima en centésima). La curva corta los bordes de la banda verde en (2 − ε)² y (2 + ε)²; δ es la menor de las dos distancias a 4 (siempre la izquierda). Todo se calcula con enteros (I = 100·ε; los lugares, en diezmilésimas), para que cada línea sea exacta, y la figura se dibuja SIEMPRE con el mismo valor que muestran los números */
+function peI(v){ var e = v == null || v.eps == null ? 0.4 : +v.eps; return Math.max(10, Math.min(60, v != null && v.q != null ? Math.round(e*100) : Math.round(e*20)*5)); }
+/* cuenta exacta para I centésimas: cortes, distancias, δ y borde derecho (en diezmilésimas); lugar de prueba 4 + ε y su altura con 2 decimales (r centésimas; ex dice si esa raíz es exacta) */
+function peC(I){ var xl = (200 - I)*(200 - I), xr = (200 + I)*(200 + I), dl = 40000 - xl, dr = xr - 40000, r = Math.round(Math.sqrt((400 + I)*100)); return {xl:xl, xr:xr, dl:dl, dr:dr, xd:40000 + dl, r:r, ex:r*r === (400 + I)*100}; }
 OA.scene('prop-eps-vivo', (function(){
-  var Q = '\\\\&\\qquad ', A = 2, L = 2, i, PZ;
-  function f(x){ return x/2 + 1; }
-  var M = lmMarco(-0.6, 1, 5.5, 5.5, 0, 4, 0, 4);
-  PZ = [['EX', 'x', 'x', ''], ['EY', 'y', 'y', ''], ['CF', 'y=\\tfrac{x}{2}+1', 'y = x/2 + 1', 'c-tan'], ['LA', 'a=2', 'a = 2', ''], ['LL', 'L=2', 'L = 2', ''],
+  var Q = '\\\\&\\qquad ', A = 4, L = 2, i, PZ, k;
+  function f(x){ return Math.sqrt(x); }
+  PZ = [['EX', 'x', 'x', ''], ['EY', 'y', 'y', ''], ['CF', 'y=\\sqrt{x}', 'y = √x', 'c-tan'], ['LA', 'a=4', 'a = 4', ''], ['LL', 'L=2', 'L = 2', ''],
     ['TU', 'L+\\varepsilon', 'L + ε', 'c-alt'], ['TD', 'L-\\varepsilon', 'L − ε', 'c-alt'], ['AI', 'a-\\delta', 'a − δ', 'c-sec'], ['AD', 'a+\\delta', 'a + δ', 'c-sec']];
-  /* una etiqueta por posición del deslizador: ε, δ y las coordenadas del punto de prueba (lugar 2 + ε, altura 2 + ε/2) */
-  for (i = 10; i <= 70; i++){
+  /* una terna de etiquetas por centésima: ε, δ y las coordenadas del punto de prueba (con «≈» si la raíz no es exacta) */
+  for (i = 10; i <= 60; i++){ k = peC(i);
     PZ.push(['TE' + i, '\\varepsilon=' + lmN(i/100, 2), 'ε = ' + lmT(i/100, 2), 'c-alt']);
-    PZ.push(['TG' + i, '\\delta=' + lmN(2*i/100, 2), 'δ = ' + lmT(2*i/100, 2), 'c-sec']);
-    PZ.push(['PV' + i, '(' + lmN((200 + i)/100, 2) + ',\\ ' + lmN((2000 + 5*i)/1000, 3) + ')', '(' + lmT((200 + i)/100, 2) + ', ' + lmT((2000 + 5*i)/1000, 3) + ')', 'diff']); }
+    PZ.push(['TG' + i, '\\delta=' + lmN(k.dl/10000, 4), 'δ = ' + lmT(k.dl/10000, 4), 'c-sec']);
+    PZ.push(['PV' + i, '(' + lmN((400 + i)/100, 2) + ',\\ ' + (k.ex ? '' : '\\approx ') + lmN(k.r/100, 2) + ')', '(' + lmT((400 + i)/100, 2) + ', ' + (k.ex ? '' : '≈ ') + lmT(k.r/100, 2) + ')', 'diff']); }
   return {
-    world:{x0:-1.3, x1:5.3, y0:-2.2, y1:7.9}, aspect:10.1/6.6,
-    aria:'Arriba, una franja dice qué muestra: al mover épsilon cambian las dos bandas y la cuenta. Gráfica de f de x igual a x medios más 1, con un círculo abierto (hueco) en el punto de coordenadas 2 y 2, en un marco de 0 a 4 en los dos ejes. Un deslizador mueve épsilon entre 0,1 y 0,7. La banda verde horizontal va de la altura 2 menos épsilon a 2 más épsilon; la banda azul vertical va del lugar 2 menos delta al lugar 2 más delta, con delta igual al doble de épsilon. El trozo de la recta que está sobre la banda azul se dibuja en naranjo: entra y sale por las esquinas del rectángulo donde se cruzan las dos bandas, sin salirse de la banda verde. Un punto naranja de prueba, en el lugar 2 más épsilon, muestra su altura. Bajo el dibujo se desarrolla la cuenta, paso a paso.',
+    world:{x0:0, x1:100, y0:0, y1:66}, aspect:0.66,
+    aria:'Gráfica de f de x igual a raíz cuadrada de x, una curva creciente, con un círculo abierto (hueco) en el punto de coordenadas 4 y 2. Un deslizador mueve épsilon entre 0,1 y 0,6. La banda verde horizontal va de la altura 2 menos épsilon a 2 más épsilon. Dos puntos burdeos marcan dónde la curva corta los bordes de esa banda, con una punteada de cada uno al eje x y una cota que mide su distancia al lugar 4: el de abajo está más cerca del lugar 4 que el de arriba. La banda azul vertical va del lugar 4 menos delta al lugar 4 más delta, y delta es la menor de las dos distancias, la de la izquierda. El trozo de la curva que está sobre la banda azul se dibuja en naranjo: queda entero dentro de la banda verde y a la derecha no alcanza a tocar el borde de arriba. Un punto naranja de prueba, en el lugar 4 más épsilon, muestra su altura. Bajo el dibujo se desarrolla la cuenta, paso a paso.',
     labels:PZ,
-    sliders:[{id:'eps', tex:'\\varepsilon', min:0.1, max:0.7, step:0.05, value:0.5}],
-    legend:'<span><i class="sw tan"></i> gráfica de \\(f\\)</span><span><i class="sw alt"></i> tolerancia \\(\\varepsilon\\)</span><span><i class="sw sec"></i> distancia \\(\\delta=2\\,\\varepsilon\\)</span><span><i class="sw rise"></i> trozo de gráfica sobre la banda azul y punto de prueba</span>',
+    sliders:[{id:'eps', tex:'\\varepsilon', min:0.1, max:0.6, step:0.05, value:0.4}],
+    legend:'<span><i class="sw tan"></i> gráfica de \\(f\\) y sus cortes con los bordes de la banda verde</span><span><i class="sw alt"></i> tolerancia \\(\\varepsilon\\)</span><span><i class="sw sec"></i> distancia \\(\\delta\\): la menor</span><span><i class="sw rise"></i> trozo de curva sobre la banda azul y punto de prueba</span>',
     anim:{run:30000, hold:3000, still:1, apply:function(p, v){ v.q = p;
-      v.eps = p < 0.12 ? 0.5 : (p < 0.3 ? 0.5 + 0.2*dtSuave((p - 0.12)/0.18) : (p < 0.42 ? 0.7 : (p < 0.82 ? 0.7 - 0.6*dtSuave((p - 0.42)/0.4) : 0.1))); }},
+      v.eps = p < 0.12 ? 0.4 : (p < 0.3 ? 0.4 + 0.2*dtSuave((p - 0.12)/0.18) : (p < 0.42 ? 0.6 : (p < 0.82 ? 0.6 - 0.5*dtSuave((p - 0.42)/0.4) : 0.1))); }},
     onInput:function(v){ v.q = null; },
     draw:function(S, v){
-      var C = S.C, c = S.ctx, X = S.X, Y = S.Y, T = dtEtq(S, PZ), I = peI(v), mu = C.muted || '#6b6b6b', dy = 21/(X(1) - X(0)), w,
-        e = I/100, d = 2*e, xt = A + e, n = lmT;
-      dtQue(S, 'al mover épsilon cambian las', 'dos bandas y la cuenta; delta es su doble.');
-      /* bandas */
-      peRect(S, M, 0, L - e, 4, L + e, C.alt, 0.14); lmSeg(S, M, 0, L - e, 4, L - e, C.alt, 1, [4, 3]); lmSeg(S, M, 0, L + e, 4, L + e, C.alt, 1, [4, 3]);
-      peRect(S, M, A - d, 0, A + d, 4, C.sec, 0.12); lmSeg(S, M, A - d, 0, A - d, 4, C.sec, 1, [4, 3]); lmSeg(S, M, A + d, 0, A + d, 4, C.sec, 1, [4, 3]);
-      /* marco, marcas y números (los enteros que quedarían encima de un número de banda no se escriben) */
-      c.setLineDash([]); c.strokeStyle = mu; c.lineWidth = 1; c.strokeRect(X(M.gx(0)), Y(M.gy(4)), X(M.gx(4)) - X(M.gx(0)), Y(M.gy(0)) - Y(M.gy(4)));
-      [0, 1, 2, 3, 4].forEach(function(x){ peMarca(S, M, x, 0, x === 2 || (Math.abs(x - (A - d)) > 0.3 && Math.abs(x - (A + d)) > 0.3) ? '' + x : '', x === 2 ? C.ink : mu); });
-      [1, 3, 4].forEach(function(y){ peMarca(S, M, 0, y, Math.abs(y - (L - e)) > 0.2 && Math.abs(y - (L + e)) > 0.2 ? '' + y : '', mu, 1); });
-      /* números de los bordes de las bandas: junto a su marca; si las bandas son muy angostas, se separan lo justo para no encimarse */
-      peMarca(S, M, 0, L - e, '', C.alt, 1); peMarca(S, M, 0, L + e, '', C.alt, 1); peMarca(S, M, A - d, 0, '', C.sec); peMarca(S, M, A + d, 0, '', C.sec);
-      c.font = '600 10.5px "Source Sans 3", system-ui, sans-serif'; c.textBaseline = 'middle'; c.fillStyle = C.alt; c.textAlign = 'right';
-      c.fillText(n((200 + I)/100, 2), X(M.gx(0)) - 7, Math.min(Y(M.gy(L + e)), Y(M.gy(L)) - 7)); c.fillText(n((200 - I)/100, 2), X(M.gx(0)) - 7, Math.max(Y(M.gy(L - e)), Y(M.gy(L)) + 7));
-      c.fillStyle = C.sec; w = Y(M.gy(0)) + 11;
-      if (X(M.gx(A + d)) - X(M.gx(A)) < 26){ c.textAlign = 'right'; c.fillText(n((200 - 2*I)/100, 2), X(M.gx(A)) - 7, w); c.textAlign = 'left'; c.fillText(n((200 + 2*I)/100, 2), X(M.gx(A)) + 7, w); }
-      else { c.textAlign = 'center'; c.fillText(n((200 - 2*I)/100, 2), X(M.gx(A - d)), w); c.fillText(n((200 + 2*I)/100, 2), X(M.gx(A + d)), w); }
-      lmEtq(T, M, 'EX', 4, 0, 0, 7, 0); lmEtq(T, M, 'EY', 0, 4, -100, -7, 16);
-      /* gráfica, punteadas del círculo abierto, y el trozo naranjo que queda sobre la banda azul */
-      lmCurva(S, M, f, 0, 4, C.tan, 2); lmSeg(S, M, A, L, A, 0, mu, 1); lmSeg(S, M, A, L, 0, L, mu, 1);
-      lmCurva(S, M, f, A - d, A + d, C.rise, 3.2);
-      /* lugares permitidos sobre el eje x, cotas de ε y de δ */
-      c.strokeStyle = C.sec; c.lineWidth = 3.2; c.setLineDash([]); c.beginPath(); c.moveTo(X(M.gx(A - d)), Y(M.gy(0)) - 2); c.lineTo(X(M.gx(A + d)), Y(M.gy(0)) - 2); c.stroke();
-      peHueco(S, M, A - d, 0, 0, -2, C.sec); peHueco(S, M, A + d, 0, 0, -2, C.sec); peHueco(S, M, A, 0, 0, -2, C.sec);
-      peCota(S, M, 3.9, L, 3.9, L + e, C.alt); peCota(S, M, A, 0.3, A + d, 0.3, C.sec);
-      /* punto de prueba: lugar 2 + ε, altura 2 + ε/2 */
-      lmSeg(S, M, xt, 0, xt, f(xt), C.rise, 1.2, [2, 3]); lmSeg(S, M, xt, f(xt), 0, f(xt), C.rise, 1.2, [2, 3]); pePto(S, M, xt, 0, 0, -2, C.rise, 3); pePto(S, M, 0, f(xt), 2, 0, C.rise, 3);
-      /* esquinas del rectángulo (la gráfica no las toca: círculos abiertos), el punto de prueba y el círculo abierto de (2, 2) */
-      lmPunto(S, M, A - d, L - e, C.rise, true, 2.8); lmPunto(S, M, A + d, L + e, C.rise, true, 2.8); lmPunto(S, M, xt, f(xt), C.rise, false, 3.2); lmPunto(S, M, A, L, C.tan, true, 3.6);
+      var C = S.C, c = S.ctx, X = S.X, Y = S.Y, T = dtEtq(S, PZ), I = peI(v), K = peC(I), mu = C.muted || '#6b6b6b', n = lmT, G = peG(S, 3.1), M = G.M, fs = G.fs, hm = fs*0.5 + 2, up = fs*0.5 + 7, sep = fs + 2, w, b,
+        e = I/100, lo = L - e, hi = L + e, xl = K.xl/10000, xr = K.xr/10000, d = K.dl/10000, xd = K.xd/10000, xt = A + e, yt = f(xt), yd = f(xd), ang = G.w < 500, bn = 0; /* ang: lienzo angosto (teléfono): L ± ε van en el margen izquierdo, a la izquierda de sus números; nada se oculta */
+      /* bandas: alturas entre L − ε y L + ε (verde) y lugares entre a − δ y a + δ (azul) */
+      peRect(S, M, 0, lo, 7, hi, C.alt, 0.14); lmSeg(S, M, 0, lo, 7, lo, C.alt, 1.6, [6, 4]); lmSeg(S, M, 0, hi, 7, hi, C.alt, 1.6, [6, 4]);
+      peRect(S, M, xl, 0, xd, M.y1, C.sec, 0.12); lmSeg(S, M, xl, 0, xl, M.y1, C.sec, 1.6, [6, 4]); lmSeg(S, M, xd, 0, xd, M.y1, C.sec, 1.6, [6, 4]);
+      /* marco, marcas y números (en el eje x solo se numeran 0, 1 y 4: entre ellos van los bordes de la banda azul; los números de las bandas angostas se separan lo justo para no encimarse) */
+      peMarco(S, G, T);
+      [0, 1, 2, 3, 4, 5, 6, 7].forEach(function(x){ peMk(S, M, x, 0, x === 4 ? C.ink : mu); }); [1, 2, 3].forEach(function(y){ peMk(S, M, 0, y, y === 2 ? C.ink : mu, 1); });
+      peNX(S, G, '0', 0, mu); peNX(S, G, '1', 1, mu); peNX(S, G, '4', 4, C.ink); peNY(S, G, '1', 1, mu); peNY(S, G, '3', 3, mu);
+      peMk(S, M, 0, lo, C.alt, 1); peMk(S, M, 0, hi, C.alt, 1); peMk(S, M, xl, 0, C.sec); peMk(S, M, xd, 0, C.sec); peMk(S, M, xr, 0, C.tan);
+      b = Math.max(0, sep - (Y(M.gy(L)) - Y(M.gy(hi)))); bn = b; peNY(S, G, n(hi, 2), hi, C.alt, -b); peNY(S, G, n(lo, 2), lo, C.alt, b);
+      w = fs*1.9; /* ancho aproximado de medio número de 4 decimales */
+      if (X(M.gx(xd)) - X(M.gx(A)) < w + 12){ peNX(S, G, n(xl, 4), A, C.sec, 'right', -13); peNX(S, G, n(xd, 4), A, C.sec, 'left', 13); } else { peNX(S, G, n(xl, 4), xl, C.sec); peNX(S, G, n(xd, 4), xd, C.sec); }
+      /* curva, punteadas del círculo abierto, el corte de arriba con su punteada al eje x y su número (dentro del marco, junto al eje), y el trozo naranjo sobre la banda azul */
+      lmCurva(S, M, f, 0, 7, C.tan, 3); lmSeg(S, M, A, L, A, 0, mu, 1.3, [4, 4]); lmSeg(S, M, A, L, 0, L, mu, 1.3, [4, 4]);
+      lmSeg(S, M, xr, hi, xr, 0, C.tan, 1.5, [3, 4]);
+      lmCurva(S, M, f, xl, xd, C.rise, 4.4);
+      /* lugares permitidos sobre el eje x; cota de ε; cotas de las dos distancias a 4 (la de la izquierda es δ) */
+      c.strokeStyle = C.sec; c.lineWidth = 4; c.setLineDash([]); c.beginPath(); c.moveTo(X(M.gx(xl)), Y(M.gy(0)) - 2); c.lineTo(X(M.gx(xd)), Y(M.gy(0)) - 2); c.stroke();
+      peHueco(S, M, xl, 0, 0, -2, C.sec, 4); peHueco(S, M, xd, 0, 0, -2, C.sec, 4); peHueco(S, M, A, 0, 0, -2, C.sec, 4);
+      peCt(S, M, 1, L, 1, hi, C.alt); peCt(S, M, xl, 0.62, A, 0.62, C.sec); peCt(S, M, A, 0.62, xr, 0.62, C.tan);
+      /* punto de prueba: lugar 4 + ε */
+      lmSeg(S, M, xt, 0, xt, yt, C.rise, 1.5, [3, 4]); lmSeg(S, M, xt, yt, 0, yt, C.rise, 1.5, [3, 4]); pePto(S, M, xt, 0, 0, -2, C.rise, 4); pePto(S, M, 0, yt, 2, 0, C.rise, 4);
+      /* números del corte de arriba (junto al eje x, dentro del marco: a la derecha de su punteada, o a la izquierda si no cabe) y de su distancia a 4 */
+      c.font = '600 ' + fs + 'px "Source Sans 3", system-ui, sans-serif'; if (X(M.gx(xr)) + 7 + c.measureText(n(xr, 4)).width > X(M.gx(M.x1)) - 4) peT(S, n(xr, 4), X(M.gx(xr)) - 7, Y(M.gy(0)) - fs*0.5 - 9, C.tan, 'right', fs, null, 1); else peT(S, n(xr, 4), X(M.gx(xr)) + 7, Y(M.gy(0)) - fs*0.5 - 9, C.tan, 'left', fs, null, 1);
+      peT(S, n(K.dr/10000, 4), X(M.gx(A)) + 8, Y(M.gy(0.62)) - up, C.tan, 'left', fs, null, 1);
+      /* cortes (burdeo), extremos del trozo naranjo (no entran: anillo a la izquierda, círculo abierto a la derecha), punto de prueba y círculo abierto de (4, 2) */
+      pePto(S, M, xr, hi, 0, 0, C.tan, 4); pePto(S, M, xl, lo, 0, 0, C.tan, 4); c.setLineDash([]); c.strokeStyle = C.rise; c.lineWidth = 1.8; c.beginPath(); c.arc(X(M.gx(xl)), Y(M.gy(lo)), 7.5, 0, 6.2832); c.stroke();
+      lmPunto(S, M, xd, yd, C.rise, true, 4); lmPunto(S, M, xt, yt, C.rise, false, 4.5); lmPunto(S, M, A, L, C.tan, true, 5.5);
       /* rótulos */
-      lmEtq(T, M, 'CF', 3.95, 3.38, -100); lmEtq(T, M, 'LA', A, 0, -50, 0, 26); peEtq(S, T, M, 'LL', 0, L, 0, 6, 0);
-      lmEtq(T, M, 'TU', 0.75, L + e, 0, 0, -10); peEtq(S, T, M, 'TD', 3.97, L - e, -100, 0, 11);
-      T.L('AI', M.gx(A - d), M.gy(0), -100, 2, 45); T.L('AD', M.gx(A + d), M.gy(0), 0, -2, 45);
-      peEtq(S, T, M, 'TE' + I, 3.84, L + e/2, -100);
-      if (d >= 0.9) peEtq(S, T, M, 'TG' + I, A + d/2, 0.3, -50, 0, -11); else peEtq(S, T, M, 'TG' + I, A + d, 0.3, 0, 7, 0);
-      lmTxt(S, 'Épsilon ' + n(I/100, 2) + ': alturas entre ' + n((200 - I)/100, 2) + ' y ' + n((200 + I)/100, 2) + '.', -1.2, -0.8, C.alt);
-      lmTxt(S, 'Delta ' + n(2*I/100, 2) + ': lugares entre ' + n((200 - 2*I)/100, 2) + ' y ' + n((200 + 2*I)/100, 2) + ', salvo 2.', -1.2, -0.8 - dy, C.sec);
-      lmTxt(S, 'punto de prueba, sobre la gráfica:', -1.2, -0.8 - 2*dy, C.rise); c.font = '600 12.5px "Source Sans 3", system-ui, sans-serif'; w = c.measureText('punto de prueba, sobre la gráfica:').width; T.L('PV' + I, -1.2, -0.8 - 2*dy, 0, w + 6, 0);
+      lmEtq(T, M, 'CF', ang ? 6.9 : 6.95, ang ? 2.88 : 2.96, -100); lmEtq(T, M, 'LL', 0, L, -100, -14, 0); /* v008: «L = 2» a 14 px del eje: a 6 px o más del punto naranjo del eje y */
+      if (ang){ peIzq(S, T, G, 'TU', n(hi, 2), hi, -bn); peIzq(S, T, G, 'TD', n(lo, 2), lo, bn); } else { lmEtq(T, M, 'TU', hi > 2.45 ? 0.75 : 0.04, hi, 0, 0, -up); lmEtq(T, M, 'TD', 0.04, lo, 0, 0, Y(M.gy(lo)) - Y(M.gy(L)) >= fs + 12 ? -up + 1 : up - 2); } /* «L − ε»: dentro de la banda si cabe; si la banda es angosta, bajo su borde (ahí la curva queda lejos) */
+      b = fs*1.5 + 14; T.L('LA', M.gx(A), M.gy(0), -50, 0, b); w = S.labW('LA')/2 + 10;
+      { T.L('AI', M.gx(xl), M.gy(0), -100, Math.min(S.labW('AI')/2, X(M.gx(A)) - w - X(M.gx(xl))), b); T.L('AD', M.gx(xd), M.gy(0), 0, Math.max(-S.labW('AD')/2, X(M.gx(A)) + w - X(M.gx(xd))), b); }
+      if (ang && Y(M.gy(lo)) - Y(M.gy(hi)) < 2*hm + 8){ lmSegP(S, X(M.gx(1)), Y(M.gy(hi)) - 1, X(M.gx(1)), Y(M.gy(hi)) - 4, C.alt); peEtq(S, T, M, 'TE' + I, 1, hi, -50, 0, -hm - 6, hm); } else peEtq(S, T, M, 'TE' + I, 1, L + e/2, 0, 9, 0, hm); /* banda fina en teléfono: ε sobre la banda, sobre su cota */
+      peEtq(S, T, M, 'TG' + I, A, 0.62, -100, -8, -up, hm - 1);
+      peEtq(S, T, M, 'PV' + I, xt, L, 0, Math.min(10, X(M.gx(M.x1)) - 5 - S.labW('PV' + I) - X(M.gx(xt))), ang ? Math.max(up + 2, Y(M.gy(lo)) - Y(M.gy(L)) + hm + 4) : up + 2, hm); /* en teléfono, bajo la banda verde si es fina */ /* si no cabe a la derecha del punto, se corre lo justo hacia la izquierda */
       T.fin();
     },
-    caption:function(v){ var I = peI(v), n = lmT; return 'Con épsilon ' + n(I/100, 2) + ', delta es ' + n(2*I/100, 2) + ': todo lugar entre ' + n((200 - 2*I)/100, 2) + ' y ' + n((200 + 2*I)/100, 2) + ', salvo 2, tiene su altura entre ' + n((200 - I)/100, 2) + ' y ' + n((200 + I)/100, 2) + '.'; },
-    readout:function(v){ var I = peI(v), n = lmN, E = n(I/100, 2), D = n(2*I/100, 2), XT = n((200 + I)/100, 2), H = n((1000 + 5*I)/1000, 3), FT = n((2000 + 5*I)/1000, 3), DF = n(5*I/1000, 3);
+    caption:function(v){ var I = peI(v), K = peC(I), n = lmT; return 'Con épsilon ' + n(I/100, 2) + ', las distancias son ' + n(K.dl/10000, 4) + ' a la izquierda y ' + n(K.dr/10000, 4) + ' a la derecha; delta es la menor, ' + n(K.dl/10000, 4) + ': todo lugar entre ' + n(K.xl/10000, 4) + ' y ' + n(K.xd/10000, 4) + ', salvo 4, tiene su altura entre ' + n((200 - I)/100, 2) + ' y ' + n((200 + I)/100, 2) + '.'; },
+    readout:function(v){ var I = peI(v), K = peC(I), n = lmN, E = n(I/100, 2), LO = n((200 - I)/100, 2), HI = n((200 + I)/100, 2), XL = n(K.xl/10000, 4), XR = n(K.xr/10000, 4), DL = n(K.dl/10000, 4), DR = n(K.dr/10000, 4), XD = n(K.xd/10000, 4), XT = n((400 + I)/100, 2), HT = n(K.r/100, 2);
       return dtPasos([
-        '\\text{datos: }f(x)=\\tfrac{x}{2}+1\\text{ si }x\\ne 2' + Q + 'a=2;\\ \\ L=2' + Q + '\\text{tolerancia elegida: }\\varepsilon=' + E,
-        '\\text{banda verde, alturas entre}' + Q + 'L-\\varepsilon=2-' + E + '=' + n((200 - I)/100, 2) + Q + 'L+\\varepsilon=2+' + E + '=' + n((200 + I)/100, 2),
-        '\\text{distancia que responde: }\\delta=2\\,\\varepsilon' + Q + '\\delta=2\\cdot ' + E + '=' + D + Q + '\\text{banda azul, lugares entre}' + Q + 'a-\\delta=2-' + D + '=' + n((200 - 2*I)/100, 2) + Q + 'a+\\delta=2+' + D + '=' + n((200 + 2*I)/100, 2),
-        '\\text{prueba con el lugar }' + XT + '\\text{ (no es }2\\text{):}' + Q + '|' + XT + '-2|=' + E + '\\text{, menor que }' + D + Q + 'f(' + XT + ')=\\tfrac{' + XT + '}{2}+1=' + H + '+1=' + FT + Q + '|' + FT + '-2|=' + DF + '\\text{, menor que }' + E,
-        '\\text{por qué sirve con todos los lugares:}' + Q + '|f(x)-2|=\\tfrac{|x-2|}{2}' + Q + '\\text{si }0\\lt |x-2|\\lt ' + D + ':' + Q + '\\tfrac{|x-2|}{2}\\lt \\tfrac{' + D + '}{2}=' + E + Q + '\\text{el trozo naranjo de la gráfica queda}' + Q + '\\text{entero dentro de la banda verde}']); }
+        '\\text{datos: }f(x)=\\sqrt{x}\\text{ si }x\\ge 0\\text{ y }x\\ne 4' + Q + 'a=4;\\ \\ L=2' + Q + '\\text{tolerancia elegida: }\\varepsilon=' + E,
+        '\\text{banda verde, alturas entre}' + Q + 'L-\\varepsilon=2-' + E + '=' + LO + Q + 'L+\\varepsilon=2+' + E + '=' + HI,
+        '\\text{lugares donde la curva corta cada borde:}' + Q + '\\text{abajo: }' + LO + '^{2}=' + LO + '\\cdot ' + LO + '=' + XL + Q + '\\text{arriba: }' + HI + '^{2}=' + HI + '\\cdot ' + HI + '=' + XR,
+        '\\text{distancias de esos lugares al lugar }4:' + Q + '\\text{a la izquierda: }4-' + XL + '=' + DL + Q + '\\text{a la derecha: }' + XR + '-4=' + DR + Q + DL + '\\text{ es menor que }' + DR,
+        '\\text{se elige la menor: }\\delta=' + DL + Q + '\\text{banda azul, lugares entre}' + Q + 'a-\\delta=4-' + DL + '=' + XL + Q + 'a+\\delta=4+' + DL + '=' + XD + Q + XD + '\\text{ es menor que }' + XR + '\\text{:}' + Q + '\\text{a la derecha la curva no llega al borde}',
+        '\\text{prueba con el lugar }' + XT + '\\text{ (no es }4\\text{):}' + Q + '|' + XT + '-4|=' + E + '\\text{, menor que }' + DL + Q + '\\text{altura: }\\sqrt{' + XT + '}' + (K.ex ? '=' : '\\approx ') + HT + Q + '\\text{como }' + XL + '\\lt ' + XT + '\\lt ' + XR + '\\text{,}' + Q + '\\text{y la raíz es creciente (avisado):}' + Q + LO + '\\lt \\sqrt{' + XT + '}\\lt ' + HI]); }
   };
 })());
 OA.boot();

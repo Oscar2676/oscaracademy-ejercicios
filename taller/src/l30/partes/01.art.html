@@ -3,6 +3,17 @@
 <!--id:prop-lim-->
 <!--tab:H01 Propiedades de límites-->
 <article class="sheet" id="prop-lim" data-hoja="L30 H01">
+<style>
+#prop-lim .stage[data-scene^="prop-eps"]{margin-left:-15px;margin-right:-15px;padding:0 0 10px;gap:10px}
+#prop-lim .stage[data-scene^="prop-eps"] .plot{max-width:none}
+#prop-lim .stage[data-scene^="prop-eps"] .lab{font-size:.94rem}
+#prop-lim .stage[data-scene^="prop-eps"]>:not(.plot){margin-left:12px;margin-right:12px}
+#prop-lim .stage[data-scene="prop-eps-vivo"] .controls{order:1}
+#prop-lim .stage[data-scene="prop-eps-vivo"] .caption{order:2}
+#prop-lim .stage[data-scene="prop-eps-vivo"] .readout{order:3}
+#prop-lim .stage[data-scene="prop-eps-vivo"] .legend{order:4}
+@media (max-width:599px){#prop-lim .stage[data-scene^="prop-eps"] .lab{font-size:.82rem}}
+</style>
 <header>
   <section>
     <ol class="route" aria-label="Ruta de selección en oscaracademy.org">
@@ -12,13 +23,68 @@
       <li><b>Propiedades de límites</b></li>
     </ol>
     <h1>Propiedades de límites</h1>
-    <p class="lede">Una <b>función</b> \(f\) es una regla que a cada número \(x\) le asigna un solo número, \(f(x)\), que se lee «\(f\) de \(x\)». El <b>límite</b> de \(f\) en un número \(a\) es el número \(L\) al que se acercan los valores \(f(x)\) cuando \(x\) se acerca a \(a\) por sus dos lados, sin llegar a \(a\). Se escribe \(\displaystyle\lim_{x\to a}f(x)=L\) y se lee «el límite de \(f\) de \(x\), cuando \(x\) tiende a \(a\), es \(L\)». «lím» abrevia «límite»; la flecha \(\to\) se lee «tiende a» y quiere decir «se acerca a». En esta hoja, un valor de \(x\) se llama <b>lugar</b> (se marca en el eje \(x\)) y un valor de \(f(x)\) se llama <b>altura</b> (se marca en el eje \(y\)). «Se acercan» es todavía una idea: los recuadros que siguen la vuelven exacta, con su fórmula, un ejemplo con números y dos animaciones. Con esa definición la hoja responde una pregunta: si ya se conocen el límite de \(f\) y el de \(g\) en \(a\), ¿cuánto vale el límite de su suma, de su resta, de su producto o de su cociente?</p>
+    <p class="lede">Una <b>función</b> \(f\) es una regla que a cada número \(x\) le asigna un solo número, \(f(x)\). El <b>límite</b> de \(f\) en un número \(a\) es el número \(L\) al que se acercan los valores \(f(x)\) cuando \(x\) se acerca a \(a\) por sus dos lados, sin llegar a \(a\): \(\displaystyle\lim_{x\to a}f(x)=L\). Esta hoja responde una pregunta: si ya se conocen el límite de \(f\) y el de \(g\) en \(a\), ¿cuánto vale el límite de su suma, de su resta, de su producto o de su cociente?</p>
+    <div class="props">
+    <h3>Cómo se lee y dos palabras de esta hoja</h3>
+    <ol class="steps">
+      <li>\(f(x)\) se lee «\(f\) de \(x\)».</li>
+      <li>\(\displaystyle\lim_{x\to a}f(x)=L\) se lee «el límite de \(f\) de \(x\), cuando \(x\) tiende a \(a\), es \(L\)». «lím» abrevia «límite»; la flecha \(\to\) se lee «tiende a» y quiere decir «se acerca a».</li>
+      <li>Un valor de \(x\) se llama aquí <b>lugar</b>: se marca en el eje \(x\).</li>
+      <li>Un valor de \(f(x)\) se llama aquí <b>altura</b>: se marca en el eje \(y\). Es la altura de la gráfica sobre ese lugar.</li>
+      <li>«Se acercan» es todavía una idea. Los recuadros que siguen la vuelven exacta, con su fórmula, ejemplos con números y dos animaciones.</li>
+    </ol>
+    </div>
     <div class="props">
     <h3>La definición exacta de límite</h3>
-    <p><b>En palabras.</b> Decir que el límite de \(f\) en \(a\) es \(L\) es aceptar un desafío. Alguien elige una <b>tolerancia</b>: un número positivo, tan chico como quiera, que dice a qué distancia de \(L\) se aceptan los valores \(f(x)\). Hay que responder con una <b>distancia</b> alrededor de \(a\), también positiva: todos los \(x\) que estén a menos de esa distancia de \(a\), y que no sean \(a\), deben tener su \(f(x)\) dentro de la tolerancia. Si <b>cada</b> tolerancia tiene una distancia que le responde, el límite es \(L\).</p>
+    <p><b>La idea.</b> «\(f(x)\) tiende a \(L\) cuando \(x\) tiende a \(a\)» quiere decir: los valores \(f(x)\) quedan tan cerca de \(L\) como se quiera, con solo tomar \(x\) suficientemente cerca de \(a\), sin que \(x\) sea \(a\).</p>
+    <p><b>«Cerca» se mide con distancias.</b> La distancia entre dos números es el valor absoluto de su resta: \(|u-v|\) es la distancia entre \(u\) y \(v\).</p>
+    <ol class="steps">
+      <li>«\(f(x)\) cerca de \(L\)» se escribe \(|f(x)-L|\lt \varepsilon\): la distancia entre la altura \(f(x)\) y \(L\) es menor que \(\varepsilon\). El número positivo \(\varepsilon\) es la <b>tolerancia</b>: dice cuán cerca de \(L\) se quieren las alturas.</li>
+      <li>«\(x\) cerca de \(a\), sin ser \(a\)» se escribe \(0\lt |x-a|\lt \delta\): la distancia entre el lugar \(x\) y \(a\) es menor que \(\delta\), y no es \(0\). El número positivo \(\delta\) es la <b>distancia</b>: dice cuán cerca de \(a\) basta tomar los lugares.</li>
+    </ol>
     <p><b>La fórmula.</b> La tolerancia se llama \(\varepsilon\) y la distancia, \(\delta\). Se supone que \(f\) está definida en todos los \(x\) cercanos a \(a\), a los dos lados, salvo quizá en \(a\) mismo.
     \[\begin{aligned}&\lim_{x\to a}f(x)=L\quad\text{significa:}\\ &\text{para todo }\varepsilon\gt 0\\ &\text{existe }\delta\gt 0\text{ tal que,}\\ &\text{si }0\lt |x-a|\lt \delta\text{,}\\ &\text{entonces }|f(x)-L|\lt \varepsilon\end{aligned}\]
     En una línea: \(\lim_{x\to a}f(x)=L\) cuando para todo \(\varepsilon\gt 0\) existe \(\delta\gt 0\) tal que, si \(0\lt |x-a|\lt \delta\), entonces \(|f(x)-L|\lt \varepsilon\). Se lee: «para todo épsilon mayor que cero existe un delta mayor que cero tal que, si la distancia de \(x\) a \(a\) es mayor que cero y menor que delta, entonces la distancia de \(f\) de \(x\) a \(L\) es menor que épsilon».</p>
+    <p><b>En el gráfico.</b> Una <b>banda</b> es una franja de color entre dos rectas paralelas.</p>
+    <ol class="steps">
+      <li>\(\varepsilon\) se ve en el eje \(y\): la banda de alturas llega \(\varepsilon\) hacia arriba y \(\varepsilon\) hacia abajo de \(L\). Va de \(L-\varepsilon\) a \(L+\varepsilon\).</li>
+      <li>\(\delta\) se ve en el eje \(x\): la banda de lugares llega \(\delta\) a cada lado de \(a\). Va de \(a-\delta\) a \(a+\delta\).</li>
+      <li>La definición dice: para cada banda de alturas, por angosta que sea, hay una banda de lugares tal que el trozo de gráfica que está sobre ella, sin contar el lugar \(a\), queda entero dentro de la banda de alturas.</li>
+    </ol>
+    <p><b>La definición, en un dibujo con una curva.</b> La función del dibujo es \(f(x)=\sqrt{x}\), con \(x\ge 0\) y \(x\ne 4\) (\(\ge\) se lee «mayor o igual que» y \(\ne\), «distinto de»). \(\sqrt{x}\) se lee «raíz cuadrada de \(x\)»: es el número que no es negativo y que multiplicado por sí mismo da \(x\). El lugar es \(a=4\) y el candidato a límite es \(L=2\), porque \(2\cdot 2=4\). Su gráfica es una curva, no una recta. Primero se toma una tolerancia, \(\varepsilon=0{,}5\), y se busca una distancia \(\delta\) que sirva; después se repite con una tolerancia más chica, \(\varepsilon=0{,}2\).</p>
+    <p><b>Palabras del dibujo.</b> Una <b>cota</b> es un trazo fino con un tope en cada extremo, que mide una longitud. Un <b>círculo abierto (hueco)</b> es un círculo dibujado solo con su contorno: marca un punto o un lugar que no participa. En este dibujo los dos ejes no tienen la misma escala: el eje \(y\) va ampliado, para que la banda de alturas se vea bien.</p>
+    <p><b>La cuenta, paso a paso.</b></p>
+    <ol class="steps">
+      <li>Bordes de la banda de alturas: \(L-\varepsilon=2-0{,}5=1{,}5\) y \(L+\varepsilon=2+0{,}5=2{,}5\). Se quiere \(1{,}5\lt \sqrt{x}\lt 2{,}5\).</li>
+      <li>La curva tiene la altura \(1{,}5\) en el lugar \(1{,}5^{2}=1{,}5\cdot 1{,}5=2{,}25\), porque la raíz cuadrada de \(2{,}25\) es \(1{,}5\). Tiene la altura \(2{,}5\) en el lugar \(2{,}5^{2}=2{,}5\cdot 2{,}5=6{,}25\).</li>
+      <li>La raíz cuadrada es <b>creciente</b>: a un lugar mayor le toca una altura mayor (se usa sin demostrar). Por eso los lugares que están entre \(2{,}25\) y \(6{,}25\) tienen su altura entre \(1{,}5\) y \(2{,}5\).</li>
+      <li>Distancias de esos dos lugares al lugar \(4\). A la izquierda: \(4-2{,}25=1{,}75\). A la derecha: \(6{,}25-4=2{,}25\). No son iguales, porque la curva no es recta.</li>
+      <li>\(\delta\) no puede pasar de ninguna de las dos distancias: se elige la <b>menor</b>, \(\delta=1{,}75\). Los lugares permitidos van de \(a-\delta=4-1{,}75=2{,}25\) a \(a+\delta=4+1{,}75=5{,}75\), sin el \(2{,}25\), el \(4\) ni el \(5{,}75\).</li>
+      <li>Comprobación. Si \(0\lt |x-4|\lt 1{,}75\), entonces \(2{,}25\lt x\lt 5{,}75\) y \(x\ne 4\). A la izquierda, las alturas parten justo sobre \(1{,}5\). A la derecha llegan casi hasta \(\sqrt{5{,}75}\approx 2{,}40\) (el signo «≈» se lee «aproximadamente igual a»: el valor está redondeado a 2 decimales; \(2{,}40\cdot 2{,}40=5{,}76\)), que es menor que \(2{,}5\) porque \(5{,}75\) es menor que \(6{,}25\). Entonces \(1{,}5\lt \sqrt{x}\lt 2{,}5\), es decir, \(|f(x)-2|\lt 0{,}5\).</li>
+      <li>Por qué no sirve la mayor. Con la distancia \(2{,}25\) entraría el lugar \(2\), porque \(|2-4|=|-2|=2\), menor que \(2{,}25\). Pero \(\sqrt{2}\approx 1{,}41\), que queda bajo \(1{,}5\): fuera de la banda de alturas.</li>
+      <li>Prueba con un lugar de la banda, \(x=5{,}29\): \(|5{,}29-4|=1{,}29\), menor que \(1{,}75\). Su altura es \(\sqrt{5{,}29}=2{,}3\), porque \(2{,}3\cdot 2{,}3=5{,}29\). Y \(|2{,}3-2|=0{,}3\), menor que \(0{,}5\). Cumple.</li>
+      <li>Una tolerancia más chica, \(\varepsilon=0{,}2\). Bordes: \(2-0{,}2=1{,}8\) y \(2+0{,}2=2{,}2\). El lugar \(5{,}29\) ya no sirve: \(0{,}3\) no es menor que \(0{,}2\). Cortes: \(1{,}8^{2}=1{,}8\cdot 1{,}8=3{,}24\) y \(2{,}2^{2}=2{,}2\cdot 2{,}2=4{,}84\). Distancias a \(4\): \(4-3{,}24=0{,}76\) y \(4{,}84-4=0{,}84\). La menor: \(\delta=0{,}76\). Lugares permitidos: de \(4-0{,}76=3{,}24\) a \(4+0{,}76=4{,}76\); y \(4{,}76\) es menor que \(4{,}84\).</li>
+      <li><b>La enseñanza:</b> cuando la gráfica no es una recta, \(\delta\) lo fija el lado más exigente (aquí, el izquierdo). Por eso, a la derecha, el trozo de curva no alcanza a tocar la altura \(L+\varepsilon\). Esto revisa dos tolerancias: ilustra la definición, no demuestra el límite.</li>
+    </ol>
+    <p><b>Qué muestra la animación:</b> la definición exacta de límite sobre una curva. Pregunta: ¿qué pide la definición? La distancia \(\delta\) la fija el lado más exigente. El lienzo lleva solo el gráfico; la frase de cada paso y la cuenta numerada, que se va acumulando, quedan escritas debajo.</p>
+    <p><b>Cómo leerla:</b></p>
+    <ol class="steps">
+      <li><b>Mira primero la curva burdeo (paso 1):</b> es la gráfica de \(f\). Tiene un círculo abierto (hueco) en el punto \((a,\ L)=(4,\ 2)\). Las punteadas grises bajan hasta \(a\), en el eje \(x\), y van hasta \(L\), en el eje \(y\).</li>
+      <li><b>Paso 2, la tolerancia \(\varepsilon\) (verde):</b> junto al eje \(y\) quedan \(L+\varepsilon\), \(L\) y \(L-\varepsilon\), con sus números \(2{,}5\); \(2\) y \(1{,}5\). La banda horizontal va de \(L-\varepsilon\) a \(L+\varepsilon\). Las dos cotas verdes miden \(\varepsilon\): una va de \(L\) a \(L+\varepsilon\) y la otra, de \(L-\varepsilon\) a \(L\).</li>
+      <li><b>Pasos 3 y 4, los cortes y sus distancias (burdeo):</b> la curva corta el borde de abajo sobre el lugar \(2{,}25\) y el de arriba sobre el lugar \(6{,}25\); una punteada baja de cada corte al eje \(x\), donde queda su número. Las dos cotas burdeos miden las distancias de esos lugares a \(a\): \(1{,}75\) y \(2{,}25\).</li>
+      <li><b>Paso 5, \(\delta\) es la menor (azul y naranjo):</b> bajo el eje \(x\) quedan \(a-\delta\), \(a\) y \(a+\delta\), sobre los números \(2{,}25\); \(4\) y \(5{,}75\). La banda vertical va de \(a-\delta\) a \(a+\delta\), y las dos cotas azules miden \(\delta\). El trozo de curva que está sobre la banda azul se pinta naranjo: queda dentro de la banda verde. A la izquierda parte del corte, marcado con un anillo (ese punto no entra); a la derecha termina en un círculo abierto, más abajo que el borde \(L+\varepsilon\). El punto naranjo \((5{,}29,\ 2{,}3)\) es la prueba: sus punteadas van a los dos ejes.</li>
+      <li><b>Paso 6, \(\varepsilon\) se achica (\(\varepsilon=0{,}2\)):</b> la banda verde nueva va de \(1{,}8\) a \(2{,}2\), y la altura \(2{,}3\) de la prueba queda fuera. Los cortes nuevos están sobre \(3{,}24\) y \(4{,}84\). Sus distancias a \(a\) son \(0{,}76\) (cota azul, rotulada \(\delta=0{,}76\), porque es la menor) y \(0{,}84\) (cota burdeo). La banda azul nueva va de \(3{,}24\) a \(4{,}76\), y el trozo naranjo sobre ella se dibuja más grueso. El corte \(4{,}84\) queda casi encima del borde azul \(4{,}76\): su punteada es de puntos redondos, su número va junto a su marca, a la derecha, y el \(4{,}76\) baja un renglón, unido a su marca por una línea guía azul.</li>
+      <li><b>Paso 7:</b> bajo el dibujo queda la respuesta a la pregunta: cada \(\varepsilon\) tuvo su \(\delta\). Avanza con el deslizador «paso» o con «Reproducir»: nada se borra, y bajo la figura la cuenta numerada guarda lo obtenido en cada paso.</li>
+      <li><b>Lee la cuenta de abajo, línea por línea:</b> los datos y la definición; los bordes de cada banda verde; los cortes, con su cuadrado; las distancias; la menor y los bordes de cada banda azul; la prueba. Conclusión: a \(\varepsilon=0{,}5\) le corresponde \(\delta=1{,}75\) y a \(\varepsilon=0{,}2\), \(\delta=0{,}76\).</li>
+    </ol>
+    <div class="stage" data-scene="prop-eps"></div>
+    <ul class="keys">
+      <li><b>Burdeo:</b> la gráfica de \(f\), la curva \(y=\sqrt{x}\), con su círculo abierto (hueco) en \((4,\ 2)\); los cortes con los bordes de cada banda verde y las cotas de sus distancias a \(a\).</li>
+      <li><b>Verde:</b> la tolerancia \(\varepsilon\): las bandas de alturas entre \(L-\varepsilon\) y \(L+\varepsilon\) (la de \(\varepsilon=0{,}5\) y, dentro, la de \(\varepsilon=0{,}2\)) y sus cotas.</li>
+      <li><b>Azul:</b> la distancia \(\delta\): las bandas de lugares entre \(a-\delta\) y \(a+\delta\), sus cotas y el trazo grueso sobre el eje \(x\), con círculos abiertos en los lugares que no entran.</li>
+      <li><b>Naranjo:</b> el trozo de curva que está sobre cada banda azul, y el lugar de prueba \(5{,}29\) con su punto \((5{,}29,\ 2{,}3)\).</li>
+      <li><b>En una pantalla angosta</b> (teléfono) se omite un solo rótulo, \((a,\ L)=(4,\ 2)\): el círculo abierto (hueco) queda marcado por sus punteadas hacia \(a\) y hacia \(L=2\). \(L+\varepsilon\) y \(L-\varepsilon\) van a la izquierda del eje \(y\), junto a sus números; \(a-\delta\), \(a\) y \(a+\delta\) van en un tercer renglón bajo el eje \(x\); desde el paso 6, el \(4{,}76\) y el \(4{,}84\) bajan un renglón, cada uno unido a su marca por una línea guía.</li>
+    </ul>
     </div>
     <div class="props">
     <h3>Para tener en cuenta: el orden importa</h3>
@@ -41,64 +107,52 @@
     </ol>
     </div>
     <div class="props">
-    <h3>Un ejemplo con números: \(f(x)=\dfrac{x}{2}+1\) en \(a=2\)</h3>
-    <p>La función es \(f(x)=\dfrac{x}{2}+1\), definida solo para \(x\ne 2\) («\(x\) distinto de \(2\)»). Se afirma que \(\lim_{x\to 2}f(x)=2\). Para comprobarlo con la definición hay que mostrar, para cada tolerancia \(\varepsilon\), una distancia \(\delta\) que le responda.</p>
+    <h3>Otro ejemplo con números, ahora con una recta: \(f(x)=\dfrac{x}{2}+1\) en \(a=2\)</h3>
+    <p>La función es \(f(x)=\dfrac{x}{2}+1\), definida solo para \(x\ne 2\) («\(x\) distinto de \(2\)»). Se afirma que \(\lim_{x\to 2}f(x)=2\). Para comprobarlo con la definición hay que mostrar, para cada tolerancia \(\varepsilon\), una distancia \(\delta\) que sirva. Esta función es la que usa el resto de la hoja.</p>
     <ol class="steps">
       <li>Primero se escribe más simple la distancia de \(f(x)\) a \(2\), una operación por línea:
       \[\begin{aligned}|f(x)-2|&=\left|\frac{x}{2}+1-2\right|&&\text{se reemplaza }f(x)\\ &=\left|\frac{x}{2}-1\right|&&\text{porque }1-2=-1\\ &=\left|\frac{x}{2}-\frac{2}{2}\right|&&\text{porque }1=\tfrac{2}{2}\\ &=\left|\frac{x-2}{2}\right|&&\text{resta de fracciones de igual denominador}\\ &=\frac{|x-2|}{2}&&\text{el dos de abajo es positivo}\end{aligned}\]
       La distancia de \(f(x)\) a \(2\) es la mitad de la distancia de \(x\) a \(2\).</li>
-      <li>Alguien elige la tolerancia \(\varepsilon=0{,}5\). Se quiere \(\dfrac{|x-2|}{2}\lt 0{,}5\). Se multiplican los dos lados por \(2\), que es positivo: \(|x-2|\lt 1\), porque \(0{,}5\cdot 2=1\). Responde la distancia \(\delta=1\): si \(0\lt |x-2|\lt 1\), entonces \(|f(x)-2|\lt 0{,}5\). El «\(0\lt\)» va siempre: en \(x=2\) la función no está definida.</li>
+      <li>Se toma la tolerancia \(\varepsilon=0{,}5\). Se quiere \(\dfrac{|x-2|}{2}\lt 0{,}5\). Se multiplican los dos lados por \(2\), que es positivo: \(|x-2|\lt 1\), porque \(0{,}5\cdot 2=1\). Sirve la distancia \(\delta=1\): si \(0\lt |x-2|\lt 1\), entonces \(|f(x)-2|\lt 0{,}5\). El «\(0\lt\)» va siempre, porque lo que pasa en \(a\) no participa del límite; aquí, además, la función no está definida en \(2\).</li>
       <li>Qué dice eso: los lugares permitidos van de \(a-\delta=2-1=1\) a \(a+\delta=2+1=3\), sin el \(1\), el \(2\) ni el \(3\). Las alturas aceptadas van de \(L-\varepsilon=2-0{,}5=1{,}5\) a \(L+\varepsilon=2+0{,}5=2{,}5\), y las alturas \(1{,}5\) y \(2{,}5\) tampoco entran. Los bordes quedan fuera porque las desigualdades son estrictas: dicen «menor que», no «menor o igual que».</li>
       <li>Prueba con el lugar \(x=2{,}8\): \(|2{,}8-2|=0{,}8\), menor que \(1\). Su altura: \(f(2{,}8)=\dfrac{2{,}8}{2}+1=1{,}4+1=2{,}4\). Y \(|2{,}4-2|=0{,}4\), menor que \(0{,}5\). Cumple.</li>
-      <li>Ahora alguien elige una tolerancia más chica, \(\varepsilon=0{,}25\). El lugar \(2{,}8\) ya no sirve: \(0{,}4\) no es menor que \(0{,}25\). Se quiere \(\dfrac{|x-2|}{2}\lt 0{,}25\). Se multiplican los dos lados por \(2\): \(|x-2|\lt 0{,}5\), porque \(0{,}25\cdot 2=0{,}5\). Responde \(\delta=0{,}5\): si \(0\lt |x-2|\lt 0{,}5\), entonces \(|f(x)-2|\lt 0{,}25\). La distancia se achicó.</li>
+      <li>Ahora se toma una tolerancia más chica, \(\varepsilon=0{,}25\). El lugar \(2{,}8\) ya no sirve: \(0{,}4\) no es menor que \(0{,}25\). Se quiere \(\dfrac{|x-2|}{2}\lt 0{,}25\). Se multiplican los dos lados por \(2\): \(|x-2|\lt 0{,}5\), porque \(0{,}25\cdot 2=0{,}5\). Sirve \(\delta=0{,}5\): si \(0\lt |x-2|\lt 0{,}5\), entonces \(|f(x)-2|\lt 0{,}25\). La distancia se achicó.</li>
       <li>Prueba con el lugar \(x=1{,}6\): \(|1{,}6-2|=|-0{,}4|=0{,}4\), menor que \(0{,}5\). Su altura: \(f(1{,}6)=\dfrac{1{,}6}{2}+1=0{,}8+1=1{,}8\). Y \(|1{,}8-2|=|-0{,}2|=0{,}2\), menor que \(0{,}25\). Cumple.</li>
       <li><b>La regularidad:</b> \(\delta\) fue cada vez el doble de \(\varepsilon\) (\(1=2\cdot 0{,}5\) y \(0{,}5=2\cdot 0{,}25\)). Con una tolerancia cualquiera \(\varepsilon\gt 0\) se elige \(\delta=2\,\varepsilon\), que es positivo. Si \(0\lt |x-2|\lt 2\,\varepsilon\):
       \[\begin{aligned}|f(x)-2|&=\frac{|x-2|}{2}&&\text{paso 1}\\ &\lt \frac{2\,\varepsilon}{2}&&\text{porque }0\lt |x-2|\lt 2\,\varepsilon\text{, dividido por dos}\\ &=\varepsilon&&\text{se simplifica el dos}\end{aligned}\]
       Toda tolerancia tiene su distancia. Eso, y nada más, es lo que afirma \(\lim_{x\to 2}f(x)=2\).</li>
-      <li>La distancia que responde no es única: si \(\delta=1\) sirve para \(\varepsilon=0{,}5\), también sirve cualquier distancia positiva más chica, como \(0{,}7\), porque todo \(x\ne 2\) que está a menos de \(0{,}7\) de \(2\) está también a menos de \(1\). La definición pide que exista al menos una.</li>
+      <li>La distancia que sirve no es única: si \(\delta=1\) sirve para \(\varepsilon=0{,}5\), también sirve cualquier distancia positiva más chica, como \(0{,}7\), porque todo \(x\ne 2\) que está a menos de \(0{,}7\) de \(2\) está también a menos de \(1\). La definición pide que exista al menos una.</li>
+      <li><b>Por qué aquí \(\delta\) es el doble de \(\varepsilon\), y en la curva no hay una regla tan simple.</b> Una recta sube al mismo ritmo en todas partes: a la izquierda y a la derecha de \(a\), la misma distancia en lugares da la misma distancia en alturas (aquí, la mitad). Por eso los dos lados piden la misma distancia, \(2\,\varepsilon\), y basta una cuenta. La curva \(y=\sqrt{x}\) de las animaciones sube más rápido a la izquierda de \(4\) que a la derecha: cada lado pide una distancia distinta, hay que calcular las dos y quedarse con la menor.</li>
     </ol>
-    </div>
-    <div class="card">
-    <h3>La definición, en una animación</h3>
-    <p>La función es la del ejemplo: \(f(x)=\dfrac{x}{2}+1\) con \(x\ne 2\), \(a=2\) y \(L=2\). Un <b>lugar</b> es un valor de \(x\), sobre el eje \(x\). La <b>altura</b> de la gráfica en un lugar \(x\) es el valor \(f(x)\), que se lee en el eje \(y\). Una <b>banda</b> es una franja de color entre dos rectas paralelas. Una <b>cota</b> es un trazo fino con un tope en cada extremo, que mide una longitud. Un <b>círculo abierto (hueco)</b> es un círculo dibujado solo con su contorno: marca un punto o un lugar que no participa. Los dos ejes tienen la misma escala.</p>
-    <p><b>Cómo leerla:</b></p>
-    <ol class="steps">
-      <li><b>Mira primero la recta burdeo (paso 1):</b> es la gráfica de \(f\). Tiene un círculo abierto (hueco) en el punto \((2, 2)\), porque \(f\) no está definida en \(2\). Las punteadas grises bajan hasta \(a=2\), en el eje \(x\), y van hasta \(L=2\), en el eje \(y\).</li>
-      <li><b>Paso 2, se elige \(\varepsilon\) (verde):</b> la banda horizontal reúne las alturas aceptadas, entre \(L-\varepsilon=1{,}5\) y \(L+\varepsilon=2{,}5\); los dos números quedan escritos en el eje \(y\). La cota verde vertical, a la derecha, mide \(\varepsilon=0{,}5\): va de la altura \(1{,}5\) a la altura \(2\).</li>
-      <li><b>Paso 3, se busca \(\delta\) (azul):</b> la banda vertical reúne los lugares permitidos, entre \(a-\delta=1\) y \(a+\delta=3\). La cota azul horizontal mide \(\delta=1\): va del lugar \(2\) al lugar \(3\). El trazo azul grueso sobre el eje \(x\) son esos lugares; sus círculos abiertos dicen que \(1\), \(2\) y \(3\) no entran.</li>
-      <li><b>Paso 4, la prueba (naranjo):</b> se toma el lugar \(2{,}8\), dentro de la banda azul. La punteada naranja sube hasta la recta, al punto \((2{,}8,\ 2{,}4)\), y sigue hasta el eje \(y\): llega dentro de la banda verde.</li>
-      <li><b>Pasos 5 y 6, \(\varepsilon\) se achica y \(\delta\) responde:</b> con \(\varepsilon=0{,}25\) la banda verde va de \(1{,}75\) a \(2{,}25\), y la altura \(2{,}4\) queda fuera. La banda azul se angosta: \(\delta=0{,}5\), de \(1{,}5\) a \(2{,}5\). Se prueba el lugar \(1{,}6\): punto \((1{,}6,\ 1{,}8)\). En el paso 6 aparece una tercera pareja de bandas, más fina: \(\varepsilon=0{,}1\), alturas entre \(1{,}9\) y \(2{,}1\) (números en el borde derecho del marco), y \(\delta=0{,}2\), lugares entre \(1{,}8\) y \(2{,}2\) (números en el borde de arriba), cada una con su cota; y la regla \(\delta=2\,\varepsilon\). Arriba, junto a la pregunta, queda la respuesta, después del signo \(\Longrightarrow\), que se lee «entonces». Avanza con el deslizador «paso» o con «Reproducir»: nada se borra, y bajo la figura un registro numerado guarda lo obtenido en cada paso.</li>
-      <li><b>Lee la cuenta de abajo, línea por línea:</b> los datos y la definición; cada borde de banda con su suma o su resta; la distancia de \(f(x)\) a \(2\), simplificada; cada prueba con su cuenta. Conclusión: para todo \(\varepsilon\) existe \(\delta\), y por eso el límite es \(2\).</li>
-    </ol>
-    <div class="stage" data-scene="prop-eps"></div>
-    <ul class="keys">
-      <li><b>Burdeo:</b> la gráfica de \(f\), la recta \(y=\dfrac{x}{2}+1\), con su círculo abierto (hueco) en \((2, 2)\).</li>
-      <li><b>Verde:</b> la tolerancia \(\varepsilon\). Bandas horizontales de alturas, entre \(L-\varepsilon\) y \(L+\varepsilon\), y las cotas que miden \(\varepsilon\).</li>
-      <li><b>Azul:</b> la distancia \(\delta\). Bandas verticales de lugares, entre \(a-\delta\) y \(a+\delta\), las cotas que miden \(\delta\) y el trazo grueso de los lugares permitidos sobre el eje \(x\).</li>
-      <li><b>Naranjo:</b> los lugares de prueba, \(2{,}8\) y \(1{,}6\), sus puntos sobre la gráfica y sus alturas en el eje \(y\).</li>
-      <li><b>Punteadas grises:</b> unen el círculo abierto (hueco) con \(a=2\) y con \(L=2\).</li>
-    </ul>
     </div>
     <div class="card">
     <h3>El número junto con la figura: mueve \(\varepsilon\)</h3>
-    <p>La misma función y el mismo lugar. Ahora la tolerancia \(\varepsilon\) se elige con el deslizador, entre \(0{,}1\) y \(0{,}7\) (de \(0{,}05\) en \(0{,}05\); cuando la animación corre sola pasa por todas las centésimas, y la figura y los números cambian juntos), y la distancia responde sola con la regla del ejemplo, \(\delta=2\,\varepsilon\).</p>
+    <p>La misma curva y el mismo lugar: \(f(x)=\sqrt{x}\) con \(x\ne 4\), \(a=4\) y \(L=2\). Ahora la tolerancia \(\varepsilon\) se mueve con el deslizador, entre \(0{,}1\) y \(0{,}6\) (de \(0{,}05\) en \(0{,}05\); cuando la animación corre sola pasa por todas las centésimas, y la figura y los números cambian juntos). Para cada \(\varepsilon\) se repite la cuenta del dibujo anterior.</p>
+    <p><b>La cuenta, con letras.</b> Los bordes de la banda de alturas son \(2-\varepsilon\) y \(2+\varepsilon\). Para los \(\varepsilon\) del deslizador (en general, para \(\varepsilon\) menor que \(2\)), la curva los corta en los lugares \((2-\varepsilon)^{2}\) y \((2+\varepsilon)^{2}\). Cada cuadrado se desarrolla multiplicando término por término:
+    \[\begin{aligned}(2-\varepsilon)^{2}&=(2-\varepsilon)\cdot(2-\varepsilon)&&\text{un cuadrado es un producto}\\ &=4-2\,\varepsilon-2\,\varepsilon+\varepsilon^{2}&&\text{cada término por cada término}\\ &=4-4\,\varepsilon+\varepsilon^{2}&&\text{se juntan los términos con }\varepsilon\\ (2+\varepsilon)^{2}&=(2+\varepsilon)\cdot(2+\varepsilon)&&\text{un cuadrado es un producto}\\ &=4+2\,\varepsilon+2\,\varepsilon+\varepsilon^{2}&&\text{cada término por cada término}\\ &=4+4\,\varepsilon+\varepsilon^{2}&&\text{se juntan los términos con }\varepsilon\end{aligned}\]
+    Las distancias de esos lugares a \(4\):
+    \[\begin{aligned}\text{izquierda: }4-(4-4\,\varepsilon+\varepsilon^{2})&=4-4+4\,\varepsilon-\varepsilon^{2}&&\text{el menos cambia los tres signos}\\ &=4\,\varepsilon-\varepsilon^{2}&&\text{se cancela el cuatro}\\ \text{derecha: }(4+4\,\varepsilon+\varepsilon^{2})-4&=4\,\varepsilon+\varepsilon^{2}&&\text{se cancela el cuatro}\end{aligned}\]
+    La de la izquierda es siempre la menor, porque a \(4\,\varepsilon\) se le resta \(\varepsilon^{2}\) en vez de sumárselo, y \(\varepsilon^{2}\) es positivo. Entonces \(\delta=4\,\varepsilon-\varepsilon^{2}\). Con números, \(\varepsilon=0{,}5\): \(4\cdot 0{,}5-0{,}5^{2}=2-0{,}25=1{,}75\), la misma distancia del dibujo anterior.</p>
+    <p><b>Qué muestra la animación:</b> al mover \(\varepsilon\), la distancia \(\delta\) sigue al lado más exigente de la curva. En este dibujo, igual que en el anterior, el eje \(y\) va ampliado: los dos ejes no tienen la misma escala.</p>
     <p><b>Cómo leerla:</b></p>
     <ol class="steps">
-      <li><b>Mira primero la banda verde:</b> son las alturas entre \(L-\varepsilon\) y \(L+\varepsilon\). Sus dos valores están escritos en el eje \(y\), y la cota verde de la derecha mide \(\varepsilon\).</li>
-      <li><b>Mira después la banda azul:</b> son los lugares entre \(a-\delta\) y \(a+\delta\). Sus dos valores están escritos en el eje \(x\), y la cota azul mide \(\delta\).</li>
-      <li><b>Mira el trozo naranjo de la recta:</b> es la parte de la gráfica que está sobre la banda azul. Entra y sale por las esquinas del rectángulo donde se cruzan las dos bandas (círculos abiertos, o huecos: los bordes no entran) y no se sale de la banda verde. El punto naranjo está sobre un lugar de prueba, \(2+\varepsilon\), con sus punteadas a los dos ejes; sus coordenadas están bajo el dibujo.</li>
-      <li><b>Mueve \(\varepsilon\):</b> al achicarlo, la banda verde se angosta y la azul también, siempre al doble de ancho. <b>Caso más exigente del deslizador, \(\varepsilon=0{,}1\):</b> \(\delta=0{,}2\); las bandas son finas, pero la azul no desaparece. Por chico que sea \(\varepsilon\), \(\delta=2\,\varepsilon\) sigue siendo positivo.</li>
-      <li><b>Lee la cuenta de abajo:</b> los datos; los bordes de la banda verde; \(\delta\) y los bordes de la banda azul; la prueba con su lugar, su altura y sus dos distancias; y por qué sirve con todos los lugares. Conclusión: cada \(\varepsilon\) tiene su \(\delta\).</li>
+      <li><b>Mira primero la banda verde:</b> son las alturas entre \(L-\varepsilon\) y \(L+\varepsilon\). Sus dos valores están escritos en el eje \(y\), y la cota verde mide \(\varepsilon\), desde \(L\) hasta \(L+\varepsilon\).</li>
+      <li><b>Mira los dos puntos burdeos:</b> son los cortes de la curva con los bordes de la banda verde. El de arriba tiene una punteada burdeo hasta el eje \(x\), con su número escrito junto al eje. El de abajo queda rodeado por un anillo naranjo, justo sobre el borde izquierdo de la banda azul. Las dos cotas horizontales miden sus distancias al lugar \(4\): la azul (izquierda) y la burdeo (derecha). La de la izquierda es la menor.</li>
+      <li><b>Mira la banda azul:</b> son los lugares entre \(a-\delta\) y \(a+\delta\), con \(\delta\) igual a la menor de las dos distancias. Sus dos valores están escritos en el eje \(x\), y la cota azul mide \(\delta\), desde \(a-\delta\) hasta \(a\). A la derecha, la banda azul termina antes de la punteada burdeo.</li>
+      <li><b>Mira el trozo naranjo de la curva:</b> es la parte de la gráfica que está sobre la banda azul. No se sale de la banda verde, y a la derecha no alcanza a tocar el borde de arriba. El punto naranjo está sobre un lugar de prueba, \(4+\varepsilon\), con sus punteadas a los dos ejes; sus coordenadas están junto al punto, con «≈» («aproximadamente igual a») cuando la raíz no es exacta.</li>
+      <li><b>Mueve \(\varepsilon\):</b> al achicarlo, las dos bandas se angostan. <b>Caso más exigente del deslizador, \(\varepsilon=0{,}1\):</b> \(\delta=0{,}39\); las bandas son finas, pero la azul no desaparece, porque \(4\,\varepsilon-\varepsilon^{2}\) es positivo para los \(\varepsilon\) del deslizador (en general, para \(\varepsilon\) menor que \(2\)).</li>
+      <li><b>Lee la cuenta de abajo:</b> los datos; los bordes de la banda verde; los dos cuadrados; las dos restas y cuál es menor; \(\delta\) y los bordes de la banda azul; la prueba. Los cuadrados se muestran exactos, con todos sus decimales. Conclusión: cada \(\varepsilon\) del deslizador tiene su \(\delta\).</li>
     </ol>
     <div class="stage" data-scene="prop-eps-vivo"></div>
     <ul class="keys">
-      <li><b>Verde:</b> la tolerancia \(\varepsilon\): la banda horizontal, sus bordes \(L-\varepsilon\) y \(L+\varepsilon\) y su cota.</li>
-      <li><b>Azul:</b> la distancia \(\delta=2\,\varepsilon\): la banda vertical, sus bordes \(a-\delta\) y \(a+\delta\), su cota y el trazo grueso sobre el eje \(x\).</li>
-      <li><b>Naranjo:</b> el trozo de la gráfica que está sobre la banda azul, con círculos abiertos en sus extremos, y el punto de prueba con sus punteadas.</li>
-      <li><b>Burdeo:</b> el resto de la gráfica de \(f\) y su círculo abierto (hueco) en \((2, 2)\).</li>
+      <li><b>Burdeo:</b> la gráfica de \(f\), con su círculo abierto (hueco) en \((4,\ 2)\), sus dos cortes con los bordes de la banda verde, el número del corte de arriba y la cota de su distancia a \(4\).</li>
+      <li><b>Verde:</b> la tolerancia \(\varepsilon\): la banda de alturas, sus bordes \(L-\varepsilon\) y \(L+\varepsilon\) y su cota.</li>
+      <li><b>Azul:</b> la distancia \(\delta\): la banda de lugares, sus bordes \(a-\delta\) y \(a+\delta\), su cota (de \(a-\delta\) a \(a\)) y el trazo grueso sobre el eje \(x\), con círculos abiertos (huecos) en los lugares que no entran.</li>
+      <li><b>Naranjo:</b> el trozo de curva que está sobre la banda azul (sus extremos no entran: anillo a la izquierda, círculo abierto a la derecha) y el punto de prueba con sus punteadas.</li>
+      <li><b>En una pantalla angosta</b> (teléfono) no se omite ningún rótulo: \(L+\varepsilon\) y \(L-\varepsilon\) van a la izquierda del eje \(y\), junto a sus números; si la banda verde es muy fina, \(\varepsilon\) se escribe sobre ella y las coordenadas del punto de prueba, bajo ella.</li>
     </ul>
     </div>
-    <p class="lede"><b>De dónde sale, con números.</b> Se toman dos funciones, las de la animación: \(f(x)=\dfrac{x}{2}+1\) y \(g(x)=x+1\), y el número \(a=2\). Se calcula cada una en cuatro \(x\) cercanos a \(2\), dos de cada lado. Primero \(f\):
+    <p class="lede"><b>De dónde sale, con números.</b> Se toman dos funciones, las dos rectas de «La idea, en una animación»: \(f(x)=\dfrac{x}{2}+1\) y \(g(x)=x+1\), y el número \(a=2\). Se calcula cada una en cuatro \(x\) cercanos a \(2\), dos de cada lado. Primero \(f\):
     \[\begin{aligned}f(1{,}9)&=\frac{1{,}9}{2}+1=0{,}95+1=1{,}95&&\text{izquierda de }2\\ f(1{,}99)&=\frac{1{,}99}{2}+1=0{,}995+1=1{,}995&&\text{izquierda, más cerca}\\ f(2{,}01)&=\frac{2{,}01}{2}+1=1{,}005+1=2{,}005&&\text{derecha, más cerca}\\ f(2{,}1)&=\frac{2{,}1}{2}+1=1{,}05+1=2{,}05&&\text{derecha de }2\end{aligned}\]
     Los valores de \(f\) se acercan a \(2\). Ahora \(g\), en los mismos lugares:
     \[\begin{aligned}g(1{,}9)&=1{,}9+1=2{,}9&&\text{izquierda de }2\\ g(1{,}99)&=1{,}99+1=2{,}99&&\text{izquierda, más cerca}\\ g(2{,}01)&=2{,}01+1=3{,}01&&\text{derecha, más cerca}\\ g(2{,}1)&=2{,}1+1=3{,}1&&\text{derecha de }2\end{aligned}\]
@@ -113,13 +167,13 @@
 
 <section>
   <h2>La idea, en una animación</h2>
-  <p>Las funciones de la animación son las del encabezado, \(f(x)=\dfrac{x}{2}+1\) y \(g(x)=x+1\), las dos definidas solo para \(x\ne 2\) («\(x\) distinto de \(2\)»), y el lugar es \(a=2\). La suma se llama \(s(x)=f(x)+g(x)\) y el producto, \(p(x)=f(x)\cdot g(x)\). La <b>altura</b> de una gráfica en un lugar \(x\) es el valor de la función en ese \(x\). El dibujo es una vista ampliada: muestra los \(x\) entre \(1{,}5\) y \(2{,}5\).</p>
+  <p>Las funciones de esta animación son las dos rectas del encabezado, \(f(x)=\dfrac{x}{2}+1\) y \(g(x)=x+1\), las dos definidas solo para \(x\ne 2\) («\(x\) distinto de \(2\)»), y el lugar es \(a=2\). La suma se llama \(s(x)=f(x)+g(x)\) y el producto, \(p(x)=f(x)\cdot g(x)\). La <b>altura</b> de una gráfica en un lugar \(x\) es el valor de la función en ese \(x\). El dibujo es una vista ampliada: muestra los \(x\) entre \(1{,}5\) y \(2{,}5\).</p>
   <p><b>Cómo leerla:</b></p>
   <ol class="steps">
     <li><b>Mira primero las dos rectas:</b> la azul es la gráfica de \(f\) y la verde, la de \(g\). Cada una tiene un círculo abierto (hueco) sobre \(x=2\): ahí no están definidas, y el límite no lo necesita.</li>
     <li><b>Pasos 2 y 3, las alturas:</b> los trazos verticales son las alturas en \(x=1{,}9\) y en \(x=2{,}1\). Las de \(f\) (azules) miden \(1{,}95\) y \(2{,}05\) y se acercan a \(L=2\). Las de \(g\) (verdes) miden \(2{,}9\) y \(3{,}1\) y se acercan a \(M=3\). Las punteadas horizontales marcan esos dos números.</li>
     <li><b>Paso 4, apilar:</b> una copia de cada trazo verde se pone encima del trazo azul del mismo lugar. La punta queda a la altura \(f(x)+g(x)\): \(1{,}95+2{,}9=4{,}85\) y \(2{,}05+3{,}1=5{,}15\). Los trazos verdes originales siguen en su sitio.</li>
-    <li><b>Pasos 5, 6 y 7:</b> las puntas de todos los lugares forman la recta naranja, que es la gráfica de la suma. Sobre \(x=2\) se apilan los dos límites, \(2\) y encima \(3\): llegan justo al círculo abierto (hueco) naranjo, a la altura \(2+3=5\). En el paso 7, dos puntos burdeos marcan los productos de las alturas, \(1{,}95\cdot 2{,}9=5{,}655\) y \(2{,}05\cdot 3{,}1=6{,}355\). Entre ellos, sobre \(x=2\), hay un círculo abierto (hueco) a la altura \(2\cdot 3=6\). Avanza con el deslizador «paso» o con «Reproducir»: nada se borra.</li>
+    <li><b>Pasos 5, 6 y 7:</b> las puntas de todos los lugares forman la recta naranja, que es la gráfica de la suma. Sobre \(x=2\) se apilan los dos límites, \(2\) y encima \(3\): llegan justo al círculo abierto (hueco) naranjo, a la altura \(2+3=5\). En el paso 7, dos puntos burdeos marcan los productos de las alturas, \(1{,}95\cdot 2{,}9=5{,}655\) y \(2{,}05\cdot 3{,}1=6{,}355\). Entre ellos, sobre \(x=2\), hay un círculo abierto (hueco) a la altura \(2\cdot 3=6\). Desde el paso 6, arriba del dibujo, la respuesta a la pregunta va tras la flecha \(\Longrightarrow\), que se lee «entonces» (o «implica»): \(2+3=5\). Avanza con el deslizador «paso» o con «Reproducir»: nada se borra.</li>
     <li><b>Lee la cuenta de abajo, línea por línea:</b> cada altura con su cuenta, cada suma y su distancia a \(5\). Conclusión: el límite de la suma es la suma de los límites, \(2+3=5\).</li>
   </ol>
   <div class="stage" data-scene="prop-idea"></div>
@@ -132,12 +186,12 @@
     <li><b>Trazos segmentados sobre \(x=2\):</b> no son alturas de las funciones (ahí no hay valores); son los límites \(L=2\) y \(M=3\), apilados.</li>
   </ul>
   <div class="why">
-    <p><b>Aviso de rigor: qué se demuestra en esta hoja y qué no.</b> La animación muestra unos pocos valores: sugiere la propiedad, no la demuestra. «Límite» significa en toda la hoja la definición exacta del encabezado (recuadro «La definición exacta de límite»), que es la misma de la hoja «Definición formal de los límites (épsilon-delta)». Las dos animaciones del encabezado muestran unas pocas tolerancias: ilustran la definición, no la demuestran. Lo que prueba que hay un \(\delta\) para todo \(\varepsilon\) es la cuenta \(\delta=2\,\varepsilon\) del ejemplo.</p>
+    <p><b>Aviso de rigor: qué se demuestra en esta hoja y qué no.</b> La animación muestra unos pocos valores: sugiere la propiedad, no la demuestra. «Límite» significa en toda la hoja la definición exacta del encabezado (recuadro «La definición exacta de límite»), que es la misma de la hoja «Definición formal de los límites (épsilon-delta)». Las dos animaciones del encabezado, con la curva \(y=\sqrt{x}\), muestran unas pocas tolerancias: ilustran la definición, no la demuestran, y no prueban que el límite de \(\sqrt{x}\) en \(4\) sea \(2\). Lo que sí prueba un límite con la definición, para todo \(\varepsilon\), es la cuenta \(\delta=2\,\varepsilon\) del ejemplo con la recta.</p>
     <ol class="steps">
       <li><b>Se demuestran aquí, con esa definición:</b> las propiedades de la constante, de la identidad, de la suma y del múltiplo constante.</li>
       <li><b>Se deducen aquí de otras:</b> la resta (de la suma y del múltiplo constante), la potencia (del producto) y el límite de un polinomio por reemplazo (encadenando propiedades).</li>
       <li><b>Se usan sin demostrar:</b> las propiedades del producto, del cociente y de la raíz. Sus demostraciones son más largas y no van en esta hoja.</li>
-      <li><b>También se usan sin demostrar:</b> la desigualdad triangular, \(|u+v|\le |u|+|v|\); que \(|u\cdot v|=|u|\cdot|v|\) y que \(\left|\dfrac{u}{c}\right|=\dfrac{|u|}{c}\) para \(c\) positivo; que \(|u|=0\) solo cuando \(u=0\); que una distancia (un valor absoluto) nunca es negativa, y que el único número que no es negativo y es menor que todos los números positivos es \(0\); que \(|u|\lt c\) dice lo mismo que \(-c\lt u\lt c\), para \(c\) positivo; las reglas del orden de los números (sumar un mismo número a los lados de una desigualdad la mantiene, y multiplicarlos o dividirlos por un número positivo también); el principio de inducción; que un límite, si existe, es único; el criterio de los límites laterales; que una función cuyos valores superan cualquier tope cerca de \(a\) no tiene límite en \(a\); y que dos funciones iguales para todo \(x\ne a\) cercano a \(a\) tienen el mismo límite en \(a\).</li>
+      <li><b>También se usan sin demostrar:</b> la desigualdad triangular, \(|u+v|\le |u|+|v|\); que \(|u\cdot v|=|u|\cdot|v|\) y que \(\left|\dfrac{u}{c}\right|=\dfrac{|u|}{c}\) para \(c\) positivo; que \(|u|=0\) solo cuando \(u=0\); que la raíz cuadrada es creciente (si \(0\le u\lt v\), entonces \(\sqrt{u}\lt \sqrt{v}\)); los valores \(\sqrt{5{,}75}\approx 2{,}40\) y \(\sqrt{2}\approx 1{,}41\), que son aproximados (redondeados a 2 decimales); que una distancia (un valor absoluto) nunca es negativa, y que el único número que no es negativo y es menor que todos los números positivos es \(0\); que \(|u|\lt c\) dice lo mismo que \(-c\lt u\lt c\), para \(c\) positivo; las reglas del orden de los números (sumar un mismo número a los lados de una desigualdad la mantiene, y multiplicarlos o dividirlos por un número positivo también); el principio de inducción; que un límite, si existe, es único; el criterio de los límites laterales; que una función cuyos valores superan cualquier tope cerca de \(a\) no tiene límite en \(a\); y que dos funciones iguales para todo \(x\ne a\) cercano a \(a\) tienen el mismo límite en \(a\).</li>
     </ol>
   </div>
 </section>
@@ -179,11 +233,11 @@
     <h3>Demostración paso a paso: el límite de la suma es la suma de los límites</h3>
     <p><b>Qué se demuestra.</b> La propiedad 3: si \(f\) tiene límite \(L\) en \(a\) y \(g\) tiene límite \(M\) en \(a\), entonces \(f+g\) tiene límite en \(a\), y ese límite es \(L+M\).</p>
     <p><b>Cómo se leen los símbolos de la definición.</b> (Repaso: está completo en el encabezado.) \(|u|\) se lee «valor absoluto de \(u\)»: es la distancia de \(u\) a \(0\), sin signo (\(|-3|=3\) y \(|3|=3\)). Por eso \(|f(x)-L|\) es la distancia entre \(f(x)\) y \(L\). La letra \(\varepsilon\) se lee «épsilon»: es una <b>tolerancia</b>, lo cerca de \(L\) que se quiere tener a \(f(x)\). La letra \(\delta\) se lee «delta»: es una distancia, lo cerca de \(a\) que basta poner a \(x\). La frase \(0\lt |x-a|\lt \delta\) dice dos cosas: \(x\ne a\), y \(x\) está a menos de \(\delta\) de \(a\).</p>
-    <p><b>Cómo funciona el método.</b> Alguien fija una tolerancia \(\varepsilon\) para la suma. Se reparte en dos mitades: \(\dfrac{\varepsilon}{2}\) para \(f\) y \(\dfrac{\varepsilon}{2}\) para \(g\). Cada función, porque tiene límite, responde con una distancia: \(\delta_{1}\) y \(\delta_{2}\). Se toma la menor de las dos; con ella las dos funciones cumplen a la vez. Como la distancia de una suma no supera la suma de las distancias (desigualdad triangular), la suma queda a menos de \(\dfrac{\varepsilon}{2}+\dfrac{\varepsilon}{2}=\varepsilon\) de \(L+M\). Después, todo se comprueba con números.</p>
+    <p><b>Cómo funciona el método.</b> Se fija una tolerancia \(\varepsilon\) para la suma. Se reparte en dos mitades: \(\dfrac{\varepsilon}{2}\) para \(f\) y \(\dfrac{\varepsilon}{2}\) para \(g\). A cada función, porque tiene límite, le corresponde una distancia: \(\delta_{1}\) y \(\delta_{2}\). Se toma la menor de las dos; con ella las dos funciones cumplen a la vez. Como la distancia de una suma no supera la suma de las distancias (desigualdad triangular), la suma queda a menos de \(\dfrac{\varepsilon}{2}+\dfrac{\varepsilon}{2}=\varepsilon\) de \(L+M\). Después, todo se comprueba con números.</p>
     <p>Se sabe: \(\lim_{x\to a}f(x)=L\) y \(\lim_{x\to a}g(x)=M\). Hay que probar: para todo \(\varepsilon\gt 0\) existe \(\delta\gt 0\) tal que, si \(0\lt |x-a|\lt \delta\), entonces \(|f(x)+g(x)-(L+M)|\lt \varepsilon\).</p>
     <ol class="steps">
       <li>Se fija una tolerancia cualquiera \(\varepsilon\gt 0\). Su mitad, \(\dfrac{\varepsilon}{2}\), también es positiva.</li>
-      <li>Como el límite de \(f\) es \(L\), la tolerancia \(\dfrac{\varepsilon}{2}\) tiene respuesta: existe \(\delta_{1}\gt 0\) tal que, si \(0\lt |x-a|\lt \delta_{1}\), entonces \(|f(x)-L|\lt \dfrac{\varepsilon}{2}\).</li>
+      <li>Como el límite de \(f\) es \(L\), para la tolerancia \(\dfrac{\varepsilon}{2}\) existe una distancia: existe \(\delta_{1}\gt 0\) tal que, si \(0\lt |x-a|\lt \delta_{1}\), entonces \(|f(x)-L|\lt \dfrac{\varepsilon}{2}\).</li>
       <li>Como el límite de \(g\) es \(M\), existe \(\delta_{2}\gt 0\) tal que, si \(0\lt |x-a|\lt \delta_{2}\), entonces \(|g(x)-M|\lt \dfrac{\varepsilon}{2}\).</li>
       <li>Se elige \(\delta=\min\{\delta_{1},\delta_{2}\}\), que se lee «el mínimo entre delta uno y delta dos»: el menor de los dos. Es positivo, y \(\delta\le \delta_{1}\) y \(\delta\le \delta_{2}\).</li>
       <li>Se toma un \(x\) cualquiera con \(0\lt |x-a|\lt \delta\). Por el paso 4, \(|x-a|\lt \delta_{1}\) y \(|x-a|\lt \delta_{2}\): valen a la vez las conclusiones de los pasos 2 y 3.</li>
@@ -196,7 +250,7 @@
       \[\begin{aligned}|f(x)+g(x)-(L+M)|&=|(f(x)-L)+(g(x)-M)|&&\text{paso 6}\\ &\le |f(x)-L|+|g(x)-M|&&\text{paso 7}\\ &\lt \frac{\varepsilon}{2}+\frac{\varepsilon}{2}&&\text{paso 8}\\ &=\varepsilon&&\text{dos mitades}\end{aligned}\]
       Entonces \(|f(x)+g(x)-(L+M)|\lt \varepsilon\). Como \(\varepsilon\) era cualquiera, \(\lim_{x\to a}[f(x)+g(x)]=L+M\).</li>
     </ol>
-    <p><b>Comprobación con los números de la animación.</b> Se recorre la demostración con \(f(x)=\dfrac{x}{2}+1\) (\(L=2\)), \(g(x)=x+1\) (\(M=3\)), \(a=2\) y la tolerancia \(\varepsilon=0{,}3\).</p>
+    <p><b>Comprobación con los números de «La idea, en una animación».</b> Se recorre la demostración con la recta \(f(x)=\dfrac{x}{2}+1\) (\(L=2\)), \(g(x)=x+1\) (\(M=3\)), \(a=2\) y la tolerancia \(\varepsilon=0{,}3\).</p>
     <ol class="steps">
       <li>Paso 1. La mitad de la tolerancia: \(\dfrac{0{,}3}{2}=0{,}15\).</li>
       <li>Paso 2, para \(f\). Primero se escribe más simple la distancia de \(f(x)\) a \(2\):
@@ -223,7 +277,7 @@
       <li>Se escribe la distancia que interesa, en dos líneas:
       \[\begin{aligned}|c\cdot f(x)-c\cdot L|&=|c\cdot(f(x)-L)|&&\text{factor común }c\\ &=|c|\cdot|f(x)-L|&&\text{valor absoluto de un producto}\end{aligned}\]</li>
       <li>Se multiplica la desigualdad del paso 2 por \(|c|\), positivo: \(|c|\cdot|f(x)-L|\lt |c|\cdot\dfrac{\varepsilon}{|c|}=\varepsilon\). A la derecha, \(|c|\) se simplifica con \(|c|\). Por el paso 3, \(|c\cdot f(x)-c\cdot L|\lt \varepsilon\).</li>
-      <li>Con números: \(c=4\), la \(f\) de la animación (\(L=2\)) y \(\varepsilon=0{,}2\). La tolerancia para \(f\) es \(\dfrac{0{,}2}{4}=0{,}05\). Como \(|f(x)-2|=\dfrac{|x-2|}{2}\), queda bajo \(0{,}05\) si \(0\lt |x-2|\lt 0{,}1\) (porque \(0{,}05\cdot 2=0{,}1\)): sirve \(\delta=0{,}1\).</li>
+      <li>Con números: \(c=4\), la recta \(f\) de «La idea, en una animación» (\(L=2\)) y \(\varepsilon=0{,}2\). La tolerancia para \(f\) es \(\dfrac{0{,}2}{4}=0{,}05\). Como \(|f(x)-2|=\dfrac{|x-2|}{2}\), queda bajo \(0{,}05\) si \(0\lt |x-2|\lt 0{,}1\) (porque \(0{,}05\cdot 2=0{,}1\)): sirve \(\delta=0{,}1\).</li>
       <li>Prueba con \(x=2{,}06\): \(|2{,}06-2|=0{,}06\), menor que \(0{,}1\). \(f(2{,}06)=\dfrac{2{,}06}{2}+1=1{,}03+1=2{,}03\) y \(|2{,}03-2|=0{,}03\), menor que \(0{,}05\). Con el múltiplo: \(4\cdot 2{,}03=8{,}12\) y \(4\cdot 2=8\); \(|8{,}12-8|=0{,}12\), menor que \(0{,}2\). Y \(4\cdot 0{,}03=0{,}12\): la distancia quedó multiplicada por \(4\).</li>
     </ol>
     <p><b>Resta.</b> <b>Qué se demuestra:</b> la propiedad 4, \(\lim_{x\to a}[f(x)-g(x)]=L-M\). <b>Cómo funciona el método:</b> no se vuelve a la definición. Restar es sumar el opuesto; por eso bastan dos propiedades ya demostradas, el múltiplo constante y la suma.</p>
@@ -418,6 +472,6 @@
 </section>
 
 <footer>
-  <span class="status">CD-L30-H01 · v004 · Pendiente de APR</span>
+  <span class="status">CD-L30-H01 · v008 · APR de Óscar, 1-dic-2026</span>
 </footer>
 </article>
