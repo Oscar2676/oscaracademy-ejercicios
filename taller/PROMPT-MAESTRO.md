@@ -2,7 +2,7 @@
 
 Versión 2 · 30-nov-2026 · Redactado por Claude sobre el prompt maestro v1 de Óscar Morales León.
 
-**Estado: EN VIGOR. Aprobado por Óscar con APR el 30-nov-2026, 18:52 de Chile.** Enmienda del 1-dic-2026 (APR de Óscar): «Régimen de producción», al final de la Parte 5. Reemplaza a la versión 1 (APR del 25-nov-2026), que se conserva como historial en `taller/PROMPT-MAESTRO-v1.md`. Gobierna toda la producción, la revisión cruzada y la tarea programada.
+**Estado: EN VIGOR. Aprobado por Óscar con APR el 30-nov-2026, 18:52 de Chile.** Enmienda del 1-dic-2026 (APR de Óscar): «Régimen de producción», al final de la Parte 5. **Enmienda del 1-dic-2026, 21:15 (orden de Óscar): «Método de las tres revisiones», al final de la Parte 5; reglas D13, F-bis, H17, H18, M6, P6–P8 y preguntas 25–28.** Reemplaza a la versión 1 (APR del 25-nov-2026), que se conserva como historial en `taller/PROMPT-MAESTRO-v1.md`. Gobierna toda la producción, la revisión cruzada y la tarea programada.
 
 **Qué cambia respecto de la v1.** Ninguna regla de Óscar se quita ni se reescribe: las 141 reglas van completas en la Parte 6. Lo nuevo es la estructura: quién hace qué, qué recibe y qué devuelve cada agente, cuándo una entrega se rechaza, y ejemplos de entrega buena y mala.
 
@@ -192,9 +192,30 @@ Una pieza pasa solo si las 24 respuestas son «sí», o «no aplica» con su mot
 
 1. **Las preguntas 22 (logotipo), 23 y 24 (fuentes) no bloquean.** Se responden con la verdad y quedan como pendiente general: se completan en todas las hojas de una vez cuando exista el archivo oficial del logotipo y haya lectura web. El resto de la pregunta 22 (crédito, código, versión, estado) sí se exige.
 2. **Cada corrida de la tarea programada: 2 hojas nuevas y 1 hoja de control.** Ya no se detiene la producción nueva hasta terminar el control pendiente.
-3. **Una hoja se presenta a Óscar para APR cuando tiene 0 errores matemáticos (por código y por revisor independiente) y las preguntas 1 a 10 en «sí» o «no aplica».** Las preguntas 11 a 21 que queden en «no» van en una lista corta junto a la hoja («Observaciones»), para que él decida. El revisor independiente sigue respondiendo las 24.
+3. ~~Presentar con preguntas 11–21 en «no» como «Observaciones».~~ **Derogado el 1-dic 21:15** por el «Método de las tres revisiones» (abajo).
 
 Sigue igual: tolerancia cero al error matemático, nadie revisa lo propio, solo Óscar aprueba con APR.
+
+### Método de las tres revisiones (orden de Óscar, 1-dic-2026, 21:15)
+
+Motivo, en palabras de Óscar: «El que va a tener que revisar soy yo… quiero las hojas hiper revisadas, por lo menos 2 o 3 veces… No tengo que estar corrigiendo lo que estoy corrigiendo ahora.» L30 H01 necesitó 6 versiones y 5 notas suyas: todas eran cosas que el control debía atrapar antes.
+
+1. **Antes de escribir (ficha previa, la hace el productor):** definición y enfoque tomados de **dos fuentes académicas leídas** (Parte 7), con enlace; lista de símbolos con su lectura; boceto de cada animación: qué curva (genérica, no recta, si el concepto es general), ventana, tamaño, rótulos. Sin ficha no se produce.
+2. **Tres revisiones independientes en serie**, cada una por un agente distinto que no produjo la hoja ni hizo la revisión anterior, cada una sobre la hoja completa:
+   - R1 · **Matemática**: rehace todas las cuentas por código, cuantificadores, dominios, restricciones (preguntas 1–4, 25).
+   - R2 · **Alumno**: lee la hoja como alumno de primer año; ¿se entiende sin ayuda?, ¿hay metáforas que enredan?, ¿cada símbolo se lee al primer uso?, ¿cada paso es una operación? (preguntas 5–10, 20, 21, 26).
+   - R3 · **Dibujo**: capturas a 820 y 390 px de cada paso de cada animación, miradas una por una; tamaño, rótulos, coincidencia texto-figura (preguntas 11–19, 27, 28).
+   Cada «no» vuelve al productor y la revisión de ese tipo se repite completa.
+3. **Óscar solo ve la hoja cuando las tres revisiones dan todo «sí»** (22–24 no bloquean, como antes). No hay «Observaciones» pendientes. Nunca se le muestran versiones en curso, capturas intermedias ni dudas de producción: lo que él ve está terminado.
+4. **Si Óscar igual corrige algo**, esa corrección se vuelve regla (Parte 6) y pregunta (Parte 5) el mismo día, y se revisan con ella las hojas aún no aprobadas.
+5. **Rendimiento:** las hojas se producen en paralelo (varias a la vez), no una por una. Indicador: porcentaje de hojas que Óscar aprueba con APR sin ninguna nota; meta 90 %.
+
+**Preguntas nuevas de la puerta de control (1-dic, desde L30 H01):**
+
+25. ¿La definición del concepto central coincide con la de dos fuentes académicas leídas, en su forma clásica, sin metáforas (juego, desafío, personajes) que la reemplacen?
+26. ¿Cada símbolo (⇒, ⟹, ≥, ≠, ≈, |·|, ε, δ…) dice cómo se lee **la primera vez** que aparece, no después?
+27. Si la animación ilustra un concepto general, ¿usa una curva genérica (no una recta), con el comportamiento que el concepto exige?
+28. ¿El gráfico ocupa todo el ancho (≥ 700 px a 820 px; todo el ancho a 390 px), con letra ≥ 15 px (≥ 13 px en teléfono), y con el registro de pasos fuera del lienzo, debajo?
 
 **Para presentaciones** se agregan cuatro preguntas: ¿es editable y trae las fórmulas como ecuaciones?, ¿trae la fuente de las fórmulas?, ¿termina con «Fin» y «Muchas gracias»?, ¿la versión HTML muestra lo mismo que el `.pptx`, lámina por lámina y paso por paso, sin perder nada?
 
@@ -279,6 +300,10 @@ D10. Una tabla de «qué se exige en cada caso» tiene una fila por caso, inclui
 D11. Los casos que otras fuentes evitan por complejos se piensan y se tratan; si su desarrollo es largo, va como «ejercicio especial». (13-nov)
 
 D12. Cada demostración de una propiedad va en un recuadro de color distinto. (15-nov)
+
+D13. **Las definiciones se toman de las fuentes académicas, en su forma clásica.** No se reemplaza una definición por una metáfora (juego, desafío, «alguien elige… otro responde»): eso enreda el concepto. Orden: idea intuitiva en una o dos frases → la idea escrita con símbolos → definición clásica en recuadro → cómo se lee en el gráfico. (1-dic, L30 H01)
+
+D14. Un texto que Óscar declara correcto («no lo modifiques en nada») no se toca en ninguna versión posterior; se comprueba letra por letra contra la versión que él vio. (1-dic)
 
 ### E. Notación y redacción
 
@@ -392,6 +417,10 @@ H15. Cada símbolo de la fórmula lleva el color de la pieza del dibujo que repr
 
 H16. Ningún rótulo se encima con otro ni queda cortado.
 
+H17. **Tamaño del gráfico**: el lienzo contiene solo el gráfico, apaisado, a todo el ancho de la hoja (≥ 700 px de ancho a 820 px; todo el ancho en teléfono), con letra de rótulos ≥ 15 px (≥ 13 px en teléfono) y curva de 3 px. Registro de pasos, «Qué muestra» y lecturas van fuera del lienzo, debajo. «No se puede ver absolutamente nada» no debe repetirse. (1-dic, L30 H01)
+
+H18. Un concepto general (límite, continuidad, derivada…) se ilustra con una **curva genérica, no con una recta**: en la recta los dos lados son iguales y se esconde lo que el concepto exige (por ejemplo, que δ se elige con el lado más exigente). La recta puede quedar como ejemplo escrito simple. Si Óscar entregó un dibujo, la curva se parece al suyo. (1-dic, L30 H01)
+
 ### I. Gráficas
 
 I1. En toda gráfica de sucesiones o series, cada término lleva línea punteada hasta su valor en el eje. (22-nov)
@@ -474,6 +503,8 @@ M3. Se dice también lo que **no** se pudo contrastar con una fuente leída. (22
 
 M4. Si hay duda de cómo representar algo, se busca en esas fuentes antes de preguntar. (20-nov)
 
+M6. La definición central de cada hoja se toma de dos fuentes académicas de la Parte 7 leídas de verdad (no de redes sociales, no de memoria), y se dice cuáles. (1-dic)
+
 M5. Si una idea no tiene título en el pedido, se contrasta con las fuentes y con el árbol del sitio para obtener título y texto. (21-nov)
 
 ### N. Material de referencia ajeno
@@ -517,6 +548,12 @@ P2. Avance autónomo y sin interrupciones: no se le pide «sigue» antes de cump
 P3. A Óscar no se le encargan configuraciones ni pasos técnicos: de su parte, observar y aprobar. (11-nov)
 
 P4. Se le dice siempre «la letra chica»: límites, lo que no se comprobó y lo que no se hizo. (12-nov)
+
+P6. **Óscar no es el revisor.** Las hojas le llegan revisadas tres veces (Método de las tres revisiones, Parte 5); él solo aprueba. (1-dic)
+
+P7. Respuestas precisas: «En tal parte, haz tal cosa; con eso pasa tal cosa». Sin datos que él no necesita para decidir. (1-dic)
+
+P8. Cuidar el consumo: modelo Opus 5.5 para producción y revisión mientras el límite semanal de Fable esté casi agotado; juntar las notas de una hoja en una sola vuelta. (1-dic)
 
 P5. A Óscar no le sirve recibir la declaración de cada paso que se da o no se da al ejecutar algo. No se le relata el proceso: se le entrega el logro, lo que debe decidir y la letra chica. Vale para Claude, para ChatGPT y para toda tarea programada. (30-nov)
 
