@@ -5,3 +5,4 @@
 - Factorización: aplicar las correcciones de sus revisiones R1–R3 (informes `ppt-fa-rev02-R*.md`).
 - Reactivar la tarea programada de producción (pausada el 2-dic por cuota).
 - Revisar «Logo y favicon OA» (03_Educacion) como posible logotipo oficial y mostrárselo a Óscar.
+- MIT (curso 17609): actividad 6.1 «Preparación de la organización y plan de cambio», vence el 8-dic 13:29; se hace el 7-dic con el mismo caso de Oscar Academy. La 5.1 se entregó el 2-dic con un día de atraso. (No mezclar con USAL.)
