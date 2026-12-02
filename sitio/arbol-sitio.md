@@ -1,8 +1,8 @@
 # Árbol del sitio oscaracademy.org
 
-Generado: 2026-11-13T04:46:56.144Z · revisión de Wix 6879
+Generado: 2026-12-02T02:02:05.440Z · revisión de Wix 7077
 
-Totales: {'paginas': 118, 'paginasConMenuInterno': 79, 'entradasDeMenu': 1089, 'cajas': 1024, 'titulosEnCajas': 8034, 'titulosConEnlace': 213}
+Totales: {'paginas': 118, 'paginasConMenuInterno': 79, 'entradasDeMenu': 1089, 'cajas': 1028, 'titulosEnCajas': 8058, 'titulosConEnlace': 543}
 
 ## 1º Básico  (https://www.oscaracademy.org/1º-básico)  [no aparece en el menú del sitio]
   * MENÚ: Contar números enteros
@@ -162,11 +162,11 @@ Totales: {'paginas': 118, 'paginasConMenuInterno': 79, 'entradasDeMenu': 1089, '
           · Números Mixtos → https://oscar2676.github.io/oscaracademy-ejercicios/numeros-racionales/lote10/H02_numeros_mixtos_v004.html
   * MENÚ: Potencias
       - CAJA: Potencias
-          · Potencias de base y exponente entero → https://oscar2676.github.io/oscaracademy-ejercicios/potencias/lote11/H01_potencias_de_base_y_exponente_entero.html
-          · Multiplicación y división de potencias de base entera
-          · Potencias de base racional y exponente entero
-          · Multiplicación y división de potencias de base racional
-          · Multiplicación y división de potencias de igual base
+          · Potencias de base y exponente real ℝ → https://oscar2676.github.io/oscaracademy-ejercicios/potencias/lote11/H01_potencias_de_base_y_exponente_entero.html
+          · Multiplicación y división de potencias de base entera → https://oscar2676.github.io/oscaracademy-ejercicios/potencias/lote11/H02_multiplicacion_y_division_de_potencias_de_base_entera.html
+          · Potencias de base racional y exponente entero → https://oscar2676.github.io/oscaracademy-ejercicios/potencias/lote11/H03_potencias_de_base_racional_y_exponente_entero.html
+          · Multiplicación y división de potencias de base racional → https://oscar2676.github.io/oscaracademy-ejercicios/potencias/lote11/H04_multiplicacion_y_division_de_potencias_de_base_racional.html
+          · Multiplicación y división de potencias de igual base → https://oscar2676.github.io/oscaracademy-ejercicios/potencias/lote11/H05_multiplicacion_y_division_de_potencias_de_igual_base.html
   * MENÚ: Productos notables
       - CAJA: Productos notables
           · Cuadrado del binomio
@@ -572,7 +572,7 @@ Totales: {'paginas': 118, 'paginasConMenuInterno': 79, 'entradasDeMenu': 1089, '
           · Recorrido o rango de la función cuadrática
           · Interpretación de la gráfica de la función cuadrática
           · Factorizar expresiones cuadráticas con cuadrados perfectos
-          · La fórmula cuadrática
+          · La fórmula cuadrática → https://oscar2676.github.io/oscaracademy-ejercicios/ecuacion-cuadratica/lote26/H01_formula_general_de_la_ecuacion_cuadratica.html
           · Factorizar cuadráticas por agrupación
           · Discriminante
           · Resolver y graficar con forma factorizada
@@ -583,7 +583,7 @@ Totales: {'paginas': 118, 'paginasConMenuInterno': 79, 'entradasDeMenu': 1089, '
           · Vértice de la parábola
           · Aplicaciones de las función cuadrática
           · Máximo o mínimo de la parábola
-          · Fórmula general de la ecuación cuadrática
+          · Fórmula general de la ecuación cuadrática → https://oscar2676.github.io/oscaracademy-ejercicios/ecuacion-cuadratica/lote26/H01_formula_general_de_la_ecuacion_cuadratica.html
           · Vértice y eje de simetría de la parábola
   * MENÚ: Función inversa
       - CAJA: Función inversa
@@ -1302,7 +1302,7 @@ Totales: {'paginas': 118, 'paginasConMenuInterno': 79, 'entradasDeMenu': 1089, '
           · Función Potencia y el cotidiano
           · Función exponencial
           · Función Potencia y desplazamientos
-          · Función logarítmica
+          · Función logarítmica → https://oscar2676.github.io/oscaracademy-ejercicios/funcion-logaritmica/lote17/H01_logaritmo_y_funcion_logaritmica.html
           · Modelar con Función Potencia
           · Función raíz cuadrada
   * MENÚ: Vectores en el plano cartesiano
@@ -2117,7 +2117,7 @@ Totales: {'paginas': 118, 'paginasConMenuInterno': 79, 'entradasDeMenu': 1089, '
           · Forma indeterminada ∞/∞
   * MENÚ: Aplicación de La Regla de L´Hopital
       - CAJA: Aplicación de La Regla de L´Hopital
-          · Aplicación de la regla de L´Hopital para determinar límites indeterminados
+          · Aplicación de la regla de L´Hopital para determinar límites indeterminados → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-diferencial/lote20/H08_aplicacion_de_la_regla_de_l_hopital_limites_indeterminados.html
           · L´Hopital con funciones exponenciales y logarítmicas
           · Aplicar la regla de L´Hopital más de una vez
           · L´Hopital con funciones trigonométricas
@@ -2318,31 +2318,31 @@ Totales: {'paginas': 118, 'paginasConMenuInterno': 79, 'entradasDeMenu': 1089, '
   * MENÚ: Binomio de Newton  [oculta en el menú]
   * MENÚ: Productos notables
       - CAJA: Productos notables
-          · Cuadrado de un binomio
-          · Patrón de los coeficientes
-          · Cubo de un binomio
-          · Del producto notable al binomio de Newton
+          · Cuadrado de un binomio → https://oscar2676.github.io/oscaracademy-ejercicios/binomio-de-newton/lote24/H01_cuadrado_de_un_binomio.html
+          · Patrón de los coeficientes → https://oscar2676.github.io/oscaracademy-ejercicios/binomio-de-newton/lote24/H03_patron_de_los_coeficientes.html
+          · Cubo de un binomio → https://oscar2676.github.io/oscaracademy-ejercicios/binomio-de-newton/lote24/H02_cubo_de_un_binomio.html
+          · Del producto notable al binomio de Newton → https://oscar2676.github.io/oscaracademy-ejercicios/binomio-de-newton/lote24/H04_del_producto_notable_al_binomio_de_newton.html
   * MENÚ: Fórmula del binomio
       - CAJA: Fórmula del binomio
-          · Enunciado del binomio de Newton
-          · Desarrollo de (a − b)ⁿ: signos alternados
-          · Coeficientes binomiales
-          · Número de términos del desarrollo
-          · Desarrollo de (a + b)ⁿ
+          · Enunciado del binomio de Newton → https://oscar2676.github.io/oscaracademy-ejercicios/binomio-de-newton/lote24/H05_enunciado_del_binomio_de_newton.html
+          · Desarrollo de (a − b)ⁿ: signos alternados → https://oscar2676.github.io/oscaracademy-ejercicios/binomio-de-newton/lote24/H08_desarrollo_de_a_menos_b_a_la_n_signos_alternados.html
+          · Coeficientes binomiales → https://oscar2676.github.io/oscaracademy-ejercicios/binomio-de-newton/lote24/H06_coeficientes_binomiales.html
+          · Número de términos del desarrollo → https://oscar2676.github.io/oscaracademy-ejercicios/binomio-de-newton/lote24/H09_numero_de_terminos_del_desarrollo.html
+          · Desarrollo de (a + b)ⁿ → https://oscar2676.github.io/oscaracademy-ejercicios/binomio-de-newton/lote24/H07_desarrollo_de_a_mas_b_a_la_n.html
   * MENÚ: Término general
       - CAJA: Término general
-          · Fórmula del término k + 1
-          · Término independiente
-          · Encontrar un término específico
-          · Coeficiente de una potencia dada
-          · Término central
+          · Fórmula del término k + 1 → https://oscar2676.github.io/oscaracademy-ejercicios/binomio-de-newton/lote24/H10_formula_del_termino_k_mas_1.html
+          · Término independiente → https://oscar2676.github.io/oscaracademy-ejercicios/binomio-de-newton/lote24/H13_termino_independiente.html
+          · Encontrar un término específico → https://oscar2676.github.io/oscaracademy-ejercicios/binomio-de-newton/lote24/H11_encontrar_un_termino_especifico.html
+          · Coeficiente de una potencia dada → https://oscar2676.github.io/oscaracademy-ejercicios/binomio-de-newton/lote24/H14_coeficiente_de_una_potencia_dada.html
+          · Término central → https://oscar2676.github.io/oscaracademy-ejercicios/binomio-de-newton/lote24/H12_termino_central.html
   * MENÚ: Aplicaciones
       - CAJA: Aplicaciones
-          · Aproximaciones como (1,02)⁵
-          · Binomio con exponente fraccionario
-          · Suma de los coeficientes
-          · Relación con la probabilidad binomial
-          · Demostración por inducción
+          · Aproximaciones como (1,02)⁵ → https://oscar2676.github.io/oscaracademy-ejercicios/binomio-de-newton/lote24/H15_aproximaciones_como_1_02_a_la_5.html
+          · Binomio con exponente fraccionario → https://oscar2676.github.io/oscaracademy-ejercicios/binomio-de-newton/lote24/H18_binomio_con_exponente_fraccionario.html
+          · Suma de los coeficientes → https://oscar2676.github.io/oscaracademy-ejercicios/binomio-de-newton/lote24/H16_suma_de_los_coeficientes.html
+          · Relación con la probabilidad binomial → https://oscar2676.github.io/oscaracademy-ejercicios/binomio-de-newton/lote24/H19_relacion_con_la_probabilidad_binomial.html
+          · Demostración por inducción → https://oscar2676.github.io/oscaracademy-ejercicios/binomio-de-newton/lote24/H17_demostracion_por_induccion.html
 
 ## Conjuntos Numéricos  (https://www.oscaracademy.org/conjuntos-numéricos)  [no aparece en el menú del sitio]
   * MENÚ: Conjuntos Numéricos  [oculta en el menú]
@@ -2397,6 +2397,7 @@ Totales: {'paginas': 118, 'paginasConMenuInterno': 79, 'entradasDeMenu': 1089, '
           · Gráficos de decrecimiento exponencial
           · Crecimiento lineal vs crecimiento exponencial vs tiempo
           · Gráficos de crecimiento exponencial
+          · El número de Dunbar → https://oscar2676.github.io/oscaracademy-ejercicios/crecimiento-y-decrecimiento/lote12/H01_numero_de_dunbar_crecimiento_y_decrecimiento.html
   * MENÚ: Función exponencial desde gráfica y tabla
       - CAJA: Función exponencial desde gráfica y tabla
           · Escritura de funciones exponenciales
@@ -2437,21 +2438,21 @@ Totales: {'paginas': 118, 'paginasConMenuInterno': 79, 'entradasDeMenu': 1089, '
           · Ideas para construir la definición formal de límite
   * MENÚ: Propiedades de límites
       - CAJA: Propiedades de límites
-          · Propiedades de límites
-          · Límites de combinaciones de funciones
-          · Límites de funciones definidas por partes
-          · Límites de funciones combinadas
-          · Límites de funciones compuestas cuando el límite interno no existe
-          · Teorema para los límites de funciones compuestas: cuando las condiciones no se cumplen
-          · Límites de funciones compuestas cuando el límite externo no existe
+          · Propiedades de límites → https://oscar2676.github.io/oscaracademy-ejercicios/limites/lote30/H01_propiedades_de_limites.html
+          · Límites de combinaciones de funciones → https://oscar2676.github.io/oscaracademy-ejercicios/limites/lote30/H02_limites_de_combinaciones_de_funciones.html
+          · Límites de funciones definidas por partes → https://oscar2676.github.io/oscaracademy-ejercicios/limites/lote30/H07_limites_de_funciones_definidas_por_partes.html
+          · Límites de funciones combinadas → https://oscar2676.github.io/oscaracademy-ejercicios/limites/lote30/H03_limites_de_funciones_combinadas.html
+          · Límites de funciones compuestas cuando el límite interno no existe → https://oscar2676.github.io/oscaracademy-ejercicios/limites/lote30/H04_limites_de_funciones_compuestas_cuando_el_limite_interno_no_existe.html
+          · Teorema para los límites de funciones compuestas: cuando las condiciones no se cumplen → https://oscar2676.github.io/oscaracademy-ejercicios/limites/lote30/H06_teorema_para_los_limites_de_funciones_compuestas_cuando_las_condiciones_no_se_cumplen.html
+          · Límites de funciones compuestas cuando el límite externo no existe → https://oscar2676.github.io/oscaracademy-ejercicios/limites/lote30/H05_limites_de_funciones_compuestas_cuando_el_limite_externo_no_existe.html
   * MENÚ: Límites por sustitución directa
       - CAJA: Límites por sustitución directa
           · Límites indefinidos por sustitución directa
           · Límites de funciones trigonométricas
           · Límites indefinidos por sustitución directa
-          · Límites de funciones definidas por partes
-          · Límite de la función valor absoluto
-          · Límite de la funciones por trozos
+          · Límites de funciones definidas por partes → https://oscar2676.github.io/oscaracademy-ejercicios/limites/lote30/H07_limites_de_funciones_definidas_por_partes.html
+          · Límite de la función valor absoluto → https://oscar2676.github.io/oscaracademy-ejercicios/limites/lote30/H09_limite_de_la_funcion_valor_absoluto.html
+          · Límite de la funciones por trozos → https://oscar2676.github.io/oscaracademy-ejercicios/limites/lote30/H08_limite_de_la_funciones_por_trozos.html
   * MENÚ: Límites por manejo algebraico
       - CAJA: Límites por manejo algebraico
           · Límites de funciones trigonométricas por identidades trigonométricas
@@ -2477,7 +2478,7 @@ Totales: {'paginas': 118, 'paginasConMenuInterno': 79, 'entradasDeMenu': 1089, '
           · Límites al infinito de funciones trigonométricas
   * MENÚ: Teorema del sándwich
       - CAJA: Teorema del sándwich
-          · Introducción al teorema de comparación (o del sándwich)
+          · Introducción al teorema de comparación (o del sándwich) → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-diferencial/lote01/H02_teorema_del_sandwich.html
           · Límite de e⁻ˣ·sen(x) al infinito por el teorema del sándwich
           · Límites de funciones radicales por teorema del sandwich
           · Límite de (1-cos(x))/x cuando x tiende a 0
@@ -2895,7 +2896,7 @@ Totales: {'paginas': 118, 'paginasConMenuInterno': 79, 'entradasDeMenu': 1089, '
           · Introducción a las funciones con valores vectoriales
           · Segundas derivadas (funciones vectoriales)
           · Segundas derivadas (funciones vectoriales): calcular la primera y segunda derivada de la función vectorial h(t)=(-t⁵-6,4t⁴+2t+1).
-          · Derivada de funciones con valores vectoriales
+          · Derivada de funciones con valores vectoriales → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-integral/lote23/H08_derivada_de_funciones_con_valores_vectoriales.html
   * MENÚ: Movimiento en un plano
       - CAJA: Movimiento en un plano
           · Ejemplo de movimiento en el plano: vector de aceleración: una partícula que se mueve en el plano xy está dada por el vector de posición (-3t³+4t²,t³+2). En este video la estudiamos para determinar el vector de aceleración de la partícula en el tiempo t=3.
@@ -2944,68 +2945,67 @@ Totales: {'paginas': 118, 'paginasConMenuInterno': 79, 'entradasDeMenu': 1089, '
   * MENÚ: Aplicaciones de las derivadas de funciones
       - CAJA: Aplicaciones de las derivadas → página «Aplicaciones de la derivada»
           · Aplicación de razón de cambio en casos no relacionados al movimiento → página «Derivadas: definición y teoremas» ancla «Derivadas razón de cambio y ecuaciones»
-          · Razones relacionadas: escalera que resbala por un muro
-          · La Regla de L´Hopital
-          · Aplicaciones de las derivadas aplicadas al movimiento
-          · Aplicación de la regla de L´Hopital para determinar límites indeterminados
-          · Derivadas para razones relacionadas
-          · Derivada de funciones parametrizadas
-          · Introducción a las razones relacionadas
-          · Derivada de funciones parametrizadas 2
-          · Razones relacionadas: radio de un globo que se infla
-          · Razones relacionadas: distancia entre dos autos
-          · Derivada de funciones vectoriales
+          · Razones relacionadas: escalera que resbala por un muro → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-diferencial/lote20/H04_razones_relacionadas_escalera_que_resbala.html
+          · La Regla de L´Hopital → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-diferencial/lote20/H07_la_regla_de_l_hopital.html
+          · Aplicaciones de las derivadas aplicadas al movimiento → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-diferencial/lote20/H10_aplicaciones_de_las_derivadas_al_movimiento.html
+          · Aplicación de la regla de L´Hopital para determinar límites indeterminados → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-diferencial/lote20/H08_aplicacion_de_la_regla_de_l_hopital_limites_indeterminados.html
+          · Derivadas para razones relacionadas → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-diferencial/lote20/H09_derivadas_para_razones_relacionadas.html
+          · Derivada de funciones parametrizadas → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-diferencial/lote20/H11_derivada_de_funciones_parametrizadas.html
+          · Introducción a las razones relacionadas → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-diferencial/lote20/H01_introduccion_a_las_razones_relacionadas.html
+          · Derivada de funciones parametrizadas 2 → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-diferencial/lote20/H12_derivada_de_funciones_parametrizadas_2_segunda_derivada.html
+          · Razones relacionadas: radio de un globo que se infla → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-diferencial/lote20/H02_razones_relacionadas_radio_de_un_globo.html
+          · Razones relacionadas: distancia entre dos autos → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-diferencial/lote20/H03_razones_relacionadas_distancia_entre_dos_autos.html
+          · Derivada de funciones vectoriales → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-diferencial/lote20/H13_derivada_de_funciones_vectoriales.html
   * MENÚ: Derivadas para el análisis de funciones
       - CAJA: Derivadas para el análisis de funciones → página «Derivadas para análisis de funciones»
-          · Intervalos de crecimiento y decrecimiento de una función
-          · Teorema del Valor Medio
-          · Ejemplo 1 del Teorema del Valor Medio en función polinomial
-          · Puntos de inflexión de una función
-          · Concavidad y puntos de inflexión
-          · Ejemplo 2 del Teorema del Valor Medio con función radical
-          · Criterio de la primera derivada para extremos
-          · Ejemplo 3 del Teorema del Valor Medio con función radical
+          · Intervalos de crecimiento y decrecimiento de una función → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-diferencial/lote19/H01_intervalos_de_crecimiento_y_decrecimiento.html
+          · Teorema del Valor Medio → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-diferencial/lote01/H03_teorema_del_valor_medio_v002.html
+          · Ejemplo 1 del Teorema del Valor Medio en función polinomial → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-diferencial/lote18/H03_ejemplo_1_tvm_funcion_polinomial.html
+          · Puntos de inflexión de una función → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-diferencial/lote19/H05_puntos_de_inflexion_de_una_funcion.html
+          · Concavidad y puntos de inflexión → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-diferencial/lote19/H04_concavidad_y_puntos_de_inflexion.html
+          · Ejemplo 2 del Teorema del Valor Medio con función radical → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-diferencial/lote18/H04_ejemplo_2_tvm_funcion_radical.html
+          · Criterio de la primera derivada para extremos → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-diferencial/lote19/H03_criterio_de_la_primera_derivada.html
+          · Ejemplo 3 del Teorema del Valor Medio con función radical → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-diferencial/lote18/H05_ejemplo_3_tvm_funcion_radical.html
           · Criterio de la segunda derivada para extremos → página «Derivadas: definición y teoremas»
-          · Condición para aplicación del Teorema del Valor Medio
-          · Gráficas de funciones y sus derivadas
-          · Función su primera y segunda derivada
-          · Aplicación del Teorema del Valor Medio
-          · Derivadas y funciones implícitas
-          · Máximos y mínimos de una función
+          · Condición para aplicación del Teorema del Valor Medio → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-diferencial/lote18/H01_condiciones_del_teorema_del_valor_medio.html
+          · Gráficas de funciones y sus derivadas → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-diferencial/lote19/H07_graficas_de_funciones_y_sus_derivadas.html
+          · Función su primera y segunda derivada → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-diferencial/lote19/H06_funcion_su_primera_y_segunda_derivada.html
+          · Aplicación del Teorema del Valor Medio → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-diferencial/lote18/H02_aplicacion_del_teorema_del_valor_medio.html
+          · Derivadas y funciones implícitas → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-diferencial/lote19/H08_derivadas_y_funciones_implicitas.html
+          · Máximos y mínimos de una función → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-diferencial/lote19/H02_maximos_y_minimos_de_una_funcion.html
           · Derivadas y optimización
   * MENÚ: Integración y acumulación de cambio
       - CAJA: Integración y acumulación de cambio → página «Integral y acumulación de cambio»
-          · Exploración de acumulaciones de cambio
-          · Encontrar antiderivadas e Integrales indefinidas: reglas básicas y notación; regla de la potencia inversa
-          · Aproximar áreas con sumas de Riemann
-          · Encontrar antiderivadas e Integrales indefinidas: reglas básicas y notación; integrales definidas
-          · Aplicar propiedades de las integrales definidas
-          · Sumas de Riemann, notación de suma y notación de integral definida
-          · Utilizar integración por partes
-          · Integración y acumulación de cambio
-          · El teorema fundamental del cálculo y funciones de acumulación
-          · Evaluar integrales impropias
-          · Integración de funciones mediante división larga y al completar el cuadrado:
-          · Interpretar el comportamiento de funciones de acumulación que involucran área
-          · Integración con fracciones parciales
-          · El teorema fundamental del cálculo e integrales definidas
-          · Integrales por sustitución
+          · Exploración de acumulaciones de cambio → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-integral/lote21/H01_exploracion_de_acumulaciones_de_cambio.html
+          · Encontrar antiderivadas e Integrales indefinidas: reglas básicas y notación; regla de la potencia inversa → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-integral/lote21/H07_antiderivadas_regla_de_la_potencia_inversa.html
+          · Aproximar áreas con sumas de Riemann → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-integral/lote09/H01_area_bajo_la_curva_por_suma_de_riemann_v009.html
+          · Encontrar antiderivadas e Integrales indefinidas: reglas básicas y notación; integrales definidas → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-integral/lote21/H06_antiderivadas_reglas_basicas_e_integrales_definidas.html
+          · Aplicar propiedades de las integrales definidas → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-integral/lote21/H02_propiedades_de_las_integrales_definidas.html
+          · Sumas de Riemann, notación de suma y notación de integral definida → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-integral/lote21/H03_sumas_de_riemann_notacion_de_suma_e_integral_definida.html
+          · Utilizar integración por partes → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-integral/lote03/H03_por_partes_v002.html
+          · Integración y acumulación de cambio → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-integral/lote21/H12_integracion_y_acumulacion_de_cambio_presentacion_del_tema.html
+          · El teorema fundamental del cálculo y funciones de acumulación → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-integral/lote21/H04_teorema_fundamental_del_calculo_y_funciones_de_acumulacion.html
+          · Evaluar integrales impropias → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-integral/lote21/H11_evaluar_integrales_impropias.html
+          · Integración de funciones mediante división larga y al completar el cuadrado: → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-integral/lote21/H09_integracion_por_division_larga_y_completando_el_cuadrado.html
+          · Interpretar el comportamiento de funciones de acumulación que involucran área → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-integral/lote21/H05_interpretar_funciones_de_acumulacion_que_involucran_area.html
+          · Integración con fracciones parciales → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-integral/lote21/H10_integracion_con_fracciones_parciales.html
+          · El teorema fundamental del cálculo e integrales definidas → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-integral/lote03/H02_teorema_fundamental_del_calculo_v003.html
+          · Integrales por sustitución → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-integral/lote21/H08_integrales_por_sustitucion.html
   * MENÚ: Aplicaciones de la integral
       - CAJA: Aplicaciones de la integral → página «Aplicaciones de la Integral»
-          · Determinar el valor promedio de una función en un intervalo → página «Aplicaciones de la Integral» ancla « Valor promedio de una función en un intervalo»
+          · Determinar el valor promedio de una función en un intervalo → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-integral/lote22/H03_valor_promedio_de_una_funcion_en_un_intervalo.html
           · Volumen con sección transversal triangular → página «Aplicaciones de la Integral» ancla «Volumen con sección transversal triangular» → página «Aplicaciones de la Integral» ancla «Volumen con sección transversal triangular» → página «Aplicaciones de la Integral» ancla «Volumen con sección transversal triangular»
-          · Volumen con método de discos: revolución alrededor del eje x o y
-          · Conectar con integrales funciones de posición, velocidad y aceleración → página «Aplicaciones de la Integral» ancla «Integral fns: posición, velocidad, aceleración»
-          · Determinar el área entre curvas expresadas como funciones de x → página «Aplicaciones de la Integral» ancla «Determinar el área entre curvas f(x)»
-          · Calcular el área entre curvas que se intersectan en más de dos puntos
-          · Determinar el área entre curvas expresadas como funciones de y → página «Aplicaciones de la Integral» ancla «Determinar el área entre curvas f(y)»
-          · Volumen con método de discos: revolución alrededor de otros ejes
-          · Calcular el área entre curvas que se intersectan en más de dos puntos → página «Aplicaciones de la Integral» ancla «Área de curvas intersectadas en + de 2 puntos»
-          · Calcular el área entre curvas que se intersectan en más de dos puntos
+          · Volumen con método de discos: revolución alrededor del eje x o y → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-integral/lote22/H06_volumen_con_metodo_de_discos_revolucion_alrededor_del_eje_x_o_y.html
+          · Conectar con integrales funciones de posición, velocidad y aceleración → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-integral/lote22/H04_conectar_con_integrales_posicion_velocidad_y_aceleracion.html
+          · Determinar el área entre curvas expresadas como funciones de x → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-integral/lote22/H12_area_entre_curvas_expresadas_como_funciones_de_x.html
+          · Volumen con método de discos: revolución alrededor de otros ejes → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-integral/lote22/H07_volumen_con_metodo_de_discos_revolucion_alrededor_de_otros_ejes.html
+          · Determinar el área entre curvas expresadas como funciones de y → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-integral/lote22/H01_area_entre_curvas_expresadas_como_funciones_de_y.html
+          · Volumen con método de anillos: revolución alrededor de otros ejes → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-integral/lote22/H08_volumen_con_metodo_de_anillos_revolucion_alrededor_de_otros_ejes.html
+          · Calcular el área entre curvas que se intersectan en más de dos puntos → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-integral/lote22/H02_area_entre_curvas_que_se_intersectan_en_mas_de_dos_puntos.html
+          · La longitud de arco de una curva suave planar y la distancia recorrida → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-integral/lote22/H11_longitud_de_arco_de_una_curva_suave_y_distancia_recorrida.html
           · Volumen con sección transversal cuadrada → página «Aplicaciones de la Integral» ancla «Volumen sección transver cuadrada rectangular»
-          · Volumen con método de anillos: revolución alrededor de otros ejes
+          · Volumen con método de capas cilíndricas → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-integral/lote22/H13_volumen_con_metodo_de_capas_cilindricas.html
           · Volumen con sección transversal rectangular → página «Aplicaciones de la Integral» ancla «Volumen sección transver cuadrada rectangular»
-          · La longitud de arco de una curva suave planar y la distancia recorrida
 
 ## Cálculo II  (https://www.oscaracademy.org/cálculo-ll)  [no aparece en el menú del sitio]
   * MENÚ: Límites y Continuidad
@@ -3046,101 +3046,100 @@ Totales: {'paginas': 118, 'paginasConMenuInterno': 79, 'entradasDeMenu': 1089, '
           · Derivadas de orden superior → página «Derivadas: definición y teoremas» ancla «Derivadas de orden superior»
   * MENÚ: Derivada de funciones paramétricas
       - CAJA: Derivada de funciones paramétricas → página «Derivadas de fn paramétrica y vectorial»
-          · Introducción a ecuaciones paramétricas
-          · Segundas derivadas de ecuaciones paramétricas
-          · Definir y diferenciar ecuaciones paramétricas
-          · Resolver ejercicios de movimiento mediante funciones parametrizadas y con valores vectoriales
-          · Determinar la longitud de arco de curvas dadas por ecuaciones parametrizadas
-          · Definir coordenadas polares y diferenciar en forma polar
-          · Calcular el área de una región polar o el área acotada por una sola curva polar
-          · Calcular el área de la región acotada por dos curvas polares
-          · Derivadas de funciones polares
+          · Introducción a ecuaciones paramétricas → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-integral/lote23/H01_introduccion_a_ecuaciones_parametricas.html
+          · Segundas derivadas de ecuaciones paramétricas → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-integral/lote23/H14_segundas_derivadas_de_ecuaciones_parametricas.html
+          · Definir y diferenciar ecuaciones paramétricas → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-integral/lote23/H13_definir_y_diferenciar_ecuaciones_parametricas.html
+          · Resolver ejercicios de movimiento mediante funciones parametrizadas y con valores vectoriales → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-integral/lote23/H12_resolver_ejercicios_de_movimiento_con_funciones_parametrizadas_y_vectoriales.html
+          · Determinar la longitud de arco de curvas dadas por ecuaciones parametrizadas → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-integral/lote23/H02_longitud_de_arco_de_curvas_dadas_por_ecuaciones_parametrizadas.html
+          · Definir coordenadas polares y diferenciar en forma polar → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-integral/lote23/H03_definir_coordenadas_polares_y_diferenciar_en_forma_polar.html
+          · Calcular el área de una región polar o el área acotada por una sola curva polar → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-integral/lote23/H05_area_de_una_region_polar_o_acotada_por_una_sola_curva_polar.html
+          · Calcular el área de la región acotada por dos curvas polares → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-integral/lote23/H06_area_de_la_region_acotada_por_dos_curvas_polares.html
+          · Derivadas de funciones polares → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-integral/lote23/H04_derivadas_de_funciones_polares.html
   * MENÚ: Derivada de funciones vectoriales
       - CAJA: Derivada de funciones vectoriales → página «Derivadas de fn paramétrica y vectorial»
-          · Introducción a funciones con valores vectoriales
-          · Segunda derivada de funciones con valores vectoriales
-          · Derivada de funciones con valores vectoriales
-          · Vector aceleración como segunda derivada de r(t)
-          · Derivada de r(t) con componentes trigonométricas
+          · Introducción a funciones con valores vectoriales → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-integral/lote23/H07_introduccion_a_funciones_con_valores_vectoriales.html
+          · Segunda derivada de funciones con valores vectoriales → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-integral/lote23/H10_segunda_derivada_de_funciones_con_valores_vectoriales.html
+          · Derivada de funciones con valores vectoriales → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-integral/lote23/H08_derivada_de_funciones_con_valores_vectoriales.html
+          · Vector aceleración como segunda derivada de r(t) → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-integral/lote23/H11_vector_aceleracion_como_segunda_derivada_de_r_t.html
+          · Derivada de r(t) con componentes trigonométricas → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-integral/lote23/H09_derivada_de_r_t_con_componentes_trigonometricas.html
   * MENÚ: Aplicaciones de las derivadas de funciones
       - CAJA: Aplicaciones de las derivadas → página «Aplicaciones de la derivada»
           · Aplicación de razón de cambio en casos no relacionados al movimiento → página «Derivadas: definición y teoremas» ancla «Derivadas razón de cambio y ecuaciones»
-          · Razones relacionadas: escalera que resbala por un muro
-          · La Regla de L´Hopital
-          · Aplicaciones de las derivadas aplicadas al movimiento
-          · Aplicación de la regla de L´Hopital para determinar límites indeterminados
-          · Derivadas para razones relacionadas
-          · Derivada de funciones parametrizadas
-          · Introducción a las razones relacionadas
-          · Derivada de funciones parametrizadas 2
-          · Razones relacionadas: llenado de un tanque cónico
-          · Razones relacionadas: sombra de una persona que camina
-          · Derivada de funciones vectoriales
+          · Razones relacionadas: escalera que resbala por un muro → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-diferencial/lote20/H04_razones_relacionadas_escalera_que_resbala.html
+          · La Regla de L´Hopital → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-diferencial/lote20/H07_la_regla_de_l_hopital.html
+          · Aplicaciones de las derivadas aplicadas al movimiento → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-diferencial/lote20/H10_aplicaciones_de_las_derivadas_al_movimiento.html
+          · Aplicación de la regla de L´Hopital para determinar límites indeterminados → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-diferencial/lote20/H08_aplicacion_de_la_regla_de_l_hopital_limites_indeterminados.html
+          · Derivadas para razones relacionadas → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-diferencial/lote20/H09_derivadas_para_razones_relacionadas.html
+          · Derivada de funciones parametrizadas → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-diferencial/lote20/H11_derivada_de_funciones_parametrizadas.html
+          · Introducción a las razones relacionadas → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-diferencial/lote20/H01_introduccion_a_las_razones_relacionadas.html
+          · Derivada de funciones parametrizadas 2 → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-diferencial/lote20/H12_derivada_de_funciones_parametrizadas_2_segunda_derivada.html
+          · Razones relacionadas: llenado de un tanque cónico → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-diferencial/lote20/H05_razones_relacionadas_llenado_de_un_tanque_conico.html
+          · Razones relacionadas: sombra de una persona que camina → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-diferencial/lote20/H06_razones_relacionadas_sombra_de_una_persona_que_camina.html
+          · Derivada de funciones vectoriales → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-diferencial/lote20/H13_derivada_de_funciones_vectoriales.html
   * MENÚ: Derivadas para el análisis de funciones
       - CAJA: Derivadas para el análisis de funciones → página «Derivadas para análisis de funciones»
-          · Intervalos de crecimiento y decrecimiento de una función
-          · Teorema del Valor Medio
-          · Ejemplo 1 del Teorema del Valor Medio en función polinomial
-          · Puntos de inflexión de una función
-          · Concavidad y puntos de inflexión
-          · Ejemplo 2 del Teorema del Valor Medio con función radical
-          · Criterio de la primera derivada para extremos
-          · Ejemplo 3 del Teorema del Valor Medio con función radical
+          · Intervalos de crecimiento y decrecimiento de una función → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-diferencial/lote19/H01_intervalos_de_crecimiento_y_decrecimiento.html
+          · Teorema del Valor Medio → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-diferencial/lote01/H03_teorema_del_valor_medio_v002.html
+          · Ejemplo 1 del Teorema del Valor Medio en función polinomial → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-diferencial/lote18/H03_ejemplo_1_tvm_funcion_polinomial.html
+          · Puntos de inflexión de una función → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-diferencial/lote19/H05_puntos_de_inflexion_de_una_funcion.html
+          · Concavidad y puntos de inflexión → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-diferencial/lote19/H04_concavidad_y_puntos_de_inflexion.html
+          · Ejemplo 2 del Teorema del Valor Medio con función radical → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-diferencial/lote18/H04_ejemplo_2_tvm_funcion_radical.html
+          · Criterio de la primera derivada para extremos → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-diferencial/lote19/H03_criterio_de_la_primera_derivada.html
+          · Ejemplo 3 del Teorema del Valor Medio con función radical → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-diferencial/lote18/H05_ejemplo_3_tvm_funcion_radical.html
           · Criterio de la segunda derivada para extremos → página «Derivadas: definición y teoremas»
-          · Condición para aplicación del Teorema del Valor Medio
-          · Gráficas de funciones y sus derivadas
-          · Función su primera y segunda derivada
-          · Aplicación del Teorema del Valor Medio
-          · Derivadas y funciones implícitas
-          · Máximos y mínimos de una función
+          · Condición para aplicación del Teorema del Valor Medio → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-diferencial/lote18/H01_condiciones_del_teorema_del_valor_medio.html
+          · Gráficas de funciones y sus derivadas → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-diferencial/lote19/H07_graficas_de_funciones_y_sus_derivadas.html
+          · Función su primera y segunda derivada → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-diferencial/lote19/H06_funcion_su_primera_y_segunda_derivada.html
+          · Aplicación del Teorema del Valor Medio → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-diferencial/lote18/H02_aplicacion_del_teorema_del_valor_medio.html
+          · Derivadas y funciones implícitas → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-diferencial/lote19/H08_derivadas_y_funciones_implicitas.html
+          · Máximos y mínimos de una función → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-diferencial/lote19/H02_maximos_y_minimos_de_una_funcion.html
           · Derivadas y optimización
   * MENÚ: Integración y acumulación de cambio
       - CAJA: Integración y acumulación de cambio → página «Integral y acumulación de cambio»
-          · Exploración de acumulaciones de cambio
-          · Encontrar antiderivadas e Integrales indefinidas: reglas básicas y notación; regla de la potencia inversa
-          · Aproximar áreas con sumas de Riemann
-          · Aplicar propiedades de las integrales definidas
-          · Encontrar antiderivadas e Integrales indefinidas: reglas básicas y notación; integrales definidas
-          · Sumas de Riemann, notación de suma y notación de integral definida
-          · Utilizar integración por partes
-          · Integración y acumulación de cambio
-          · El teorema fundamental del cálculo y funciones de acumulación
-          · Evaluar integrales impropias
-          · Interpretar el comportamiento de funciones de acumulación que involucran área
-          · Integración de funciones mediante división larga y al completar el cuadrado:
-          · El teorema fundamental del cálculo e integrales definidas
-          · Integración con fracciones parciales
-          · Integrales por sustitución
+          · Exploración de acumulaciones de cambio → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-integral/lote21/H01_exploracion_de_acumulaciones_de_cambio.html
+          · Encontrar antiderivadas e Integrales indefinidas: reglas básicas y notación; regla de la potencia inversa → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-integral/lote21/H07_antiderivadas_regla_de_la_potencia_inversa.html
+          · Aproximar áreas con sumas de Riemann → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-integral/lote09/H01_area_bajo_la_curva_por_suma_de_riemann_v009.html
+          · Aplicar propiedades de las integrales definidas → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-integral/lote21/H02_propiedades_de_las_integrales_definidas.html
+          · Encontrar antiderivadas e Integrales indefinidas: reglas básicas y notación; integrales definidas → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-integral/lote21/H06_antiderivadas_reglas_basicas_e_integrales_definidas.html
+          · Sumas de Riemann, notación de suma y notación de integral definida → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-integral/lote21/H03_sumas_de_riemann_notacion_de_suma_e_integral_definida.html
+          · Utilizar integración por partes → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-integral/lote03/H03_por_partes_v002.html
+          · Integración y acumulación de cambio → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-integral/lote21/H12_integracion_y_acumulacion_de_cambio_presentacion_del_tema.html
+          · El teorema fundamental del cálculo y funciones de acumulación → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-integral/lote21/H04_teorema_fundamental_del_calculo_y_funciones_de_acumulacion.html
+          · Evaluar integrales impropias → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-integral/lote21/H11_evaluar_integrales_impropias.html
+          · Interpretar el comportamiento de funciones de acumulación que involucran área → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-integral/lote21/H05_interpretar_funciones_de_acumulacion_que_involucran_area.html
+          · Integración de funciones mediante división larga y al completar el cuadrado: → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-integral/lote21/H09_integracion_por_division_larga_y_completando_el_cuadrado.html
+          · El teorema fundamental del cálculo e integrales definidas → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-integral/lote03/H02_teorema_fundamental_del_calculo_v003.html
+          · Integración con fracciones parciales → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-integral/lote21/H10_integracion_con_fracciones_parciales.html
+          · Integrales por sustitución → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-integral/lote21/H08_integrales_por_sustitucion.html
   * MENÚ: Apicaciones de la integral
       - CAJA: Aplicaciones de la integral → página «Aplicaciones de la Integral»
-          · Determinar el valor promedio de una función en un intervalo
-          · Volumen con secciones transversales: triángulos y semicírculos
-          · Conectar con integrales funciones de posición, velocidad y aceleración
-          · Volumen con método de discos: revolución alrededor del eje x o y
-          · Utilizar funciones de acumulación e integrales definidas en contextos aplicados
-          · Calcular el área entre curvas que se intersectan en más de dos puntos
-          · Determinar el área entre curvas expresadas como funciones de x
-          · Volumen con método de discos: revolución alrededor de otros ejes
-          · Determinar el área entre curvas expresadas como funciones de y
-          · Calcular el área entre curvas que se intersectan en más de dos puntos
-          · Calcular el área entre curvas que se intersectan en más de dos puntos
-          · Volumen con método de anillos: revolución alrededor de otros ejes
-          · Volumen con secciones transversales: cuadrados y rectángulos
-          · La longitud de arco de una curva suave planar y la distancia recorrida
+          · Determinar el valor promedio de una función en un intervalo → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-integral/lote22/H03_valor_promedio_de_una_funcion_en_un_intervalo.html
+          · Volumen con secciones transversales: triángulos y semicírculos → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-integral/lote22/H10_volumen_con_secciones_transversales_triangulos_y_semicirculos.html
+          · Conectar con integrales funciones de posición, velocidad y aceleración → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-integral/lote22/H04_conectar_con_integrales_posicion_velocidad_y_aceleracion.html
+          · Volumen con método de discos: revolución alrededor del eje x o y → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-integral/lote22/H06_volumen_con_metodo_de_discos_revolucion_alrededor_del_eje_x_o_y.html
+          · Utilizar funciones de acumulación e integrales definidas en contextos aplicados → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-integral/lote22/H05_funciones_de_acumulacion_e_integrales_definidas_en_contextos_aplicados.html
+          · Volumen con método de discos: revolución alrededor de otros ejes → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-integral/lote22/H07_volumen_con_metodo_de_discos_revolucion_alrededor_de_otros_ejes.html
+          · Determinar el área entre curvas expresadas como funciones de x → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-integral/lote22/H12_area_entre_curvas_expresadas_como_funciones_de_x.html
+          · Volumen con método de anillos: revolución alrededor de otros ejes → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-integral/lote22/H08_volumen_con_metodo_de_anillos_revolucion_alrededor_de_otros_ejes.html
+          · Determinar el área entre curvas expresadas como funciones de y → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-integral/lote22/H01_area_entre_curvas_expresadas_como_funciones_de_y.html
+          · La longitud de arco de una curva suave planar y la distancia recorrida → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-integral/lote22/H11_longitud_de_arco_de_una_curva_suave_y_distancia_recorrida.html
+          · Calcular el área entre curvas que se intersectan en más de dos puntos → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-integral/lote22/H02_area_entre_curvas_que_se_intersectan_en_mas_de_dos_puntos.html
+          · Volumen con método de capas cilíndricas → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-integral/lote22/H13_volumen_con_metodo_de_capas_cilindricas.html
+          · Volumen con secciones transversales: cuadrados y rectángulos → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-integral/lote22/H09_volumen_con_secciones_transversales_cuadrados_y_rectangulos.html
   * MENÚ: Series y Sucesiones
       - CAJA: Series y sucesiones → página «Series y sucesiones infinitas»
-          · Determinar los términos de una sucesión
+          · Determinar los términos de una sucesión → https://oscar2676.github.io/oscaracademy-ejercicios/series-y-sucesiones/lote25/H03_determinar_los_terminos_de_una_sucesion.html
           · Criterio del cociente para la convergencia
           · Serie alternante
-          · Sucesión infinita
+          · Sucesión infinita → https://oscar2676.github.io/oscaracademy-ejercicios/series-y-sucesiones/lote25/H02_sucesion_infinita.html
           · Convergencia absoluta y condicional
-          · Sucesión finita
+          · Sucesión finita → https://oscar2676.github.io/oscaracademy-ejercicios/series-y-sucesiones/lote25/H01_sucesion_finita.html
           · Series de potencias
-          · Escibir sucesiones y series
+          · Escibir sucesiones y series → https://oscar2676.github.io/oscaracademy-ejercicios/series-y-sucesiones/lote25/H04_escribir_sucesiones_y_series.html
           · Series infinitas convergentes y divergentes
           · Determinar sumas parciales
           · Series geométricas infinitas
-          · Notación de sumatoria
+          · Notación de sumatoria → https://oscar2676.github.io/oscaracademy-ejercicios/series-y-sucesiones/lote25/H05_notacion_de_sumatoria.html
           · Criterio del enésimo término
           · Sucesiones aritméticas
           · Criterio de la integral
@@ -3229,7 +3228,7 @@ Totales: {'paginas': 118, 'paginasConMenuInterno': 79, 'entradasDeMenu': 1089, '
   * MENÚ: Análisis de funciones por derivaas
       - CAJA: Análisis de funciones por derivadas
           · Analizar concavidad y puntos de inflexión
-          · Teorema del valor medio
+          · Teorema del valor medio → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-diferencial/lote01/H03_teorema_del_valor_medio_v002.html
           · Teorema de los valores extremos y puntos críticos
           · Introducción a la concavidad y puntos de inflexión
           · Intervalos donde una función crece o decrece
@@ -3242,39 +3241,39 @@ Totales: {'paginas': 118, 'paginasConMenuInterno': 79, 'entradasDeMenu': 1089, '
           · Introducción a la concavidad y a los puntos de inflexión
   * MENÚ: Ecuaciones parametrizadas
       - CAJA: Ecuaciones parametrizadas
-          · Introducción a ecuaciones paramétricas
-          · Segundas derivadas de ecuaciones paramétricas
-          · Definir y diferenciar ecuaciones paramétricas
-          · Determinar la longitud de arco de curvas dadas por ecuaciones parametrizadas
-          · Resolver ejercicios de movimiento mediante funciones parametrizadas y con valores vectoriales
+          · Introducción a ecuaciones paramétricas → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-integral/lote23/H01_introduccion_a_ecuaciones_parametricas.html
+          · Segundas derivadas de ecuaciones paramétricas → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-integral/lote23/H14_segundas_derivadas_de_ecuaciones_parametricas.html
+          · Definir y diferenciar ecuaciones paramétricas → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-integral/lote23/H13_definir_y_diferenciar_ecuaciones_parametricas.html
+          · Determinar la longitud de arco de curvas dadas por ecuaciones parametrizadas → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-integral/lote23/H02_longitud_de_arco_de_curvas_dadas_por_ecuaciones_parametrizadas.html
+          · Resolver ejercicios de movimiento mediante funciones parametrizadas y con valores vectoriales → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-integral/lote23/H12_resolver_ejercicios_de_movimiento_con_funciones_parametrizadas_y_vectoriales.html
   * MENÚ: Ecuaciones con coordenadas polares
       - CAJA: Ecuaciones con coordenadas polares
-          · Definir coordenadas polares y diferenciar en forma polar
-          · Derivadas de funciones polares
-          · Calcular el área de la región acotada por dos curvas polares
-          · Calcular el área de una región polar o el área acotada por una sola curva polar
+          · Definir coordenadas polares y diferenciar en forma polar → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-integral/lote23/H03_definir_coordenadas_polares_y_diferenciar_en_forma_polar.html
+          · Derivadas de funciones polares → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-integral/lote23/H04_derivadas_de_funciones_polares.html
+          · Calcular el área de la región acotada por dos curvas polares → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-integral/lote23/H06_area_de_la_region_acotada_por_dos_curvas_polares.html
+          · Calcular el área de una región polar o el área acotada por una sola curva polar → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-integral/lote23/H05_area_de_una_region_polar_o_acotada_por_una_sola_curva_polar.html
   * MENÚ: Ecuaciones de funciones vectoriales
       - CAJA: Ecuaciones de funciones con valores vectoriales → página «Derivadas de fn paramétrica y vectorial»
-          · Resolver ejercicios de movimiento mediante funciones parametrizadas y con valores vectoriales
+          · Resolver ejercicios de movimiento mediante funciones parametrizadas y con valores vectoriales → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-integral/lote23/H12_resolver_ejercicios_de_movimiento_con_funciones_parametrizadas_y_vectoriales.html
           · Funciones vectoriales
           · Funciones paramétricas
   * MENÚ: Integración y acumulación de cambio
       - CAJA: Integración y acumulación de cambio
-          · Exploración de acumulaciones de cambio
+          · Exploración de acumulaciones de cambio → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-integral/lote21/H01_exploracion_de_acumulaciones_de_cambio.html
           · Encontrar antiderivadas e Integrales indefinidas: reglas básicas y notación; integrales indefinidas comunes
-          · Aproximar áreas con sumas de Riemann
-          · Sumas de Riemann, notación de suma y notación de integral definida
-          · Encontrar antiderivadas e Integrales indefinidas: reglas básicas y notación; integrales definidas
-          · El teorema fundamental del cálculo y funciones de acumulación
-          · Interpretar el comportamiento de funciones de acumulación que involucran área
-          · Integración de funciones mediante división larga y al completar el cuadrado:
-          · Aplicar propiedades de las integrales definidas
-          · Integración y acumulación de cambio
-          · El teorema fundamental del cálculo e integrales definidas
-          · Utilizar integración por partes
-          · Integración con fracciones parciales
-          · Encontrar antiderivadas e Integrales indefinidas: reglas básicas y notación; regla de la potencia inversa
-          · Evaluar integrales impropias
+          · Aproximar áreas con sumas de Riemann → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-integral/lote09/H01_area_bajo_la_curva_por_suma_de_riemann_v009.html
+          · Sumas de Riemann, notación de suma y notación de integral definida → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-integral/lote21/H03_sumas_de_riemann_notacion_de_suma_e_integral_definida.html
+          · Encontrar antiderivadas e Integrales indefinidas: reglas básicas y notación; integrales definidas → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-integral/lote21/H06_antiderivadas_reglas_basicas_e_integrales_definidas.html
+          · El teorema fundamental del cálculo y funciones de acumulación → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-integral/lote21/H04_teorema_fundamental_del_calculo_y_funciones_de_acumulacion.html
+          · Interpretar el comportamiento de funciones de acumulación que involucran área → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-integral/lote21/H05_interpretar_funciones_de_acumulacion_que_involucran_area.html
+          · Integración de funciones mediante división larga y al completar el cuadrado: → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-integral/lote21/H09_integracion_por_division_larga_y_completando_el_cuadrado.html
+          · Aplicar propiedades de las integrales definidas → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-integral/lote21/H02_propiedades_de_las_integrales_definidas.html
+          · Integración y acumulación de cambio → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-integral/lote21/H12_integracion_y_acumulacion_de_cambio_presentacion_del_tema.html
+          · El teorema fundamental del cálculo e integrales definidas → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-integral/lote03/H02_teorema_fundamental_del_calculo_v003.html
+          · Utilizar integración por partes → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-integral/lote03/H03_por_partes_v002.html
+          · Integración con fracciones parciales → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-integral/lote21/H10_integracion_con_fracciones_parciales.html
+          · Encontrar antiderivadas e Integrales indefinidas: reglas básicas y notación; regla de la potencia inversa → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-integral/lote21/H07_antiderivadas_regla_de_la_potencia_inversa.html
+          · Evaluar integrales impropias → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-integral/lote21/H11_evaluar_integrales_impropias.html
   * MENÚ: Ecuaciones diferenciales
       - CAJA: Ecuaciones diferenciales
           · Modelar situaciones con ecuaciones diferenciales
@@ -3287,19 +3286,19 @@ Totales: {'paginas': 118, 'paginasConMenuInterno': 79, 'entradasDeMenu': 1089, '
           · Encuentra soluciones generales mediante separación de variables
   * MENÚ: Aplicaciones de la integral
       - CAJA: Apicaciones de la integral
-          · Volumen con secciones transversales: triángulos y semicírculos
-          · Determinar el valor promedio de una función en un intervalo
-          · Conectar con integrales funciones de posición, velocidad y aceleración
-          · Volumen con método de discos: revolución alrededor del eje x o y
-          · Utilizar funciones de acumulación e integrales definidas en contextos aplicados
-          · Volumen con método de discos: revolución alrededor de otros ejes
-          · Determinar el área entre curvas expresadas como funciones de x
+          · Volumen con secciones transversales: triángulos y semicírculos → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-integral/lote22/H10_volumen_con_secciones_transversales_triangulos_y_semicirculos.html
+          · Determinar el valor promedio de una función en un intervalo → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-integral/lote22/H03_valor_promedio_de_una_funcion_en_un_intervalo.html
+          · Conectar con integrales funciones de posición, velocidad y aceleración → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-integral/lote22/H04_conectar_con_integrales_posicion_velocidad_y_aceleracion.html
+          · Volumen con método de discos: revolución alrededor del eje x o y → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-integral/lote22/H06_volumen_con_metodo_de_discos_revolucion_alrededor_del_eje_x_o_y.html
+          · Utilizar funciones de acumulación e integrales definidas en contextos aplicados → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-integral/lote22/H05_funciones_de_acumulacion_e_integrales_definidas_en_contextos_aplicados.html
+          · Volumen con método de discos: revolución alrededor de otros ejes → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-integral/lote22/H07_volumen_con_metodo_de_discos_revolucion_alrededor_de_otros_ejes.html
+          · Determinar el área entre curvas expresadas como funciones de x → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-integral/lote22/H12_area_entre_curvas_expresadas_como_funciones_de_x.html
           · Volumen con método de anillos: revolución alrededor del eje x o y
-          · Determinar el área entre curvas expresadas como funciones de y
-          · Volumen con método de anillos: revolución alrededor de otros ejes
+          · Determinar el área entre curvas expresadas como funciones de y → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-integral/lote22/H01_area_entre_curvas_expresadas_como_funciones_de_y.html
+          · Volumen con método de anillos: revolución alrededor de otros ejes → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-integral/lote22/H08_volumen_con_metodo_de_anillos_revolucion_alrededor_de_otros_ejes.html
           · Calcular el área entre curvas que se intersecan en más de dos puntos
-          · La longitud de arco de una curva suave planar y la distancia recorrida
-          · Volumen con secciones transversales: cuadrados y rectángulos
+          · La longitud de arco de una curva suave planar y la distancia recorrida → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-integral/lote22/H11_longitud_de_arco_de_una_curva_suave_y_distancia_recorrida.html
+          · Volumen con secciones transversales: cuadrados y rectángulos → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-integral/lote22/H09_volumen_con_secciones_transversales_cuadrados_y_rectangulos.html
   * MENÚ: Series y sucesiones infinitas
       - CAJA: Series y sucesiones infinitas
           · Sucesiones y series
@@ -3330,7 +3329,7 @@ Totales: {'paginas': 118, 'paginasConMenuInterno': 79, 'entradasDeMenu': 1089, '
           · Integrales definidas de funciones comunes
           · Integrales indefinidas de funciones comunes
           · Propiedades de las integrales definidas
-          · Evaluar integrales impropias
+          · Evaluar integrales impropias → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-integral/lote21/H11_evaluar_integrales_impropias.html
   * MENÚ: Integrales y Suma de Riemann
       - CAJA: Integrales y Suma de Riemann
           · Aproximación con sumas de Riemann
@@ -3355,7 +3354,7 @@ Totales: {'paginas': 118, 'paginasConMenuInterno': 79, 'entradasDeMenu': 1089, '
           · Integración con identidades trigonométricas
           · Sustitución trigonométrica
           · Integración por partes → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-integral/lote03/H03_por_partes_v002.html
-          · Integración con fracciones parciales
+          · Integración con fracciones parciales → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-integral/lote21/H10_integracion_con_fracciones_parciales.html
           · Integración por sustitución
           · Integrales trigonométricas
   * MENÚ: Propiedades de la Integral Definida
@@ -3382,15 +3381,15 @@ Totales: {'paginas': 118, 'paginasConMenuInterno': 79, 'entradasDeMenu': 1089, '
       - CAJA: Integrales y acumulación de cambio
           · Introducción a las acumulaciones de cambio
           · Acumulaciones de cambio
-          · El teorema fundamental del cálculo y funciones de acumulación
-          · Interpretar el comportamiento de funciones de acumulación que involucran área
+          · El teorema fundamental del cálculo y funciones de acumulación → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-integral/lote21/H04_teorema_fundamental_del_calculo_y_funciones_de_acumulacion.html
+          · Interpretar el comportamiento de funciones de acumulación que involucran área → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-integral/lote21/H05_interpretar_funciones_de_acumulacion_que_involucran_area.html
   * MENÚ: Ecuaciones Paramétricas
       - CAJA: Ecuaciones Paramétricas
           · Longitud de arco en curvas parametrizadas
           · Segunda derivada en ecuaciones paramétricas
-          · Definir y diferenciar ecuaciones paramétricas
+          · Definir y diferenciar ecuaciones paramétricas → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-integral/lote23/H13_definir_y_diferenciar_ecuaciones_parametricas.html
           · Velocidad y rapidez de una partícula en una curva paramétrica
-          · Determinar la longitud de arco de curvas dadas por ecuaciones parametrizadas
+          · Determinar la longitud de arco de curvas dadas por ecuaciones parametrizadas → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-integral/lote23/H02_longitud_de_arco_de_curvas_dadas_por_ecuaciones_parametrizadas.html
   * MENÚ: Coordenadas Polares
       - CAJA: Coordenadas Polares
           · Definir y derivar funciones con valores vectoriales
@@ -3402,9 +3401,9 @@ Totales: {'paginas': 118, 'paginasConMenuInterno': 79, 'entradasDeMenu': 1089, '
           · Definir coordenadas polares y derivar en forma polar
   * MENÚ: Derivada de funciones vectoriales
       - CAJA: Derivada de funciones vectoriales → página «Derivadas de fn paramétrica y vectorial»
-          · Introducción a funciones con valores vectoriales
-          · Segunda derivada de funciones con valores vectoriales
-          · Derivada de funciones con valores vectoriales
+          · Introducción a funciones con valores vectoriales → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-integral/lote23/H07_introduccion_a_funciones_con_valores_vectoriales.html
+          · Segunda derivada de funciones con valores vectoriales → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-integral/lote23/H10_segunda_derivada_de_funciones_con_valores_vectoriales.html
+          · Derivada de funciones con valores vectoriales → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-integral/lote23/H08_derivada_de_funciones_con_valores_vectoriales.html
           · Aceleración como segunda derivada de r(t)
           · Recta tangente a una curva dada por r(t)
   * MENÚ: Criterios de convergencia en Series
@@ -3477,6 +3476,15 @@ Totales: {'paginas': 118, 'paginasConMenuInterno': 79, 'entradasDeMenu': 1089, '
           · Fórmulas de series geométricas
           · Convergencia o divergencia de series p
           · Fórmulas de series aritméticas
+  * (cajas sin entrada de menú)
+      - CAJA: MATERIA · La integral de Riemann
+          · La clase completa, en 4 partes. Después, practica con las hojas de abajo.
+          · Clase 1 · El área y las sumas de Riemann → https://oscar2676.github.io/oscaracademy-ejercicios/materia/calculo-integral/integral-de-riemann/clase-1.html
+          · Clase 2 · Del criterio al límite → https://oscar2676.github.io/oscaracademy-ejercicios/materia/calculo-integral/integral-de-riemann/clase-2.html
+          · Clase 3 · Un ejemplo completo → https://oscar2676.github.io/oscaracademy-ejercicios/materia/calculo-integral/integral-de-riemann/clase-3.html
+          · Clase 4 · Propiedades, teorema y aplicaciones → https://oscar2676.github.io/oscaracademy-ejercicios/materia/calculo-integral/integral-de-riemann/clase-4.html
+          · Presentación completa → https://oscar2676.github.io/oscaracademy-ejercicios/materia/calculo-integral/integral-de-riemann/completa.html
+          · Bajar en PDF → https://oscar2676.github.io/oscaracademy-ejercicios/materia/calculo-integral/integral-de-riemann/Integral_de_Riemann_v6.pdf
 
 ## Cálculo multivariable  (https://www.oscaracademy.org/cálculo-multivariable)  [no aparece en el menú del sitio]
   * MENÚ: Cálculo Integral  [oculta en el menú]
@@ -3487,7 +3495,7 @@ Totales: {'paginas': 118, 'paginasConMenuInterno': 79, 'entradasDeMenu': 1089, '
           · Visualizar funciones con valores vectoriales
           · Vectores y matrices
           · Transformaciones
-          · Visualizar funciones con valores escalares
+          · Visualizar funciones con valores escalares → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-multivariable/lote27/H03_visualizar_funciones_con_valores_escalares.html
           · Visualizar funciones multivariables (artículos)
   * MENÚ: Derivadas de funciones en varias variables
       - CAJA: Derivadas de funciones en varias variables
@@ -3519,7 +3527,7 @@ Totales: {'paginas': 118, 'paginasConMenuInterno': 79, 'entradasDeMenu': 1089, '
           · Cambio de variables
           · Flujo en 3D
           · Integrales dobles (artículos)
-          · Coordenadas polares, esféricas y cilíndricas
+          · Coordenadas polares, esféricas y cilíndricas → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-multivariable/lote27/H02_coordenadas_polares_esfericas_y_cilindricas.html
           · Integrales dobles
           · El flujo en tres dimensiones (articulos)
   * MENÚ: Teorema de Stokes
@@ -3541,7 +3549,7 @@ Totales: {'paginas': 118, 'paginasConMenuInterno': 79, 'entradasDeMenu': 1089, '
           · El teorema de la divergencia en tres dimensiones
   * MENÚ: Aplicaciones de las derivadas multivariables
       - CAJA: Aplicaciones de las derivadas multivariables
-          · Planos tangentes y linealización local
+          · Planos tangentes y linealización local → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-multivariable/lote27/H01_planos_tangentes_y_linealizacion_local.html
           · Optimizar funciones multivariables (artículos)
           · Aproximaciones cuadráticas
           · Multiplicadores de Lagrange y optimización con restricciones
@@ -3564,16 +3572,16 @@ Totales: {'paginas': 118, 'paginasConMenuInterno': 79, 'entradasDeMenu': 1089, '
           · Sustitución trigonométrica
           · Teorema fundamental del cálculo y funciones de acumulación
           · Integración por partes → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-integral/lote03/H03_por_partes_v002.html
-          · Integración con fracciones parciales
+          · Integración con fracciones parciales → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-integral/lote21/H10_integracion_con_fracciones_parciales.html
           · Interpretar el comportamiento de funciones de acumulación
           · Integrales impropias
-          · Teorema fundamental del cálculo e integrales definidas.
+          · Teorema fundamental del cálculo e integrales definidas. → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-integral/lote03/H02_teorema_fundamental_del_calculo_v003.html
           · Integrales indefinidas de funciones comunes
           · Integración con identidades trigonométricas
   * MENÚ: Introducción a las acumulaciones de cambio
       - CAJA: Introducción a las acumulaciones de cambio
           · Introducción al cálculo integral
-          · Exploración de acumulaciones de cambio
+          · Exploración de acumulaciones de cambio → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-integral/lote21/H01_exploracion_de_acumulaciones_de_cambio.html
           · Introducción a las integrales definidas
           · Acumulación de cambio
   * MENÚ: Aproximación con sumas de Riemann
@@ -3604,7 +3612,7 @@ Totales: {'paginas': 118, 'paginasConMenuInterno': 79, 'entradasDeMenu': 1089, '
           · Escribir una integral definida como el límite de una suma de Riemann
   * MENÚ: Teo fundamental del cálculo y fs de acumulación
       - CAJA: Teorema fundamental del cálculo y funciones de acumulación
-          · El teorema fundamental del cálculo y funciones de acumulación
+          · El teorema fundamental del cálculo y funciones de acumulación → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-integral/lote21/H04_teorema_fundamental_del_calculo_y_funciones_de_acumulacion.html
           · Encontrar la derivada con el teorema fundamental del cálculo
           · Funciones definidas por integrales definidas (funciones de acumulación)
           · Encontrar la derivada con el teorema fundamental del cálculo y regla de la cadena
@@ -3629,7 +3637,7 @@ Totales: {'paginas': 118, 'paginasConMenuInterno': 79, 'entradasDeMenu': 1089, '
           · Propiedades de las integrales definidas
   * MENÚ: Teo Fundamental del CáIc integrales indefinidas
       - CAJA: Teorema fundamental del cálculo e integrales definidas
-          · El teorema fundamental del cálculo e integrales definidas.
+          · El teorema fundamental del cálculo e integrales definidas. → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-integral/lote03/H02_teorema_fundamental_del_calculo_v003.html
           · Las antiderivadas e integrales indefinida
   * MENÚ: Regla de la potencia inversa
       - CAJA: Integral. Regla de la potencia inversa
@@ -5546,17 +5554,17 @@ Totales: {'paginas': 118, 'paginasConMenuInterno': 79, 'entradasDeMenu': 1089, '
   * MENÚ: Propiedades de los límites
       - CAJA: Propiedades de los límites
           · Propiedades de los límites
-          · Límites de funciones compuestas cuando el límite interno no existe
-          · Límites de funciones combinadas
+          · Límites de funciones compuestas cuando el límite interno no existe → https://oscar2676.github.io/oscaracademy-ejercicios/limites/lote30/H04_limites_de_funciones_compuestas_cuando_el_limite_interno_no_existe.html
+          · Límites de funciones combinadas → https://oscar2676.github.io/oscaracademy-ejercicios/limites/lote30/H03_limites_de_funciones_combinadas.html
           · Teorema para límites de funciones compuestas
           · Límites de funciones combinadas: productos, cocientes y potencias
-          · Límites de funciones compuestas cuando el límite externo no existe
-          · Límites de funciones definidas por partes
+          · Límites de funciones compuestas cuando el límite externo no existe → https://oscar2676.github.io/oscaracademy-ejercicios/limites/lote30/H05_limites_de_funciones_compuestas_cuando_el_limite_externo_no_existe.html
+          · Límites de funciones definidas por partes → https://oscar2676.github.io/oscaracademy-ejercicios/limites/lote30/H07_limites_de_funciones_definidas_por_partes.html
   * MENÚ: Límites algebraicamente por sustitución directa
       - CAJA: Límites algebraicamente por sustitución directa
           · Cálculo de límites por sustitución directa
           · Límites indefinidos por sustitución directa
-          · Límites de funciones definidas por partes
+          · Límites de funciones definidas por partes → https://oscar2676.github.io/oscaracademy-ejercicios/limites/lote30/H07_limites_de_funciones_definidas_por_partes.html
           · Límites de funciones trigonométricas
           · Límites de funciones con valor absoluto por trozos
           · Sustitución directa con límites que no existen
@@ -5585,16 +5593,16 @@ Totales: {'paginas': 118, 'paginasConMenuInterno': 79, 'entradasDeMenu': 1089, '
           · Cálculo de límite en infinito de cuocientes con funciones trigonométricas.
   * MENÚ: Teorema del Sandwich
       - CAJA: Teorema del Sandwich
-          · Introducción al Teorema del Sándwich
+          · Introducción al Teorema del Sándwich → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-diferencial/lote01/H02_teorema_del_sandwich.html
           · Calcular ímite de (1-scos(x))/x cuando x tiende a 0 por teorema del sanwich
-          · Teorema del sándwich
+          · Teorema del sándwich → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-diferencial/lote01/H02_teorema_del_sandwich.html
           · Límite de cos(x)/x cuando x tiende a infinito
           · Límite de x²·sen(1/x) cuando x tiende a 0
           · Calcular ímite de sin(x)/x cuando x tiende a 0 por teorema del sanwich
           · Límite de (1- cos(x))/x cuando x tiende a 0 utilizando el teorema del sanwich
   * MENÚ: Teorema del valor medio
       - CAJA: Teorema del valor medio
-          · Teorema del valor medio
+          · Teorema del valor medio → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-diferencial/lote01/H03_teorema_del_valor_medio_v002.html
           · Encontrar c del teorema del valor medio para x³
           · Verificar el teorema del valor medio en una cuadrática
           · Aplicación a un límite del teorema del valor medio
@@ -5818,8 +5826,8 @@ Totales: {'paginas': 118, 'paginasConMenuInterno': 79, 'entradasDeMenu': 1089, '
           · Vectores
           · Progresiones
           · Rectas y Planos en el espacio
-          · Cuerpos geométricos
           · Sumatorias
+          · Cuerpos geométricos
           · Sucesiones
           · Circunferencia y círculo
           · Series
@@ -6051,13 +6059,13 @@ Totales: {'paginas': 118, 'paginasConMenuInterno': 79, 'entradasDeMenu': 1089, '
           · Términos semejantes con coeficientes negativos
   * MENÚ: Propiedades de las potencias
       - CAJA: Potencias (Operatoria)
-          · Multiplicación de potencias de igual exponente
+          · Multiplicación de potencias de igual exponente → https://oscar2676.github.io/oscaracademy-ejercicios/potencias/lote11/H02_multiplicacion_y_division_de_potencias_de_base_entera.html
           · La unidad como exponente
           · División de potencias
-          · Potencia de una potencia
+          · Potencia de una potencia → https://oscar2676.github.io/oscaracademy-ejercicios/potencias-y-raices/lote14/H01_potencia_de_una_potencia.html
           · Potencias de exponente negativo
           · Potencias de exponente cero
-          · Multiplicación de potencias de igual base
+          · Multiplicación de potencias de igual base → https://oscar2676.github.io/oscaracademy-ejercicios/potencias/lote11/H05_multiplicacion_y_division_de_potencias_de_igual_base.html
           · Multiplicación de potencias con exponentes racionales
           · Operaciones con potencias
           · División de potencias con exponentes racionales
@@ -6069,7 +6077,7 @@ Totales: {'paginas': 118, 'paginasConMenuInterno': 79, 'entradasDeMenu': 1089, '
           · Raíz quinta
           · Raíces cúbicas
           · Raíz enésima o de orden mayor
-          · Racionalización
+          · Racionalización → https://oscar2676.github.io/oscaracademy-ejercicios/potencias-y-raices/lote16/H02_racionalizacion.html
   * MENÚ: Simplificación de raíces
       - CAJA: Simplificación de raíces → página «Fundamentos de álgebra» ancla «Fundamentos de álgbra 2»
           · Simplificación de raíces cuadradas
@@ -6077,15 +6085,15 @@ Totales: {'paginas': 118, 'paginasConMenuInterno': 79, 'entradasDeMenu': 1089, '
           · Expresiones algebraicas con raíces cuadradas
   * MENÚ: Álgebra de raíces
       - CAJA: Álgebra de raíces → página «Fundamentos de álgebra» ancla «Fundamentos de álgbra 2»
-          · Multiplicación de raíces
+          · Multiplicación de raíces → https://oscar2676.github.io/oscaracademy-ejercicios/potencias-y-raices/lote16/H01_multiplicacion_y_division_de_raices_de_distinto_indice.html
           · Operatoria con radicales
-          · División de raíces
+          · División de raíces → https://oscar2676.github.io/oscaracademy-ejercicios/potencias-y-raices/lote16/H01_multiplicacion_y_division_de_raices_de_distinto_indice.html
           · Raíz de una raíz
           · Simplificación de raíces
-          · De raíz a potencia
+          · De raíz a potencia → https://oscar2676.github.io/oscaracademy-ejercicios/potencias-y-raices/lote13/H01_raiz_enesima_y_exponente_racional.html
           · Multiplicación deraíces con igual índice
-          · Racionalización
-          · División de raíces de igual índice
+          · Racionalización → https://oscar2676.github.io/oscaracademy-ejercicios/potencias-y-raices/lote16/H02_racionalizacion.html
+          · División de raíces de igual índice → https://oscar2676.github.io/oscaracademy-ejercicios/potencias-y-raices/lote14/H02_multiplicacion_y_division_de_raices_de_igual_indice.html
           · Métodos de Racionalización
   * MENÚ: Desigualdades
       - CAJA: Desigualdades
@@ -6309,7 +6317,7 @@ Totales: {'paginas': 118, 'paginasConMenuInterno': 79, 'entradasDeMenu': 1089, '
           · Rectas que representan una función
           · Descripción verbal de una función
           · Reconocer una función a través de una descripción verbal
-          · ​Máximos y mínimos de una función
+          · ​Máximos y mínimos de una función → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-diferencial/lote19/H02_maximos_y_minimos_de_una_funcion.html
           · Extremos absolutos y relativos de una función
           · Introducción a máximos y mínimos de una función
           · Intervalos y puntos críticos la función
@@ -6426,11 +6434,11 @@ Totales: {'paginas': 118, 'paginasConMenuInterno': 79, 'entradasDeMenu': 1089, '
           · Relación entre logaritmo y potencia
           · El número e y el interés compuesto
           · Logaritmo de Briggs
-          · Función exponencial
-          · Propiedades de los logaritmos
+          · Función exponencial → https://oscar2676.github.io/oscaracademy-ejercicios/funcion-exponencial/lote15/H01_funcion_exponencial.html
+          · Propiedades de los logaritmos → https://oscar2676.github.io/oscaracademy-ejercicios/funcion-logaritmica/lote17/H02_propiedades_de_los_logaritmos.html
           · Análisis del gráfico de la función exponencial
           · Logaritmo neperiano o logaritmo natural
-          · Función logarítmica. Def.
+          · Función logarítmica. Def. → https://oscar2676.github.io/oscaracademy-ejercicios/funcion-logaritmica/lote17/H01_logaritmo_y_funcion_logaritmica.html
           · El número e
           · Teoremas. Ágebra
           · El número e y la raíz cuadrada
@@ -7056,11 +7064,11 @@ Totales: {'paginas': 118, 'paginasConMenuInterno': 79, 'entradasDeMenu': 1089, '
           · Limites Definición Álgebra Cálculo
           · Derivadas de funciones exponenciales
           · Derivadas de funciones especiales
-          · Teorema del sándwich
+          · Teorema del sándwich → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-diferencial/lote01/H02_teorema_del_sandwich.html
           · Continuidad y Discontinuidad
           · Demostraciones
           · Derivadas de funciones compuestas
-          · Teorema del valor medio
+          · Teorema del valor medio → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-diferencial/lote01/H03_teorema_del_valor_medio_v002.html
           · Aplicar propiedades y regla de la cadena
           · Promedio vs. razón de cambio instantáneo
           · Derivada enésima
@@ -7110,9 +7118,9 @@ Totales: {'paginas': 118, 'paginasConMenuInterno': 79, 'entradasDeMenu': 1089, '
       - CAJA: Cálculo Superior I
           · Límites Continuidad Asíntotas
           · Segunda y enésima derivada → página «mo2dv» ancla «Segunda y enésima derivada»
-          · Teorema del valor medio
+          · Teorema del valor medio → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-diferencial/lote01/H03_teorema_del_valor_medio_v002.html
           · Derivadas y análisis de funciones
-          · Teorema del sandwich
+          · Teorema del sandwich → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-diferencial/lote01/H02_teorema_del_sandwich.html
           · Estrategias, artificios, demostraciones
           · Definición y álgebra de derivadas
           · Aplicaciones de las derivadas
@@ -7137,7 +7145,7 @@ Totales: {'paginas': 118, 'paginasConMenuInterno': 79, 'entradasDeMenu': 1089, '
           · Repaso de la notación de suma
           · Integración por partes
           · Definir integrales con sumas de Riemann
-          · Integración con fracciones parciales
+          · Integración con fracciones parciales → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-integral/lote21/H10_integracion_con_fracciones_parciales.html
           · Teorema fundamental del cálculo y funciones de acumulación
           · Integrales impropias
           · Integrales definidas de funciones comunes
@@ -7146,7 +7154,7 @@ Totales: {'paginas': 118, 'paginasConMenuInterno': 79, 'entradasDeMenu': 1089, '
           · Integral. Regla de la potencia inversa
           · Integrales indefinidas de funciones comunes
           · Propiedades de las integrales definidas
-          · Teorema fundamental del cálculo e integrales definidas
+          · Teorema fundamental del cálculo e integrales definidas → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-integral/lote03/H02_teorema_fundamental_del_calculo_v003.html
           · Integración con cambio de variable
   * MENÚ: Cálculo II Diferencial e Integral
       - CAJA: Cálculo II Diferencial e Integral
@@ -7154,13 +7162,13 @@ Totales: {'paginas': 118, 'paginasConMenuInterno': 79, 'entradasDeMenu': 1089, '
           · Convergencia de series con el criterio de la razón
           · Derivadas Definiciones Álgebra Teoremas
           · Integrales por sustitución y por partes
-          · Derivada de funciones parametrizadas
+          · Derivada de funciones parametrizadas → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-diferencial/lote20/H11_derivada_de_funciones_parametrizadas.html
           · Ecuaciones diferenciales
-          · Derivada de funciones parametrizadas 2
+          · Derivada de funciones parametrizadas 2 → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-diferencial/lote20/H12_derivada_de_funciones_parametrizadas_2_segunda_derivada.html
           · Verificar soluciones de ecuaciones diferenciales
-          · Derivada de funciones vectoriales
+          · Derivada de funciones vectoriales → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-diferencial/lote20/H13_derivada_de_funciones_vectoriales.html
           · Bosquejar campos de pendientes
-          · Integración y acumulación de cambio
+          · Integración y acumulación de cambio → https://oscar2676.github.io/oscaracademy-ejercicios/calculo-integral/lote21/H12_integracion_y_acumulacion_de_cambio_presentacion_del_tema.html
           · Razonamiento con campos de pendientes
           · Apicaciones de la integral
           · Series y sucesiones infinitas
@@ -7256,6 +7264,14 @@ Totales: {'paginas': 118, 'paginasConMenuInterno': 79, 'entradasDeMenu': 1089, '
 
 ## Números combinatorios  (https://www.oscaracademy.org/números-combinatorios)  [no aparece en el menú del sitio]
   * MENÚ: Números combinatorios  [oculta en el menú]
+      - CAJA: MATERIA · Números combinatorios
+          · La clase completa, en 4 partes. Después, practica con las hojas de abajo.
+          · Clase 1 · Principios de conteo → https://oscar2676.github.io/oscaracademy-ejercicios/materia/numeros-combinatorios/numeros-combinatorios/clase-1.html
+          · Clase 2 · Variaciones y permutaciones → https://oscar2676.github.io/oscaracademy-ejercicios/materia/numeros-combinatorios/numeros-combinatorios/clase-2.html
+          · Clase 3 · El número combinatorio → https://oscar2676.github.io/oscaracademy-ejercicios/materia/numeros-combinatorios/numeros-combinatorios/clase-3.html
+          · Clase 4 · Stifel, Pascal y aplicaciones → https://oscar2676.github.io/oscaracademy-ejercicios/materia/numeros-combinatorios/numeros-combinatorios/clase-4.html
+          · Presentación completa → https://oscar2676.github.io/oscaracademy-ejercicios/materia/numeros-combinatorios/numeros-combinatorios/completa.html
+          · Bajar en PDF → https://oscar2676.github.io/oscaracademy-ejercicios/materia/numeros-combinatorios/numeros-combinatorios/OA_Numeros_combinatorios_REV02.pdf
   * MENÚ: Principios de conteo
       - CAJA: Principios de conteo
           · Principio multiplicativo
@@ -7388,10 +7404,10 @@ Totales: {'paginas': 118, 'paginasConMenuInterno': 79, 'entradasDeMenu': 1089, '
 ## Potencias y raíces  (https://www.oscaracademy.org/potencias-y-raíces)  [no aparece en el menú del sitio]
   * MENÚ: Propiedades de las potencias (Operatoria)
       - CAJA: Propiedades de las potencias (Operatoria)
-          · Multiplicación de potencias de igual exponente
+          · Multiplicación de potencias de igual exponente → https://oscar2676.github.io/oscaracademy-ejercicios/potencias/lote11/H02_multiplicacion_y_division_de_potencias_de_base_entera.html
           · Potencias de exponente negativo
           · División de potencias
-          · Multiplicación de potencias de igual base
+          · Multiplicación de potencias de igual base → https://oscar2676.github.io/oscaracademy-ejercicios/potencias/lote11/H05_multiplicacion_y_division_de_potencias_de_igual_base.html
           · Potencias de exponente cero
           · Operaciones con potencias
           · Multiplicación de potencias con exponentes racionales
@@ -7401,14 +7417,14 @@ Totales: {'paginas': 118, 'paginasConMenuInterno': 79, 'entradasDeMenu': 1089, '
           · El caso de dividir cero por cero
           · La unidad como exponente
           · Potencias de cero
-          · Potencia de una potencia
+          · Potencia de una potencia → https://oscar2676.github.io/oscaracademy-ejercicios/potencias-y-raices/lote14/H01_potencia_de_una_potencia.html
           · Expresiones indefinidas e indeterminadas
           · Potencias de 1 y -1
           · Potencias de número negativo con exponente par
           · Número negativo con exponente impar
           · Potencias con exponente cero
           · Demostraciones de potencias, simples
-          · Potencias de potencias de potencias...
+          · Potencias de potencias de potencias... → https://oscar2676.github.io/oscaracademy-ejercicios/potencias-y-raices/lote14/H01_potencia_de_una_potencia.html
           · Simplificar cocientes de sumas de potencias
           · Potencias de exponente entero negativo
           · Potencias de productos
@@ -7423,32 +7439,32 @@ Totales: {'paginas': 118, 'paginasConMenuInterno': 79, 'entradasDeMenu': 1089, '
           · Introducción a los potencias → https://oscar2676.github.io/oscaracademy-ejercicios/potencias/lote11/H01_potencias_de_base_y_exponente_entero.html
           · Planteos verbales de notación científica
           · Entero negativo levado a exponente par
-          · Fracción con exponente negativo
+          · Fracción con exponente negativo → https://oscar2676.github.io/oscaracademy-ejercicios/potencias/lote11/H03_potencias_de_base_racional_y_exponente_entero.html
           · Entero negativo elevado a exponente impar
           · Número racional con exponente negartivo
           · Entero positivo con exponente par o impar
           · Fracción con exponente negartivo
           · Ejemplos de potencias
           · Älgebra de potencias
-          · Multiplicación de potencias con igual base
-          · División de potencias con igual base
-          · Multiplicación de potencias con igual exponente
-          · Potencia de potencia
-          · Divición de potencias con igual exponente
+          · Multiplicación de potencias con igual base → https://oscar2676.github.io/oscaracademy-ejercicios/potencias/lote11/H05_multiplicacion_y_division_de_potencias_de_igual_base.html
+          · División de potencias con igual base → https://oscar2676.github.io/oscaracademy-ejercicios/potencias/lote11/H05_multiplicacion_y_division_de_potencias_de_igual_base.html
+          · Multiplicación de potencias con igual exponente → https://oscar2676.github.io/oscaracademy-ejercicios/potencias/lote11/H02_multiplicacion_y_division_de_potencias_de_base_entera.html
+          · Potencia de potencia → https://oscar2676.github.io/oscaracademy-ejercicios/potencias-y-raices/lote14/H01_potencia_de_una_potencia.html
+          · Divición de potencias con igual exponente → https://oscar2676.github.io/oscaracademy-ejercicios/potencias/lote11/H02_multiplicacion_y_division_de_potencias_de_base_entera.html
           · Entero con exponente racional
           · Racional con exponente racional
-          · Racional con exponente negativo
-          · Multiplicación de potencias con igual exponente
-          · Divición de potencias con igual exponente
-          · Raíz de una potencia
-          · Potencia de una raíz
+          · Racional con exponente negativo → https://oscar2676.github.io/oscaracademy-ejercicios/potencias/lote11/H03_potencias_de_base_racional_y_exponente_entero.html
+          · Multiplicación de potencias con igual exponente → https://oscar2676.github.io/oscaracademy-ejercicios/potencias/lote11/H02_multiplicacion_y_division_de_potencias_de_base_entera.html
+          · Divición de potencias con igual exponente → https://oscar2676.github.io/oscaracademy-ejercicios/potencias/lote11/H02_multiplicacion_y_division_de_potencias_de_base_entera.html
+          · Raíz de una potencia → https://oscar2676.github.io/oscaracademy-ejercicios/potencias-y-raices/lote13/H02_raiz_de_una_potencia_y_potencia_de_una_raiz.html
+          · Potencia de una raíz → https://oscar2676.github.io/oscaracademy-ejercicios/potencias-y-raices/lote13/H02_raiz_de_una_potencia_y_potencia_de_una_raiz.html
           · Potencia de la unidad (del uno)
           · Potencia de exponente cero
           · Solución de y=a^x
           · Solución de a^0
           · 0^0 (Cerro elevado a cero)
   * MENÚ: Relación exponentes racionales y radicales
-      - CAJA: Relación entre exponentes racionales y los radicales
+      - CAJA: Relación entre exponentes racionales y los radicales → https://oscar2676.github.io/oscaracademy-ejercicios/potencias-y-raices/lote13/H01_raiz_enesima_y_exponente_racional.html
           · Qué es un exponente racional
           · Ecuaciones exponenciales con racionales
           · Propiedades de los exponentes (exponentes racionales)
@@ -7480,9 +7496,9 @@ Totales: {'paginas': 118, 'paginasConMenuInterno': 79, 'entradasDeMenu': 1089, '
           · Raíces cúbicas
           · Raíz quinta
           · Raíz cuadrada de un decimal
-          · Raíz enésima o de orden mayor
+          · Raíz enésima o de orden mayor → https://oscar2676.github.io/oscaracademy-ejercicios/potencias-y-raices/lote13/H01_raiz_enesima_y_exponente_racional.html
           · Raíz cprincipal
-          · Racionalización
+          · Racionalización → https://oscar2676.github.io/oscaracademy-ejercicios/potencias-y-raices/lote16/H02_racionalizacion.html
   * MENÚ: Simplificación de raíces
       - CAJA: Simplificación de raíces → página «Fundamentos de álgebra» ancla «Fundamentos de álgbra 2»
           · Simplificación de raíces cuadradas
@@ -7491,15 +7507,15 @@ Totales: {'paginas': 118, 'paginasConMenuInterno': 79, 'entradasDeMenu': 1089, '
           · Sumar raíces semejantes tras simplificar
   * MENÚ: Álgebra de raíces
       - CAJA: Álgebra de raíces → página «Fundamentos de álgebra» ancla «Fundamentos de álgbra 2»
-          · Multiplicación de raíces
+          · Multiplicación de raíces → https://oscar2676.github.io/oscaracademy-ejercicios/potencias-y-raices/lote16/H01_multiplicacion_y_division_de_raices_de_distinto_indice.html
           · Operatoria con radicales
-          · División de raíces
+          · División de raíces → https://oscar2676.github.io/oscaracademy-ejercicios/potencias-y-raices/lote16/H01_multiplicacion_y_division_de_raices_de_distinto_indice.html
           · Raíz de una raíz
           · Racionalizar denominadores con una raíz cuadrada
-          · De raíz a potencia
-          · Multiplicación de raíces con igual índice
-          · Racionalización
-          · División de raíces de igual índice
+          · De raíz a potencia → https://oscar2676.github.io/oscaracademy-ejercicios/potencias-y-raices/lote13/H01_raiz_enesima_y_exponente_racional.html
+          · Multiplicación de raíces con igual índice → https://oscar2676.github.io/oscaracademy-ejercicios/potencias-y-raices/lote14/H02_multiplicacion_y_division_de_raices_de_igual_indice.html
+          · Racionalización → https://oscar2676.github.io/oscaracademy-ejercicios/potencias-y-raices/lote16/H02_racionalizacion.html
+          · División de raíces de igual índice → https://oscar2676.github.io/oscaracademy-ejercicios/potencias-y-raices/lote14/H02_multiplicacion_y_division_de_raices_de_igual_indice.html
           · Métodos de Racionalización
 
 ## Precálculo  (https://www.oscaracademy.org/precálculo)  [no aparece en el menú del sitio]
@@ -7570,14 +7586,14 @@ Totales: {'paginas': 118, 'paginasConMenuInterno': 79, 'entradasDeMenu': 1089, '
   * MENÚ: Relaciones y funciones
       - CAJA: Relaciones y funciones
           · Relación
-          · Función logarítmica
-          · Función logarítmica
+          · Función logarítmica → https://oscar2676.github.io/oscaracademy-ejercicios/funcion-logaritmica/lote17/H01_logaritmo_y_funcion_logaritmica.html
+          · Función logarítmica → https://oscar2676.github.io/oscaracademy-ejercicios/funcion-logaritmica/lote17/H01_logaritmo_y_funcion_logaritmica.html
           · Función
           · Gráfica de la exponencial vs logarítmica
           · Dominio o inicio. Recorrido o rango
           · Dominio o inicio. Recorrido o rango
           · Función inyectiva o uno a uno
-          · Propiedades de los logaritmos
+          · Propiedades de los logaritmos → https://oscar2676.github.io/oscaracademy-ejercicios/funcion-logaritmica/lote17/H02_propiedades_de_los_logaritmos.html
           · Función epiyectiva o sobre
           · Demostración algebraica de las propiedades de los logaritmos por derivadas e integrales
           · Función biyectiva
@@ -7692,17 +7708,17 @@ Totales: {'paginas': 118, 'paginasConMenuInterno': 79, 'entradasDeMenu': 1089, '
           · Ecuación general de cónica y el discriminante
   * MENÚ: Series
       - CAJA: Series → página «Series y sucesiones infinitas»
-          · Determinar los términos de una sucesión
+          · Determinar los términos de una sucesión → https://oscar2676.github.io/oscaracademy-ejercicios/series-y-sucesiones/lote25/H03_determinar_los_terminos_de_una_sucesion.html
           · Criterio del cociente para la convergencia
-          · Sucesión infinita
+          · Sucesión infinita → https://oscar2676.github.io/oscaracademy-ejercicios/series-y-sucesiones/lote25/H02_sucesion_infinita.html
           · Serie alternante
-          · Sucesión finita
+          · Sucesión finita → https://oscar2676.github.io/oscaracademy-ejercicios/series-y-sucesiones/lote25/H01_sucesion_finita.html
           · Convergencia absoluta y condicional
-          · Escibir sucesiones y series
+          · Escibir sucesiones y series → https://oscar2676.github.io/oscaracademy-ejercicios/series-y-sucesiones/lote25/H04_escribir_sucesiones_y_series.html
           · Series de potencias
           · Determinar sumas parciales
           · Series infinitas convergentes y divergentes
-          · Notación de sumatoria
+          · Notación de sumatoria → https://oscar2676.github.io/oscaracademy-ejercicios/series-y-sucesiones/lote25/H05_notacion_de_sumatoria.html
           · Series geométricas infinitas
           · Sucesiones aritméticas
           · Diferencia constante de una sucesión o progresión aritmética
@@ -8015,12 +8031,12 @@ Totales: {'paginas': 118, 'paginasConMenuInterno': 79, 'entradasDeMenu': 1089, '
   * MENÚ: Series y sucesiones infinitas  [oculta en el menú]
   * MENÚ: Sucesiones y series
       - CAJA: Sucesiones y series
-          · Determinar los términos de una sucesión
-          · Escibir sucesiones y series
-          · Sucesión infinita
+          · Determinar los términos de una sucesión → https://oscar2676.github.io/oscaracademy-ejercicios/series-y-sucesiones/lote25/H03_determinar_los_terminos_de_una_sucesion.html
+          · Escibir sucesiones y series → https://oscar2676.github.io/oscaracademy-ejercicios/series-y-sucesiones/lote25/H04_escribir_sucesiones_y_series.html
+          · Sucesión infinita → https://oscar2676.github.io/oscaracademy-ejercicios/series-y-sucesiones/lote25/H02_sucesion_infinita.html
           · Determinar sumas parciales
-          · Sucesión finita
-          · Notación de sumatoria
+          · Sucesión finita → https://oscar2676.github.io/oscaracademy-ejercicios/series-y-sucesiones/lote25/H01_sucesion_finita.html
+          · Notación de sumatoria → https://oscar2676.github.io/oscaracademy-ejercicios/series-y-sucesiones/lote25/H05_notacion_de_sumatoria.html
   * MENÚ: Sucesiones aritméticas
       - CAJA: Sucesiones aritméticas
           · Sucesiones aritméticas
@@ -8546,7 +8562,6 @@ Totales: {'paginas': 118, 'paginasConMenuInterno': 79, 'entradasDeMenu': 1089, '
           · Propiedad asociativa para suma y multiplicación
           · Estructura de Campo. Axiomas
           · Neutro aditivo para suma y multiplicación
-          · Otros conjuntos numéricos
           · Opuesto, inverso aditivo o simétrico para suma y multiplicación
   * MENÚ: Fracciones
       - CAJA: Fracciones
@@ -8572,7 +8587,7 @@ Totales: {'paginas': 118, 'paginasConMenuInterno': 79, 'entradasDeMenu': 1089, '
           · Decimal periódico y semiperiódico
           · Convertir decimal semiperiódico a fracción
           · Conversión de fracción a decimal
-          · Números con decimales infinitamente aperiódicos
+          · Números con decimales aperiódicos
           · Conversión de decimal a fracción
           · Convertir decimal periódico a fracción
   * MENÚ: Razones y proporciones
@@ -8587,10 +8602,10 @@ Totales: {'paginas': 118, 'paginasConMenuInterno': 79, 'entradasDeMenu': 1089, '
           · Introducción a los números Irracionales
   * MENÚ: Potencias
       - CAJA: Potencias → página «Potencias y raíces»
-          · Multiplicación de potencias de igual exponente
+          · Multiplicación de potencias de igual exponente → https://oscar2676.github.io/oscaracademy-ejercicios/potencias/lote11/H02_multiplicacion_y_division_de_potencias_de_base_entera.html
           · Potencias de exponente negativo
           · División de potencias
-          · Multiplicación de potencias de igual base
+          · Multiplicación de potencias de igual base → https://oscar2676.github.io/oscaracademy-ejercicios/potencias/lote11/H05_multiplicacion_y_division_de_potencias_de_igual_base.html
           · Potencias de exponente cero
           · Operaciones con potencias
           · Multiplicación de potencias con exponentes racionales
@@ -8600,44 +8615,44 @@ Totales: {'paginas': 118, 'paginasConMenuInterno': 79, 'entradasDeMenu': 1089, '
           · El caso de dividir cero por cero
           · La unidad como exponente
           · Potencias de cero
-          · Potencia de una potencia
+          · Potencia de una potencia → https://oscar2676.github.io/oscaracademy-ejercicios/potencias-y-raices/lote14/H01_potencia_de_una_potencia.html
           · Expresiones indefinidas e indeterminadas
           · Potencias de 1 y -1
           · Potencias de número negativo con exponente par
           · Número negativo con exponente impar
           · Potencias con exponente cero
           · Demostraciones de potencias, simples
-          · Potencias de potencias de potencias...
+          · Potencias de potencias de potencias... → https://oscar2676.github.io/oscaracademy-ejercicios/potencias-y-raices/lote14/H01_potencia_de_una_potencia.html
           · Factor común en sumas de potencias de igual base
           · Potencias de exponente negativo
-          · Potencias de productos
           · Desarrollo intuitivo de potencias con exponente negativo
+          · Potencias de productos
           · Potencias de cocientes
   * MENÚ: Raíces
       - CAJA: Raíces → página «Potencias y raíces»
-          · Multiplicación de raíces
+          · Multiplicación de raíces → https://oscar2676.github.io/oscaracademy-ejercicios/potencias-y-raices/lote16/H01_multiplicacion_y_division_de_raices_de_distinto_indice.html
           · Operatoria con radicales
-          · División de raíces
+          · División de raíces → https://oscar2676.github.io/oscaracademy-ejercicios/potencias-y-raices/lote16/H01_multiplicacion_y_division_de_raices_de_distinto_indice.html
           · Raíz de una raíz
           · Raíces como potencias de exponente fraccionario
-          · De raíz a potencia
-          · Multiplicación de raíces con igual índice
-          · Racionalización
-          · División de raíces de igual índice
+          · De raíz a potencia → https://oscar2676.github.io/oscaracademy-ejercicios/potencias-y-raices/lote13/H01_raiz_enesima_y_exponente_racional.html
+          · Racionalización → https://oscar2676.github.io/oscaracademy-ejercicios/potencias-y-raices/lote16/H02_racionalizacion.html
+          · Multiplicación de raíces con igual índice → https://oscar2676.github.io/oscaracademy-ejercicios/potencias-y-raices/lote14/H02_multiplicacion_y_division_de_raices_de_igual_indice.html
           · Métodos de Racionalización
+          · División de raíces de igual índice → https://oscar2676.github.io/oscaracademy-ejercicios/potencias-y-raices/lote14/H02_multiplicacion_y_division_de_raices_de_igual_indice.html
   * MENÚ: Logaritmos, función exponencial, número e
       - CAJA: Logaritmos, función exponencial, número e
           · Introducción a los logaritmos
-          · Función logarítmica. Def.
+          · Función logarítmica. Def. → https://oscar2676.github.io/oscaracademy-ejercicios/funcion-logaritmica/lote17/H01_logaritmo_y_funcion_logaritmica.html
           · Relación entre logaritmo y potencia
           · Gráfico de la función logarítmica
           · Logaritmo de Briggs
           · Ecuación general de la función logarítmica
-          · Propiedades de los logaritmos
+          · Propiedades de los logaritmos → https://oscar2676.github.io/oscaracademy-ejercicios/funcion-logaritmica/lote17/H02_propiedades_de_los_logaritmos.html
           · Inversa de la función logarítmica
           · Análisis del gráfico de la función exponencial
           · Logaritmo neperiano o logaritmo natural
-          · Función exponencial
+          · Función exponencial → https://oscar2676.github.io/oscaracademy-ejercicios/funcion-exponencial/lote15/H01_funcion_exponencial.html
           · El número e
           · Teoremas. Ágebra
           · El número e y la raíz cuadrada
@@ -8661,16 +8676,16 @@ Totales: {'paginas': 118, 'paginasConMenuInterno': 79, 'entradasDeMenu': 1089, '
           · Relaciones proporcionales
           · Rapidez y precio como tasas unitarias
           · Cálculo de porcentajes
-          · Comparación de tasas
           · Conversión de porcentajes a fracciones
-          · Qué es un porcentaje
+          · Comparación de tasas
           · Conversión de porcentajes a decimales
-          · Relación tasa porcentaje
+          · Qué es un porcentaje
           · Conversión de fracciones a porcentajes
-          · Fracciones expresadas en porcentajes
+          · Relación tasa porcentaje
           · Conversión de decimales a porcentajes
-          · Porcentajes expresados en fracciones
+          · Fracciones expresadas en porcentajes
           · Descuentos e IVA con porcentajes
+          · Porcentajes expresados en fracciones
   * MENÚ: Productos notables y factorización
       - CAJA: Productos notables y factorización
           · Reducción de términos semejantes
@@ -8942,7 +8957,7 @@ Totales: {'paginas': 118, 'paginasConMenuInterno': 79, 'entradasDeMenu': 1089, '
           · Factorial. Definición
           · Factorial en combinaciones y permutaciones
           · Simplificar expresiones con factoriales
-          · Coeficientes binomiales
+          · Coeficientes binomiales → https://oscar2676.github.io/oscaracademy-ejercicios/binomio-de-newton/lote24/H06_coeficientes_binomiales.html
           · Número combinatorio
           · Binomio de Newton
           · Propiedades de números combinatorios
@@ -8957,6 +8972,16 @@ Totales: {'paginas': 118, 'paginasConMenuInterno': 79, 'entradasDeMenu': 1089, '
   * MENÚ: El lenguaje de las Sumatorias
       - CAJA: El lenguaje de las Sumatorias
           · En matemáticas, cuando necesitamos sumar una larga lista de números que siguen un patrón, escribir cada número uno por uno es agotador. Para eso usamos la Sumatoria, representada por la letra griega Sigma mayúscula (∑). La notación ∑ nos da tres instrucciones claras: Límite inferior (i = 1): El punto de partida. Nos dice con qué número empezamos a evaluar. Límite superior (n): El punto de llegada. Nos indica dónde detener la suma. El argumento (aᵢ): La fórmula o regla matemática que genera los números que vamos a sumar.
+  * (cajas sin entrada de menú)
+      - CAJA: MATERIA · Ecuaciones cuadráticas
+          · La clase completa, en 5 partes. Después, practica con las hojas de abajo.
+          · Clase 1 · Métodos directos → https://oscar2676.github.io/oscaracademy-ejercicios/materia/algebra/ecuaciones-cuadraticas/clase-1.html
+          · Clase 2 · Ejercicios de métodos directos → https://oscar2676.github.io/oscaracademy-ejercicios/materia/algebra/ecuaciones-cuadraticas/clase-2.html
+          · Clase 3 · Completar el cuadrado y la fórmula → https://oscar2676.github.io/oscaracademy-ejercicios/materia/algebra/ecuaciones-cuadraticas/clase-3.html
+          · Clase 4 · Ejercicios con la fórmula → https://oscar2676.github.io/oscaracademy-ejercicios/materia/algebra/ecuaciones-cuadraticas/clase-4.html
+          · Clase 5 · Raíces, vértice y gráfica → https://oscar2676.github.io/oscaracademy-ejercicios/materia/algebra/ecuaciones-cuadraticas/clase-5.html
+          · Presentación completa → https://oscar2676.github.io/oscaracademy-ejercicios/materia/algebra/ecuaciones-cuadraticas/completa.html
+          · Bajar en PDF → https://oscar2676.github.io/oscaracademy-ejercicios/materia/algebra/ecuaciones-cuadraticas/OA_Ecuaciones_Cuadraticas_REV02.pdf
 
 ## Álgebra 2ª parte (2 de 2)  (https://www.oscaracademy.org/álgebra-2ª-parte-b)
   * MENÚ: Conversión de unidades
@@ -9219,10 +9244,10 @@ Totales: {'paginas': 118, 'paginasConMenuInterno': 79, 'entradasDeMenu': 1089, '
   * MENÚ: Álgebra I  [oculta en el menú]
   * MENÚ: Propiedades de las potencias (Operatoria)
       - CAJA: Propiedades de las potencias (Operatoria)
-          · Multiplicación de potencias de igual exponente
+          · Multiplicación de potencias de igual exponente → https://oscar2676.github.io/oscaracademy-ejercicios/potencias/lote11/H02_multiplicacion_y_division_de_potencias_de_base_entera.html
           · Potencias de exponente negativo
           · División de potencias
-          · Multiplicación de potencias de igual base
+          · Multiplicación de potencias de igual base → https://oscar2676.github.io/oscaracademy-ejercicios/potencias/lote11/H05_multiplicacion_y_division_de_potencias_de_igual_base.html
           · Potencias de exponente cero
           · Operaciones con potencias
           · Multiplicación de potencias con exponentes racionales
@@ -9232,14 +9257,14 @@ Totales: {'paginas': 118, 'paginasConMenuInterno': 79, 'entradasDeMenu': 1089, '
           · El caso de dividir cero por cero
           · La unidad como exponente
           · Potencias de cero
-          · Potencia de una potencia
+          · Potencia de una potencia → https://oscar2676.github.io/oscaracademy-ejercicios/potencias-y-raices/lote14/H01_potencia_de_una_potencia.html
           · Expresiones indefinidas e indeterminadas
           · Potencias de 1 y -1
           · Potencias de número negativo con exponente par
           · Número negativo con exponente impar
           · Potencias con exponente cero
           · Demostraciones de potencias, simples
-          · Potencias de potencias de potencias...
+          · Potencias de potencias de potencias... → https://oscar2676.github.io/oscaracademy-ejercicios/potencias-y-raices/lote14/H01_potencia_de_una_potencia.html
           · Simplificar cocientes de sumas de potencias
           · Potencias de exponente negativo
           · Potencias de productos
@@ -9261,10 +9286,10 @@ Totales: {'paginas': 118, 'paginasConMenuInterno': 79, 'entradasDeMenu': 1089, '
           · Fracción con exponente negartivo
           · Ejemplos de potencias
           · Älgebra de potencias
-          · Multiplicación de potencias con igual base
-          · División de potencias con igual base
+          · Multiplicación de potencias con igual base → https://oscar2676.github.io/oscaracademy-ejercicios/potencias/lote11/H05_multiplicacion_y_division_de_potencias_de_igual_base.html
+          · División de potencias con igual base → https://oscar2676.github.io/oscaracademy-ejercicios/potencias/lote11/H05_multiplicacion_y_division_de_potencias_de_igual_base.html
           · Multiplicación de potencias con igual exponente
-          · Potencia de potencia
+          · Potencia de potencia → https://oscar2676.github.io/oscaracademy-ejercicios/potencias-y-raices/lote14/H01_potencia_de_una_potencia.html
           · División de potencias con igual exponente
           · Entero con exponente racional
           · Racional con exponente racional
@@ -9294,13 +9319,13 @@ Totales: {'paginas': 118, 'paginasConMenuInterno': 79, 'entradasDeMenu': 1089, '
           · Reducir sumas de raíces cuadradas semejantes
   * MENÚ: Álgebra de raíces
       - CAJA: Álgebra de raíces → página «Fundamentos de álgebra» ancla «Fundamentos de álgbra 2»
-          · Multiplicación de raíces de igual índice
+          · Multiplicación de raíces de igual índice → https://oscar2676.github.io/oscaracademy-ejercicios/potencias-y-raices/lote14/H02_multiplicacion_y_division_de_raices_de_igual_indice.html
           · Casos de Racionalización
-          · Multiplicación de raíces de distinto índice
+          · Multiplicación de raíces de distinto índice → https://oscar2676.github.io/oscaracademy-ejercicios/potencias-y-raices/lote16/H01_multiplicacion_y_division_de_raices_de_distinto_indice.html
           · Racionalizar denominadores binomios
-          · División de raíces de igual índice
+          · División de raíces de igual índice → https://oscar2676.github.io/oscaracademy-ejercicios/potencias-y-raices/lote14/H02_multiplicacion_y_division_de_raices_de_igual_indice.html
           · La raíz principal
-          · División de raíces de distinto índice
+          · División de raíces de distinto índice → https://oscar2676.github.io/oscaracademy-ejercicios/potencias-y-raices/lote16/H01_multiplicacion_y_division_de_raices_de_distinto_indice.html
           · Porqué un número negativo aparece como la raíz cuadrada de un número
           · Raíz de una raíz
           · Raíz cuadrada de un número negativo
@@ -9309,8 +9334,8 @@ Totales: {'paginas': 118, 'paginasConMenuInterno': 79, 'entradasDeMenu': 1089, '
           · Expresiones combinadas con raíces y potencias
           · Ingresar un elemento dentro de una raíz
           · Raíz cuadrada de un número negativo, ¿dónde existe?, ¿en qué conjunto?
-          · De raíz a potencia
-          · Racionalización
+          · De raíz a potencia → https://oscar2676.github.io/oscaracademy-ejercicios/potencias-y-raices/lote13/H01_raiz_enesima_y_exponente_racional.html
+          · Racionalización → https://oscar2676.github.io/oscaracademy-ejercicios/potencias-y-raices/lote16/H02_racionalizacion.html
           · La relación entre: √, e, π, i„ cosø, senø
   * MENÚ: Crecimiento y Decrecimiento exponencial
       - CAJA: Crecimiento y Decrecimiento exponencial
@@ -9390,7 +9415,7 @@ Totales: {'paginas': 118, 'paginasConMenuInterno': 79, 'entradasDeMenu': 1089, '
           · Completar el cuadrado del binomio
           · Resolver al sacar la raíz cuadrada
           · Factorizar expresiones cuadráticas con cuadrados perfectos
-          · La fórmula cuadrática
+          · La fórmula cuadrática → https://oscar2676.github.io/oscaracademy-ejercicios/ecuacion-cuadratica/lote26/H01_formula_general_de_la_ecuacion_cuadratica.html
           · Discriminante
           · Factorizar cuadráticas por agrupación
           · Los ceros de la función cuadrática
@@ -9922,9 +9947,9 @@ Totales: {'paginas': 118, 'paginasConMenuInterno': 79, 'entradasDeMenu': 1089, '
           · Resolver ecuaciones exponenciales gráficamente
           · Punto de equilibrio entre costo e ingreso
   * MENÚ: Función logarítmica
-      - CAJA: Función logarítmica
+      - CAJA: Función logarítmica → https://oscar2676.github.io/oscaracademy-ejercicios/funcion-logaritmica/lote17/H01_logaritmo_y_funcion_logaritmica.html
           · Logaritmo de Briggs o común
-          · Función logarítmica
+          · Función logarítmica → https://oscar2676.github.io/oscaracademy-ejercicios/funcion-logaritmica/lote17/H01_logaritmo_y_funcion_logaritmica.html
           · Antilogaritmo
           · Gráfica de la exponencial vs logarítmica
           · Aplicaciones de la función logaritmica
@@ -10006,8 +10031,8 @@ Totales: {'paginas': 118, 'paginasConMenuInterno': 79, 'entradasDeMenu': 1089, '
           · Planteo de funciones lineales, ecuaciones y pendiente
   * (cajas sin entrada de menú)
       - CAJA: Función exponencial y función logarítmica
-          · Introducción a la función exponencial
-          · Introducción a la Función exponencial
+          · Introducción a la función exponencial → https://oscar2676.github.io/oscaracademy-ejercicios/funcion-exponencial/lote15/H01_funcion_exponencial.html
+          · Introducción a la Función exponencial → https://oscar2676.github.io/oscaracademy-ejercicios/funcion-exponencial/lote15/H01_funcion_exponencial.html
           · Crecimiento exponencial frente al crecimiento lineal
           · Crecimiento lineal vs. crecimiento exponencial Aplicación 1
           · Modelos lineales y exponenciales desde un tabla de valores
@@ -10310,6 +10335,12 @@ Totales: {'paginas': 118, 'paginasConMenuInterno': 79, 'entradasDeMenu': 1089, '
 
 ## Cursos  (https://www.oscaracademy.org/cursos)  [no aparece en el menú del sitio]
   (sin menú interno)
+  * (cajas sin entrada de menú)
+      - CAJA: POR MATERIAS · Ir directo a la clase
+          · Elige una materia y se abre su presentación.
+          · La integral de Riemann → https://oscar2676.github.io/oscaracademy-ejercicios/materia/calculo-integral/integral-de-riemann/completa.html
+          · Ecuaciones cuadráticas → https://oscar2676.github.io/oscaracademy-ejercicios/materia/algebra/ecuaciones-cuadraticas/completa.html
+          · Números combinatorios → https://oscar2676.github.io/oscaracademy-ejercicios/materia/numeros-combinatorios/numeros-combinatorios/completa.html
 
 ## Entrada  (https://www.oscaracademy.org/post)  [no aparece en el menú del sitio]
   (sin menú interno)
