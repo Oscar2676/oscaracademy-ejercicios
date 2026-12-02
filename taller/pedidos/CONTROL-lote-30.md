@@ -39,6 +39,14 @@ Las animaciones en movimiento (solo cuadros fijos y tiempos del código); modo o
 2. El título dice «indefinidos»: se interpretó como «la sustitución queda indefinida (división por 0)»; el caso 0/0 solo se reconoce.
 3. La vista ampliada usa «escala de alturas» en vez del eje y real.
 
+## H11 · v003 en taller (1-dic-2026) · NO publicada: faltan R1, R2 y R3
+
+- Pregunta 6: en `trig-vivo` cada línea es una operación con su nombre en la línea de arriba (división de la tangente en los nueve ángulos, cuenta del decimal del ángulo, π − π/k con denominador común, límites con «se reemplaza el valor»); en `trig-idea` y `trig-cota`, las líneas con dos operaciones se separaron.
+- Aviso: trece reglas de las cuentas; producto de fracciones con «q y w distintos de 0» y w declarada; nuevas: «0 dividido por un número distinto de 0 da 0», resta con igual denominador, amplificar, multiplicar por 1.
+- H17: lienzo solo con el gráfico, a todo el ancho (756/716/714 px a 820; 386/356 px a 390), letra 15 px (13 px en teléfono); «Qué muestra», frase del paso y cuenta, fuera del lienzo. Pregunta 26: sin ⟹ en la hoja (se quitó con la respuesta del lienzo).
+- Verificador `verificar_lote_30_h11.py` (sección 7 nueva): sin errores; `latex_crudo.py`: 0.
+- Pendiente: las tres revisiones independientes (R1 Matemática, R2 Alumno, R3 Dibujo). El productor no tenía herramienta para lanzar agentes; `limites/lote30/` sigue en v002.
+
 ## Ficha de control · H11 «Límites de funciones trigonométricas» · v002 (corrida del 1-dic-2026, 20:25–23:40 UTC)
 
 Archivo: `limites/lote30/H11_limites_de_funciones_trigonometricas.html` · CD-L30-H11 · v002 · Pendiente de APR · sin enlazar. Fuentes: `taller/src/l30/partes/11.art.html`, `11.scene.js` (escenas `trig-idea`, `trig-cota`, `trig-vivo`).
