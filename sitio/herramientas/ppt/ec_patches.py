@@ -1,6 +1,6 @@
 import sys; sys.path.insert(0,'/home/claude/repaso/gen')
 import patch
-D=patch.Deck(sys.argv[1]); F=D.find
+D=patch.Deck(sys.argv[1]); D.tag_all(); F=D.find
 O=r'\quad\text{o}\quad '
 # --- R1#8: la raíz como paso aparte
 D.insert_after(F('x^2=4',title='Ejercicio B · Aislar'),[(r'x=\pm\sqrt{4}','Aplicamos la regla del cuadrado aislado: aparecen los dos signos.')])

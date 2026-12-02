@@ -290,3 +290,12 @@ def _idx(s,title,last=True):
     if not h: raise SystemExit('TÍTULO NO ENCONTRADO: '+title)
     return h[-1] if last else h[0]
 Deck.idx=_idx
+
+def _tag_all(s):
+    for sl in s.slides:
+        ls=s.note_lines(sl)[6:]
+        for k,(b,mem) in enumerate(s.steps(sl)):
+            c=b.find('.//p:cNvPr',ns)
+            if c.get('title') is None and 3*k+1<len(ls): c.set('title',ls[3*k]+'\u241f'+ls[3*k+1])
+    s.save()
+Deck.tag_all=_tag_all
