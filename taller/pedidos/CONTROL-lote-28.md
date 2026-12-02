@@ -257,3 +257,39 @@ Las animaciones en movimiento; modo oscuro e impresión; que las hojas citadas d
 ### Dudas para Óscar (nuevas)
 8. ¿Está bien que H02 adelante «intercambiar columnas cambia el signo» (de H04), comprobado en casos?
 9. ¿«Diagonal principal» necesita dibujo propio en esta hoja, o basta el de H01?
+
+## Ficha de control · H01 «Determinante de segundo orden» · v011 (corrida del 2-dic-2026, 07:20–13:10 UTC)
+
+Fuentes: `taller/src/l28/partes/01.art.html`, `01.scene.js`, `_h01.js` (armado nuevo: `cat _txt.js _det.js _h01.js 01.scene.js` → `../01-det.html`). AL-L28-H01 · v011 · Pendiente de APR · **solo en taller**: `determinantes/lote28/` sigue con la v008. Ocho escenas: `det2-idea`, `det2-diag`, `det2-area`, `det2-obtuso` (nueva, sale de partir `det2-area`), `det2-casos`, `det2-vivo`, `det2-ej2` (nueva), `det2-terreno` (nueva). Lienzos solo con el gráfico, a todo el ancho (regla H17); ninguna animación se borró.
+
+**Estado: NO se presenta.** Método de las tres revisiones, tres vueltas con revisores nuevos cada vez (informes en `taller/pedidos/revisiones-2026-12-02/l28h01-*`). Errores matemáticos: 0 en las tres (R1 rehízo 220, 133 y 132 cuentas; todas coinciden; 6 602 estados de `det2-vivo` sin diferencias).
+
+| Vuelta | Versión | R1 (1–4, 25) | R2 (5–10, 20, 21, 26) | R3 (11–19, 27, 28) | Defectos |
+|---|---|---|---|---|---|
+| 1 | v009 | todo sí (8 ajustes) | no: 5, 6, 10, 26 | no: 11, 12, 13, 18 | 39 |
+| 2 | v010 | todo sí (4 ajustes) | no: 5, 6, 8, 10, 20, 26 | no: 11, 12, 18, 28 | 35 |
+| 3 | v011 | no: 2, 4 | no: 5, 6, 8, 10 | no: 12, 13, 18, 19 | 21 |
+
+Lo pendiente del 1-dic (preguntas 4, 6 y 10; línea cortada a 390 px) quedó corregido en v009.
+
+### Lo que falta (tercera vuelta, sobre v011)
+- R1 (5): condición de √p·√q (basta q ≥ 0); avisar dónde se definen sen y cos de 0°; nombre de la matriz en «Para tener en cuenta»; texto alternativo de `det2-vivo`; una frase de «Cómo leer».
+- R2 (10): los dos casos de «La regularidad» tienen b = c = 1 (hace falta uno con bc ≠ 1); «número por fracción» sin porqué; «antihorario/horario» usados antes de explicarse; un reemplazo sin nombre en `det2-area` paso 5; origen de (m − 6)(m + 6) en el ejercicio B; cuatro ajustes de redacción.
+- R3 (6): catetos de v sin dibujar en `det2-area` y `det2-obtuso`; h = |v| sen(180° − θ) = |v| sen θ no está escrito en el lienzo; tres rótulos partidos en dos renglones (dos a 390 px, uno a 820 px); «h = 0» sin guía a 390 px.
+- Después: vuelta completa de R1, R2 y R3 con revisores nuevos.
+
+### Comprobación por código
+`qa/rigor/verificar_lote_28_h01.py`: 23 306 comprobaciones, 0 errores. `latex_crudo.py`: 0; `verificar_tex.py`: 0 falsas. `medir_rotulos_l28_h01.py`: 0 fallas a 820 px; a 390 px, 3 casos del rótulo «180° − θ». `verificar_lote_28.py`: bloque H01 sin errores; marca 2 errores de molde en H02 (espera «v008 · Pendiente de APR» y H02 ya tiene APR): falta poner al día ese bloque.
+
+### Fuentes realmente leídas (a través del resumen de la herramienta web)
+- Encyclopedia of Mathematics, «Determinant» · https://encyclopediaofmath.org/wiki/Determinant · caso n = 2, cambio de signo al intercambiar filas, det = 0 ⇔ dependencia lineal (productor y dos R1).
+- MIT OCW 18.013A §4.1 · https://ocw.mit.edu/ans7870/18/18.013a/textbook/HTML/chapter04/section01.html · «ad − bc» y área = valor absoluto (la imagen de la fórmula no cargó).
+- LibreTexts (Lebl y Trench), A.6 «Determinant» · https://math.libretexts.org/Courses/Lake_Tahoe_Community_College/MAT-204%3A_Differential_Equations_for_Science_(Lebl_and_Trench)/11%3A_Appendix_A-_Linear_Algebra/11.06%3A_A.6-_Determinant · ad − bc, área = |det A|, signo como orientación.
+- No contrastado con fuente: la deducción «rectángulo menos lo que sobra», la demostración por sen² + cos² y los casos de 0°, 90° y 180°. OpenStax Algebra and Trigonometry §11.8 y Margalit–Rabinoff §4.3: lectura bloqueada por permiso.
+
+### No se pudo comprobar
+Animaciones en movimiento y ritmo (ahora más largas: `det2-idea` 264 s); modo oscuro.
+
+### Dudas para Óscar
+1. ¿Basta el aviso para el producto punto u·v = |u||v| cos θ, o hay que dibujarlo?
+2. ¿Están bien esas duraciones?

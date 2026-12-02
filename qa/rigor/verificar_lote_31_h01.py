@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""L31 H01 · «Límites de funciones trigonométricas por identidades trigonométricas» (lote de prueba l91): comprobación de las cuentas.
+"""L31 H01 · «Límites de funciones trigonométricas por identidades trigonométricas» (producida en el lote de prueba l91; fuentes en l31): comprobación de las cuentas.
 Qué comprueba:
  1. Molde: encabezado, título, ruta, pie, escenas.
  2. verificar_tex.py sobre la hoja armada: 0 igualdades numéricas falsas (las aproximaciones trigonométricas que no evalúa las evalúa este programa).
@@ -23,9 +23,9 @@ def ok(c, m):
     N[0] += 1
     if not c: err.append(m)
 RAIZ = pathlib.Path(__file__).resolve().parents[2]
-PARTES = RAIZ/'taller'/'src'/'l91'/'partes'
+PARTES = RAIZ/'taller'/'src'/'l31'/'partes'
 A = (PARTES/'01.art.html').read_text(encoding='utf-8'); E = (PARTES/'01.scene.js').read_text(encoding='utf-8')
-HOJA = RAIZ/'taller'/'out'/'hojas'/'lote91'/'H01_limites_de_funciones_trigonometricas_por_identidades_trigonometricas.html'
+HOJA = RAIZ/'taller'/'out'/'hojas'/'lote31'/'H01_limites_de_funciones_trigonometricas_por_identidades_trigonometricas.html'
 
 # ───────── 1. molde ─────────
 TIT = 'Límites de funciones trigonométricas por identidades trigonométricas'

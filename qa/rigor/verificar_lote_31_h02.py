@@ -16,7 +16,7 @@ Para sembrar errores: H02_PARTES = carpeta con copias de 02.art.html, 02.scene.j
 from fractions import Fraction as Fr
 import importlib.util, json, math, os, pathlib, re, subprocess, sys
 RAIZ = pathlib.Path(__file__).resolve().parents[2]
-PARTES = pathlib.Path(os.environ.get('H02_PARTES') or (RAIZ/'taller'/'src'/'l92'/'partes'))
+PARTES = pathlib.Path(os.environ.get('H02_PARTES') or (RAIZ/'taller'/'src'/'l31'/'partes'))
 A = (PARTES/'02.art.html').read_text(encoding='utf-8')
 _sp = importlib.util.spec_from_file_location('vtex', RAIZ/'qa'/'rigor'/'verificar_tex.py'); VT = importlib.util.module_from_spec(_sp); _sp.loader.exec_module(VT)
 err = []; N = [0]; REV = []
