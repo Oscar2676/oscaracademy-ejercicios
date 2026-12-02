@@ -8,7 +8,7 @@ X=sys.argv[1]; EMU=914400
 FONT='/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf'
 def q(t,n): return '{%s}%s'%(t,n)
 pres=etree.parse(X+'/ppt/presentation.xml'); prels=etree.parse(X+'/ppt/_rels/presentation.xml.rels')
-rm={r.get('Id'):r.get('Target').lstrip('/') for r in prels.getroot()}
+rm={r.get('Id'):(r.get('Target').lstrip('/') if r.get('Target').startswith('/') else 'ppt/'+r.get('Target')) for r in prels.getroot()}
 sldIdLst=pres.getroot().find('p:sldIdLst',ns)
 order=[(s,rm[s.get(q(R,'id'))]) for s in sldIdLst]
 class S:
@@ -54,7 +54,10 @@ slides=[S(el,p) for el,p in order]
 def kind(sl):
     names=[nm(e) for e in sl.shapes()]
     if any(not n.startswith(ALLOWED) for n in names): return 'otro'
+    h=head(sl)
+    if h is not None and h.find('.//p:cNvPr',ns).get('descr')=='container': return 'pasos'
     if not any(n.startswith('step_band') for n in names): return 'otro'
+    if any((e.find('.//p:cNvPr',ns).get('descr') or '').startswith('ord:') for e in sl.shapes() if nm(e).startswith('step_band')): return 'pasos'
     tm=sl.root.find('p:timing',ns)
     if tm is not None:
         idn={e.find('.//p:cNvPr',ns).get('id'):nm(e) for e in sl.shapes()}
@@ -81,7 +84,10 @@ while i<len(slides):
         i=j+1
     else: i+=1
 def steps_of(sl):
-    sh=sl.shapes(); bands=sorted([e for e in sh if nm(e).startswith('step_band')],key=lambda e:box(e)[1]); out=[]
+    sh=sl.shapes()
+    def _k(e):
+        m=re.match(r'ord:([\d.]+)',e.find('.//p:cNvPr',ns).get('descr') or ''); return float(m.group(1)) if m else box(e)[1]/EMU
+    bands=sorted([e for e in sh if nm(e).startswith('step_band')],key=_k); out=[]
     for b in bands:
         bx=box(b); mem=[]
         for e in sh:
@@ -108,7 +114,7 @@ def scale_el(e,b_y,new_y,sc):
     setpos(e,y=new_y+(y-b_y)*sc,cx=cx*sc,cy=cy*sc)
     if sc!=1.0:
         for r in e.iter(q(A,'rPr'),q(A,'defRPr'),q(A,'endParaRPr')):
-            if r.get('sz'): r.set('sz',str(int(round(int(r.get('sz'))*sc/25)*25)))
+            if r.get('sz'): r.set('sz',str(int(round(int(r.get('sz'))*sc))))
 rid_n=[0]
 def move(e,src,dst):
     # copia relaciones de imagen
@@ -156,6 +162,29 @@ def set_notes(sl,lines):
     for ln in lines:
         e=etree.SubElement(tb,q(A,'p'),nsmap={'a':A}); r=etree.SubElement(e,q(A,'r')); t=etree.SubElement(r,q(A,'t')); t.text=ln
     tr.write(p,xml_declaration=True,encoding='UTF-8',standalone=True)
+
+FORM={}; NUMB=set()
+from PIL import Image
+gen_n=[0]
+def parity(it):
+    num=[m for m in it['mem'] if nm(m).startswith('step_number')]
+    if not num or not text(num[0]).isdigit(): return
+    want=int(text(num[0]))%2==0; b=it['b']
+    for c in b.iter(q(A,'srgbClr')):
+        v=c.get('val').upper()
+        if v in ('FFC247','8A1F2D'): c.set('val','FFC247' if want else '8A1F2D')
+    for e in it['mem']:
+        if not nm(e).startswith('formula'): continue
+        bl=e.find('.//a:blip',ns); rid=bl.get(q(R,'embed')); sl=it['sl']
+        tg=[x for x in sl.rels.getroot() if x.get('Id')==rid][0].get('Target')
+        p=X+tg if tg.startswith('/') else os.path.normpath(os.path.join(X,os.path.dirname(sl.path),tg))
+        im=Image.open(p).convert('RGBA'); px=im.load(); col=(255,194,71) if want else (255,255,255)
+        for yy in range(im.height):
+            for xx in range(im.width):
+                r,g,bb,a=px[xx,yy]
+                if a: px[xx,yy]=(col[0],col[1],col[2],a)
+        gen_n[0]+=1; name=f'par_{gen_n[0]:04d}.png'; im.save(X+'/ppt/media/'+name)
+        n=etree.SubElement(sl.rels.getroot(),'{http://schemas.openxmlformats.org/package/2006/relationships}Relationship'); n.set('Type','http://schemas.openxmlformats.org/officeDocument/2006/relationships/image'); n.set('Target','/ppt/media/'+name); n.set('Id',f'rPar{gen_n[0]}'); bl.set(q(R,'embed'),f'rPar{gen_n[0]}')
 GAP=int(0.05*EMU); BOTTOM=int(5.34*EMU)
 VER=sys.argv[3] if len(sys.argv)>3 else 'REV02'
 SCALES=[float(v) for v in (sys.argv[2].split(',') if len(sys.argv)>2 else ['1.0'])]
@@ -166,8 +195,10 @@ for (i,j) in groups:
     for sl in src:
         st,ex=steps_of(sl)
         hd,body=note_triples(sl); nst=len(st)
-        for k,(b,mem) in enumerate(st): raw.append(dict(sl=sl,b=b,mem=mem,ex=ex if k==len(st)-1 else [],note=body[3*k:3*k+3],tail=body[3*nst:] if k==nst-1 else []))
-    top=box(raw[0]['b'])[1]
+        for k,(b,mem) in enumerate(st):
+            tt=b.find('.//p:cNvPr',ns).get('title'); nt=(tt.split('\u241f')+['']) if tt else body[3*k:3*k+3]
+            raw.append(dict(sl=sl,b=b,mem=mem,ex=ex if k==len(st)-1 else [],note=nt,tail=body[3*nst:] if k==nst-1 else []))
+    _ys=[box(it['b'])[1] for it in raw if box(it['b'])[1]<5*EMU]; top=min(_ys) if _ys else int(1.84*EMU)
     def plan(sc):
         chunks=[[]]; y=top
         for it in raw:
@@ -183,12 +214,17 @@ for (i,j) in groups:
         ch=plan(sc)
         if best is None or len(ch)<len(best[1]): best=(sc,ch)
     SC,chunks=best; items=[it for c in chunks for it in c]
-    if len(chunks)>=len(src): report.append((base(src[0]),len(src),len(src),'sin cambio')); continue
+    patched=any((it['b'].find('.//p:cNvPr',ns).get('descr') or '').startswith('ord:') for it in raw) or any(head(x).find('.//p:cNvPr',ns).get('descr')=='container' for x in src)
+    if len(chunks)>len(src): raise SystemExit(f'FALTAN CONTENEDORES en «{base(src[0])}»: {len(chunks)} láminas necesarias, {len(src)} disponibles')
+    if len(chunks)>=len(src) and not patched: report.append((base(src[0]),len(src),len(src),'sin cambio')); continue
     # desprender todo de sus láminas
     for it in items:
         for e in [it['b']]+it['mem']+it['ex']: e.getparent().remove(e)
     for ci,ch in enumerate(chunks):
-        dst=src[ci]; y=top; spids=[]; 
+        dst=src[ci]; y=top; spids=[]; NUMB.add(dst.path); FORM[dst.path]=[(it['note'][0],it['note'][1]) for it in ch if it['note']]
+        if patched:
+            for it in ch: parity(it)
+        
         ids=[int(c.get('id')) for c in dst.sp.iter(q(P,'cNvPr'))]; nxt=[max(ids+[100])+1000]
         def newid():
             nxt[0]+=1; return nxt[0]
@@ -303,7 +339,7 @@ from collections import defaultdict
 cnt=defaultdict(list)
 for sl in keep:
     h=head(sl)
-    if h is not None and re.search(r'\s·\s\d+$',text(h)): cnt[base(sl)].append(sl)
+    if h is not None and (re.search(r'\s·\s\d+$',text(h)) or sl.path in NUMB): cnt[base(sl)].append(sl)
 for b,ls in cnt.items():
     for k,sl in enumerate(ls,1):
         ts=[x for x in head(sl).iter(q(A,'t'))]
@@ -316,7 +352,13 @@ for k,sl in enumerate(keep,1):
                 if t.text: t.text=re.sub(r'REV\d+',VER,re.sub(r'\d+/\d+$',f'{k}/{n}',t.text))
     sl.tree.write(X+'/'+sl.path,xml_declaration=True,encoding='UTF-8',standalone=True)
     sl.rels.write(sl.relp,xml_declaration=True,encoding='UTF-8',standalone=True)
+for k,sl in enumerate(keep,1):
+    for e in sl.sp.iter(q(P,'sp'),q(P,'pic')):
+        try:
+            if box(e)[1]>5.7*EMU: print('FUERA DE LÁMINA:',k,base(sl),nm(e)); break
+        except Exception: pass
 pres.write(X+'/ppt/presentation.xml',xml_declaration=True,encoding='UTF-8',standalone=True)
 json.dump(report,open('report.json','w'),ensure_ascii=False,indent=1)
+json.dump(FORM,open('formulas.json','w'),ensure_ascii=False,indent=1)
 print(len(slides),'->',n); 
 for r in report: print(r)

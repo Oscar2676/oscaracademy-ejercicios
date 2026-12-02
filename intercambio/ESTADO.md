@@ -24,6 +24,7 @@
 | Factorización (REV01 → REV02) | 162 | 134 | — | — | 2-dic: fusionada con la O10 (letra hasta 80 % solo donde ahorra láminas). En las 3 revisiones. |
 | Funciones (REV01) | 168 | 168 | — | — | 2-dic: la herramienta no fusiona nada: casi todas sus láminas llevan figura animada trazo a trazo. Pendiente de otro método. |
 | Revisiones R1, R2 y R3 (2-dic) | — | — | — | — | Informes en `taller/pedidos/revisiones-2026-12-02/ppt-ec-rev03-R*.md` y `ppt-fa-rev02-R*.md`. Ecuaciones cuadráticas: 0 errores matemáticos (209 de 209 cuentas); no pasa por pasos y avisos faltantes del original. Factorización: 0 errores matemáticos (242 de 242); no pasa por lo mismo. Ya corregido por programa (EC REV04 y FA REV03, en taller, sin entregar): pie con la versión, notas del orador con el LaTeX de cada paso en su lámina, un clic por paso también en láminas con figura (EC: 2.187 → 363 clics). Falta: redactar los pasos y avisos que piden R1 y R2 y arreglar los rótulos que tapan la curva (EC 128–131). |
+| Ecuaciones cuadráticas REV05 (en taller, 2-dic 07:30) | 162 | 156 | 2.187 | — | Correcciones de R1 y R2 aplicadas por `sitio/herramientas/ppt/ec_patches.py` (pasos faltantes, avisos, tres secuencias nuevas: símbolos, cómo se buscan los dos números, el vértice con números). Compila y valida. FALTA: mirar las últimas láminas (jardín), rótulos que tapan la curva, segunda vuelta de R1–R3. Trabajo DETENIDO: se agotó el límite de Fable y Óscar no ha autorizado gastar créditos. |
 
 ## Corridas de la tarea programada
 
