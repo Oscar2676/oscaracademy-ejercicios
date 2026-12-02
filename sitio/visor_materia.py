@@ -1,5 +1,6 @@
 """Arma el visor por clases de una presentación de materia (láminas como imagen).
-Uso: ver las llamadas al final de taller/pedidos (prueba opción A/B/C, 30-nov-2026)."""
+Uso: ver las llamadas al final de taller/pedidos (prueba opción A/B/C, 30-nov-2026).
+Después de armar, correr sitio/herramientas/enlaces_pptx.py ARCHIVO.pptx CARPETA para activar los enlaces internos del PowerPoint."""
 import json, os, re, subprocess, sys
 PL = open(os.path.join(os.path.dirname(__file__), '..', 'materia/calculo-integral/integral-de-riemann/clase-1.html'), encoding='utf-8').read()
 def armar(pdf, md, carpeta, curso, nombre, pdfname, pie, clases, res=100):
