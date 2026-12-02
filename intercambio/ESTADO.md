@@ -21,6 +21,8 @@
 | Ecuaciones cuadráticas (REV01 → REV02) | 162 | 147 | 2.187 | 1.165 | 1-dic: primera pasada. Fusionadas las secuencias de pasos sin figura o con figura idéntica (3 pasos por lámina en vez de 2, misma letra; un clic por paso). Falta: láminas con figura que cambia, versión HTML, fuente de fórmulas (hoy son imágenes) y revisión cruzada. No está lista para APR. Herramienta: `sitio/herramientas/fusion_laminas_pptx.py`. |
 | Ecuaciones cuadráticas (REV01 → REV03) | 162 | 136 | 2.187 | 1.158 | 2-dic: segunda pasada con la O10 modificada (letra hasta 80 % solo donde ahorra láminas; hasta 4 pasos por lámina). Falta lo mismo que en REV02 y las 3 revisiones. No está lista para APR. |
 | Ecuaciones cuadráticas · decisión 2-dic | — | 136 | — | — | Óscar delegó la decisión («lo que mejor sea para Oscar Academy»): no se fusionan las láminas cuya figura cambia (poco ahorro, obliga a apilar figuras y dificulta que Óscar edite). REV03 queda como base. Integridad comprobada por código contra REV01: 735 piezas distintas (fórmulas, textos, figuras), faltan 0 y sobran 0; la secuencia de 879 fórmulas, explicaciones y números de paso está en el mismo orden. Sigue: las 3 revisiones. |
+| Factorización (REV01 → REV02) | 162 | 134 | — | — | 2-dic: fusionada con la O10 (letra hasta 80 % solo donde ahorra láminas). En las 3 revisiones. |
+| Funciones (REV01) | 168 | 168 | — | — | 2-dic: la herramienta no fusiona nada: casi todas sus láminas llevan figura animada trazo a trazo. Pendiente de otro método. |
 
 ## Corridas de la tarea programada
 
