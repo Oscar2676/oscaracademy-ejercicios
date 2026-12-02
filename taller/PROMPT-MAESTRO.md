@@ -538,6 +538,9 @@ O8. Las presentaciones de materia se publican en el sitio como HTML, para que no
 O9. Respaldo en el Mac de Óscar: cada `.pptx` y cada HTML queda guardado en su Mac, y todo el sitio se respalda ahí con lujo de detalles (hojas, presentaciones, árbol, tablero, fuentes y estados). Carpeta: `Documents/03_Educacion/Oscar_Academy/Respaldo_Sitio/`, una copia fechada por respaldo; los `.pptx` van en `Ejercicios matemáticos`. Se actualiza después de cada publicación. (30-nov)
 
 O10. Menos láminas. Las láminas seguidas de una misma secuencia se funden: los pasos aparecen uno a uno, un clic por paso, con la figura y el desarrollo a la vista juntos. Lámina nueva solo cuando cambia la idea o la figura. La letra puede achicarse algo, solo en las láminas donde eso ahorra láminas y nunca bajo el 80 % del tamaño original (decisión de Óscar, 2-dic; antes era «misma letra»). Toda presentación se repasa una por una con este criterio y se informa cuántas láminas tenía y cuántas quedan. (30-nov; modificada 2-dic)
+O11. Presentaciones hechas con GPT: las fórmulas pueden seguir como imágenes; textos, cajas y figuras quedan editables. No se rehace una presentación solo para convertir sus fórmulas en ecuaciones editables. Las presentaciones nuevas sí llevan ecuaciones editables. (2-dic)
+
+O12. Permisos permanentes de Óscar (2-dic): Claude lanza los 3 revisores independientes (R1 matemática, R2 alumno, R3 dibujo) en cada pieza sin pedirlo cada vez; y toma de la carpeta «Ejercicios matemáticos» de su Mac la presentación que siga, la repasa y deja la versión nueva al lado con otro nombre, sin tocar el original ni hacerlo público.
 
 ### P. Forma de trabajar con Óscar
 
