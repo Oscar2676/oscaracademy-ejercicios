@@ -39,6 +39,14 @@ Las animaciones en movimiento (solo cuadros fijos y tiempos del código); modo o
 2. El título dice «indefinidos»: se interpretó como «la sustitución queda indefinida (división por 0)»; el caso 0/0 solo se reconoce.
 3. La vista ampliada usa «escala de alturas» en vez del eje y real.
 
+## H11 · v004 en taller (2-dic-2026) · Pendiente de APR · NO copiada a limites/lote30/
+
+Corrige todo lo de R1, R2 y R3 sobre la v003 (0 errores de cálculo en las tres):
+- R1: dominio en la definición ε-δ; en π/2, «el coseno no vale 0 cerca»; interpretación del ejemplo 4 y condición de los ceros separados; trig-idea usa en la cuenta los mismos valores que el dibujo (1,25; 0,9; 0,72 y 0,03; 0,12; 0,22, con marcas).
+- R2: una operación por línea nombrada (secante, cosecante, tan π/4, tan 0, caso 2, (1 − m)²); división por cos a en líneas; regla de |sen x| ≤ 1; términos explicados al primer uso; d1 y d2 en el recuadro del radián (x es siempre ángulo); g(x) en el ejercicio C y d(x) como posición con signo; aviso en lista con reglas y comprobación plegables; π/3, π/6 y el límite de las cuatro funciones en pasos cortos; <, >, ≥, ≠ y −x leídos al primer uso.
+- R3: «r = 1»; números de ejes y «recta vertical de abscisa 1» como fórmulas; rótulos ubicados por medición (tgDibuja) a 6 px o más de trazos y rótulos; tan y «no hay punto T» separados de la vertical; sin letra a en a = 0; lienzos a 386 px en teléfono; trig-cota escribe lo de cada paso a la derecha.
+- Verificadores: `verificar_lote_30_h11.py` sin errores (sección 8 nueva); `medir_rotulos_l30_h11.py` 0 casos a 820 y 390 px (todos los pasos, mitad y final; 9 ángulos); `latex_crudo.py` 0; `verificar_tex.py` 0 falsas.
+
 ## H11 · v003 en taller (1-dic-2026) · NO publicada: faltan R1, R2 y R3
 
 - Pregunta 6: en `trig-vivo` cada línea es una operación con su nombre en la línea de arriba (división de la tangente en los nueve ángulos, cuenta del decimal del ángulo, π − π/k con denominador común, límites con «se reemplaza el valor»); en `trig-idea` y `trig-cota`, las líneas con dos operaciones se separaron.
