@@ -19,6 +19,7 @@
 | Presentación | Antes | Después | Clics antes | Clics después | Estado |
 |---|---|---|---|---|---|
 | Ecuaciones cuadráticas (REV01 → REV02) | 162 | 147 | 2.187 | 1.165 | 1-dic: primera pasada. Fusionadas las secuencias de pasos sin figura o con figura idéntica (3 pasos por lámina en vez de 2, misma letra; un clic por paso). Falta: láminas con figura que cambia, versión HTML, fuente de fórmulas (hoy son imágenes) y revisión cruzada. No está lista para APR. Herramienta: `sitio/herramientas/fusion_laminas_pptx.py`. |
+| Ecuaciones cuadráticas (REV01 → REV03) | 162 | 136 | 2.187 | 1.158 | 2-dic: segunda pasada con la O10 modificada (letra hasta 80 % solo donde ahorra láminas; hasta 4 pasos por lámina). Falta lo mismo que en REV02 y las 3 revisiones. No está lista para APR. |
 
 ## Corridas de la tarea programada
 

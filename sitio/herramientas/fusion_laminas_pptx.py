@@ -30,13 +30,13 @@ def text(e): return ''.join(t.text or '' for t in e.iter(q(A,'t')))
 def head(sl):
     for e in sl.shapes():
         if nm(e).startswith('headline'): return e
-def textheight(e):
+def textheight(e,sc=1.0):
     # alto real del texto (líneas envueltas) con su tamaño de letra
     sz=None
     for r in e.iter(q(A,'rPr'),q(A,'defRPr')):
         if r.get('sz'): sz=int(r.get('sz'))/100; 
         if sz: break
-    sz=sz or 15.75
+    sz=(sz or 15.75)*sc
     f=ImageFont.truetype(FONT,int(sz*10)); w=box(e)[2]/EMU*72*10
     lines=0
     for p in e.iter(q(A,'p')):
@@ -92,18 +92,23 @@ def steps_of(sl):
         out.append((b,mem))
     extras=[e for e in sh if nm(e).startswith(('reading','answer'))]
     return out,extras
-def card(b,mem):
-    # devuelve alto compacto y función que coloca la tarjeta en y
+def card(b,mem,sc=1.0):
     bx=box(b); f=[e for e in mem if nm(e).startswith('formula')]; r=[e for e in mem if nm(e).startswith('reason')]
     fb=max((box(e)[1]+box(e)[3] for e in f),default=bx[1])
     pad=int(0.08*EMU)
     rh=0
     for e in r:
-        h=textheight(e) if etree.QName(e).localname=='sp' else box(e)[3]
+        h=textheight(e,sc) if etree.QName(e).localname=='sp' else box(e)[3]*sc
         rh=max(rh,h)
     r_y0=min((box(e)[1] for e in r),default=fb)
-    H=(r_y0-bx[1])+rh+pad if r else (fb-bx[1])+pad
-    return H,rh
+    H=(r_y0-bx[1])*sc+rh+pad*sc if r else (fb-bx[1])*sc+pad*sc
+    return int(H),rh
+def scale_el(e,b_y,new_y,sc):
+    x,y,cx,cy=box(e)
+    setpos(e,y=new_y+(y-b_y)*sc,cx=cx*sc,cy=cy*sc)
+    if sc!=1.0:
+        for r in e.iter(q(A,'rPr'),q(A,'defRPr'),q(A,'endParaRPr')):
+            if r.get('sz'): r.set('sz',str(int(round(int(r.get('sz'))*sc/25)*25)))
 rid_n=[0]
 def move(e,src,dst):
     # copia relaciones de imagen
@@ -122,25 +127,31 @@ def timing(spids):
         a,b,c,d,e=nid(),nid(),nid(),nid(),nid()
         pars+=f'<p:par><p:cTn id="{a}" fill="hold"><p:stCondLst><p:cond delay="indefinite"/></p:stCondLst><p:childTnLst><p:par><p:cTn id="{b}" fill="hold"><p:stCondLst><p:cond delay="0"/></p:stCondLst><p:childTnLst><p:par><p:cTn id="{c}" presetID="10" presetClass="entr" presetSubtype="0" fill="hold" nodeType="clickEffect"><p:stCondLst><p:cond delay="0"/></p:stCondLst><p:childTnLst><p:set><p:cBhvr><p:cTn id="{d}" dur="1" fill="hold"><p:stCondLst><p:cond delay="0"/></p:stCondLst></p:cTn><p:tgtEl><p:spTgt spid="{sp}"/></p:tgtEl><p:attrNameLst><p:attrName>style.visibility</p:attrName></p:attrNameLst></p:cBhvr><p:to><p:strVal val="visible"/></p:to></p:set><p:animEffect transition="in" filter="fade"><p:cBhvr><p:cTn id="{e}" dur="500"/><p:tgtEl><p:spTgt spid="{sp}"/></p:tgtEl></p:cBhvr></p:animEffect></p:childTnLst></p:cTn></p:par></p:childTnLst></p:cTn></p:par></p:childTnLst></p:cTn></p:par>'
     return etree.fromstring(f'<p:timing xmlns:p="{P}"><p:tnLst><p:par><p:cTn id="1" dur="indefinite" restart="never" nodeType="tmRoot"><p:childTnLst><p:seq concurrent="1" nextAc="seek"><p:cTn id="2" dur="indefinite" nodeType="mainSeq"><p:childTnLst>{pars}</p:childTnLst></p:cTn><p:prevCondLst><p:cond evt="onPrev" delay="0"><p:tgtEl><p:sldTgt/></p:tgtEl></p:cond></p:prevCondLst><p:nextCondLst><p:cond evt="onNext" delay="0"><p:tgtEl><p:sldTgt/></p:tgtEl></p:cond></p:nextCondLst></p:seq></p:childTnLst></p:cTn></p:par></p:tnLst></p:timing>')
-GAP=int(0.06*EMU); BOTTOM=int(5.30*EMU)
+GAP=int(0.05*EMU); BOTTOM=int(5.34*EMU)
+SCALES=[float(v) for v in (sys.argv[2].split(',') if len(sys.argv)>2 else ['1.0'])]
 report=[]; remove=[]
 for (i,j) in groups:
     src=slides[i:j+1]
-    items=[]  # (slide, band, mem, H, extras_si_es_ultimo_paso_de_su_lámina)
+    raw=[]
     for sl in src:
         st,ex=steps_of(sl)
-        for k,(b,mem) in enumerate(st):
-            H,rh=card(b,mem); items.append(dict(sl=sl,b=b,mem=mem,H=H,ex=ex if k==len(st)-1 else []))
-    top=box(items[0]['b'])[1]
-    chunks=[[]]; y=top
-    for it in items:
-        lim=BOTTOM
-        if it['ex']: lim=min(box(e)[1] for e in it['ex'])-int(0.08*EMU)
-        if chunks[-1] and y+it['H']>lim:
-            chunks.append([]); y=top
-        chunks[-1].append(it); y+=it['H']+GAP
-        if it['ex']: chunks.append([]); y=top
-    chunks=[c for c in chunks if c]
+        for k,(b,mem) in enumerate(st): raw.append(dict(sl=sl,b=b,mem=mem,ex=ex if k==len(st)-1 else []))
+    top=box(raw[0]['b'])[1]
+    def plan(sc):
+        chunks=[[]]; y=top
+        for it in raw:
+            H,_=card(it['b'],it['mem'],sc); it=dict(it,H=H)
+            lim=BOTTOM
+            if it['ex']: lim=min(box(e)[1] for e in it['ex'])-int(0.06*EMU)
+            if chunks[-1] and y+H>lim: chunks.append([]); y=top
+            chunks[-1].append(it); y+=H+GAP
+            if it['ex']: chunks.append([]); y=top
+        return [c for c in chunks if c]
+    best=None
+    for sc in SCALES:
+        ch=plan(sc)
+        if best is None or len(ch)<len(best[1]): best=(sc,ch)
+    SC,chunks=best; items=[it for c in chunks for it in c]
     if len(chunks)>=len(src): report.append((base(src[0]),len(src),len(src),'sin cambio')); continue
     # desprender todo de sus láminas
     for it in items:
@@ -160,11 +171,12 @@ for (i,j) in groups:
             grp.append(etree.fromstring(f'<p:nvGrpSpPr xmlns:p="{P}"><p:cNvPr id="{gid}" name="paso_{text([m for m in it["mem"] if nm(m).startswith("step_number")][0])}"/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr>'))
             bx=box(b)
             grp.append(etree.fromstring(f'<p:grpSpPr xmlns:p="{P}" xmlns:a="{A}"><a:xfrm><a:off x="{bx[0]}" y="{y}"/><a:ext cx="{bx[2]}" cy="{it["H"]}"/><a:chOff x="{bx[0]}" y="{y}"/><a:chExt cx="{bx[2]}" cy="{it["H"]}"/></a:xfrm></p:grpSpPr>'))
-            setpos(b,y=y,cy=it['H'])
             els=[b]+it['mem']
             for e in els:
-                if e is not b: setpos(e,y=box(e)[1]+dy)
-                if nm(e).startswith('reason') and etree.QName(e).localname=='sp': setpos(e,cy=textheight(e))
+                if e is not b:
+                    cx0=box(e)[2]; scale_el(e,by,y,SC)
+                    if nm(e).startswith('reason') and etree.QName(e).localname=='sp': setpos(e,cx=cx0,cy=textheight(e))
+                else: setpos(b,y=y,cy=it['H'])
                 move(e,it['sl'],dst); e.find('.//p:cNvPr',ns).set('id',str(newid())); grp.append(e)
             spids.append(gid); y+=it['H']+GAP
             for e in it['ex']:
@@ -179,7 +191,7 @@ for (i,j) in groups:
         else: dst.root.append(t)
         h=head(dst); ts=[x for x in h.iter(q(A,'t'))]
     for sl in src[len(chunks):]: remove.append(sl)
-    report.append((base(src[0]),len(src),len(chunks),[len(c) for c in chunks]))
+    report.append((base(src[0]),len(src),len(chunks),[len(c) for c in chunks],SC))
 
 merged=set()
 for (i,j) in groups:

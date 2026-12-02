@@ -537,7 +537,7 @@ O8. Las presentaciones de materia se publican en el sitio como HTML, para que no
 
 O9. Respaldo en el Mac de Óscar: cada `.pptx` y cada HTML queda guardado en su Mac, y todo el sitio se respalda ahí con lujo de detalles (hojas, presentaciones, árbol, tablero, fuentes y estados). Carpeta: `Documents/03_Educacion/Oscar_Academy/Respaldo_Sitio/`, una copia fechada por respaldo; los `.pptx` van en `Ejercicios matemáticos`. Se actualiza después de cada publicación. (30-nov)
 
-O10. Menos láminas, misma letra. No se achica la letra para ganar espacio. Cuando varias láminas seguidas repiten la anterior y solo agregan un paso, se funden en una sola lámina donde los pasos aparecen uno a uno con cada clic, con la figura y el desarrollo a la vista juntos. Una lámina nueva solo cuando cambia la idea o la figura. Toda presentación, hecha o por hacer, se repasa una por una con este criterio, y se informa cuántas láminas tenía y cuántas quedan. (30-nov)
+O10. Menos láminas. Las láminas seguidas de una misma secuencia se funden: los pasos aparecen uno a uno, un clic por paso, con la figura y el desarrollo a la vista juntos. Lámina nueva solo cuando cambia la idea o la figura. La letra puede achicarse algo, solo en las láminas donde eso ahorra láminas y nunca bajo el 80 % del tamaño original (decisión de Óscar, 2-dic; antes era «misma letra»). Toda presentación se repasa una por una con este criterio y se informa cuántas láminas tenía y cuántas quedan. (30-nov; modificada 2-dic)
 
 ### P. Forma de trabajar con Óscar
 
