@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clase 3 · Potencia y otras bases · Propiedades de los logaritmos · Oscar Academy</title>
+<style>
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:#f6f5f1;color:#1f2a2e}
+header{background:#1f2a2e;color:#fff;padding:14px 20px}
+header .r{max-width:1100px;margin:0 auto}
+header a{color:#cfe3da}
+h1{font-size:1.35rem;margin:.2rem 0 0}
+.sub{font-size:.95rem;color:#dfe7e4;margin:.2rem 0 0}
+main{max-width:1100px;margin:0 auto;padding:16px 20px 40px}
+.visor{background:#fff;border:1px solid #cfdcd6;border-radius:10px;padding:10px}
+.visor img{width:100%;height:auto;display:block;border-radius:6px}
+.barra{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:12px 0}
+button,.btn{font:inherit;font-weight:600;min-height:44px;padding:10px 18px;border-radius:8px;border:1px solid #2f6b5a;background:#2f6b5a;color:#fff;cursor:pointer;text-decoration:none;display:inline-block;box-sizing:border-box}
+button.sec,.btn.sec{background:#fff;color:#235244}
+button:disabled{opacity:.45;cursor:default}
+.cuenta{font-weight:600}
+.clases{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.todas img{margin:0 0 14px;border:1px solid #cfdcd6}
+footer{max-width:1100px;margin:0 auto;padding:0 20px 30px;font-size:.85rem;color:#4a5a5f}
+</style></head>
+<body>
+<header><div class="r"><a href="https://www.oscaracademy.org/">Oscar Academy</a> › Álgebra › Propiedades de los logaritmos
+<h1>Clase 3 · Potencia y otras bases</h1><p class="sub">Potencia por derivada y por integral, cambio de base y cierre · láminas 16 a 21</p></div></header>
+<main>
+<div class="barra"><button id="ant" class="sec">← Anterior</button><span class="cuenta" id="cta" aria-live="polite"></span><button id="sig">Siguiente →</button></div>
+<div class="visor"><img id="lam" alt=""></div>
+<div class="barra"><button id="modo" class="sec">Ver todas las láminas hacia abajo</button><a class="btn sec" href="Propiedades_de_los_logaritmos_v4.pdf">Bajar la presentación completa (PDF)</a></div>
+<div class="todas" id="todas" hidden></div>
+<nav class="clases" aria-label="Clases"><a class="btn sec" href="clase-1.html">Clase 1</a><a class="btn sec" href="clase-2.html">Clase 2</a><a class="btn" href="clase-3.html" aria-current="page">Clase 3</a><a class="btn sec" href="completa.html">Completa</a></nav>
+</main>
+<footer>Creado por Óscar Morales León asistido por IA. · Propiedades de los logaritmos v4</footer>
+<script>
+var L=[{"f": "l-16.jpg", "t": "Potencia, camino 1: la derivada"}, {"f": "l-17.jpg", "t": "Potencia, camino 2: la integral"}, {"f": "l-18.jpg", "t": "Verlo: tres áreas iguales"}, {"f": "l-19.jpg", "t": "¿Y los logaritmos en otra base?"}, {"f": "l-20.jpg", "t": "Comprobación con números"}, {"f": "l-21.jpg", "t": "Lo que quedó demostrado"}],i=0,im=document.getElementById('lam'),c=document.getElementById('cta'),a=document.getElementById('ant'),s=document.getElementById('sig'),t=document.getElementById('todas'),m=document.getElementById('modo');
+function ver(){im.src='img/'+L[i].f;im.alt='Lámina '+parseInt(L[i].f.slice(2),10)+': '+L[i].t;c.textContent='Lámina '+parseInt(L[i].f.slice(2),10)+' · '+(i+1)+' de '+L.length;a.disabled=i==0;s.disabled=i==L.length-1;}
+a.onclick=function(){if(i>0){i--;ver();}};s.onclick=function(){if(i<L.length-1){i++;ver();}};
+im.onclick=function(){s.onclick();};
+m.onclick=function(){if(t.hidden){if(!t.children.length){L.forEach(function(x,k){var e=document.createElement('img');e.loading='lazy';e.src='img/'+x.f;e.alt='Lámina '+parseInt(x.f.slice(2),10)+': '+x.t;e.style.width='100%';t.appendChild(e);});}t.hidden=false;m.textContent='Ocultar la lista de láminas';}else{t.hidden=true;m.textContent='Ver todas las láminas hacia abajo';}};
+ver();
+</script>
+</body></html>
