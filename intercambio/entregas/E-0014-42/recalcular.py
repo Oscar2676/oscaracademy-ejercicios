@@ -1,0 +1,81 @@
+import sympy as s
+from pathlib import Path
+import json
+I=s.I;a,b,c,d=s.symbols('a b c d',real=True);x=s.symbols('x',real=True)
+cs=[]
+def ck(l,label,u,v):
+ good=(u==v) if isinstance(u,(bool,list,tuple)) else s.simplify(s.expand_complex(u-v))==0
+ cs.append(dict(lamina=l,cuenta=label,obtenido=str(u),esperado=str(v),coincide=bool(good)))
+def cis(t):return s.cos(t)+I*s.sin(t)
+ck('5','evaluacion -2',(-2)**2+1,5);ck('5','evaluacion 0',0**2+1,1);ck('5','evaluacion 2',2**2+1,5)
+ck('6','raiz principal -9',s.sqrt(-9),3*I);ck('6','comprobacion cuadrado',(3*I)**2,-9)
+for n,v in enumerate([1,I,-1,-I,1,I]):ck('7-8','potencia i '+str(n),I**n,v)
+ck('8','division 23',23,4*5+3);ck('8','i^23',I**23,-I)
+for n in range(25):ck('8','resto n='+str(n),I**n,I**(n%4))
+z=3+2*I;w=1+4*I
+ck('9','Re',s.re(z),3);ck('9','Im',s.im(z),2)
+ck('12','igualdad partes',[s.re(5+3*I),s.im(5+3*I)],[5,3])
+ck('13','opuesto',-z,-3-2*I);ck('13','conjugado',s.conjugate(z),3-2*I)
+ck('14','suma general',(a+b*I)+(c+d*I),(a+c)+(b+d)*I)
+ck('14','suma datos',z+w,4+6*I)
+ck('15','resta general',(a+b*I)-(c+d*I),(a-c)+(b-d)*I)
+ck('15','resta datos',z-w,2-2*I)
+ck('16','distributiva',(a+b*I)*(c+d*I),a*c+a*d*I+b*c*I+b*d*I**2)
+ck('16','producto general',(a+b*I)*(c+d*I),(a*c-b*d)+(a*d+b*c)*I)
+ck('16','producto datos',z*w,-5+14*I)
+ck('17','suma conjugada',(a+b*I)+(a-b*I),2*a)
+ck('17','resta conjugada',(a+b*I)-(a-b*I),2*b*I)
+ck('17','producto conjugado',(a+b*I)*(a-b*I),a*a+b*b)
+ck('17','suma ejemplo',z+s.conjugate(z),6);ck('17','resta ejemplo',z-s.conjugate(z),4*I);ck('17','producto ejemplo',z*s.conjugate(z),13)
+# Identidades racionales en su dominio c^2+d^2>0 o a^2+b^2>0.
+ck('18','numerador conjugado',(a+b*I)*(c-d*I),a*c+b*d+(b*c-a*d)*I)
+ck('18','denominador',(c+d*I)*(c-d*I),c*c+d*d)
+ck('18','cociente por multiplicacion',((a*c+b*d)+(b*c-a*d)*I)*(c+d*I),(a+b*I)*(c*c+d*d))
+ck('18','inverso por multiplicacion',(a-b*I)*(a+b*I),a*a+b*b)
+ck('19','numerador',z*s.conjugate(w),11-10*I);ck('19','denominador',w*s.conjugate(w),17)
+ck('19','division',s.simplify(z/w),s.Rational(11,17)-s.Rational(10,17)*I)
+ck('19','vuelta', (s.Rational(11,17)-s.Rational(10,17)*I)*w,z)
+ck('20','modulo 3+4i',s.Abs(3+4*I),5)
+ck('21','tan45',s.tan(s.pi/4),1)
+for t,v in [(45,1+I),(135,-1+I),(225,-1-I),(315,1-I)]:
+ ck('22','argumento '+str(t),s.sqrt(2)*cis(t*s.pi/180),v)
+ck('23','norma polar',s.trigsimp(s.cos(x)**2+s.sin(x)**2),1)
+ck('24','modulo',s.Abs(1+s.sqrt(3)*I),2);ck('24','polar60',2*cis(s.pi/3),1+s.sqrt(3)*I)
+u,v=s.symbols('u v',real=True)
+ck('25','producto cis',s.expand(cis(u)*cis(v)),cis(u+v))
+z1=2*cis(s.pi/6);z2=3*cis(s.pi/3)
+ck('26','factor1',z1,s.sqrt(3)+I);ck('26','factor2',z2,s.Rational(3,2)+3*s.sqrt(3)*I/2)
+ck('26','producto',z1*z2,6*I)
+ck('27','cociente ejemplo',s.simplify(6*I/z1),3*cis(s.pi/3))
+ck('27','candidato por divisor',cis(u-v)*cis(v),cis(u))
+for n in [1,2,3,4]:ck('28-29','De Moivre n='+str(n),cis(x)**n,cis(n*x))
+ck('29','paso inducido angular',cis(u)*cis(v),cis(u+v))
+powers=[1+I,2*I,-2+2*I,-4,-4-4*I,-8*I,8-8*I,16]
+for n,vv in enumerate(powers,1):
+ ck('30','punto potencia '+str(n),(1+I)**n,vv)
+ ck('30','modulo potencia '+str(n),s.Abs(vv),s.sqrt(2)**n)
+ck('30','angulo total grados',8*45,360);ck('30','radio resultado',s.sqrt(2)**8,16)
+roots=[2,-1+s.sqrt(3)*I,-1-s.sqrt(3)*I]
+for k,vv in enumerate(roots):
+ ck('32','raiz '+str(k),2*cis(2*s.pi*k/3),vv)
+ ck('32','cubo '+str(k),vv**3,8)
+ ck('32','radio '+str(k),s.Abs(vv),2)
+ck('32','cuadrado para comprobar',roots[1]**2,-2-2*s.sqrt(3)*I)
+for k,vv in enumerate([1,I,-1,-I]):ck('33','raiz cuarta '+str(k),cis(2*s.pi*k/4),vv)
+for k in range(6):ck('33','raiz sexta '+str(k),cis(2*s.pi*k/6)**6,1)
+for angle,rad in [(30,s.pi/6),(45,s.pi/4),(60,s.pi/3),(90,s.pi/2),(180,s.pi),(360,2*s.pi)]:ck('34','grados a radianes '+str(angle),angle*s.pi/180,rad)
+ck('34','e aproximacion a 3 decimales',round(float(s.E),3),2.718)
+ck('35','Euler pi',s.exp(I*s.pi),-1);ck('35','identidad',s.exp(I*s.pi)+1,0)
+ck('36','discriminante',(-4)**2-4*1*13,-36);ck('36','raiz discriminante',s.sqrt(-36),6*I)
+for vv in [2+3*I,2-3*I]:ck('36-37','solucion '+str(vv),vv**2-4*vv+13,0)
+ck('37','vertice x',s.Rational(4,2),2);ck('37','vertice y',2**2-4*2+13,9)
+ck('39','producto raices negativas',s.sqrt(-4)*s.sqrt(-9),-6)
+ck('39','modulo ejemplo',s.Abs(3+4*I),5)
+ck('39','cuadrado general',(a+b*I)**2,a*a-b*b+2*a*b*I)
+# L38: no se intenta evaluar b/a con a=0. Se exhiben sus casos excepcionales.
+ck('38','eje imaginario argumento',s.arg(I),s.pi/2)
+ck('38','cero modulo',s.Abs(0),0)
+out=dict(total=len(cs),coinciden=sum(c['coincide'] for c in cs),discrepancias=sum(not c['coincide'] for c in cs),comprobaciones=cs)
+assert out['discrepancias']==0,[c for c in cs if not c['coincide']]
+Path(__file__).with_name('cuentas.json').write_text(json.dumps(out,ensure_ascii=False,indent=2)+'\n')
+print({k:out[k] for k in ['total','coinciden','discrepancias']})
