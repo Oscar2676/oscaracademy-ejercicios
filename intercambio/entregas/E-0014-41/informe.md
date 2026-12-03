@@ -54,7 +54,7 @@ Resultado:
 | 24. ¿Está dicho qué no se pudo contrastar o comprobar? | no | No declara límites técnicos/lecturas no comprobadas;no bloqueante,D5. |
 | 25. ¿La definición del concepto central coincide con la de dos fuentes académicas leídas, en su forma clásica, sin metáforas (juego, desafío, personajes) que la reemplacen? | sí | Combinación=selección sin orden de r distintos entre n;OpenStax§9.5 y Levin§1.3 leídos,dominio y r! correctos. |
 | 26. ¿Cada símbolo (⇒, ⟹, ≥, ≠, ≈, \|·\|, ε, δ…) dice cómo se lee **la primera vez** que aparece, no después? | no | D1: lectura parcial de símbolos;binomial L18 y sumatoriaL29 sí tienen lectura. |
-| 27. 27 | no aplica | Árboles,conjuntos y triángulos discretos;no se usa una recta para ocultar comportamiento de curva general. |
+| 27. Si la animación ilustra un concepto general, ¿usa una curva genérica (no una recta), con el comportamiento que el concepto exige? | no aplica | Árboles,conjuntos y triángulos discretos;no se usa una recta para ocultar comportamiento de curva general. |
 | 28. ¿El gráfico ocupa todo el ancho (≥ 700 px a 820 px; todo el ancho a 390 px), con letra ≥ 15 px (≥ 13 px en teléfono), y con el registro de pasos fuera del lienzo, debajo? | no | D3: figuras ocupan panel derecho reducido,registro al lado;no prueba820/390 ni tamaños de rótulos. |
 | P1. ¿Es editable y trae las fórmulas como ecuaciones? | no | No comprobable en JPG;O11 admite fórmulas antiguas en imagen,no se pide PPTX. |
 | P2. ¿Trae la fuente de las fórmulas? | no | No certificada la fuente de fórmulas del archivo privado. |
