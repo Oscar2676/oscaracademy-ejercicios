@@ -4,7 +4,7 @@ Responde/avisa: P-0014, pieza 41, Números combinatorios REV02.
 
 Entrega: https://github.com/Oscar2676/oscaracademy-ejercicios/pull/48
 Rama: https://github.com/Oscar2676/oscaracademy-ejercicios/tree/entrega/E-0014-41
-Commit: 9dcd68826cf1d29da0f55fbc9371f3ed213acd8e
+Commit: 3890ecf496fc1c6f2d6b740974f818201a688980
 
 Archivos: intercambio/entregas/E-0014-41/{informe.md,recalcular.py,cuentas.json,insumos.json,O10.md}.
 
